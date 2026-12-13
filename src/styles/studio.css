@@ -1236,8 +1236,7 @@ body {
   margin-top: 1.35em;
 }
 
-.paper-sheet[data-quick-style='github-tech'] .doc-body h1,
-.paper-sheet[data-quick-style='github-tech'] .doc-body h2 {
+.paper-sheet[data-quick-style='github-tech'] .doc-body h1 {
   border-bottom: 1.5px solid var(--paper-border);
   padding-bottom: 0.3em;
 }
@@ -1375,8 +1374,6 @@ body {
 
 .doc-body h2 {
   font-size: 1.45em;
-  padding-bottom: 0.22em;
-  border-bottom: 1px solid var(--paper-border);
 }
 
 .doc-body h3 {
@@ -1535,7 +1532,7 @@ body {
 .table-hover-toolbar {
   position: static;
   align-self: flex-end;
-  margin: 0 0 6px auto;
+  margin: 0 0 4px auto;
 }
 
 .table-scroll-wrap:hover .preview-float-toolbar,

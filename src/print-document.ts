@@ -181,8 +181,6 @@ html, body {
 }
 .document-sheet h2 {
   font-size: 1.45em;
-  padding-bottom: 0.22em;
-  border-bottom: 1px solid #CBD5E1;
 }
 .document-sheet h3 {
   font-size: 1.2em;

@@ -454,7 +454,7 @@ export const SAMPLE_AI_DOC = `# Quarterly Product & Architecture Brief
 
 ## Executive Summary
 
-**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/)) transforms raw AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen & Copilot) and local \`.md\` files into clean, structured documents without sending a single byte to external servers.
+**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/)) transforms raw AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen & Copilot) and local \`.md\` files into clean, structured documents without sending a single byte to external servers.
 
 ### Key Capabilities Checklist
 
