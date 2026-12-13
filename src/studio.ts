@@ -1370,9 +1370,19 @@ async function init(): Promise<void> {
     }
     await setStorageValue('viewerHandoff', null);
   } else if (stored.draftMarkdown && !looksMerged && !isExportedHtmlPayload(stored.draftMarkdown)) {
-    textarea.value = stored.draftMarkdown;
+    const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
+    const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
+    const isSampleFile = !stored.draftFilename || stored.draftFilename === 'sample-ai-brief.md';
+    const restoredMarkdown =
+      isSampleFile && stored.draftMarkdown.includes(legacyBrand)
+        ? stored.draftMarkdown.replace(legacyBrand, updatedBrand)
+        : stored.draftMarkdown;
+    textarea.value = restoredMarkdown;
     currentFilename = stored.draftFilename || 'sample-ai-brief.md';
     draftIsMerged = false;
+    if (restoredMarkdown !== stored.draftMarkdown) {
+      await setStorageValue('draftMarkdown', restoredMarkdown);
+    }
   } else {
     textarea.value = SAMPLE_AI_DOC;
     currentFilename = 'sample-ai-brief.md';

@@ -1500,8 +1500,11 @@ body {
   flex-direction: column;
 }
 
-.table-scroll-wrap table {
-  margin: 0;
+.paper-sheet .doc-body .table-scroll-wrap > table,
+.table-scroll-wrap > table,
+.table-wrapper > table {
+  margin-top: 0 !important;
+  margin-bottom: 0;
 }
 
 .preview-float-toolbar,
@@ -1624,10 +1627,6 @@ body {
   border-collapse: collapse;
   margin: 1em 0;
   font-size: 0.94em;
-}
-
-.table-scroll-wrap table {
-  margin: 0;
 }
 
 .doc-body th,
@@ -1876,12 +1875,26 @@ body {
   gap: 7px;
   padding: 5px 10px;
   border-radius: 7px;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--text-primary);
+  background-color: #F2F0EB;
+  border: 1px solid #E2DFD7;
+  color: #1C1C1B;
   font-size: 12px;
   font-weight: 600;
   align-self: flex-start;
+}
+
+.modal-pro-note .pro-dot {
+  background-color: #C62828;
+}
+
+[data-theme='dark'] .modal-pro-note {
+  background-color: #252B36;
+  border-color: #384152;
+  color: #F1F5F9;
+}
+
+[data-theme='dark'] .modal-pro-note .pro-dot {
+  background-color: #EF4444;
 }
 
 .field-group {
