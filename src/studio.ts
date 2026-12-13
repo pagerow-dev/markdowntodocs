@@ -830,7 +830,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const copyPngBtn = document.createElement('button');
       copyPngBtn.type = 'button';
-      copyPngBtn.className = 'hover-export-btn';
+      copyPngBtn.className = 'preview-float-btn hover-export-btn';
       copyPngBtn.textContent = 'Copy PNG';
       copyPngBtn.title = 'Copy 2x Retina PNG diagram to clipboard';
       copyPngBtn.addEventListener('click', async () => {
@@ -849,7 +849,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const pngBtn = document.createElement('button');
       pngBtn.type = 'button';
-      pngBtn.className = 'hover-export-btn';
+      pngBtn.className = 'preview-float-btn hover-export-btn';
       pngBtn.textContent = 'PNG';
       pngBtn.title = 'Download 2x Retina PNG';
       pngBtn.addEventListener('click', async () => {
@@ -864,7 +864,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const svgBtn = document.createElement('button');
       svgBtn.type = 'button';
-      svgBtn.className = 'hover-export-btn';
+      svgBtn.className = 'preview-float-btn hover-export-btn';
       svgBtn.textContent = 'SVG';
       svgBtn.title = 'Download vector SVG';
       svgBtn.addEventListener('click', () => {
@@ -874,7 +874,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const zoomBtn = document.createElement('button');
       zoomBtn.type = 'button';
-      zoomBtn.className = 'hover-export-btn';
+      zoomBtn.className = 'preview-float-btn hover-export-btn';
       zoomBtn.textContent = 'Zoom';
       zoomBtn.title = 'Open diagram in fullscreen Pan & Zoom viewer';
       zoomBtn.addEventListener('click', () => {
@@ -883,7 +883,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const bgBtn = document.createElement('button');
       bgBtn.type = 'button';
-      bgBtn.className = 'hover-export-btn mermaid-bg-toggle';
+      bgBtn.className = 'preview-float-btn hover-export-btn mermaid-bg-toggle';
       bgBtn.textContent = 'White';
       bgBtn.title = 'Toggle PNG background: White / Transparent';
       bgBtn.addEventListener('click', () => {
@@ -932,7 +932,7 @@ function attachTableExportToolbars(): void {
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
-    copyBtn.className = 'hover-export-btn';
+    copyBtn.className = 'preview-float-btn hover-export-btn';
     copyBtn.textContent = 'Copy for Sheets / Excel';
     copyBtn.title = 'Copy table for Google Sheets or Excel';
     copyBtn.addEventListener('click', async () => {
@@ -962,7 +962,7 @@ function attachTableExportToolbars(): void {
 
     const csvBtn = document.createElement('button');
     csvBtn.type = 'button';
-    csvBtn.className = 'hover-export-btn';
+    csvBtn.className = 'preview-float-btn hover-export-btn';
     csvBtn.textContent = 'CSV';
     csvBtn.title = 'Download table as UTF-8 CSV';
     csvBtn.addEventListener('click', () => {
@@ -971,7 +971,7 @@ function attachTableExportToolbars(): void {
     });
 
     toolbar.append(copyBtn, csvBtn);
-    wrap.appendChild(toolbar);
+    wrap.prepend(toolbar);
   });
 }
 

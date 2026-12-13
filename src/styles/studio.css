@@ -185,7 +185,7 @@ body {
 [data-theme='dark'] .btn-export,
 [data-theme='dark'] .btn-export.btn-key-action {
   border: 1px solid rgba(239, 68, 68, 0.55);
-  background-color: #222731;
+  background-color: #222731 !important;
   color: #FFFFFF;
   font-weight: 600;
   box-shadow: none;
@@ -201,7 +201,7 @@ body {
 [data-theme='dark'] .btn-key-action:focus-visible,
 [data-theme='dark'] .btn-export:hover:not(:disabled),
 [data-theme='dark'] .btn-export.btn-key-action:hover:not(:disabled) {
-  background-color: #2B313E;
+  background-color: #2B313E !important;
   border-color: #EF4444;
   color: #FFFFFF !important;
 }
@@ -313,9 +313,15 @@ body {
 }
 
 .btn-toggle-active {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-  color: var(--text-primary);
+  border: 1px solid #C62828;
+  background-color: #FFFFFF !important;
+  color: #1C1C1B;
+}
+
+.btn-toggle-active:hover:not(:disabled) {
+  border-color: #A61D1D;
+  background-color: #FFFFFF !important;
+  color: #1C1C1B;
 }
 
 .pro-tag {
@@ -357,12 +363,18 @@ body {
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 11px 18px;
-  background-color: var(--accent-soft);
-  border-bottom: 1.5px solid var(--accent);
-  color: var(--text-primary);
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E2DFD7;
+  color: #1C1C1B;
   font-size: 14px;
   font-weight: 700;
   flex-shrink: 0;
+}
+
+[data-theme='dark'] .copy-notice-bar {
+  background-color: #1E242E !important;
+  border-bottom: 1px solid #323A48;
+  color: #F1F5F9;
 }
 
 .copy-landscape-hint {
@@ -447,21 +459,21 @@ body {
 
 .guide-num {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   padding: 2px 6px;
   border-radius: 5px;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background-color: #F2F0EB !important;
+  color: #C62828;
+  border: 1px solid #E2DFD7;
   line-height: 1.2;
 }
 
 [data-theme='dark'] .guide-num {
-  background-color: #C62828;
-  color: #FFFFFF;
-  border-color: #C62828;
-  font-weight: 800;
+  background-color: #252B36 !important;
+  color: #EF4444;
+  border: 1px solid #384152;
+  font-weight: 700;
 }
 
 .guide-step-icon {
@@ -1485,8 +1497,10 @@ body {
   position: relative;
   max-width: 100%;
   overflow-x: auto;
-  margin: 0.35em 0 1em;
-  padding-top: 40px;
+  margin: 0.6em 0 1em;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .table-scroll-wrap table {
@@ -1496,9 +1510,6 @@ body {
 .preview-float-toolbar,
 .table-hover-toolbar,
 .mermaid-hover-toolbar {
-  position: absolute;
-  top: 8px;
-  right: 8px;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -1508,11 +1519,23 @@ body {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   border: 1px solid #DFDDD7;
-  box-shadow: 0 2px 8px rgba(28, 28, 27, 0.07);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.14s ease;
   z-index: 25;
+}
+
+.mermaid-hover-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.table-hover-toolbar {
+  position: static;
+  align-self: flex-end;
+  margin: 0 0 6px auto;
 }
 
 .table-scroll-wrap:hover .preview-float-toolbar,
@@ -1527,6 +1550,7 @@ body {
   pointer-events: auto;
 }
 
+.preview-float-btn,
 .preview-float-toolbar .hover-export-btn,
 .hover-export-btn {
   height: 24px;
@@ -1545,6 +1569,7 @@ body {
   white-space: nowrap;
 }
 
+.preview-float-btn:hover,
 .preview-float-toolbar .hover-export-btn:hover,
 .hover-export-btn:hover {
   background-color: #F2F0EB;
@@ -1573,8 +1598,10 @@ body {
 [data-theme='dark'] .mermaid-hover-toolbar {
   background-color: rgba(30, 35, 44, 0.95);
   border-color: #3E4656;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
+[data-theme='dark'] .preview-float-btn,
 [data-theme='dark'] .preview-float-toolbar .hover-export-btn,
 [data-theme='dark'] .hover-export-btn {
   background-color: transparent;
@@ -1582,6 +1609,7 @@ body {
   color: #F1F5F9;
 }
 
+[data-theme='dark'] .preview-float-btn:hover,
 [data-theme='dark'] .preview-float-toolbar .hover-export-btn:hover,
 [data-theme='dark'] .hover-export-btn:hover {
   background-color: #2E3646;
@@ -1740,6 +1768,7 @@ body {
 }
 
 .plan-card-pro {
+  background-color: #FFFFFF;
   border: 1.5px solid #C62828;
 }
 
@@ -1754,8 +1783,8 @@ body {
 }
 
 .plan-card-pro .plan-card-head {
-  background-color: var(--accent-soft);
-  border-bottom-color: var(--accent-border);
+  background-color: var(--bg-toolbar);
+  border-bottom-color: var(--border-color);
 }
 
 .plan-card-title {
@@ -2213,13 +2242,15 @@ body {
 }
 
 [data-theme='dark'] .btn-toggle-active {
-  background-color: rgba(198, 40, 40, 0.2);
-  border-color: #C62828;
-  color: #F8FAFC;
+  background-color: #222731 !important;
+  border: 1px solid rgba(239, 68, 68, 0.65);
+  color: #FFFFFF;
 }
 
 [data-theme='dark'] .btn-toggle-active:hover:not(:disabled) {
-  background-color: rgba(198, 40, 40, 0.28);
+  background-color: #2B313E !important;
+  border-color: #EF4444;
+  color: #FFFFFF !important;
 }
 
 /* Fullscreen Mermaid Pan & Zoom Modal */
@@ -2314,15 +2345,17 @@ body {
 }
 
 [data-theme='dark'] .plan-card {
-  background-color: #1E232C;
+  background-color: #1E242E;
 }
 
 [data-theme='dark'] .plan-card-free {
+  background-color: #1E242E;
   border-color: #3B4454;
 }
 
 [data-theme='dark'] .plan-card-pro {
-  border-color: #C62828;
+  background-color: #1E242E;
+  border: 1.5px solid #EF4444;
 }
 
 [data-theme='dark'] .plan-card-head {
@@ -2331,8 +2364,8 @@ body {
 }
 
 [data-theme='dark'] .plan-card-pro .plan-card-head {
-  background-color: rgba(198, 40, 40, 0.2);
-  border-bottom-color: rgba(248, 113, 113, 0.35);
+  background-color: #252A34;
+  border-bottom-color: #3B4454;
 }
 
 [data-theme='dark'] .plan-pill-included {
@@ -2416,6 +2449,7 @@ body {
   .outline-menu-popover,
   .pane-toolbar-stack,
   .pane-footer,
+  .preview-float-toolbar,
   .table-hover-toolbar,
   .mermaid-hover-toolbar,
   .modal-backdrop,
@@ -2441,6 +2475,7 @@ body {
   }
 
   .doc-body .table-scroll-wrap {
+    display: block !important;
     overflow: visible !important;
     width: 100% !important;
     max-width: 100% !important;
