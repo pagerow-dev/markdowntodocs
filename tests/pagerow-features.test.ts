@@ -203,6 +203,8 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioCss).toContain('.btn-key-paste');
     expect(studioCss).toContain('.btn-key-action');
     expect(studioCss).toContain('.btn-utility');
+    expect(studioCss).toContain('.preview-float-toolbar');
+    expect(studioCss).toContain('.mermaid-bg-toggle');
     expect(studioCss).toContain('[data-theme=\'dark\'] .pro-tag');
     expect(studioCss).toContain('.sheet-stage');
     expect(studioCss).toContain('minmax(0, 1fr)');

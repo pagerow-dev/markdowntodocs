@@ -814,7 +814,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       blockEl.querySelector('.mermaid-hover-toolbar')?.remove();
       const toolbar = document.createElement('div');
-      toolbar.className = 'mermaid-hover-toolbar';
+      toolbar.className = 'preview-float-toolbar mermaid-hover-toolbar';
       toolbar.setAttribute('aria-label', 'Mermaid diagram export');
 
       if (result.repaired) {
@@ -826,6 +826,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
 
       const svgMarkup = result.svg;
       const baseSlug = currentFilename.replace(/\.(md|markdown|mdown|mkd|txt)$/i, '') || 'diagram';
+      let bgMode: 'white' | 'transparent' = 'white';
 
       const copyPngBtn = document.createElement('button');
       copyPngBtn.type = 'button';
@@ -834,13 +835,13 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       copyPngBtn.title = 'Copy 2x Retina PNG diagram to clipboard';
       copyPngBtn.addEventListener('click', async () => {
         try {
-          const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, 'white');
+          const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, bgMode);
           if (!png) {
             showToast('Failed to rasterize diagram');
             return;
           }
           await copyPngBytesToClipboard(png.pngBytes);
-          showToast('Copied 2x PNG diagram');
+          showToast(`Copied 2x PNG diagram (${bgMode})`);
         } catch {
           showToast('Image clipboard unavailable in this browser context');
         }
@@ -852,13 +853,13 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       pngBtn.textContent = 'PNG';
       pngBtn.title = 'Download 2x Retina PNG';
       pngBtn.addEventListener('click', async () => {
-        const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, 'white');
+        const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, bgMode);
         if (!png) {
           showToast('Failed to rasterize diagram');
           return;
         }
         downloadDataUrl(png.dataUrl, `${baseSlug}-diagram-${idx + 1}.png`);
-        showToast('Downloaded 2x PNG diagram');
+        showToast(`Downloaded 2x PNG diagram (${bgMode})`);
       });
 
       const svgBtn = document.createElement('button');
@@ -880,7 +881,17 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
         openMermaidZoomModal(svgMarkup, `${baseSlug}-diagram-${idx + 1}`);
       });
 
-      toolbar.append(copyPngBtn, pngBtn, svgBtn, zoomBtn);
+      const bgBtn = document.createElement('button');
+      bgBtn.type = 'button';
+      bgBtn.className = 'hover-export-btn mermaid-bg-toggle';
+      bgBtn.textContent = 'White';
+      bgBtn.title = 'Toggle PNG background: White / Transparent';
+      bgBtn.addEventListener('click', () => {
+        bgMode = bgMode === 'white' ? 'transparent' : 'white';
+        bgBtn.textContent = bgMode === 'white' ? 'White' : 'Transparent';
+      });
+
+      toolbar.append(copyPngBtn, pngBtn, svgBtn, zoomBtn, bgBtn);
       blockEl.appendChild(toolbar);
     } else {
       blockEl.classList.remove('mermaid-ready');
@@ -916,7 +927,7 @@ function attachTableExportToolbars(): void {
     wrap.querySelector('.table-hover-toolbar')?.remove();
 
     const toolbar = document.createElement('div');
-    toolbar.className = 'table-hover-toolbar';
+    toolbar.className = 'preview-float-toolbar table-hover-toolbar';
     toolbar.setAttribute('aria-label', 'Table export');
 
     const copyBtn = document.createElement('button');

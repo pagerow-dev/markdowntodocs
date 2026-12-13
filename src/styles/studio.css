@@ -137,7 +137,7 @@ body {
   border-color: #C62828;
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(198, 40, 40, 0.22);
+  box-shadow: none;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -145,13 +145,15 @@ body {
   border-color: #A61D1D;
 }
 
-/* Tier 2: Key Input (Paste AI) & Key Export/Merge White Cards */
-.btn-key-paste {
+/* Tier 2: Unified Clean White Key CTAs (Paste AI, Download Word, Download PDF, Merge .md Files) */
+.btn-key-paste,
+.btn-key-action {
   background-color: #FFFFFF;
-  border: 1.5px solid rgba(198, 40, 40, 0.45);
-  box-shadow: 0 1px 2px rgba(28, 28, 27, 0.06);
+  border: 1px solid #D5D2C8;
+  box-shadow: none;
   font-weight: 600;
   color: #1C1C1B;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 .btn-key-paste svg {
@@ -159,39 +161,11 @@ body {
   flex-shrink: 0;
 }
 
-.btn-key-paste:hover:not(:disabled) {
-  background-color: #FAF9F6;
-  border-color: #C62828;
-  color: #1C1C1B;
-}
-
-[data-theme='dark'] .btn-key-paste {
-  background-color: #C62828;
-  border-color: #C62828;
-  color: #FFFFFF;
-  box-shadow: none;
-}
-
-[data-theme='dark'] .btn-key-paste svg {
-  color: #FFFFFF;
-}
-
-[data-theme='dark'] .btn-key-paste:hover:not(:disabled) {
-  background-color: #A61C1C;
-  border-color: #A61C1C;
-}
-
-.btn-key-action {
-  border: 1px solid #D5D2C8;
+.btn-key-paste:hover:not(:disabled),
+.btn-key-action:hover:not(:disabled) {
   background-color: #FFFFFF;
   color: #1C1C1B;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(28, 28, 27, 0.06);
-}
-
-.btn-key-action:hover:not(:disabled) {
-  background-color: #FAF9F6;
-  border-color: #BDB9AE;
+  border-color: #C62828;
 }
 
 .header-divider {
@@ -206,32 +180,33 @@ body {
   background-color: var(--border-strong);
 }
 
-[data-theme='dark'] .btn-key-action:not(.btn-export) {
-  border-color: var(--border-strong);
-  background-color: var(--bg-control);
-  color: var(--text-primary);
-  box-shadow: none;
-}
-
-[data-theme='dark'] .btn-key-action:not(.btn-export):hover:not(:disabled) {
-  background-color: var(--bg-hover);
-}
-
+[data-theme='dark'] .btn-key-paste,
+[data-theme='dark'] .btn-key-action,
 [data-theme='dark'] .btn-export,
 [data-theme='dark'] .btn-export.btn-key-action {
-  border-color: #C62828;
-  background-color: rgba(198, 40, 40, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  background-color: #222731;
   color: #FFFFFF;
+  font-weight: 600;
   box-shadow: none;
 }
 
-[data-theme='dark'] .btn-export:hover:not(:disabled),
-[data-theme='dark'] .btn-export.btn-key-action:hover:not(:disabled) {
-  background-color: rgba(198, 40, 40, 0.3);
-  border-color: #EF4444;
-  color: #FFFFFF;
+[data-theme='dark'] .btn-key-paste svg {
+  color: #EF4444;
 }
 
+[data-theme='dark'] .btn-key-paste:hover:not(:disabled),
+[data-theme='dark'] .btn-key-paste:focus-visible,
+[data-theme='dark'] .btn-key-action:hover:not(:disabled),
+[data-theme='dark'] .btn-key-action:focus-visible,
+[data-theme='dark'] .btn-export:hover:not(:disabled),
+[data-theme='dark'] .btn-export.btn-key-action:hover:not(:disabled) {
+  background-color: #2B313E;
+  border-color: #EF4444;
+  color: #FFFFFF !important;
+}
+
+[data-theme='dark'] .btn-key-action .pro-tag,
 [data-theme='dark'] .btn-export .pro-tag {
   background-color: #C62828;
   border: none;
@@ -239,7 +214,7 @@ body {
   font-weight: 700;
 }
 
-/* Tier 3: Flat Tonal Utility Buttons (Light Mode); Dark Mode retains crisp control styling */
+/* Tier 3: Flat Tonal Utility Buttons (Light Mode); Dark Mode crisp high-contrast buttons */
 .btn-utility {
   background-color: #F2F0EB;
   border: 1px solid transparent;
@@ -260,8 +235,23 @@ body {
   font-weight: 600;
 }
 
-[data-theme='dark'] .btn-utility:hover:not(:disabled) {
-  background-color: var(--bg-hover);
+[data-theme='dark'] .btn-utility:hover:not(:disabled),
+[data-theme='dark'] .btn-utility:focus-visible,
+[data-theme='dark'] .editor-pane .btn-utility:hover:not(:disabled),
+[data-theme='dark'] .editor-pane .btn-utility:focus-visible {
+  background-color: #2D3442;
+  color: #FFFFFF !important;
+  border-color: #4B5568;
+}
+
+[data-theme='dark'] .editor-pane .btn:hover:not(:disabled),
+[data-theme='dark'] .editor-pane .btn:focus-visible {
+  color: #FFFFFF !important;
+}
+
+[data-theme='dark'] .editor-pane .btn-utility:hover svg,
+[data-theme='dark'] .btn-utility:hover svg {
+  color: #FFFFFF !important;
 }
 
 .btn-copied {
@@ -1503,6 +1493,7 @@ body {
   margin: 0;
 }
 
+.preview-float-toolbar,
 .table-hover-toolbar,
 .mermaid-hover-toolbar {
   position: absolute;
@@ -1510,34 +1501,39 @@ body {
   right: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 3px;
-  border-radius: 7px;
-  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  border: 1px solid #E2DFD7;
-  box-shadow: 0 3px 10px rgba(28, 28, 27, 0.08);
+  border: 1px solid #DFDDD7;
+  box-shadow: 0 2px 8px rgba(28, 28, 27, 0.07);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.14s ease;
   z-index: 25;
 }
 
+.table-scroll-wrap:hover .preview-float-toolbar,
+.table-scroll-wrap:focus-within .preview-float-toolbar,
 .table-scroll-wrap:hover .table-hover-toolbar,
 .table-scroll-wrap:focus-within .table-hover-toolbar,
+.mermaid-block:hover .preview-float-toolbar,
+.mermaid-block:focus-within .preview-float-toolbar,
 .mermaid-block:hover .mermaid-hover-toolbar,
 .mermaid-block:focus-within .mermaid-hover-toolbar {
   opacity: 1;
   pointer-events: auto;
 }
 
+.preview-float-toolbar .hover-export-btn,
 .hover-export-btn {
-  height: 26px;
+  height: 24px;
   padding: 0 8px;
   border-radius: 5px;
-  border: 1px solid #E2DFD7;
-  background-color: #FFFFFF;
+  border: 1px solid transparent;
+  background-color: transparent;
   color: #1C1C1B;
   font-size: 11.5px;
   font-weight: 600;
@@ -1549,9 +1545,19 @@ body {
   white-space: nowrap;
 }
 
+.preview-float-toolbar .hover-export-btn:hover,
 .hover-export-btn:hover {
-  background-color: #F4F2ED;
-  border-color: #CFCBC2;
+  background-color: #F2F0EB;
+  color: #1C1C1B;
+  border-color: transparent;
+}
+
+.preview-float-toolbar .mermaid-bg-toggle {
+  min-width: 82px;
+  justify-content: center;
+  border-left: 1px solid #DFDDD7;
+  border-radius: 0 5px 5px 0;
+  padding-left: 9px;
 }
 
 .mermaid-repaired-badge {
@@ -1562,21 +1568,29 @@ body {
   white-space: nowrap;
 }
 
+[data-theme='dark'] .preview-float-toolbar,
 [data-theme='dark'] .table-hover-toolbar,
 [data-theme='dark'] .mermaid-hover-toolbar {
-  background-color: rgba(37, 42, 52, 0.94);
-  border-color: var(--border-strong);
+  background-color: rgba(30, 35, 44, 0.95);
+  border-color: #3E4656;
 }
 
+[data-theme='dark'] .preview-float-toolbar .hover-export-btn,
 [data-theme='dark'] .hover-export-btn {
-  background-color: #333A48;
-  border-color: #4B5568;
-  color: #F8FAFC;
+  background-color: transparent;
+  border-color: transparent;
+  color: #F1F5F9;
 }
 
+[data-theme='dark'] .preview-float-toolbar .hover-export-btn:hover,
 [data-theme='dark'] .hover-export-btn:hover {
-  background-color: #3E4758;
-  border-color: #64748B;
+  background-color: #2E3646;
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+[data-theme='dark'] .preview-float-toolbar .mermaid-bg-toggle {
+  border-left-color: #3E4656;
 }
 
 .doc-body table {
