@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Vaatur ja Redaktor: Teisenda Docs, Word ja PDF kujule",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Kohalik .md vaatur ja redaktor. Teisenda Markdown ja AI vastused Google Docs, Word DOCX või PDF vormingusse ühe klikiga.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

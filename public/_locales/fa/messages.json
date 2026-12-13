@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "نمایشگر و ویرایشگر Markdown: تبدیل به Google Docs، Word و PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "نمایشگر و ویرایشگر محلی .md در مرورگر. تبدیل Markdown و پاسخ‌های هوش مصنوعی به Google Docs، Word DOCX و PDF.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "ตัวอ่านและแก้ไข Markdown: แปลงเป็น Google Docs, Word และ PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "ตัวเปิดอ่านและแก้ไขไฟล์ .md ในเบราว์เซอร์ แปลง Markdown และข้อความ AI เป็น Google Docs, Word DOCX หรือ PDF ในคลิกเดียว",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

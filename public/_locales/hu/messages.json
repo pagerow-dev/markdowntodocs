@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Nézegető és Szerkesztő: Docs, Word és PDF Export",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Helyi .md nézegető és szerkesztő. Alakítsa át a Markdown és AI válaszokat Google Docs, Word DOCX vagy PDF formátumra.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

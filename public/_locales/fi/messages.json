@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown-katselu & Editori: Muunna Docs-, Word- & PDF-muotoon",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Paikallinen .md-katselin ja editori. Muunna Markdown ja AI-vastaukset Google Docs-, Word DOCX- tai PDF-tiedostoksi.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

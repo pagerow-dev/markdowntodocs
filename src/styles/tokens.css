@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --bg-app: #F7F8FA;
+  --bg-header: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-toolbar: #F1F3F6;
+  --sheet-bg: #FFFFFF;
+  --sheet-text: #111827;
+  --sheet-border: #CBD5E1;
+  --paper-heading: #111827;
+  --paper-muted: #475569;
+  --paper-subtle: #F8FAFC;
+  --paper-code-bg: #F1F5F9;
+  --paper-border: #CBD5E1;
+  --paper-link: #C62828;
+  --bg-elevated: #FFFFFF;
+  --bg-control: #FFFFFF;
+  --bg-subtle: #F1F3F6;
+  --bg-hover: #E5E8EE;
+  --border-color: #E2E6EC;
+  --border-toolbar: #E2E6EC;
+  --border-strong: #CBD2DC;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent: #C62828;
+  --accent-hover: #A61C1C;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #FFEBEE;
+  --accent-border: #FFCDD2;
+  --copied-bg: #1E293B;
+  --copied-border: #334155;
+  --badge-bg: #F1F3F6;
+  --badge-border: #D5DBE3;
+  --badge-text: #1E293B;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* Two-Tone High-Contrast Dark Mode: Menu (#252A34 / #333A48) vs Text Pages (#1A1E26) */
+  --bg-app: #14171E;
+  --bg-header: #252A34;
+  --bg-surface: #1A1E26;
+  --bg-toolbar: #252A34;
+  --sheet-bg: #1A1E26;
+  --sheet-text: #F1F5F9;
+  --sheet-border: #363E4D;
+  --paper-heading: #F8FAFC;
+  --paper-muted: #CBD5E1;
+  --paper-subtle: #222732;
+  --paper-code-bg: #252A34;
+  --paper-border: #384152;
+  --paper-link: #FF6B6B;
+  --bg-elevated: #333A48;
+  --bg-control: #333A48;
+  --bg-subtle: #252A34;
+  --bg-hover: #3E4758;
+  --border-color: #363E4D;
+  --border-toolbar: #384152;
+  --border-strong: #4B5568;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent: #C62828;
+  --accent-hover: #A61C1C;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #3D1F23;
+  --accent-border: #7F2B30;
+  --copied-bg: #3E4758;
+  --copied-border: #64748B;
+  --badge-bg: #1D222C;
+  --badge-border: #384152;
+  --badge-text: #CBD5E1;
+  --danger: #F87171;
+  --danger-soft: #3B1C22;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}

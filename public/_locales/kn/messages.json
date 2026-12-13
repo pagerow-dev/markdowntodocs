@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ: Google Docs, Word, PDF ಪರಿವರ್ತಕ",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "ಸ್ಥಳೀಯ .md ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ. Markdown ಮತ್ತು AI ಪಠ್ಯವನ್ನು 1 ಕ್ಲಿಕ್‌ನಲ್ಲಿ Google Docs, Word DOCX, PDF ಆಗಿ ಬದಲಿಸಿ.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

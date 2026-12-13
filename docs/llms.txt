@@ -1,0 +1,24 @@
+# Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
+
+> 100% local Chrome Manifest V3 extension by DataDoc Lab. Markdown and AI answers to Google Docs, Word DOCX and PDF without uploading text.
+
+## Capabilities
+- Auto-renders local .md and .markdown files in Chrome (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
+- Split-screen editor with live preview, Mermaid diagrams (flowchart, sequence, class, state, gantt, pie), and synchronized scrolling.
+- Copy for Google Docs / Word: Rich Text through the ClipboardItem API; equations and Mermaid diagrams pasted as 2x/3x Retina PNG images.
+- Word .docx export generated offline with native OMML equations (m:oMath / m:oMathPara) and embedded PNG diagrams capped at 155 mm width.
+- PDF printing: Multi-Page and Single-Page Continuous, Portrait and Landscape, margin control, 5 standard paper sizes (A4, Letter, Legal, A3, A5) with automatic US Letter / A4 detection.
+- Batch merge of several .md files with page breaks and custom header / footer.
+- Automatic cleanup of artifacts from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen and Copilot.
+- Interface in 54 languages. Manifest V3. No servers, no OAuth, no external CDN, no telemetry.
+
+## Pages
+- [Home](https://markdowntodocs.com/)
+- [ChatGPT, Claude, Gemini, Perplexity to Google Docs](https://markdowntodocs.com/chatgpt-to-google-docs.html)
+- [DeepSeek, Kimi, Qwen to Word](https://markdowntodocs.com/deepseek-kimi-to-word.html)
+- [Offline Markdown to PDF](https://markdowntodocs.com/offline-markdown-to-pdf.html)
+- [Privacy Policy](https://markdowntodocs.com/privacy.html)
+- [YouTube](https://www.youtube.com/@webutilitystudio)
+
+## Full documentation
+- https://markdowntodocs.com/llms-full.txt

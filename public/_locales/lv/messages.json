@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Skatītājs un Redaktors: Pārvērst Docs, Word un PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Lokāls .md skatītājs un redaktors. Pārvērtiet Markdown un AI atbildes uz Google Docs, Word DOCX vai PDF ar 1 klikšķi.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

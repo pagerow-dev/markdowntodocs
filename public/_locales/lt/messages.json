@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Peržiūra ir Redaktorius: Į Google Docs, Word ir PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Vietinė .md peržiūra ir redaktorius. Konvertuokite Markdown ir AI atsakymus į Google Docs, Word DOCX ar PDF vienu paspaudimu.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Прегледач, Уређивач и Конвертер Markdown: Google Docs, Word и PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Локални .md прегледач и уређивач. Претворите Markdown и AI одговоре у Google Docs, Word DOCX или PDF једним кликом.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

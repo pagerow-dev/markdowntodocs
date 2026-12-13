@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Visualizzatore, Editor e Convertitore Markdown: Google Docs, Word, PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Visualizzatore ed editor .md locale. Converti Markdown e chat IA in Google Docs, Word DOCX, PDF o Rich Text.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

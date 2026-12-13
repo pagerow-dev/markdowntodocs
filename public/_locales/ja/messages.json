@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown ビューア・エディタ＆Google ドキュメント・Word・PDF 変換",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "完全ローカルの .md ビューア＆エディタ。Markdown や AI 回答を 1 クリックで Google ドキュメント・Word DOCX・PDF へ変換。",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Prohlížeč, Editor a Převodník Markdown: Google Docs, Word a PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Lokální prohlížeč a editor .md. Převeďte Markdown a AI odpovědi do Google Docs, Word DOCX nebo PDF na 1 kliknutí.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

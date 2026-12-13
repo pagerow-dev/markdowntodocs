@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</title>
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-header">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="128" height="128" rx="28" fill="#C62828"/>
+            <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
+            <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span id="app-brand-title" class="brand-title">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</span>
+      </div>
+
+      <div class="actions-group">
+        <button id="btn-copy-rich" class="btn btn-primary" type="button">Copy for Google Docs / Word</button>
+        <button id="btn-download-docx" class="btn btn-export" type="button"><span>Download Word (.docx)</span><span class="pro-tag">PRO</span></button>
+        <button id="btn-download-pdf" class="btn btn-export" type="button">Download PDF</button>
+        <button
+          id="btn-merge-files"
+          class="btn"
+          type="button"
+          title="Combine multiple .md or .txt files into one document with optional page breaks and headers"
+        >
+          <span>Merge .md Files</span><span class="pro-tag">PRO</span>
+        </button>
+        <button id="btn-view-mode" class="btn btn-view-cycle" type="button" title="Switch layout: Split / Preview Only / Editor Only">
+          <span id="view-mode-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="view-mode-label">Split</span>
+        </button>
+        <button id="btn-theme-cycle" class="btn btn-theme-cycle" type="button" title="Cycle theme: Auto → Light → Dark">
+          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Auto</span>
+        </button>
+        <div class="popover-anchor">
+          <button id="btn-more-menu" class="btn" type="button" aria-expanded="false" title="Quick Guide, PRO Early Access, Share Extension &amp; More Tools">
+            <span>More ▾</span>
+          </button>
+          <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Studio Tools">
+            <div class="popover-section-title">Workspace &amp; Plan</div>
+            <div class="more-menu-actions">
+              <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
+                <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <path d="M12 17h.01"></path>
+                </svg>
+                <span>Quick Guide</span>
+              </button>
+              <button id="btn-plan-badge" class="btn btn-sm more-action-btn" type="button" title="Early Access PRO Status &amp; License">
+                <span class="pro-dot" aria-hidden="true"></span>
+                <span id="plan-badge-label">PRO · Early Access</span>
+              </button>
+              <button id="btn-local-setup" class="btn btn-sm more-action-btn" type="button" title="How to open local .md files automatically on double-click">
+                <span>Local .md Auto-Open Setup</span>
+              </button>
+            </div>
+            <div class="popover-divider"></div>
+            <div class="popover-section-title">Share Extension</div>
+            <button id="btn-copy-share-link" class="btn btn-sm btn-primary share-copy-btn" type="button">Copy Chrome Web Store Link</button>
+            <div class="share-social-grid">
+              <a id="share-telegram" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a id="share-whatsapp" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a id="share-x" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+              <a id="share-linkedin" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a id="share-reddit" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">Reddit</a>
+            </div>
+            <div class="popover-divider"></div>
+            <div class="popover-section-title">More 100% Local Tools</div>
+            <div class="studio-tools-list">
+              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=json-formatter" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">JSON Formatter, Viewer &amp; CSV Table ↗</span>
+                <span class="studio-tool-desc">Inspect nested JSON, filter keys &amp; export clean CSV tables offline.</span>
+              </a>
+              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=barcode-label-maker" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">Barcode Label Maker ↗</span>
+                <span class="studio-tool-desc">Generate print-ready Code 128, EAN-13 &amp; QR labels locally in Chrome.</span>
+              </a>
+              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=srt-subtitle-translator" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">SRT Subtitle Translator ↗</span>
+                <span class="studio-tool-desc">Clean, time-shift &amp; translate .srt / .vtt subtitle files privately.</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
+      <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
+      <div class="banner-actions">
+        <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs (docs.new) ↗</a>
+        <button id="btn-dismiss-copy-notice" class="btn btn-sm" type="button" aria-label="Close copy notification">✕</button>
+      </div>
+    </div>
+
+    <div id="file-url-hint" class="hint-banner hidden">
+      <span>
+        <strong>Local <code>.md</code> Auto-Open Setup (2 steps):</strong>
+        1) Open <code>chrome://extensions</code> → click <strong>Details</strong> on this extension.
+        2) Enable <strong>Allow access to file URLs</strong> to open local <code>.md</code> files by double-click.
+      </span>
+      <button id="btn-dismiss-file-hint" class="btn btn-sm" type="button">✕ Dismiss</button>
+    </div>
+
+    <section id="quick-guide-card" class="quick-guide hidden" aria-label="Quick Guide">
+      <div class="quick-guide-head">
+        <span class="quick-guide-title">Quick Guide</span>
+        <div class="banner-actions">
+          <button id="btn-guide-share" class="btn btn-xs" type="button">Share</button>
+          <button id="btn-guide-tools" class="btn btn-xs" type="button">More Tools</button>
+          <button id="btn-open-welcome" class="btn btn-xs" type="button">Full Onboarding ↗</button>
+          <button id="btn-close-quick-guide" class="btn btn-xs" type="button" aria-label="Close Quick Guide">✕</button>
+        </div>
+      </div>
+      <div class="quick-guide-grid">
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">01</span>
+            <span class="guide-step-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <path d="M9 14l2 2 4-4"></path>
+              </svg>
+            </span>
+            <strong>Clean AI &amp; Markdown Input</strong>
+          </div>
+          <div>
+            Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links) or drop local <code>.md</code> files.
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">02</span>
+            <span class="guide-step-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </span>
+            <strong>Word-Class Page Layout</strong>
+          </div>
+          <div>
+            Choose from 10 office fonts, 5 standard paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), <code>Portrait / Landscape</code>, and <code>Page &amp; PDF</code>.
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">03</span>
+            <span class="guide-step-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <strong>Exact 1:1 Export Anywhere</strong>
+          </div>
+          <div>
+            Copy 3x Retina PNG equations (<code>\[...\]</code> &amp; <code>$$...$$</code>) into Google Docs, download Word OMML <code>.docx</code>, or Multi-/Single-Page <code>.pdf</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="workspace" class="workspace" data-view-mode="split">
+      <!-- Left Column: Markdown Input (single 42px header bar) -->
+      <section class="pane editor-pane">
+        <div class="pane-toolbar-stack">
+          <div class="pane-header-bar">
+            <span class="pane-title">Markdown Input</span>
+            <div class="pane-controls">
+              <button id="btn-paste-ai" class="btn btn-sm btn-primary" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">Paste AI</button>
+              <button id="btn-upload" class="btn btn-sm" type="button">Open .md</button>
+              <button id="btn-sample" class="btn btn-sm" type="button">Sample</button>
+              <div class="popover-anchor">
+                <button id="btn-format-menu" class="btn btn-sm" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
+                <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
+                  <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
+                  <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
+                  <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
+                  <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
+                  <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
+                  <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
+                  <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
+                  <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
+                  <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
+                  <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                </div>
+              </div>
+              <button id="btn-find" class="btn btn-icon-sm" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+              <button id="btn-clear" class="btn btn-sm" type="button">Clear</button>
+              <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
+            </div>
+          </div>
+          <div id="find-bar" class="find-bar hidden" role="search">
+            <input id="find-input" class="find-input" type="text" placeholder="Find text in Markdown..." autocomplete="off" />
+            <span id="find-count" class="find-count">0 matches</span>
+            <button id="btn-find-prev" class="btn btn-xs" type="button" title="Previous match">↑</button>
+            <button id="btn-find-next" class="btn btn-xs" type="button" title="Next match">↓</button>
+            <button id="btn-find-close" class="btn btn-xs" type="button" aria-label="Close search">✕</button>
+          </div>
+        </div>
+
+        <div id="editor-dropzone" class="editor-wrap">
+          <textarea
+            id="markdown-input"
+            class="markdown-input"
+            spellcheck="false"
+            placeholder="Click 'Paste AI' or paste Markdown from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot — or drag and drop .md / .txt files here..."
+          ></textarea>
+          <div id="drop-overlay" class="drop-overlay hidden">Drop .md / .txt files to load or merge</div>
+        </div>
+
+        <div class="pane-footer">
+          <div class="footer-left-group">
+            <span class="privacy-inline-badge" title="All Markdown parsing, equations, DOCX packaging, and PDF rendering run strictly inside your browser with zero network uploads.">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>100% Local</span>
+            </span>
+            <button id="btn-file-access-status" class="file-access-badge file-access-setup" type="button" title="Check or configure Chrome permission for double-clicking local .md files">
+              Local .md Auto-Open: Setup
+            </button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span id="filename-indicator">sample-ai-brief.md</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span id="doc-stats">0 words · 0 min read</span>
+          </div>
+          <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Document Preview (single 42px header bar) -->
+      <section class="pane preview-pane">
+        <div class="pane-toolbar-stack">
+          <div class="pane-header-bar">
+            <span class="pane-title">Document Preview</span>
+            <div class="preview-single-controls">
+              <div class="popover-anchor">
+                <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
+                  <span>Quick Styles ▾</span><span class="pro-tag pro-tag-mini">PRO</span>
+                </button>
+                <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
+                  <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
+                    <span class="quick-style-title">Clean Sans (Modern Docs)</span>
+                    <span class="quick-style-sub">Arial · 11 pt · 1.15 Spacing · Portrait · Normal Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="github-tech" type="button" role="menuitem">
+                    <span class="quick-style-title">Technical Spec &amp; Brief</span>
+                    <span class="quick-style-sub">Calibri · 11 pt · 1.15 Spacing · Portrait · Narrow Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="academic-serif" type="button" role="menuitem">
+                    <span class="quick-style-title">Academic &amp; Editorial Serif</span>
+                    <span class="quick-style-sub">Times New Roman · 12 pt · 1.5 Spacing · Portrait · Normal Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="wide-table" type="button" role="menuitem">
+                    <span class="quick-style-title">Wide Table (Landscape)</span>
+                    <span class="quick-style-sub">Arial · 10 pt · 1.0 Spacing · Landscape · Narrow Margins</span>
+                  </button>
+                </div>
+              </div>
+              <select id="select-doc-font" class="select-ctrl select-font-ctrl" aria-label="Document font" title="Office Font">
+                <option value="arial" selected>Arial</option>
+                <option value="calibri">Calibri</option>
+                <option value="times">Times New Roman</option>
+                <option value="georgia">Georgia</option>
+                <option value="cambria">Cambria</option>
+                <option value="garamond">Garamond</option>
+                <option value="verdana">Verdana</option>
+                <option value="tahoma">Tahoma</option>
+                <option value="trebuchet">Trebuchet MS</option>
+                <option value="courier">Courier New</option>
+              </select>
+              <select id="select-font-size" class="select-ctrl select-size-ctrl" aria-label="Font size" title="Font Size">
+                <option value="10">10 pt</option>
+                <option value="11" selected>11 pt</option>
+                <option value="12">12 pt</option>
+                <option value="13">13 pt</option>
+                <option value="14">14 pt</option>
+                <option value="16">16 pt</option>
+                <option value="18">18 pt</option>
+                <option value="20">20 pt</option>
+                <option value="22">22 pt</option>
+                <option value="24">24 pt</option>
+              </select>
+              <div class="popover-anchor">
+                <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent">Page &amp; PDF ▾</button>
+                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
+                  <div class="popover-section-title">Sheet &amp; PDF</div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-page-size">Paper Format</label>
+                    <select id="select-page-size" class="select-ctrl" aria-label="Page format" title="Paper Format">
+                      <option value="a4" selected>A4 (210 × 297 mm)</option>
+                      <option value="letter">Letter (8.5 × 11 in)</option>
+                      <option value="legal">Legal (8.5 × 14 in)</option>
+                      <option value="a3">A3 (297 × 420 mm)</option>
+                      <option value="a5">A5 (148 × 210 mm)</option>
+                    </select>
+                  </div>
+                  <div class="popover-two-col">
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-orientation">Orientation</label>
+                      <select id="select-orientation" class="select-ctrl" aria-label="Page orientation" title="Page Orientation">
+                        <option value="portrait" selected>Portrait</option>
+                        <option value="landscape">Landscape</option>
+                      </select>
+                    </div>
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-pagination">PDF Mode</label>
+                      <select id="select-pagination" class="select-ctrl" aria-label="PDF pagination mode" title="PDF Pagination Mode">
+                        <option value="multi-page" selected>Multi-Page</option>
+                        <option value="single-page">Single-Page (No Breaks) · PRO</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="popover-divider"></div>
+                  <div class="popover-section-title">Margins &amp; Spacing</div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-margin">Margins</label>
+                    <select id="select-margin" class="select-ctrl" aria-label="Page margin">
+                      <option value="none">None / Borderless (0 mm)</option>
+                      <option value="narrow">Narrow — 12.7 mm (0.5")</option>
+                      <option value="normal" selected>Normal — 25.4 mm (1.0")</option>
+                      <option value="wide">Wide — 25.4 / 50.8 mm (1" × 2")</option>
+                    </select>
+                    <p class="popover-hint">Tip: Keep Chrome Print Margins on «Default» to auto-apply selected margins.</p>
+                  </div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-line-spacing">Line Spacing</label>
+                    <select id="select-line-spacing" class="select-ctrl" aria-label="Line spacing" title="Line Spacing">
+                      <option value="1.0">1.0</option>
+                      <option value="1.15" selected>1.15</option>
+                      <option value="1.35">1.35</option>
+                      <option value="1.45">1.45</option>
+                      <option value="1.5">1.5</option>
+                      <option value="1.6">1.6</option>
+                      <option value="2.0">2.0</option>
+                    </select>
+                  </div>
+                  <div class="popover-divider"></div>
+                  <div class="popover-section-title popover-section-with-badge">
+                    <span>Headers, Footers &amp; Accent</span>
+                    <span class="pro-tag pro-tag-mini">PRO</span>
+                  </div>
+                  <label class="checkbox-row">
+                    <input id="chk-header-title" type="checkbox" />
+                    <span>Header: Document Title</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="chk-page-numbers" type="checkbox" />
+                    <span>Footer: Page Numbers</span>
+                  </label>
+                  <div class="popover-row">
+                    <span class="popover-label">Document Accent</span>
+                    <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
+                      <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Classic Slate / Black (#111827)" style="background-color: #111827;"></button>
+                      <button class="accent-swatch" data-doc-accent="navy" type="button" aria-pressed="false" title="Corporate Navy (#1E3A8A)" style="background-color: #1E3A8A;"></button>
+                      <button class="accent-swatch" data-doc-accent="crimson" type="button" aria-pressed="false" title="Editorial Crimson (#C62828)" style="background-color: #C62828;"></button>
+                      <button class="accent-swatch" data-doc-accent="emerald" type="button" aria-pressed="false" title="Forest Emerald (#065F46)" style="background-color: #065F46;"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-sync-scroll" class="btn btn-sm btn-toggle-active" type="button" title="Synchronize editor and preview scrolling">Sync</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="preview-scroll" class="preview-scroll">
+          <div id="wide-table-banner" class="wide-table-banner hidden" role="status">
+            <span>Wide table detected — columns overflow Portrait width.</span>
+            <div class="banner-actions">
+              <button id="btn-fit-portrait" class="btn btn-xs" type="button">Fit to Portrait</button>
+              <button id="btn-switch-landscape" class="btn btn-xs btn-primary" type="button">Switch to Landscape</button>
+              <button id="btn-dismiss-wide-table" class="btn btn-xs" type="button" aria-label="Dismiss wide table tip">✕</button>
+            </div>
+          </div>
+          <article id="doc-sheet" class="paper-sheet" data-doc-font="arial" data-quick-style="clean-sans" data-doc-accent="slate" data-page-size="a4" data-orientation="portrait" data-margin="normal">
+            <div id="preview-body" class="doc-body"></div>
+            <div id="page-break-guides" class="page-break-guides" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="pane-footer">
+          <button id="doc-settings-summary" class="doc-settings-summary-btn" type="button" title="Click to open Page &amp; PDF settings">A4 (210 × 297 mm) · Portrait · Multi-Page · Normal Margins · 11 pt · Arial</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Early Access / License Modal -->
+  <div id="license-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="license-modal-title" class="modal-title">Free Forever vs PRO · Early Access</h2>
+        <button id="btn-close-license" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <div class="plan-compare-grid">
+        <section class="plan-card plan-card-free" aria-label="Free Forever plan">
+          <div class="plan-card-head">
+            <h3 class="plan-card-title">Free Forever</h3>
+            <span class="plan-pill plan-pill-included">INCLUDED</span>
+          </div>
+          <ul class="plan-list">
+            <li>
+              <strong>Markdown Viewer &amp; Split Workspace</strong>
+              <span>Auto-open <code>.md</code>, sync scroll, clean AI paste for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot.</span>
+            </li>
+            <li>
+              <strong>Copy for Google Docs / Word</strong>
+              <span>Rich text HTML + 3x Retina PNG equations.</span>
+            </li>
+            <li>
+              <strong>Standard Multi-Page PDF &amp; Typography</strong>
+              <span>10 office fonts, 10–24 pt, 5 paper sizes, Word margins &amp; 1.0–2.0 spacing.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="plan-card plan-card-pro" aria-label="PRO Early Access plan">
+          <div class="plan-card-head">
+            <h3 class="plan-card-title">PRO · Early Access</h3>
+            <span class="plan-pill plan-pill-pro">UNLOCKED FREE NOW</span>
+          </div>
+          <ul class="plan-list">
+            <li>
+              <strong>Native Word (.docx) Export</strong>
+              <span>Offline OOXML with editable Word OMML equations, tables &amp; headers.</span>
+            </li>
+            <li>
+              <strong>Batch Multi-File .md Merge</strong>
+              <span>Combine multiple <code>.md</code>/<code>.txt</code> chapters with auto-headings &amp; page breaks.</span>
+            </li>
+            <li>
+              <strong>Advanced PDF &amp; Branding Suite</strong>
+              <span>Single-Page Continuous PDF, Header/Footer page numbers, Document Accent colors &amp; Quick Styles.</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <p id="early-access-copy" class="form-msg">
+        Early Access: All PRO features above are unlocked free during launch. License activation will only be required after Early Access ends.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="license-key-input">LemonSqueezy License Key (Optional during Early Access)</label>
+        <input
+          id="license-key-input"
+          class="text-input"
+          type="text"
+          placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+          autocomplete="off"
+        />
+      </div>
+      <p id="license-feedback" class="form-msg hidden"></p>
+      <div class="modal-footer">
+        <button id="btn-clear-license" class="btn" type="button">Remove Key</button>
+        <button id="btn-save-license" class="btn btn-primary" type="button">Activate Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Merge Files Modal -->
+  <div id="merge-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="merge-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="merge-modal-title" class="modal-title">Merge .md Files</h2>
+        <button id="btn-close-merge" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p class="modal-pro-note"><span class="pro-dot" aria-hidden="true"></span><span>PRO · Early Access — unlocked free during launch</span></p>
+      <p class="modal-subtitle">
+        Combine multiple .md or .txt files into a single document with optional page breaks and headers.
+      </p>
+      <div class="pane-controls">
+        <button id="btn-merge-add-files" class="btn btn-sm btn-primary" type="button">+ Add .md Files</button>
+        <button id="btn-merge-add-current" class="btn btn-sm" type="button">+ Include Current Draft</button>
+        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demo Chapters</button>
+        <input id="merge-file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
+      </div>
+      <div id="merge-file-list" class="merge-list"></div>
+      <div class="field-group">
+        <label class="field-label" for="merge-doc-title">Document Title (H1)</label>
+        <input id="merge-doc-title" class="text-input" type="text" placeholder="Combined Project Specification" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="merge-header-text">Running Header (DOCX)</label>
+        <input id="merge-header-text" class="text-input" type="text" placeholder="Confidential · Engineering Brief" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="merge-footer-text">Running Footer (DOCX)</label>
+        <input id="merge-footer-text" class="text-input" type="text" placeholder="Generated locally in Chrome" />
+      </div>
+      <label class="checkbox-row">
+        <input id="merge-include-headings" type="checkbox" checked />
+        <span>Add filename as H2 section heading</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="merge-insert-divider" type="checkbox" checked />
+        <span>Insert horizontal divider between files</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="merge-page-break" type="checkbox" />
+        <span>Page break between files (PDF &amp; DOCX)</span>
+      </label>
+      <div class="modal-footer">
+        <button id="btn-apply-merge" class="btn btn-primary" type="button">Merge into Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local File Auto-Open Setup Modal -->
+  <div id="local-setup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="local-setup-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="local-setup-title" class="modal-title">Local .md Auto-Open Setup</h2>
+        <button id="btn-close-local-setup" class="btn btn-sm" type="button" aria-label="Close setup modal">✕</button>
+      </div>
+      <p class="modal-subtitle">
+        Enable Chrome permission once so any local <code>file:///...md</code> document renders automatically when opened or double-clicked:
+      </p>
+      <ol class="local-setup-steps">
+        <li>
+          <strong>Step 1 — Open Chrome Extensions:</strong>
+          Copy <code>chrome://extensions</code> below, open it in a new tab, find this extension and click <strong>Details</strong>.
+        </li>
+        <li>
+          <strong>Step 2 — Enable File Access:</strong>
+          Turn on <strong>Allow access to file URLs</strong>. Return here anytime to check the green <em>Active</em> badge.
+        </li>
+      </ol>
+      <div class="modal-footer">
+        <button id="btn-copy-extensions-url" class="btn btn-primary" type="button">Copy chrome://extensions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating Widget -->
+  <aside id="rating-widget" class="rating-widget hidden" aria-label="Rate this extension">
+    <div class="modal-header">
+      <strong style="font-size: 14px;">Enjoying this extension?</strong>
+      <button id="btn-dismiss-rating" class="btn btn-sm" type="button">✕</button>
+    </div>
+    <p class="form-msg">Tap a rating to share quick feedback (100% optional):</p>
+    <div class="rating-stars">
+      <button class="star-btn" data-stars="1" type="button">1★</button>
+      <button class="star-btn" data-stars="2" type="button">2★</button>
+      <button class="star-btn" data-stars="3" type="button">3★</button>
+      <button class="star-btn" data-stars="4" type="button">4★</button>
+      <button class="star-btn" data-stars="5" type="button">5★</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <span id="toast-message"></span>
+    <button id="btn-toast-close" class="toast-close-btn" type="button" aria-label="Close notification">×</button>
+  </div>
+
+  <div id="early-access-toast" class="ea-toast-card hidden" role="status" aria-live="polite">
+    <span class="ea-toast-badge">PRO · EARLY ACCESS</span>
+    <span class="ea-toast-text">Unlocked free during Early Access — enjoy full Word (.docx) &amp; Batch Merge!</span>
+    <button id="btn-ea-toast-compare" class="btn btn-xs ea-toast-link" type="button">Free vs PRO</button>
+    <button id="btn-ea-toast-close" class="toast-close-btn" type="button" aria-label="Close notification">×</button>
+  </div>
+
+  <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
+
+  <script type="module" src="./src/studio.ts"></script>
+</body>
+</html>

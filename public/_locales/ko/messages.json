@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "마크다운 뷰어, 에디터 & 변환기: Google Docs, Word, PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "로컬 .md 뷰어 및 편집기. 마크다운과 AI 답변을 클릭 한 번으로 Google 문서, Word DOCX, PDF로 변환하세요.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

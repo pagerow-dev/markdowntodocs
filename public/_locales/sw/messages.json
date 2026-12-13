@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Kitazamaji na Mhariri wa Markdown: Geuza hadi Docs, Word & PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Kitazamaji na mhariri wa .md ndani ya kivinjari. Geuza Markdown na majibu ya AI kuwa Google Docs, Word DOCX au PDF.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

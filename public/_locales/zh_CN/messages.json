@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown 查看器、编辑器与转换器：转 Google Docs、Word 与 PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "100% 本地 .md 工具，一键将 DeepSeek、Kimi、Qwen、ChatGPT 回复转为 Google Docs、Word DOCX 与 PDF。",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

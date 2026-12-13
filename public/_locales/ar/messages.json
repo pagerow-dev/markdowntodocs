@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "عارض ومحرر Markdown: التحويل إلى Google Docs و Word و PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "عارض ومحرر .md محلي بالكامل. حوّل نصوص Markdown وردود الذكاء الاصطناعي إلى Google Docs و Word DOCX و PDF بنقرة واحدة.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

@@ -1,0 +1,25 @@
+# Chrome Web Store Submission Checklist
+
+1. **Extension Package (`release/markdown-docs-pdf-studio.zip`)**
+   - Built via `npm test && npm run build && npm run package`.
+   - Confirm ZIP size is `< 300 KB`.
+   - Confirm `store-listings/`, `store-assets/`, and `docs/` are NOT present inside `dist/` or the ZIP.
+   - Confirm `public/manifest.json` uses `"__MSG_extName__"` and `"__MSG_extDescription__"` with `"default_locale": "en"`.
+2. **Store Listing Localizations (`store-listings/*.md`)**
+   - Upload all 54 locale texts (`Name <= 75`, `Short Description <= 132`, `Full Description 4,100–4,500 chars`).
+   - Verified zero forbidden keywords (`free`, `best`, `recommended`, `premium`, `#1`, `Microsoft`, `Tier-1`, `Tier-2`).
+3. **Store Graphic Assets (`store-assets/*.png`)**
+   - All assets verified as 24-bit RGB PNG (no alpha channel, no gradients, no drop shadows):
+     - `promo-440x280.png` (Small Promo Tile 440x280)
+     - `screenshot-1-1280x800.png` (Light Mode Studio)
+     - `screenshot-2-1280x800.png` (Dark Mode Studio + KaTeX + Copied Rich Text)
+     - `screenshot-3-1280x800.png` (Raw `.md` Auto-Viewer `[Rendered | Raw]` + `file://` Hint)
+     - `screenshot-4-1280x800.png` (Multi-File Merge + DOCX / PDF + `100% Local · PRO · Early Access`)
+4. **Privacy & URLs**
+   - Privacy Policy URL: `https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/privacy.html`
+   - Homepage URL: `https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/`
+   - Support / Feedback URL: `https://forms.gle/5cNPYt1mq9QMNvqy5`
+   - YouTube Channel: `https://www.youtube.com/@webutilitystudio`
+   - Permission Justification (`storage` only): Persist user theme, preview typography settings, local draft text, dismissed `file://` banner state, and optional local license key. Zero external servers.
+5. **Single Purpose Statement**
+   - View, edit, merge, and convert Markdown files and AI text locally into Rich Text (Google Docs/Word), DOCX, and PDF inside Chrome.

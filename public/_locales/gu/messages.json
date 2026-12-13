@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown વ્યૂઅર અને એડિટર: Google Docs, Word અને PDF કન્વર્ટર",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "લોકલ .md વ્યૂઅર અને એડિટર. 1 ક્લિકમાં Markdown અને AI જવાબોને Google Docs, Word DOCX કે PDF માં ફેરવો.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

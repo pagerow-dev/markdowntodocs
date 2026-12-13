@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "מציג ועורך Markdown: המרה ל-Google Docs, Word ו-PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "מציג ועורך .md מקומי בדפדפן. המרת Markdown ותשובות AI ל-Google Docs, Word DOCX ו-PDF בלחיצה אחת.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

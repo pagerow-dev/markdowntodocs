@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Görüntüleyici, Düzenleyici: Google Docs, Word ve PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Yerel .md görüntüleyici ve düzenleyici. Markdown ve yapay zeka yanıtlarını tek tıkla Google Docs, Word DOCX veya PDF yapın.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

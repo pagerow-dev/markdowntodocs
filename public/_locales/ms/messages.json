@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Pemapar & Editor Markdown: Tukar ke Google Docs, Word & PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Pemapar dan editor .md tempatan. Tukar Markdown dan respons AI ke Google Docs, Word DOCX atau PDF dengan 1 klik.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

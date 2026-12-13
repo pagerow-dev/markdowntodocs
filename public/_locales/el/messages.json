@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Προβολή & Επεξεργασία Markdown: Μετατροπή σε Docs, Word & PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Τοπικό πρόγραμμα προβολής και επεξεργασίας .md. Μετατρέψτε Markdown και απαντήσεις AI σε Google Docs, Word DOCX ή PDF.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

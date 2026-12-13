@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome — Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</title>
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/pages.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-topbar">
+      <div class="brand-row">
+        <span class="brand-square" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="128" height="128" rx="28" fill="#C62828"/>
+            <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
+            <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <div>
+          <strong style="font-size: 16px;">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong>
+          <div style="font-size: 13px; color: var(--text-muted);">100% Local · PRO · Early Access</div>
+        </div>
+      </div>
+      <button id="btn-welcome-theme" class="btn btn-theme" type="button" title="Toggle Light / Dark" aria-label="Toggle Light or Dark">☾</button>
+    </div>
+
+    <section class="card">
+      <div class="pill">100% Local Browser Processing · Zero Accounts · Zero Cloud Uploads</div>
+      <h1>Welcome to Markdown Viewer, Editor &amp; Converter<br />to Google Docs, Word &amp; PDF</h1>
+      <p>
+        Convert Markdown files and AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot)
+        into crisp Rich Text for Google Docs &amp; Word, Multi-Page or Single-Page Continuous PDFs (<code>Portrait</code> &amp; <code>Landscape</code>),
+        or native <code>.docx</code> documents with Word OMML equations — directly inside Chrome.
+      </p>
+      <div class="cta-row">
+        <button id="btn-open-studio" class="btn btn-primary" type="button">Open Markdown Workspace →</button>
+        <a class="btn" href="https://www.youtube.com/@webutilitystudio" target="_blank" rel="noopener noreferrer">Video Guides on YouTube</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Enable Automatic Viewing for Local <code>.md</code> Files</h2>
+      <p>
+        Chrome disables extension access to local <code>file:///</code> URLs by default. Enable it once so double-clicked
+        <code>.md</code> files render automatically instead of showing raw plain text:
+      </p>
+      <ol class="steps-list">
+        <li>Open <span class="code-chip">chrome://extensions</span> in a new tab.</li>
+        <li>Find <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> and click <strong>Details</strong>.</li>
+        <li>Turn on <strong>Allow access to file URLs</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>What Is Included</h2>
+      <ol class="steps-list">
+        <li><strong>Copy for Google Docs / Word:</strong> Native <code>ClipboardItem</code> HTML + 3x Retina PNG equations (supports <code>$...$</code>, <code>$$...$$</code>, <code>\(...\)</code>, and <code>\[...\]</code>) with intact tables, headings, lists, and code blocks.</li>
+        <li><strong>Smart Multi-Page &amp; Single-Page PDF:</strong> Isolated print engine supporting <code>Portrait</code> / <code>Landscape</code>, 5 standard paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), optional running headers/page numbers, and zero browser URL headers.</li>
+        <li><strong>Local DOCX &amp; Merge Files (PRO · Early Access):</strong> Offline OOXML generation with Word OMML equations and multi-file bundling with custom headers &amp; page breaks.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>More 100% Local Tools</h2>
+      <p>Explore other browser-only utilities built by WebUtilityStudio (zero accounts, zero server uploads):</p>
+      <div class="tools-list">
+        <a class="tool-link-card" href="https://webutilitystudio.github.io/?utm_source=extension_welcome&amp;tool=json-formatter" target="_blank" rel="noopener noreferrer">
+          <strong>JSON Formatter, Viewer &amp; CSV Table ↗</strong>
+          <span>Inspect nested JSON, filter keys &amp; export clean CSV tables offline.</span>
+        </a>
+        <a class="tool-link-card" href="https://webutilitystudio.github.io/?utm_source=extension_welcome&amp;tool=barcode-label-maker" target="_blank" rel="noopener noreferrer">
+          <strong>Barcode Label Maker ↗</strong>
+          <span>Generate print-ready Code 128, EAN-13 &amp; QR labels locally in Chrome.</span>
+        </a>
+        <a class="tool-link-card" href="https://webutilitystudio.github.io/?utm_source=extension_welcome&amp;tool=srt-subtitle-translator" target="_blank" rel="noopener noreferrer">
+          <strong>SRT Subtitle Translator ↗</strong>
+          <span>Clean, time-shift &amp; translate .srt / .vtt subtitle files privately.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/welcome.ts"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Viewer, Editor at Converter sa Google Docs, Word at PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Lokal na .md viewer at editor. I-convert ang Markdown at AI chat sa Google Docs, Word DOCX, PDF o Rich Text sa 1 click.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

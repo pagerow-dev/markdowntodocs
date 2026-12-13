@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Trình xem & chỉnh sửa Markdown: Chuyển sang Docs, Word, PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Trình xem và sửa .md cục bộ. Chuyển Markdown và câu trả lời AI sang Google Docs, Word DOCX hoặc PDF chỉ với 1 cú nhấp.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

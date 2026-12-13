@@ -1,0 +1,1781 @@
+import {
+  computeDocStats,
+  countMarkdownArtifacts,
+  renderMarkdownToHtml,
+  SAMPLE_AI_DOC,
+} from './markdown-engine';
+import { cleanAiArtifacts, htmlTableToMarkdown } from './ai-cleaner';
+import { copyRichTextToClipboard } from './clipboard-html';
+import { downloadDocxWithMedia } from './docx-export';
+import {
+  extractMermaidBlocks,
+  prepareDocumentMediaForExport,
+  renderMermaidToSvg,
+} from './lib/mediaExport';
+import {
+  DEMO_MERGE_CHAPTERS,
+  mergeMarkdownFiles,
+  type MergeFileItem,
+} from './merge';
+import {
+  buildPrintDocumentHtml,
+  computeSinglePageHeightMm,
+} from './print-document';
+import {
+  clearLicenseKey,
+  getLicenseState,
+  getPlanBadgeText,
+  isProFeatureUnlocked,
+  saveLicenseKey,
+  shouldShowEarlyAccessCard,
+} from './licensing';
+import { buildShareLinks, getShareUrl } from './share';
+import {
+  dismissRatingWidget,
+  recordSuccessfulAction,
+  submitRating,
+} from './rating';
+import {
+  detectDefaultPageSize,
+  DOC_ACCENTS,
+  getEffectivePageMm,
+  getMarginBoxMm,
+  getStorageValues,
+  OFFICE_FONTS,
+  PAGE_MARGINS,
+  PAGE_SIZES,
+  QUICK_STYLES,
+  resolveEffectiveTheme,
+  setStorageValue,
+  setStorageValues,
+  type DocAccent,
+  type DocFont,
+  type FontSizePt,
+  type LineSpacingOption,
+  type PageMargin,
+  type PageOrientation,
+  type PageSizeOption,
+  type PaginationMode,
+  type QuickStyleId,
+  type ThemePreference,
+  type ViewMode,
+} from './storage';
+
+const el = <T extends HTMLElement>(id: string): T => {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing element #${id}`);
+  return node as T;
+};
+
+const appBrandTitle = el<HTMLSpanElement>('app-brand-title');
+const workspaceEl = el<HTMLElement>('workspace');
+const textarea = el<HTMLTextAreaElement>('markdown-input');
+const previewScroll = el<HTMLDivElement>('preview-scroll');
+const previewBody = el<HTMLDivElement>('preview-body');
+const docSheet = el<HTMLElement>('doc-sheet');
+const docStatsEl = el<HTMLSpanElement>('doc-stats');
+const docSettingsSummaryEl = el<HTMLButtonElement>('doc-settings-summary');
+const filenameEl = el<HTMLSpanElement>('filename-indicator');
+const dropOverlay = el<HTMLDivElement>('drop-overlay');
+const fileUrlHint = el<HTMLDivElement>('file-url-hint');
+const copyNoticeBar = el<HTMLDivElement>('copy-notice-bar');
+const copyNoticeText = el<HTMLSpanElement>('copy-notice-text');
+const quickGuideCard = el<HTMLElement>('quick-guide-card');
+const planBadgeLabel = el<HTMLSpanElement>('plan-badge-label');
+const copyRichBtn = el<HTMLButtonElement>('btn-copy-rich');
+const syncScrollBtn = el<HTMLButtonElement>('btn-sync-scroll');
+const viewModeBtn = el<HTMLButtonElement>('btn-view-mode');
+const viewModeIcon = el<HTMLSpanElement>('view-mode-icon');
+const viewModeLabel = el<HTMLSpanElement>('view-mode-label');
+const themeCycleBtn = el<HTMLButtonElement>('btn-theme-cycle');
+const themeCycleIcon = el<HTMLSpanElement>('theme-cycle-icon');
+const themeCycleLabel = el<HTMLSpanElement>('theme-cycle-label');
+const printFrame = el<HTMLIFrameElement>('print-frame');
+const toastEl = el<HTMLDivElement>('toast');
+const toastMessageEl = el<HTMLSpanElement>('toast-message');
+const eaToastEl = el<HTMLDivElement>('early-access-toast');
+const fileAccessStatusBtn = el<HTMLButtonElement>('btn-file-access-status');
+const localSetupModal = el<HTMLDivElement>('local-setup-modal');
+
+const btnFormatMenu = el<HTMLButtonElement>('btn-format-menu');
+const formatMenuPopover = el<HTMLDivElement>('format-menu-popover');
+const btnMoreMenu = el<HTMLButtonElement>('btn-more-menu');
+const moreMenuPopover = el<HTMLDivElement>('more-menu-popover');
+const selectDocFont = el<HTMLSelectElement>('select-doc-font');
+const selectFontSize = el<HTMLSelectElement>('select-font-size');
+const selectPageSize = el<HTMLSelectElement>('select-page-size');
+const selectOrientation = el<HTMLSelectElement>('select-orientation');
+const selectPagination = el<HTMLSelectElement>('select-pagination');
+const selectMargin = el<HTMLSelectElement>('select-margin');
+const selectLineSpacing = el<HTMLSelectElement>('select-line-spacing');
+const btnQuickStyles = el<HTMLButtonElement>('btn-quick-styles');
+const quickStylesPopover = el<HTMLDivElement>('quick-styles-popover');
+const btnPageSetup = el<HTMLButtonElement>('btn-page-setup');
+const pageSetupPopover = el<HTMLDivElement>('page-setup-popover');
+const chkHeaderTitle = el<HTMLInputElement>('chk-header-title');
+const chkPageNumbers = el<HTMLInputElement>('chk-page-numbers');
+
+const wideTableBanner = el<HTMLDivElement>('wide-table-banner');
+const pageBreakGuides = el<HTMLDivElement>('page-break-guides');
+const findBar = el<HTMLDivElement>('find-bar');
+const findInput = el<HTMLInputElement>('find-input');
+const findCount = el<HTMLSpanElement>('find-count');
+
+const licenseModal = el<HTMLDivElement>('license-modal');
+const licenseKeyInput = el<HTMLInputElement>('license-key-input');
+const licenseFeedback = el<HTMLParagraphElement>('license-feedback');
+
+const mergeModal = el<HTMLDivElement>('merge-modal');
+const mergeFileListEl = el<HTMLDivElement>('merge-file-list');
+const mergeAddCurrentBtn = el<HTMLButtonElement>('btn-merge-add-current');
+const mergeDocTitle = el<HTMLInputElement>('merge-doc-title');
+const mergeHeaderText = el<HTMLInputElement>('merge-header-text');
+const mergeFooterText = el<HTMLInputElement>('merge-footer-text');
+const mergeIncludeHeadings = el<HTMLInputElement>('merge-include-headings');
+const mergeInsertDivider = el<HTMLInputElement>('merge-insert-divider');
+const mergePageBreak = el<HTMLInputElement>('merge-page-break');
+
+const ratingWidget = el<HTMLElement>('rating-widget');
+
+let currentThemePref: ThemePreference = 'system';
+let currentDocFont: DocFont = 'arial';
+let currentFontSizePt: FontSizePt = 11;
+let currentPageSize: PageSizeOption = 'a4';
+let currentOrientation: PageOrientation = 'portrait';
+let currentPaginationMode: PaginationMode = 'multi-page';
+let currentPageMargin: PageMargin = 'normal';
+let currentLineSpacing: LineSpacingOption = '1.15';
+let currentQuickStyle: QuickStyleId = 'clean-sans';
+let currentDocAccent: DocAccent = 'slate';
+let currentViewMode: ViewMode = 'split';
+let showDocTitleHeader = false;
+let showPageNumbers = false;
+let wideTableDismissed = false;
+let compactTables = false;
+let findMatches: number[] = [];
+let findCursor = -1;
+let syncScrollEnabled = true;
+let syncSource: 'editor' | 'preview' | null = null;
+let currentFilename = 'sample-ai-brief.md';
+let draftIsMerged = false;
+let activeHeaderText = '';
+let activeFooterText = '';
+let activeDocTitle = '';
+let mergeFiles: MergeFileItem[] = [];
+let copyBtnTimer: number | undefined;
+let draftTimer: number | undefined;
+let autoCopyTimer: number | undefined;
+let mermaidPreviewGen = 0;
+
+const FULL_OFFICIAL_NAME =
+  'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
+
+interface ToastController {
+  show: (durationMs?: number) => void;
+  dismiss: () => void;
+}
+
+function createAutoDismissToast(container: HTMLElement, closeBtnId: string): ToastController {
+  let hideTimer: number | undefined;
+  let fadeTimer: number | undefined;
+  let remainingMs = 6000;
+  let startedAt = 0;
+  let paused = false;
+  let isOpen = false;
+
+  const clearTimers = () => {
+    if (hideTimer) window.clearTimeout(hideTimer);
+    if (fadeTimer) window.clearTimeout(fadeTimer);
+    hideTimer = undefined;
+    fadeTimer = undefined;
+  };
+
+  const dismiss = () => {
+    clearTimers();
+    isOpen = false;
+    paused = false;
+    container.classList.add('hidden');
+    container.classList.remove('toast-fading');
+  };
+
+  const arm = (delay: number) => {
+    clearTimers();
+    startedAt = Date.now();
+    hideTimer = window.setTimeout(() => {
+      container.classList.add('toast-fading');
+      fadeTimer = window.setTimeout(dismiss, 220);
+    }, delay);
+  };
+
+  const show = (durationMs = 6000) => {
+    remainingMs = durationMs;
+    paused = false;
+    isOpen = true;
+    container.classList.remove('toast-fading');
+    container.classList.remove('hidden');
+    arm(remainingMs);
+  };
+
+  container.addEventListener('mouseenter', () => {
+    if (!isOpen || paused) return;
+    clearTimers();
+    container.classList.remove('toast-fading');
+    remainingMs = Math.max(400, remainingMs - (Date.now() - startedAt));
+    paused = true;
+  });
+
+  container.addEventListener('mouseleave', () => {
+    if (!isOpen || !paused) return;
+    paused = false;
+    arm(remainingMs);
+  });
+
+  el<HTMLButtonElement>(closeBtnId).addEventListener('click', dismiss);
+
+  return { show, dismiss };
+}
+
+const mainToastCtrl = createAutoDismissToast(toastEl, 'btn-toast-close');
+const eaToastCtrl = createAutoDismissToast(eaToastEl, 'btn-ea-toast-close');
+
+function showToast(message: string, durationMs = 6000): void {
+  toastMessageEl.textContent = message;
+  mainToastCtrl.show(durationMs);
+}
+
+function showEarlyAccessCard(durationMs = 6000): void {
+  eaToastCtrl.show(durationMs);
+}
+
+function applyFileSchemeAccessState(allowed: boolean): void {
+  fileAccessStatusBtn.textContent = allowed
+    ? 'Local .md Auto-Open: Active'
+    : 'Local .md Auto-Open: Setup';
+  fileAccessStatusBtn.classList.toggle('file-access-active', allowed);
+  fileAccessStatusBtn.classList.toggle('file-access-setup', !allowed);
+}
+
+function refreshFileSchemeAccessStatus(): void {
+  if (
+    typeof chrome !== 'undefined' &&
+    chrome.extension &&
+    typeof chrome.extension.isAllowedFileSchemeAccess === 'function'
+  ) {
+    chrome.extension.isAllowedFileSchemeAccess((allowed) => {
+      applyFileSchemeAccessState(Boolean(allowed));
+    });
+  } else {
+    applyFileSchemeAccessState(false);
+  }
+}
+
+function openLocalSetupModal(): void {
+  localSetupModal.classList.remove('hidden');
+}
+
+function closeLocalSetupModal(): void {
+  localSetupModal.classList.add('hidden');
+}
+
+function applyLocalizedTitle(): void {
+  const localizedName =
+    typeof chrome !== 'undefined' && chrome.i18n?.getMessage
+      ? chrome.i18n.getMessage('extName')
+      : '';
+  const fullName = localizedName || FULL_OFFICIAL_NAME;
+  appBrandTitle.textContent = fullName;
+  document.title = fullName;
+}
+
+const THEME_ICONS: Record<ThemePreference, string> = {
+  system:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>',
+  light:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>',
+  dark:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+};
+
+const THEME_LABELS: Record<ThemePreference, string> = {
+  system: 'Auto',
+  light: 'Light',
+  dark: 'Dark',
+};
+
+function formatActionSummary(
+  action: 'paste' | 'copy',
+  rawMd: string,
+  cleanedMd: string
+): string {
+  const s = countMarkdownArtifacts(rawMd, cleanedMd);
+  const parts: string[] = [];
+  if (s.equations > 0) parts.push(`${s.equations} math equation${s.equations === 1 ? '' : 's'}`);
+  if (s.diagrams > 0) parts.push(`${s.diagrams} diagram${s.diagrams === 1 ? '' : 's'}`);
+  if (s.tables > 0) parts.push(`${s.tables} table${s.tables === 1 ? '' : 's'}`);
+  if (s.images > 0) parts.push(`${s.images} image${s.images === 1 ? '' : 's'}`);
+  if (s.cleanedAiArtifacts) parts.push('AI citations cleaned');
+
+  const prefix = action === 'copy' ? 'Copied for Google Docs' : 'Pasted AI response';
+  if (parts.length === 0) {
+    return action === 'copy'
+      ? 'Copied for Google Docs & Word — ready to paste (Cmd+V / Ctrl+V)'
+      : 'Pasted Markdown into editor';
+  }
+  if (parts.length === 1) {
+    return `${prefix} — ${parts[0]}`;
+  }
+  const head = parts.slice(0, -1).join(', ');
+  const tail = parts[parts.length - 1];
+  return `${prefix} — ${head} & ${tail}`;
+}
+
+function applyThemePreference(pref: ThemePreference): void {
+  currentThemePref = pref;
+  const resolved = resolveEffectiveTheme(pref);
+  document.documentElement.setAttribute('data-theme', resolved);
+  themeCycleIcon.innerHTML = THEME_ICONS[pref];
+  themeCycleLabel.textContent = THEME_LABELS[pref];
+  themeCycleBtn.setAttribute('title', `Theme: ${THEME_LABELS[pref]} (click to cycle Auto -> Light -> Dark)`);
+}
+
+function getNextThemePreference(pref: ThemePreference): ThemePreference {
+  if (pref === 'system') return 'light';
+  if (pref === 'light') return 'dark';
+  return 'system';
+}
+
+const VIEW_MODE_ICONS: Record<ViewMode, string> = {
+  split:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>',
+  preview:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg>',
+  editor:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="8 10 11 12 8 14"></polyline><line x1="13" y1="14" x2="16" y2="14"></line></svg>',
+};
+
+const VIEW_MODE_LABELS: Record<ViewMode, string> = {
+  split: 'Split',
+  preview: 'Preview',
+  editor: 'Editor',
+};
+
+function getNextViewMode(mode: ViewMode): ViewMode {
+  if (mode === 'split') return 'preview';
+  if (mode === 'preview') return 'editor';
+  return 'split';
+}
+
+function applyViewMode(mode: ViewMode): void {
+  currentViewMode = mode;
+  workspaceEl.setAttribute('data-view-mode', mode);
+  viewModeIcon.innerHTML = VIEW_MODE_ICONS[mode];
+  viewModeLabel.textContent = VIEW_MODE_LABELS[mode];
+  viewModeBtn.setAttribute('title', 'Switch layout: Split / Preview Only / Editor Only');
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      renderPageBreakGuides();
+      checkWideTables();
+    });
+  }
+}
+
+function applyDocAccent(accent: DocAccent): void {
+  currentDocAccent = accent;
+  docSheet.setAttribute('data-doc-accent', accent);
+  document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => {
+    const active = btn.getAttribute('data-doc-accent') === accent;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function applySyncScrollToggle(enabled: boolean): void {
+  syncScrollEnabled = enabled;
+  syncScrollBtn.classList.toggle('btn-toggle-active', enabled);
+  syncScrollBtn.setAttribute('aria-pressed', String(enabled));
+}
+
+function resolveDocumentTitle(): string {
+  if (activeDocTitle.trim()) return activeDocTitle.trim();
+  const headingMatch = textarea.value.match(/^\s{0,3}#{1,3}\s+(.+)$/m);
+  if (headingMatch?.[1]) {
+    return headingMatch[1].replace(/[*_`~]/g, '').trim();
+  }
+  const stripped = currentFilename.replace(/\.(md|markdown|mdown|mkd|txt)$/i, '').trim();
+  return stripped || 'Document';
+}
+
+function updateSettingsSummary(): void {
+  const meta = PAGE_SIZES[currentPageSize] ?? PAGE_SIZES.a4;
+  const eff = getEffectivePageMm(currentPageSize, currentOrientation);
+  const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
+
+  const dimLabel =
+    currentPageSize === 'letter'
+      ? currentOrientation === 'landscape'
+        ? 'Letter (11 × 8.5 in)'
+        : 'Letter (8.5 × 11 in)'
+      : currentPageSize === 'legal'
+        ? currentOrientation === 'landscape'
+          ? 'Legal (14 × 8.5 in)'
+          : 'Legal (8.5 × 14 in)'
+        : `${meta.shortLabel} (${eff.widthMm} × ${eff.heightMm} mm)`;
+
+  if (currentPaginationMode === 'single-page') {
+    docSettingsSummaryEl.textContent =
+      `${eff.widthMm} mm × Auto Height · Single-Page · Continuous · ${currentFontSizePt} pt · ${fontLabel}`;
+    return;
+  }
+
+  const orientationLabel = currentOrientation === 'landscape' ? 'Landscape' : 'Portrait';
+  const marginLabel = PAGE_MARGINS[currentPageMargin]?.shortLabel || 'Normal Margins';
+  docSettingsSummaryEl.textContent =
+    `${dimLabel} · ${orientationLabel} · Multi-Page · ${marginLabel} · ${currentFontSizePt} pt · ${fontLabel}`;
+}
+
+function renderPageBreakGuides(): void {
+  pageBreakGuides.innerHTML = '';
+  if (currentPaginationMode !== 'multi-page') return;
+
+  const eff = getEffectivePageMm(currentPageSize, currentOrientation);
+  const m = getMarginBoxMm(currentPageMargin);
+  const printableMm = Math.max(60, eff.heightMm - m.top - m.bottom);
+  const pageHeightPx = (printableMm * 96) / 25.4;
+  const contentHeight = previewBody.scrollHeight;
+  if (contentHeight <= pageHeightPx + 40) return;
+
+  let page = 2;
+  for (let y = pageHeightPx; y < contentHeight - 30 && page <= 30; y += pageHeightPx, page++) {
+    const line = document.createElement('div');
+    line.className = 'page-break-line';
+    line.style.top = `${Math.round(y)}px`;
+    const badge = document.createElement('span');
+    badge.textContent = `Page Break · Page ${page}`;
+    line.appendChild(badge);
+    pageBreakGuides.appendChild(line);
+  }
+}
+
+function checkWideTables(): void {
+  if (wideTableDismissed || compactTables || currentOrientation === 'landscape') {
+    wideTableBanner.classList.add('hidden');
+    return;
+  }
+  const availableWidth = previewBody.clientWidth;
+  if (availableWidth <= 0) return;
+
+  let hasOverflow = false;
+  previewBody.querySelectorAll('table').forEach((tbl) => {
+    const parentWidth = tbl.parentElement?.clientWidth || availableWidth;
+    if (tbl.scrollWidth > Math.min(availableWidth, parentWidth) + 4) {
+      hasOverflow = true;
+    }
+  });
+  wideTableBanner.classList.toggle('hidden', !hasOverflow);
+}
+
+/** Scales the sheet visually (zoom) so its physical width always fits the preview pane; @page sizes are untouched. */
+function applySheetAutoFit(): void {
+  const eff = getEffectivePageMm(currentPageSize, currentOrientation);
+  const sheetWidthPx = Math.round((eff.widthMm * 96) / 25.4);
+  const cs = getComputedStyle(previewScroll);
+  const avail =
+    previewScroll.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  if (avail > 0 && sheetWidthPx > avail) {
+    const scale = Math.max(0.35, avail / sheetWidthPx);
+    docSheet.setAttribute('data-autofit', '1');
+    (docSheet.style as CSSStyleDeclaration & { zoom: string }).zoom = String(scale);
+  } else {
+    docSheet.removeAttribute('data-autofit');
+    (docSheet.style as CSSStyleDeclaration & { zoom: string }).zoom = '';
+  }
+}
+
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    applySheetAutoFit();
+  }).observe(previewScroll);
+}
+
+function applyPreviewSettings(): void {
+  const eff = getEffectivePageMm(currentPageSize, currentOrientation);
+  const sheetWidthPx = Math.round((eff.widthMm * 96) / 25.4);
+
+  docSheet.setAttribute('data-doc-font', currentDocFont);
+  docSheet.setAttribute('data-quick-style', currentQuickStyle);
+  docSheet.setAttribute('data-doc-accent', currentDocAccent);
+  docSheet.setAttribute('data-page-size', currentPageSize);
+  docSheet.setAttribute('data-orientation', currentOrientation);
+  docSheet.setAttribute('data-margin', currentPageMargin);
+  docSheet.style.setProperty('--sheet-max-width', `${sheetWidthPx}px`);
+  docSheet.classList.toggle('compact-tables', compactTables);
+  applySheetAutoFit();
+  docSheet.style.setProperty('--preview-font-size', `${currentFontSizePt}pt`);
+  docSheet.style.setProperty('--preview-line-height', currentLineSpacing);
+
+  selectDocFont.value = currentDocFont;
+  selectFontSize.value = String(currentFontSizePt);
+  selectPageSize.value = currentPageSize;
+  selectOrientation.value = currentOrientation;
+  selectPagination.value = currentPaginationMode;
+  selectMargin.value = currentPageMargin;
+  selectLineSpacing.value = currentLineSpacing;
+  chkHeaderTitle.checked = showDocTitleHeader;
+  chkPageNumbers.checked = showPageNumbers;
+
+  updateSettingsSummary();
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      renderPageBreakGuides();
+      checkWideTables();
+    });
+  }
+}
+
+async function waitForFramePaint(doc: Document): Promise<void> {
+  try {
+    const docWithFonts = doc as Document & { fonts?: { ready?: Promise<unknown> } };
+    if (docWithFonts.fonts?.ready) {
+      await docWithFonts.fonts.ready;
+    }
+  } catch {
+    // ignore fonts API failure in fallback contexts
+  }
+  await new Promise<void>((resolve) => window.setTimeout(resolve, 80));
+}
+
+async function buildLightRenderedHtmlForPrint(markdown: string): Promise<string> {
+  const html = renderMarkdownToHtml(markdown);
+  const blocks = extractMermaidBlocks(markdown);
+  if (blocks.length === 0) return html;
+
+  const container = document.createElement('div');
+  container.innerHTML = html;
+  const nodes = container.querySelectorAll('.mermaid-block');
+  for (let i = 0; i < nodes.length; i++) {
+    const blockEl = nodes[i];
+    const idxAttr = blockEl.getAttribute('data-mermaid-index');
+    const idx = idxAttr !== null ? Number(idxAttr) : i;
+    const code = blocks[idx] ?? '';
+    if (!code) continue;
+    const svg = await renderMermaidToSvg(code);
+    if (svg) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mermaid-block mermaid-ready';
+      const inner = document.createElement('div');
+      inner.className = 'mermaid';
+      inner.innerHTML = svg;
+      wrap.appendChild(inner);
+      blockEl.replaceWith(wrap);
+    }
+  }
+  return container.innerHTML;
+}
+
+async function printCleanDocument(): Promise<void> {
+  const renderedHtml = await buildLightRenderedHtmlForPrint(textarea.value);
+  const eff = getEffectivePageMm(currentPageSize, currentOrientation);
+  const frameWin = printFrame.contentWindow;
+  const frameDoc = printFrame.contentDocument || frameWin?.document;
+  if (!frameWin || !frameDoc) {
+    window.print();
+    return;
+  }
+
+  const baseOptions = {
+    renderedHtml,
+    docFont: currentDocFont,
+    fontSizePt: currentFontSizePt,
+    pageSize: currentPageSize,
+    orientation: currentOrientation,
+    paginationMode: currentPaginationMode,
+    pageMargin: currentPageMargin,
+    lineSpacing: currentLineSpacing,
+    docAccent: currentDocAccent,
+    title: resolveDocumentTitle(),
+    showDocTitleHeader,
+    showPageNumbers,
+    compactTables,
+  };
+
+  if (currentPaginationMode === 'single-page') {
+    const m = getMarginBoxMm(currentPageMargin);
+    const contentWidthMm = Math.max(70, eff.widthMm - m.left - m.right);
+    printFrame.style.width = `${contentWidthMm}mm`;
+    printFrame.style.height = '10000px';
+
+    const probeHtml = buildPrintDocumentHtml({
+      ...baseOptions,
+      singlePageHeightMm: 10000,
+    });
+    frameDoc.open();
+    frameDoc.write(probeHtml);
+    frameDoc.close();
+    await waitForFramePaint(frameDoc);
+
+    const sheet = frameDoc.querySelector('.print-sheet') || frameDoc.querySelector('.document-sheet');
+    const measuredPx = sheet ? sheet.scrollHeight : 1100;
+    const exactHeightMm = computeSinglePageHeightMm(
+      measuredPx,
+      currentPageMargin,
+      eff.heightMm
+    );
+
+    printFrame.style.width = `${eff.widthMm}mm`;
+    printFrame.style.height = `${exactHeightMm}mm`;
+    const finalHtml = buildPrintDocumentHtml({
+      ...baseOptions,
+      singlePageHeightMm: exactHeightMm,
+    });
+    frameDoc.open();
+    frameDoc.write(finalHtml);
+    frameDoc.close();
+    await waitForFramePaint(frameDoc);
+
+    frameWin.focus();
+    frameWin.print();
+    return;
+  }
+
+  printFrame.style.width = `${eff.widthMm}mm`;
+  printFrame.style.height = `${eff.heightMm}mm`;
+  const printHtml = buildPrintDocumentHtml(baseOptions);
+  frameDoc.open();
+  frameDoc.write(printHtml);
+  frameDoc.close();
+  await waitForFramePaint(frameDoc);
+
+  frameWin.focus();
+  frameWin.print();
+}
+
+async function hydrateMermaidPreview(markdown: string): Promise<void> {
+  const blocks = extractMermaidBlocks(markdown);
+  if (blocks.length === 0) return;
+
+  const gen = ++mermaidPreviewGen;
+  const nodes = previewBody.querySelectorAll('.mermaid-block');
+
+  for (let i = 0; i < nodes.length; i++) {
+    if (gen !== mermaidPreviewGen) return;
+    const blockEl = nodes[i] as HTMLElement;
+    const idxAttr = blockEl.getAttribute('data-mermaid-index');
+    const idx = idxAttr !== null ? Number(idxAttr) : i;
+    const code = blocks[idx] ?? '';
+    if (!code) continue;
+
+    const svg = await renderMermaidToSvg(code);
+    if (gen !== mermaidPreviewGen) return;
+
+    if (svg) {
+      let renderSlot = blockEl.querySelector('.mermaid') as HTMLDivElement | null;
+      if (!renderSlot) {
+        renderSlot = document.createElement('div');
+        renderSlot.className = 'mermaid';
+        blockEl.prepend(renderSlot);
+      }
+      renderSlot.innerHTML = svg;
+      blockEl.classList.remove('mermaid-error');
+      blockEl.classList.add('mermaid-ready');
+    } else {
+      blockEl.classList.remove('mermaid-ready');
+      blockEl.classList.add('mermaid-error');
+    }
+  }
+  if (gen === mermaidPreviewGen) {
+    renderPageBreakGuides();
+    checkWideTables();
+  }
+}
+
+function renderPreview(): void {
+  const md = textarea.value;
+  previewBody.innerHTML = renderMarkdownToHtml(md);
+  const stats = computeDocStats(md);
+  docStatsEl.textContent = `${stats.words} words · ${stats.readingMinutes} min read`;
+  filenameEl.textContent = currentFilename;
+  void hydrateMermaidPreview(md);
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      renderPageBreakGuides();
+      checkWideTables();
+    });
+  }
+}
+
+function scheduleSaveDraft(): void {
+  if (draftTimer) window.clearTimeout(draftTimer);
+  draftTimer = window.setTimeout(() => {
+    void setStorageValues({
+      draftMarkdown: textarea.value,
+      draftFilename: currentFilename,
+      draftIsMerged,
+    });
+  }, 250);
+}
+
+async function trackExportSuccess(): Promise<void> {
+  const { shouldShowWidget } = await recordSuccessfulAction();
+  if (shouldShowWidget) {
+    ratingWidget.classList.remove('hidden');
+  }
+}
+
+async function refreshPlanBadge(): Promise<void> {
+  planBadgeLabel.textContent = await getPlanBadgeText();
+}
+
+function scheduleAutoRefreshClipboard(): void {
+  if (copyNoticeBar.classList.contains('hidden')) return;
+  if (autoCopyTimer) window.clearTimeout(autoCopyTimer);
+  autoCopyTimer = window.setTimeout(() => {
+    void (async () => {
+      try {
+        const preRenderedMedia = await prepareDocumentMediaForExport(textarea.value);
+        await copyRichTextToClipboard(textarea.value, {
+          docFont: currentDocFont,
+          fontSizePt: currentFontSizePt,
+          lineSpacing: currentLineSpacing,
+          docAccent: currentDocAccent,
+          preRenderedMedia,
+        });
+        const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
+        copyNoticeText.textContent =
+          `✓ Updated in clipboard (${fontLabel} · ${currentFontSizePt} pt)! Ready to paste in Google Docs (Cmd+V / Ctrl+V)`;
+      } catch {
+        // Ignore clipboard errors during un-focused auto-refresh
+      }
+    })();
+  }, 220);
+}
+
+function openLicenseModal(): void {
+  licenseFeedback.classList.add('hidden');
+  void getLicenseState().then((st) => {
+    licenseKeyInput.value = st.key ?? '';
+  });
+  el<HTMLParagraphElement>('early-access-copy').textContent =
+    'Early Access: All PRO features above are unlocked free during launch. License activation will only be required after Early Access ends.';
+  licenseModal.classList.remove('hidden');
+}
+
+function closeLicenseModal(): void {
+  licenseModal.classList.add('hidden');
+}
+
+function syncAddCurrentDraftButton(): void {
+  const alreadyIncluded = mergeFiles.some((f) => f.id === 'current-draft');
+  mergeAddCurrentBtn.disabled = alreadyIncluded;
+  mergeAddCurrentBtn.textContent = alreadyIncluded
+    ? '✓ Current Draft Added'
+    : '+ Include Current Draft';
+}
+
+function renderMergeFileList(): void {
+  mergeFileListEl.innerHTML = '';
+  syncAddCurrentDraftButton();
+
+  if (mergeFiles.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'form-msg';
+    empty.textContent =
+      'No files added yet. Click "+ Add .md Files", "+ Include Current Draft", or "Load 2 Demo Chapters".';
+    mergeFileListEl.appendChild(empty);
+    return;
+  }
+
+  mergeFiles.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.className = 'merge-item';
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'merge-item-name';
+    nameSpan.textContent = `${index + 1}. ${item.name}`;
+
+    const controls = document.createElement('div');
+    controls.className = 'pane-controls';
+
+    const upBtn = document.createElement('button');
+    upBtn.className = 'btn btn-xs';
+    upBtn.type = 'button';
+    upBtn.textContent = '↑';
+    upBtn.disabled = index === 0;
+    upBtn.addEventListener('click', () => {
+      const prev = mergeFiles[index - 1];
+      mergeFiles[index - 1] = item;
+      mergeFiles[index] = prev;
+      renderMergeFileList();
+    });
+
+    const downBtn = document.createElement('button');
+    downBtn.className = 'btn btn-xs';
+    downBtn.type = 'button';
+    downBtn.textContent = '↓';
+    downBtn.disabled = index === mergeFiles.length - 1;
+    downBtn.addEventListener('click', () => {
+      const next = mergeFiles[index + 1];
+      mergeFiles[index + 1] = item;
+      mergeFiles[index] = next;
+      renderMergeFileList();
+    });
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'btn btn-xs';
+    removeBtn.type = 'button';
+    removeBtn.textContent = '✕';
+    removeBtn.addEventListener('click', () => {
+      mergeFiles.splice(index, 1);
+      renderMergeFileList();
+    });
+
+    controls.append(upBtn, downBtn, removeBtn);
+    row.append(nameSpan, controls);
+    mergeFileListEl.appendChild(row);
+  });
+}
+
+function openMergeModal(): void {
+  renderMergeFileList();
+  mergeModal.classList.remove('hidden');
+}
+
+function closeMergeModal(): void {
+  mergeModal.classList.add('hidden');
+}
+
+async function readFilesFromList(fileList: FileList | File[]): Promise<MergeFileItem[]> {
+  const files = Array.from(fileList);
+  const items: MergeFileItem[] = [];
+  for (const file of files) {
+    const content = await file.text();
+    items.push({
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      name: file.name,
+      content,
+    });
+  }
+  return items;
+}
+
+async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle = false): Promise<void> {
+  const loaded = await readFilesFromList(files);
+  if (loaded.length === 0) return;
+
+  const dismissed = (await getStorageValues(['dismissedFileUrlHint'])).dismissedFileUrlHint;
+  if (!dismissed) {
+    fileUrlHint.classList.remove('hidden');
+  }
+
+  if (loaded.length === 1 && !openMergeOnSingle) {
+    currentFilename = loaded[0].name;
+    draftIsMerged = false;
+    textarea.value = loaded[0].content;
+    renderPreview();
+    scheduleSaveDraft();
+    showToast(`Loaded ${loaded[0].name}`);
+    return;
+  }
+
+  mergeFiles.push(...loaded);
+  openMergeModal();
+  showToast(`Added ${loaded.length} file(s) to Merge queue`);
+}
+
+function applyMarkdownFormat(fmt: string): void {
+  const start = textarea.selectionStart ?? 0;
+  const end = textarea.selectionEnd ?? 0;
+  const value = textarea.value;
+  const selected = value.slice(start, end);
+
+  let insertText = '';
+  let cursorOffset = 0;
+
+  switch (fmt) {
+    case 'h1':
+      insertText = `# ${selected || 'Heading 1'}`;
+      cursorOffset = insertText.length;
+      break;
+    case 'h2':
+      insertText = `## ${selected || 'Heading 2'}`;
+      cursorOffset = insertText.length;
+      break;
+    case 'bold':
+      insertText = `**${selected || 'bold text'}**`;
+      cursorOffset = selected ? insertText.length : 2;
+      break;
+    case 'italic':
+      insertText = `*${selected || 'italic text'}*`;
+      cursorOffset = selected ? insertText.length : 1;
+      break;
+    case 'list':
+      insertText = selected
+        ? selected.split('\n').map((l) => `- ${l}`).join('\n')
+        : '- List item';
+      cursorOffset = insertText.length;
+      break;
+    case 'checklist':
+      insertText = selected
+        ? selected.split('\n').map((l) => `- [ ] ${l}`).join('\n')
+        : '- [ ] Task item';
+      cursorOffset = insertText.length;
+      break;
+    case 'table':
+      insertText = `\n| Column 1 | Column 2 |\n|---|---|\n| Value A | Value B |\n`;
+      cursorOffset = insertText.length;
+      break;
+    case 'code':
+      insertText = `\n\`\`\`typescript\n${selected || 'console.log("Hello");'}\n\`\`\`\n`;
+      cursorOffset = insertText.length;
+      break;
+    case 'math':
+      insertText = `$${selected || 'x^2 + y^2 = r^2'}$`;
+      cursorOffset = insertText.length;
+      break;
+    case 'quote':
+      insertText = selected
+        ? selected.split('\n').map((l) => `> ${l}`).join('\n')
+        : '> Blockquote';
+      cursorOffset = insertText.length;
+      break;
+    default:
+      return;
+  }
+
+  textarea.value = value.slice(0, start) + insertText + value.slice(end);
+  textarea.focus();
+  const nextPos = start + cursorOffset;
+  textarea.setSelectionRange(nextPos, nextPos);
+  renderPreview();
+  scheduleSaveDraft();
+}
+
+function downloadBlobText(content: string, filename: string, mimeType: string): void {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function performRichCopy(): Promise<void> {
+  try {
+    const raw = textarea.value;
+    const cleaned = cleanAiArtifacts(raw);
+    const preRenderedMedia = await prepareDocumentMediaForExport(raw);
+    await copyRichTextToClipboard(raw, {
+      docFont: currentDocFont,
+      fontSizePt: currentFontSizePt,
+      lineSpacing: currentLineSpacing,
+      docAccent: currentDocAccent,
+      preRenderedMedia,
+    });
+
+    copyBtnTimer && window.clearTimeout(copyBtnTimer);
+    copyRichBtn.classList.add('btn-copied');
+    copyRichBtn.textContent = '✓ Copied! Ready to Paste';
+    copyBtnTimer = window.setTimeout(() => {
+      copyRichBtn.classList.remove('btn-copied');
+      copyRichBtn.textContent = 'Copy for Google Docs / Word';
+    }, 4000);
+
+    const summary = formatActionSummary('copy', raw, cleaned);
+    copyNoticeText.textContent = `✓ ${summary} — open Google Docs & press Cmd+V / Ctrl+V`;
+    copyNoticeBar.classList.remove('hidden');
+    showToast(summary, 6000);
+    await trackExportSuccess();
+  } catch (err) {
+    showToast(`Copy failed: ${err instanceof Error ? err.message : 'Clipboard unavailable'}`);
+  }
+}
+
+async function init(): Promise<void> {
+  applyLocalizedTitle();
+
+  const stored = await getStorageValues([
+    'theme',
+    'docFont',
+    'fontSizePt',
+    'pageSize',
+    'pageSizeManual',
+    'orientation',
+    'paginationMode',
+    'pageMargin',
+    'lineSpacing',
+    'quickStyle',
+    'docAccent',
+    'viewMode',
+    'showDocTitleHeader',
+    'showPageNumbers',
+    'syncScroll',
+    'draftMarkdown',
+    'draftFilename',
+    'draftIsMerged',
+    'dismissedFileUrlHint',
+    'quickGuideDismissed',
+    'viewerHandoff',
+  ]);
+
+  currentDocFont = stored.docFont;
+  currentFontSizePt = stored.fontSizePt;
+  currentPageSize =
+    stored.pageSizeManual && stored.pageSize in PAGE_SIZES
+      ? stored.pageSize
+      : detectDefaultPageSize();
+  currentOrientation = stored.orientation;
+  currentPaginationMode = stored.paginationMode;
+  currentPageMargin =
+    stored.pageMargin in PAGE_MARGINS ? stored.pageMargin : 'normal';
+  currentLineSpacing = stored.lineSpacing;
+  currentQuickStyle =
+    stored.quickStyle in QUICK_STYLES ? stored.quickStyle : 'clean-sans';
+  currentDocAccent = stored.docAccent in DOC_ACCENTS ? stored.docAccent : 'slate';
+  currentViewMode =
+    stored.viewMode === 'editor' || stored.viewMode === 'preview' ? stored.viewMode : 'split';
+  showDocTitleHeader = stored.showDocTitleHeader;
+  showPageNumbers = stored.showPageNumbers;
+
+  applyThemePreference(stored.theme);
+  applyDocAccent(currentDocAccent);
+  applyViewMode(currentViewMode);
+  applyPreviewSettings();
+  applySyncScrollToggle(stored.syncScroll);
+  await refreshPlanBadge();
+  refreshFileSchemeAccessStatus();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('focus', refreshFileSchemeAccessStatus);
+  }
+
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', () => {
+      if (currentThemePref === 'system') {
+        applyThemePreference('system');
+      }
+    });
+  }
+
+  if (!stored.quickGuideDismissed) {
+    quickGuideCard.classList.remove('hidden');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const looksMerged =
+    stored.draftIsMerged ||
+    (stored.draftFilename || '').toLowerCase().startsWith('merged-');
+
+  if (params.get('source') === 'viewer' && stored.viewerHandoff) {
+    textarea.value = stored.viewerHandoff.markdown;
+    currentFilename = stored.viewerHandoff.filename || 'document.md';
+    draftIsMerged = false;
+    if (stored.viewerHandoff.isFileUrl && !stored.dismissedFileUrlHint) {
+      fileUrlHint.classList.remove('hidden');
+    }
+    await setStorageValue('viewerHandoff', null);
+  } else if (stored.draftMarkdown && !looksMerged) {
+    textarea.value = stored.draftMarkdown;
+    currentFilename = stored.draftFilename || 'sample-ai-brief.md';
+    draftIsMerged = false;
+  } else {
+    textarea.value = SAMPLE_AI_DOC;
+    currentFilename = 'sample-ai-brief.md';
+    draftIsMerged = false;
+    await setStorageValues({
+      draftMarkdown: SAMPLE_AI_DOC,
+      draftFilename: 'sample-ai-brief.md',
+      draftIsMerged: false,
+    });
+  }
+
+  renderPreview();
+}
+
+// Editor & Formatting bar listeners
+textarea.addEventListener('input', () => {
+  renderPreview();
+  scheduleSaveDraft();
+  scheduleAutoRefreshClipboard();
+});
+
+// Sync Scroll between editor and preview
+textarea.addEventListener('scroll', () => {
+  if (!syncScrollEnabled || syncSource === 'preview') return;
+  const maxSrc = textarea.scrollHeight - textarea.clientHeight;
+  const maxDst = previewScroll.scrollHeight - previewScroll.clientHeight;
+  if (maxSrc <= 0 || maxDst <= 0) return;
+  syncSource = 'editor';
+  previewScroll.scrollTop = (textarea.scrollTop / maxSrc) * maxDst;
+  requestAnimationFrame(() => {
+    syncSource = null;
+  });
+});
+
+previewScroll.addEventListener('scroll', () => {
+  if (!syncScrollEnabled || syncSource === 'editor') return;
+  const maxSrc = previewScroll.scrollHeight - previewScroll.clientHeight;
+  const maxDst = textarea.scrollHeight - textarea.clientHeight;
+  if (maxSrc <= 0 || maxDst <= 0) return;
+  syncSource = 'preview';
+  textarea.scrollTop = (previewScroll.scrollTop / maxSrc) * maxDst;
+  requestAnimationFrame(() => {
+    syncSource = null;
+  });
+});
+
+syncScrollBtn.addEventListener('click', () => {
+  const next = !syncScrollEnabled;
+  applySyncScrollToggle(next);
+  void setStorageValue('syncScroll', next);
+});
+
+// Paste AI button (1-click clipboard read)
+el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
+  try {
+    let clip = await navigator.clipboard.readText();
+    if (typeof navigator.clipboard.read === 'function') {
+      try {
+        for (const item of await navigator.clipboard.read()) {
+          if (item.types.includes('text/html')) {
+            const html = await (await item.getType('text/html')).text();
+            const table = htmlTableToMarkdown(html);
+            if (table) clip = table;
+          }
+        }
+      } catch {
+        /* fall back to plain text */
+      }
+    }
+    if (!clip || !clip.trim()) {
+      showToast('Clipboard is empty');
+      return;
+    }
+    const cleaned = cleanAiArtifacts(clip);
+    textarea.value = cleaned;
+    currentFilename = 'ai-response.md';
+    draftIsMerged = false;
+    activeHeaderText = '';
+    activeFooterText = '';
+    activeDocTitle = '';
+    renderPreview();
+    scheduleSaveDraft();
+    showToast(formatActionSummary('paste', clip, cleaned), 6000);
+  } catch {
+    textarea.focus();
+    showToast('Press Cmd+V / Ctrl+V inside the editor to paste');
+  }
+});
+
+el<HTMLButtonElement>('btn-sample').addEventListener('click', () => {
+  textarea.value = SAMPLE_AI_DOC;
+  currentFilename = 'sample-ai-brief.md';
+  draftIsMerged = false;
+  mergeFiles = [];
+  activeHeaderText = '';
+  activeFooterText = '';
+  activeDocTitle = '';
+  renderPreview();
+  void setStorageValues({
+    draftMarkdown: SAMPLE_AI_DOC,
+    draftFilename: 'sample-ai-brief.md',
+    draftIsMerged: false,
+  });
+});
+
+el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
+  textarea.value = '';
+  currentFilename = 'untitled.md';
+  draftIsMerged = false;
+  activeHeaderText = '';
+  activeFooterText = '';
+  activeDocTitle = '';
+  renderPreview();
+  scheduleSaveDraft();
+});
+
+const fileInput = el<HTMLInputElement>('file-input');
+el<HTMLButtonElement>('btn-upload').addEventListener('click', () => {
+  fileInput.value = '';
+  fileInput.click();
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files && fileInput.files.length > 0) {
+    void handleIncomingFiles(fileInput.files);
+  }
+});
+
+// Drag and drop on editor
+const dropzone = el<HTMLDivElement>('editor-dropzone');
+dropzone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropOverlay.classList.remove('hidden');
+});
+dropzone.addEventListener('dragleave', () => {
+  dropOverlay.classList.add('hidden');
+});
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropOverlay.classList.add('hidden');
+  if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+    void handleIncomingFiles(e.dataTransfer.files);
+  }
+});
+
+// Preview Document Controls & Quick Styles
+selectDocFont.addEventListener('change', () => {
+  currentDocFont = selectDocFont.value as DocFont;
+  applyPreviewSettings();
+  void setStorageValue('docFont', currentDocFont);
+  scheduleAutoRefreshClipboard();
+});
+selectFontSize.addEventListener('change', () => {
+  currentFontSizePt = Number(selectFontSize.value) as FontSizePt;
+  applyPreviewSettings();
+  void setStorageValue('fontSizePt', currentFontSizePt);
+  scheduleAutoRefreshClipboard();
+});
+selectLineSpacing.addEventListener('change', () => {
+  currentLineSpacing = selectLineSpacing.value as LineSpacingOption;
+  applyPreviewSettings();
+  void setStorageValue('lineSpacing', currentLineSpacing);
+  scheduleAutoRefreshClipboard();
+});
+selectPageSize.addEventListener('change', () => {
+  currentPageSize = selectPageSize.value as PageSizeOption;
+  applyPreviewSettings();
+  void setStorageValues({ pageSize: currentPageSize, pageSizeManual: true });
+});
+selectOrientation.addEventListener('change', () => {
+  currentOrientation = selectOrientation.value as PageOrientation;
+  applyPreviewSettings();
+  void setStorageValue('orientation', currentOrientation);
+});
+selectPagination.addEventListener('change', () => {
+  currentPaginationMode = selectPagination.value as PaginationMode;
+  applyPreviewSettings();
+  void setStorageValue('paginationMode', currentPaginationMode);
+});
+selectMargin.addEventListener('change', () => {
+  currentPageMargin = selectMargin.value as PageMargin;
+  applyPreviewSettings();
+  void setStorageValue('pageMargin', currentPageMargin);
+  scheduleAutoRefreshClipboard();
+});
+chkHeaderTitle.addEventListener('change', () => {
+  showDocTitleHeader = chkHeaderTitle.checked;
+  void setStorageValue('showDocTitleHeader', showDocTitleHeader);
+});
+chkPageNumbers.addEventListener('change', () => {
+  showPageNumbers = chkPageNumbers.checked;
+  void setStorageValue('showPageNumbers', showPageNumbers);
+});
+
+document.querySelectorAll<HTMLButtonElement>('.fmt-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const fmt = btn.getAttribute('data-fmt') || '';
+    applyMarkdownFormat(fmt);
+    formatMenuPopover.classList.add('hidden');
+    btnFormatMenu.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// Workspace View Mode Cycle Button (Split -> Preview -> Editor)
+viewModeBtn.addEventListener('click', () => {
+  const next = getNextViewMode(currentViewMode);
+  applyViewMode(next);
+  void setStorageValue('viewMode', next);
+});
+
+// Document Accent Color Swatches
+document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const accent = (btn.getAttribute('data-doc-accent') || 'slate') as DocAccent;
+    applyDocAccent(accent);
+    void setStorageValue('docAccent', accent);
+    scheduleAutoRefreshClipboard();
+  });
+});
+
+function closeAllToolbarPopovers(): void {
+  formatMenuPopover.classList.add('hidden');
+  btnFormatMenu.setAttribute('aria-expanded', 'false');
+  quickStylesPopover.classList.add('hidden');
+  btnQuickStyles.setAttribute('aria-expanded', 'false');
+  pageSetupPopover.classList.add('hidden');
+  btnPageSetup.setAttribute('aria-expanded', 'false');
+  moreMenuPopover.classList.add('hidden');
+  btnMoreMenu.setAttribute('aria-expanded', 'false');
+}
+
+// Populate & wire Share links inside More ▾ Popover
+function initSharePopoverLinks(): void {
+  const shareUrl = getShareUrl();
+  const links = buildShareLinks(shareUrl);
+  el<HTMLAnchorElement>('share-telegram').href = links.telegram;
+  el<HTMLAnchorElement>('share-whatsapp').href = links.whatsapp;
+  el<HTMLAnchorElement>('share-x').href = links.x;
+  el<HTMLAnchorElement>('share-linkedin').href = links.linkedin;
+  el<HTMLAnchorElement>('share-reddit').href = links.reddit;
+}
+initSharePopoverLinks();
+
+function toggleMorePopover(e: Event, forceOpen = false): void {
+  e.stopPropagation();
+  const willOpen = forceOpen ? true : moreMenuPopover.classList.contains('hidden');
+  closeAllToolbarPopovers();
+  moreMenuPopover.classList.toggle('hidden', !willOpen);
+  btnMoreMenu.setAttribute('aria-expanded', String(willOpen));
+}
+
+btnMoreMenu.addEventListener('click', (e) => toggleMorePopover(e));
+el<HTMLButtonElement>('btn-guide-share').addEventListener('click', (e) => toggleMorePopover(e, true));
+el<HTMLButtonElement>('btn-guide-tools').addEventListener('click', (e) => toggleMorePopover(e, true));
+moreMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+
+el<HTMLButtonElement>('btn-copy-share-link').addEventListener('click', async () => {
+  const copyBtn = el<HTMLButtonElement>('btn-copy-share-link');
+  const shareUrl = getShareUrl();
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    copyBtn.textContent = '✓ Link Copied!';
+    showToast('Copied Chrome Web Store link');
+    window.setTimeout(() => {
+      copyBtn.textContent = 'Copy Chrome Web Store Link';
+    }, 2200);
+  } catch {
+    showToast(shareUrl);
+  }
+});
+
+// Format ▾ Popover
+btnFormatMenu.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const willOpen = formatMenuPopover.classList.contains('hidden');
+  closeAllToolbarPopovers();
+  formatMenuPopover.classList.toggle('hidden', !willOpen);
+  btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
+});
+formatMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+
+// Quick Styles ▾ Popover
+btnQuickStyles.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const willOpen = quickStylesPopover.classList.contains('hidden');
+  closeAllToolbarPopovers();
+  quickStylesPopover.classList.toggle('hidden', !willOpen);
+  btnQuickStyles.setAttribute('aria-expanded', String(willOpen));
+});
+quickStylesPopover.addEventListener('click', (e) => e.stopPropagation());
+document.querySelectorAll<HTMLButtonElement>('.quick-style-item').forEach((item) => {
+  item.addEventListener('click', () => {
+    const styleId = item.getAttribute('data-quick-style') as QuickStyleId;
+    const preset = QUICK_STYLES[styleId];
+    if (!preset) return;
+    currentQuickStyle = styleId;
+    currentDocFont = preset.docFont;
+    currentFontSizePt = preset.fontSizePt;
+    currentLineSpacing = preset.lineSpacing;
+    currentOrientation = preset.orientation;
+    currentPaginationMode = preset.paginationMode;
+    currentPageMargin = preset.pageMargin;
+    applyPreviewSettings();
+    void setStorageValues({
+      quickStyle: currentQuickStyle,
+      docFont: currentDocFont,
+      fontSizePt: currentFontSizePt,
+      lineSpacing: currentLineSpacing,
+      orientation: currentOrientation,
+      paginationMode: currentPaginationMode,
+      pageMargin: currentPageMargin,
+    });
+    closeAllToolbarPopovers();
+    scheduleAutoRefreshClipboard();
+    showToast(`Applied ${preset.title}`);
+  });
+});
+
+// Page & PDF ▾ Popover (button + clickable right footer summary)
+function togglePageSetupPopover(e: Event): void {
+  e.stopPropagation();
+  const willOpen = pageSetupPopover.classList.contains('hidden');
+  closeAllToolbarPopovers();
+  pageSetupPopover.classList.toggle('hidden', !willOpen);
+  btnPageSetup.setAttribute('aria-expanded', String(willOpen));
+}
+
+btnPageSetup.addEventListener('click', togglePageSetupPopover);
+docSettingsSummaryEl.addEventListener('click', togglePageSetupPopover);
+pageSetupPopover.addEventListener('click', (e) => e.stopPropagation());
+document.addEventListener('click', () => {
+  closeAllToolbarPopovers();
+});
+
+// Wide Table Auto-Switch Banner
+el<HTMLButtonElement>('btn-switch-landscape').addEventListener('click', () => {
+  currentOrientation = 'landscape';
+  wideTableBanner.classList.add('hidden');
+  applyPreviewSettings();
+  void setStorageValue('orientation', 'landscape');
+  showToast('Switched layout to Landscape');
+});
+el<HTMLButtonElement>('btn-fit-portrait').addEventListener('click', () => {
+  compactTables = true;
+  wideTableBanner.classList.add('hidden');
+  applyPreviewSettings();
+  showToast('Compact tables enabled — fitted to Portrait');
+});
+el<HTMLButtonElement>('btn-dismiss-wide-table').addEventListener('click', () => {
+  wideTableDismissed = true;
+  wideTableBanner.classList.add('hidden');
+});
+
+// Editor Find Bar
+function updateFindResults(jump = false): void {
+  const query = findInput.value.trim().toLowerCase();
+  findMatches = [];
+  findCursor = -1;
+  if (!query) {
+    findCount.textContent = '0 matches';
+    return;
+  }
+  const haystack = textarea.value.toLowerCase();
+  let pos = 0;
+  while ((pos = haystack.indexOf(query, pos)) !== -1) {
+    findMatches.push(pos);
+    pos += query.length;
+  }
+  if (findMatches.length === 0) {
+    findCount.textContent = '0 matches';
+    return;
+  }
+  findCursor = 0;
+  findCount.textContent = `1 / ${findMatches.length}`;
+  if (jump) jumpToFindMatch(0);
+}
+
+function jumpToFindMatch(index: number): void {
+  if (findMatches.length === 0) return;
+  findCursor = ((index % findMatches.length) + findMatches.length) % findMatches.length;
+  const start = findMatches[findCursor];
+  const len = findInput.value.trim().length;
+  findCount.textContent = `${findCursor + 1} / ${findMatches.length}`;
+  textarea.focus();
+  textarea.setSelectionRange(start, start + len);
+}
+
+el<HTMLButtonElement>('btn-find').addEventListener('click', () => {
+  const willOpen = findBar.classList.contains('hidden');
+  findBar.classList.toggle('hidden', !willOpen);
+  if (willOpen) {
+    findInput.focus();
+    findInput.select();
+    updateFindResults(false);
+  }
+});
+el<HTMLButtonElement>('btn-find-close').addEventListener('click', () => {
+  findBar.classList.add('hidden');
+  textarea.focus();
+});
+findInput.addEventListener('input', () => updateFindResults(false));
+findInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    jumpToFindMatch(e.shiftKey ? findCursor - 1 : findCursor + 1);
+  }
+});
+el<HTMLButtonElement>('btn-find-next').addEventListener('click', () => jumpToFindMatch(findCursor + 1));
+el<HTMLButtonElement>('btn-find-prev').addEventListener('click', () => jumpToFindMatch(findCursor - 1));
+
+// Left Footer Save .md
+el<HTMLButtonElement>('btn-save-md').addEventListener('click', () => {
+  const baseName = currentFilename.replace(/\.(md|markdown|txt)$/i, '') || 'document';
+  downloadBlobText(textarea.value, `${baseName}.md`, 'text/markdown;charset=utf-8');
+  showToast(`Saved ${baseName}.md`);
+});
+
+// 1-button Cycling Theme Switch (Auto -> Light -> Dark)
+themeCycleBtn.addEventListener('click', () => {
+  const next = getNextThemePreference(currentThemePref);
+  applyThemePreference(next);
+  void setStorageValue('theme', next);
+});
+
+// Header Actions
+copyRichBtn.addEventListener('click', () => {
+  void performRichCopy();
+});
+el<HTMLButtonElement>('btn-dismiss-copy-notice').addEventListener('click', () => {
+  copyNoticeBar.classList.add('hidden');
+});
+
+el<HTMLButtonElement>('btn-download-pdf').addEventListener('click', async () => {
+  await printCleanDocument();
+  await trackExportSuccess();
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
+    e.preventDefault();
+    void printCleanDocument().then(() => trackExportSuccess());
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f' && document.activeElement === textarea) {
+    e.preventDefault();
+    findBar.classList.remove('hidden');
+    findInput.focus();
+    findInput.select();
+    updateFindResults(false);
+  }
+});
+
+el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () => {
+  const unlocked = await isProFeatureUnlocked();
+  if (!unlocked) {
+    openLicenseModal();
+    return;
+  }
+  await downloadDocxWithMedia(textarea.value, {
+    filename: currentFilename,
+    title: activeDocTitle || undefined,
+    headerText: showDocTitleHeader ? activeHeaderText || resolveDocumentTitle() : undefined,
+    footerText: showPageNumbers ? activeFooterText || undefined : undefined,
+    showDocTitleHeader,
+    showPageNumbers,
+    docFont: currentDocFont,
+    fontSizePt: currentFontSizePt,
+    pageSize: currentPageSize,
+    orientation: currentOrientation,
+    pageMargin: currentPageMargin,
+    lineSpacing: currentLineSpacing,
+    docAccent: currentDocAccent,
+    compactTables,
+  });
+  if (await shouldShowEarlyAccessCard()) {
+    showEarlyAccessCard(6000);
+  } else {
+    showToast('Downloaded Word (.docx) with native OMML equations', 6000);
+  }
+  await trackExportSuccess();
+});
+
+el<HTMLButtonElement>('btn-merge-files').addEventListener('click', async () => {
+  const unlocked = await isProFeatureUnlocked();
+  if (!unlocked) {
+    openLicenseModal();
+    return;
+  }
+  openMergeModal();
+  if (await shouldShowEarlyAccessCard()) {
+    showEarlyAccessCard(6000);
+  }
+});
+
+el<HTMLButtonElement>('btn-ea-toast-compare').addEventListener('click', () => {
+  eaToastCtrl.dismiss();
+  closeAllToolbarPopovers();
+  closeMergeModal();
+  openLicenseModal();
+});
+
+el<HTMLButtonElement>('btn-help').addEventListener('click', () => {
+  closeAllToolbarPopovers();
+  const willShow = quickGuideCard.classList.contains('hidden');
+  if (willShow) {
+    quickGuideCard.classList.remove('hidden');
+    void setStorageValue('quickGuideDismissed', false);
+  } else {
+    quickGuideCard.classList.add('hidden');
+    void setStorageValue('quickGuideDismissed', true);
+  }
+});
+
+el<HTMLButtonElement>('btn-close-quick-guide').addEventListener('click', () => {
+  quickGuideCard.classList.add('hidden');
+  void setStorageValue('quickGuideDismissed', true);
+});
+
+el<HTMLButtonElement>('btn-open-welcome').addEventListener('click', () => {
+  if (typeof chrome !== 'undefined' && chrome.tabs?.create && chrome.runtime?.getURL) {
+    void chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+    return;
+  }
+  window.open('./welcome.html', '_blank');
+});
+
+el<HTMLButtonElement>('btn-dismiss-file-hint').addEventListener('click', () => {
+  fileUrlHint.classList.add('hidden');
+  void setStorageValue('dismissedFileUrlHint', true);
+});
+
+el<HTMLButtonElement>('btn-local-setup').addEventListener('click', () => {
+  closeAllToolbarPopovers();
+  openLocalSetupModal();
+});
+
+fileAccessStatusBtn.addEventListener('click', () => {
+  closeAllToolbarPopovers();
+  openLocalSetupModal();
+});
+
+el<HTMLButtonElement>('btn-close-local-setup').addEventListener('click', closeLocalSetupModal);
+localSetupModal.addEventListener('click', (e) => {
+  if (e.target === localSetupModal) closeLocalSetupModal();
+});
+
+el<HTMLButtonElement>('btn-copy-extensions-url').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('chrome://extensions');
+    showToast('Copied chrome://extensions — open in a new tab & enable file URLs', 6000);
+  } catch {
+    showToast('Open chrome://extensions in Chrome and enable Allow access to file URLs', 6000);
+  }
+});
+
+// License Modal
+el<HTMLButtonElement>('btn-plan-badge').addEventListener('click', () => {
+  closeAllToolbarPopovers();
+  openLicenseModal();
+});
+el<HTMLButtonElement>('btn-close-license').addEventListener('click', closeLicenseModal);
+licenseModal.addEventListener('click', (e) => {
+  if (e.target === licenseModal) closeLicenseModal();
+});
+
+el<HTMLButtonElement>('btn-save-license').addEventListener('click', async () => {
+  const res = await saveLicenseKey(licenseKeyInput.value);
+  licenseFeedback.classList.remove('hidden', 'error');
+  if (!res.ok) {
+    licenseFeedback.classList.add('error');
+    licenseFeedback.textContent = res.error ?? 'Invalid key';
+    return;
+  }
+  licenseFeedback.textContent = 'License key saved locally.';
+  await refreshPlanBadge();
+  refreshFileSchemeAccessStatus();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('focus', refreshFileSchemeAccessStatus);
+  }
+  showToast('PRO license activated locally');
+});
+
+el<HTMLButtonElement>('btn-clear-license').addEventListener('click', async () => {
+  await clearLicenseKey();
+  licenseKeyInput.value = '';
+  licenseFeedback.classList.remove('hidden', 'error');
+  licenseFeedback.textContent = 'License key removed.';
+  await refreshPlanBadge();
+  refreshFileSchemeAccessStatus();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('focus', refreshFileSchemeAccessStatus);
+  }
+});
+
+// Merge Modal
+el<HTMLButtonElement>('btn-close-merge').addEventListener('click', closeMergeModal);
+mergeModal.addEventListener('click', (e) => {
+  if (e.target === mergeModal) closeMergeModal();
+});
+
+const mergeFileInput = el<HTMLInputElement>('merge-file-input');
+el<HTMLButtonElement>('btn-merge-add-files').addEventListener('click', () => {
+  mergeFileInput.value = '';
+  mergeFileInput.click();
+});
+mergeFileInput.addEventListener('change', () => {
+  if (mergeFileInput.files && mergeFileInput.files.length > 0) {
+    void handleIncomingFiles(mergeFileInput.files, true);
+  }
+});
+
+mergeAddCurrentBtn.addEventListener('click', () => {
+  if (mergeFiles.some((f) => f.id === 'current-draft')) {
+    syncAddCurrentDraftButton();
+    return;
+  }
+  if (!textarea.value.trim()) {
+    showToast('Current editor is empty');
+    return;
+  }
+  mergeFiles.push({
+    id: 'current-draft',
+    name: currentFilename || 'current-draft.md',
+    content: textarea.value,
+  });
+  renderMergeFileList();
+});
+
+el<HTMLButtonElement>('btn-merge-demo').addEventListener('click', () => {
+  mergeFiles = DEMO_MERGE_CHAPTERS.map((ch) => ({ ...ch }));
+  if (!mergeDocTitle.value.trim()) {
+    mergeDocTitle.value = 'Combined Architecture Brief';
+  }
+  renderMergeFileList();
+  showToast('Loaded 2 demo chapters');
+});
+
+el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
+  if (mergeFiles.length === 0) {
+    showToast('Add at least one file to merge');
+    return;
+  }
+  const result = mergeMarkdownFiles(mergeFiles, {
+    documentTitle: mergeDocTitle.value,
+    headerText: mergeHeaderText.value,
+    footerText: mergeFooterText.value,
+    includeFileHeadings: mergeIncludeHeadings.checked,
+    insertDivider: mergeInsertDivider.checked,
+    pageBreakBetweenFiles: mergePageBreak.checked,
+  });
+
+  textarea.value = result.markdown;
+  currentFilename = `${(result.title || 'merged-document').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+  draftIsMerged = true;
+  activeDocTitle = result.title;
+  activeHeaderText = result.headerText;
+  activeFooterText = result.footerText;
+  if (result.headerText && !showDocTitleHeader) {
+    showDocTitleHeader = true;
+    chkHeaderTitle.checked = true;
+    void setStorageValue('showDocTitleHeader', true);
+  }
+  renderPreview();
+  scheduleSaveDraft();
+  closeMergeModal();
+  showToast(`Merged ${result.fileCount} file(s)`);
+  await trackExportSuccess();
+});
+
+// Rating widget
+el<HTMLButtonElement>('btn-dismiss-rating').addEventListener('click', async () => {
+  ratingWidget.classList.add('hidden');
+  await dismissRatingWidget();
+});
+
+document.querySelectorAll<HTMLButtonElement>('.star-btn').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const stars = Number(btn.getAttribute('data-stars') || '5');
+    const target = await submitRating(stars);
+    ratingWidget.classList.add('hidden');
+    window.open(target.url, '_blank', 'noopener,noreferrer');
+  });
+});
+
+// Close modals, popovers & search on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (!licenseModal.classList.contains('hidden')) closeLicenseModal();
+    if (!mergeModal.classList.contains('hidden')) closeMergeModal();
+    if (!localSetupModal.classList.contains('hidden')) closeLocalSetupModal();
+    closeAllToolbarPopovers();
+    if (!findBar.classList.contains('hidden')) {
+      findBar.classList.add('hidden');
+      textarea.focus();
+    }
+  }
+});
+
+void init();

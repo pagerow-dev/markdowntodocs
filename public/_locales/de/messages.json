@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown Viewer, Editor & Konverter: Google Docs, Word & PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Lokaler .md Viewer & Editor. Markdown & KI-Antworten lokal als PDF, Word DOCX oder Google Docs Rich Text kopieren.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

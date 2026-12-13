@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Penampil & Editor Markdown: Konversi ke Docs, Word & PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Penampil dan editor .md lokal. Ubah Markdown dan teks AI ke Google Docs, Word DOCX, PDF, atau Rich Text dalam 1 klik.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

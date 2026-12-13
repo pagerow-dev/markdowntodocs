@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Vizualizator și Editor Markdown: Conversie Docs, Word și PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "Vizualizator și editor .md local. Convertește Markdown și răspunsuri AI în Google Docs, Word DOCX sau PDF cu 1 clic.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

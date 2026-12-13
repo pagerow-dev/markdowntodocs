@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና PDF",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "አካባቢያዊ .md መመልከቻ እና አርታኢ። Markdown እና AI ጽሁፎችን በ1 ጠቅታ ወደ Google Docs, Word DOCX እና PDF ይቀይሩ።",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

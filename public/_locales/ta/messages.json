@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown பார்வையாளர் & எடிட்டர்: Google Docs, Word, PDF மாற்றி",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "உள்ளூர் .md பார்வையாளர் & எடிட்டர். Markdown மற்றும் AI உரையை 1 கிளிக்கில் Google Docs, Word DOCX, PDF ஆக மாற்றவும்.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}

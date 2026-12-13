@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word, PDF കൺവെർട്ടർ",
+    "description": "Extension name for Chrome Web Store (<= 75 chars)"
+  },
+  "extDescription": {
+    "message": "ലോക്കൽ .md വ്യൂവറും എഡിറ്ററും. Markdown, AI മറുപടികൾ എന്നിവ 1 ക്ലിക്കിൽ Google Docs, Word DOCX, PDF ആക്കി മാറ്റൂ.",
+    "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
+  }
+}
