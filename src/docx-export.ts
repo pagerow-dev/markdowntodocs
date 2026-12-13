@@ -8,6 +8,7 @@ import {
   type PreparedDocumentMedia,
   type RasterizedMedia,
 } from './lib/mediaExport';
+import { computeProportionalColumnWidths } from './lib/tableLayout';
 import {
   DOC_ACCENTS,
   getEffectivePageMm,
@@ -66,6 +67,7 @@ interface MediaBuildState {
   mediaFiles: Array<{ path: string; bytes: Uint8Array }>;
   docPrCounter: number;
   maxWidthMm: number;
+  printableTwips: number;
   preRenderedMedia?: Partial<PreparedDocumentMedia>;
 }
 
@@ -376,11 +378,13 @@ function renderTableToken(
   table: Tokens.Table,
   rels: RelEntry[],
   mathMap: Map<string, ExtractedDocxMath>,
-  accentDocxHex: string
+  accentDocxHex: string,
+  printableTwips = 9000
 ): string {
-  const colCount = Math.max(1, table.header.length);
-  const colWidth = Math.floor(9000 / colCount);
-  const gridCols = Array.from({ length: colCount }, () => `<w:gridCol w:w="${colWidth}"/>`).join('');
+  const headerTexts = table.header.map((c) => c.text ?? '');
+  const rowTexts = table.rows.map((r) => r.map((c) => c.text ?? ''));
+  const layout = computeProportionalColumnWidths(headerTexts, rowTexts, printableTwips);
+  const gridCols = layout.twips.map((w) => `<w:gridCol w:w="${w}"/>`).join('');
 
   const borderXml =
     '<w:tblBorders>' +
@@ -393,36 +397,41 @@ function renderTableToken(
     '</w:tblBorders>';
 
   const cellMargins =
+    '<w:tblLayout w:type="fixed"/>' +
     (compactTablesActive
-      ? '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/>' +
+      ? '<w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/>' +
         '<w:bottom w:w="60" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar>'
       : '<w:tblCellMar><w:top w:w="100" w:type="dxa"/><w:left w:w="140" w:type="dxa"/>' +
         '<w:bottom w:w="100" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tblCellMar>');
 
   const headerCells = table.header
     .map((cell, idx) => {
+      const colW = layout.twips[idx] ?? Math.floor(printableTwips / Math.max(1, table.header.length));
+      const noWrap = layout.compactCols[idx] ? '<w:noWrap/>' : '';
       const runs = renderInlineTokens(cell.tokens, { bold: true }, rels, mathMap, accentDocxHex);
       const jc = mapAlignToJc(table.align?.[idx]);
-      return `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/></w:tcPr>${buildParagraph(runs, `${jc}<w:spacing w:after="0"/>`)}</w:tc>`;
+      return `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/>${noWrap}<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/></w:tcPr>${buildParagraph(runs, `${jc}<w:spacing w:after="0"/>`)}</w:tc>`;
     })
     .join('');
-  const headerRow = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${headerCells}</w:tr>`;
+  const headerRow = `<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${headerCells}</w:tr>`;
 
   const bodyRows = table.rows
     .map((row) => {
       const cells = row
         .map((cell, idx) => {
+          const colW = layout.twips[idx] ?? Math.floor(printableTwips / Math.max(1, table.header.length));
+          const noWrap = layout.compactCols[idx] ? '<w:noWrap/>' : '';
           const runs = renderInlineTokens(cell.tokens, {}, rels, mathMap, accentDocxHex);
           const jc = mapAlignToJc(table.align?.[idx]);
-          return `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/></w:tcPr>${buildParagraph(runs, `${jc}<w:spacing w:after="0"/>`)}</w:tc>`;
+          return `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/>${noWrap}</w:tcPr>${buildParagraph(runs, `${jc}<w:spacing w:after="0"/>`)}</w:tc>`;
         })
         .join('');
-      return `<w:tr>${cells}</w:tr>`;
+      return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`;
     })
     .join('');
 
   return (
-    `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>${borderXml}${cellMargins}</w:tblPr>` +
+    `<w:tbl><w:tblPr><w:tblW w:w="${printableTwips}" w:type="dxa"/>${borderXml}${cellMargins}</w:tblPr>` +
     `<w:tblGrid>${gridCols}</w:tblGrid>${headerRow}${bodyRows}</w:tbl>` +
     '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>'
   );
@@ -532,7 +541,13 @@ function renderBlockTokens(
         break;
       }
       case 'table': {
-        xml += renderTableToken(token as Tokens.Table, rels, mathMap, accentDocxHex);
+        xml += renderTableToken(
+          token as Tokens.Table,
+          rels,
+          mathMap,
+          accentDocxHex,
+          mediaState.printableTwips
+        );
         break;
       }
       case 'hr': {
@@ -661,6 +676,10 @@ export function generateDocxBytes(
   const tokens = marked.lexer(text);
 
   const orientation: PageOrientation = options.orientation ?? 'portrait';
+  const pgSz = getPageDimensionsTwips(pageSize);
+  const mar = getPageMarginTwips(pageMargin);
+  const pageWidthTwips = orientation === 'landscape' ? pgSz.h : pgSz.w;
+  const printableTwips = Math.max(4000, pageWidthTwips - mar.left - mar.right);
   const effMm = getEffectivePageMm(pageSize, orientation);
   const marMm = getMarginBoxMm(pageMargin);
   const printableWidthMm = Math.max(60, effMm.widthMm - marMm.left - marMm.right);
@@ -669,6 +688,7 @@ export function generateDocxBytes(
     mediaFiles: [],
     docPrCounter: 0,
     maxWidthMm: Math.min(155, printableWidthMm),
+    printableTwips,
     preRenderedMedia: options.preRenderedMedia,
   };
 
@@ -706,8 +726,6 @@ export function generateDocxBytes(
     sectRefs.push('<w:footerReference w:type="default" r:id="rId4"/>');
   }
 
-  const pgSz = getPageDimensionsTwips(pageSize);
-  const mar = getPageMarginTwips(pageMargin);
   const pgSzTag =
     orientation === 'landscape'
       ? `<w:pgSz w:w="${pgSz.h}" w:h="${pgSz.w}" w:orient="landscape"/>`

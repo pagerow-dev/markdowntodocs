@@ -133,7 +133,7 @@ describe('AI Artifact Cleaner, Regional Page Auto-Detection & Clean Print Iframe
     });
     expect(borderlessHtml).toContain('size: letter portrait;');
     expect(borderlessHtml).toContain('margin: 0mm;');
-    expect(borderlessHtml).toContain('#1E3A8A');
+    expect(borderlessHtml).toContain('#4F46E5');
 
     const wideMultiHtml = buildPrintDocumentHtml({
       renderedHtml: '<h1>Emerald</h1>',
@@ -145,7 +145,7 @@ describe('AI Artifact Cleaner, Regional Page Auto-Detection & Clean Print Iframe
       docAccent: 'emerald',
     });
     expect(wideMultiHtml).toContain('margin: 25.4mm 50.8mm;');
-    expect(wideMultiHtml).toContain('#065F46');
+    expect(wideMultiHtml).toContain('#059669');
 
     const landscapeHtml = buildPrintDocumentHtml({
       renderedHtml: '<table><tr><td>Wide Table</td></tr></table>',

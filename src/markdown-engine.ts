@@ -2,6 +2,7 @@ import { Marked, type Tokens } from 'marked';
 import DOMPurify from 'dompurify';
 import katex from 'katex';
 import { cleanAiArtifacts } from './ai-cleaner';
+import { applyProportionalTableLayoutToHtml } from './lib/tableLayout';
 
 export type MathRenderer = (tex: string, displayMode: boolean) => string;
 
@@ -278,6 +279,7 @@ export function renderMarkdownToHtml(
     }
   }
 
+  html = applyProportionalTableLayoutToHtml(html);
   html = html.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-scroll-wrap"><table>$1</table></div>');
 
   let mermaidIdx = 0;
@@ -452,7 +454,7 @@ export const SAMPLE_AI_DOC = `# Quarterly Product & Architecture Brief
 
 ## Executive Summary
 
-**Markdown Viewer, Editor & Converter to Google Docs, Word & PDF** transforms raw AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen & Copilot) and local \`.md\` files into clean, structured documents without sending a single byte to external servers.
+**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/)) transforms raw AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen & Copilot) and local \`.md\` files into clean, structured documents without sending a single byte to external servers.
 
 ### Key Capabilities Checklist
 

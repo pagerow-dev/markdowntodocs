@@ -18,31 +18,55 @@
             <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
           </svg>
         </span>
-        <span id="app-brand-title" class="brand-title">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</span>
+        <div class="brand-title-wrap">
+          <span id="app-brand-title" class="brand-title">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</span>
+          <a class="brand-domain" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer" title="markdowntodocs.com">markdowntodocs.com</a>
+        </div>
       </div>
 
       <div class="actions-group">
         <button id="btn-copy-rich" class="btn btn-primary" type="button">Copy for Google Docs / Word</button>
-        <button id="btn-download-docx" class="btn btn-export" type="button"><span>Download Word (.docx)</span><span class="pro-tag">PRO</span></button>
-        <button id="btn-download-pdf" class="btn btn-export" type="button">Download PDF</button>
+        <button id="btn-download-docx" class="btn btn-export btn-key-action" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Download Word (.docx)</span><span class="pro-tag">PRO</span>
+        </button>
+        <button id="btn-download-pdf" class="btn btn-export btn-key-action" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Download PDF</span>
+        </button>
         <button
           id="btn-merge-files"
-          class="btn"
+          class="btn btn-key-action"
           type="button"
           title="Combine multiple .md or .txt files into one document with optional page breaks and headers"
         >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
           <span>Merge .md Files</span><span class="pro-tag">PRO</span>
         </button>
-        <button id="btn-view-mode" class="btn btn-view-cycle" type="button" title="Switch layout: Split / Preview Only / Editor Only">
+        <span class="header-divider" aria-hidden="true"></span>
+        <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Switch layout: Split / Preview Only / Editor Only">
           <span id="view-mode-icon" class="btn-svg-icon" aria-hidden="true"></span>
           <span id="view-mode-label">Split</span>
         </button>
-        <button id="btn-theme-cycle" class="btn btn-theme-cycle" type="button" title="Cycle theme: Auto → Light → Dark">
+        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Cycle theme: Auto → Light → Dark">
           <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
           <span id="theme-cycle-label">Auto</span>
         </button>
         <div class="popover-anchor">
-          <button id="btn-more-menu" class="btn" type="button" aria-expanded="false" title="Quick Guide, PRO Early Access, Share Extension &amp; More Tools">
+          <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, PRO Early Access, Share Extension &amp; More Tools">
             <span>More ▾</span>
           </button>
           <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Studio Tools">
@@ -75,19 +99,19 @@
               <a id="share-reddit" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">Reddit</a>
             </div>
             <div class="popover-divider"></div>
-            <div class="popover-section-title">More 100% Local Tools</div>
+            <div class="popover-section-title">Web Hub &amp; Local Tools</div>
             <div class="studio-tools-list">
-              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=json-formatter" target="_blank" rel="noopener noreferrer">
-                <span class="studio-tool-title">JSON Formatter, Viewer &amp; CSV Table ↗</span>
-                <span class="studio-tool-desc">Inspect nested JSON, filter keys &amp; export clean CSV tables offline.</span>
+              <a class="studio-tool-item" href="https://markdowntodocs.com/markdown-to-google-docs/" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">Markdown to Google Docs ↗</span>
+                <span class="studio-tool-desc">Online Rich Text bridge with Retina PNG equations &amp; proportional tables.</span>
               </a>
-              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=barcode-label-maker" target="_blank" rel="noopener noreferrer">
-                <span class="studio-tool-title">Barcode Label Maker ↗</span>
-                <span class="studio-tool-desc">Generate print-ready Code 128, EAN-13 &amp; QR labels locally in Chrome.</span>
+              <a class="studio-tool-item" href="https://markdowntodocs.com/markdown-to-word/" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">Markdown to Word (.docx) ↗</span>
+                <span class="studio-tool-desc">Native OOXML equations (OMML) &amp; fixed-layout Word tables offline.</span>
               </a>
-              <a class="studio-tool-item" href="https://webutilitystudio.github.io/?utm_source=extension_share&amp;tool=srt-subtitle-translator" target="_blank" rel="noopener noreferrer">
-                <span class="studio-tool-title">SRT Subtitle Translator ↗</span>
-                <span class="studio-tool-desc">Clean, time-shift &amp; translate .srt / .vtt subtitle files privately.</span>
+              <a class="studio-tool-item" href="https://markdowntodocs.com/support.html" target="_blank" rel="noopener noreferrer">
+                <span class="studio-tool-title">Support &amp; Documentation ↗</span>
+                <span class="studio-tool-desc">Help, FAQ &amp; feedback at markdowntodocs.com.</span>
               </a>
             </div>
           </div>
@@ -98,6 +122,7 @@
     <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
       <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
       <div class="banner-actions">
+        <span id="copy-landscape-hint" class="copy-landscape-hint hidden">Landscape active: set File → Page setup → Landscape before pasting</span>
         <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs (docs.new) ↗</a>
         <button id="btn-dismiss-copy-notice" class="btn btn-sm" type="button" aria-label="Close copy notification">✕</button>
       </div>
@@ -182,11 +207,23 @@
           <div class="pane-header-bar">
             <span class="pane-title">Markdown Input</span>
             <div class="pane-controls">
-              <button id="btn-paste-ai" class="btn btn-sm btn-primary" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">Paste AI</button>
-              <button id="btn-upload" class="btn btn-sm" type="button">Open .md</button>
-              <button id="btn-sample" class="btn btn-sm" type="button">Sample</button>
+              <button id="btn-paste-ai" class="btn btn-sm btn-key-paste" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                </svg>
+                <span>Paste AI</span>
+              </button>
+              <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
+              <button id="btn-sample" class="btn btn-sm btn-utility" type="button">Sample</button>
               <div class="popover-anchor">
-                <button id="btn-format-menu" class="btn btn-sm" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
+                <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
+                <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
+                  <div class="outline-popover-title">Document Outline</div>
+                  <nav id="outline-list" class="outline-list"></nav>
+                </div>
+              </div>
+              <div class="popover-anchor">
+                <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
                 <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
                   <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
                   <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
@@ -200,13 +237,13 @@
                   <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
                 </div>
               </div>
-              <button id="btn-find" class="btn btn-icon-sm" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+              <button id="btn-find" class="btn btn-icon-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
               </button>
-              <button id="btn-clear" class="btn btn-sm" type="button">Clear</button>
+              <button id="btn-clear" class="btn btn-sm btn-utility" type="button">Clear</button>
               <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
             </div>
           </div>
@@ -371,12 +408,15 @@
                     <span>Footer: Page Numbers</span>
                   </label>
                   <div class="popover-row">
-                    <span class="popover-label">Document Accent</span>
+                    <div class="popover-section-with-badge">
+                      <span class="popover-label">Document Accent</span>
+                      <span class="pro-tag pro-tag-mini">PRO</span>
+                    </div>
                     <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
-                      <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Classic Slate / Black (#111827)" style="background-color: #111827;"></button>
-                      <button class="accent-swatch" data-doc-accent="navy" type="button" aria-pressed="false" title="Corporate Navy (#1E3A8A)" style="background-color: #1E3A8A;"></button>
-                      <button class="accent-swatch" data-doc-accent="crimson" type="button" aria-pressed="false" title="Editorial Crimson (#C62828)" style="background-color: #C62828;"></button>
-                      <button class="accent-swatch" data-doc-accent="emerald" type="button" aria-pressed="false" title="Forest Emerald (#065F46)" style="background-color: #065F46;"></button>
+                      <button class="accent-swatch" data-doc-accent="crimson" type="button" aria-pressed="false" title="Ruby (#C62828)" style="background-color: #C62828;"></button>
+                      <button class="accent-swatch" data-doc-accent="navy" type="button" aria-pressed="false" title="Indigo (#4F46E5)" style="background-color: #4F46E5;"></button>
+                      <button class="accent-swatch" data-doc-accent="emerald" type="button" aria-pressed="false" title="Emerald (#059669)" style="background-color: #059669;"></button>
+                      <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Slate (#1E293B)" style="background-color: #1E293B;"></button>
                     </div>
                   </div>
                 </div>
@@ -386,23 +426,24 @@
           </div>
         </div>
 
-        <div id="preview-scroll" class="preview-scroll">
-          <div id="wide-table-banner" class="wide-table-banner hidden" role="status">
-            <span>Wide table detected — columns overflow Portrait width.</span>
-            <div class="banner-actions">
-              <button id="btn-fit-portrait" class="btn btn-xs" type="button">Fit to Portrait</button>
-              <button id="btn-switch-landscape" class="btn btn-xs btn-primary" type="button">Switch to Landscape</button>
-              <button id="btn-dismiss-wide-table" class="btn btn-xs" type="button" aria-label="Dismiss wide table tip">✕</button>
+        <div class="preview-body-shell">
+          <div id="preview-scroll" class="preview-scroll">
+            <div id="sheet-stage" class="sheet-stage">
+              <article id="doc-sheet" class="paper-sheet" data-doc-font="arial" data-quick-style="clean-sans" data-doc-accent="slate" data-page-size="a4" data-orientation="portrait" data-margin="normal">
+                <div id="preview-body" class="doc-body"></div>
+                <div id="page-break-guides" class="page-break-guides" aria-hidden="true"></div>
+              </article>
             </div>
           </div>
-          <article id="doc-sheet" class="paper-sheet" data-doc-font="arial" data-quick-style="clean-sans" data-doc-accent="slate" data-page-size="a4" data-orientation="portrait" data-margin="normal">
-            <div id="preview-body" class="doc-body"></div>
-            <div id="page-break-guides" class="page-break-guides" aria-hidden="true"></div>
-          </article>
         </div>
 
         <div class="pane-footer">
           <button id="doc-settings-summary" class="doc-settings-summary-btn" type="button" title="Click to open Page &amp; PDF settings">A4 (210 × 297 mm) · Portrait · Multi-Page · Normal Margins · 11 pt · Arial</button>
+          <div class="zoom-control" role="group" aria-label="Preview zoom">
+            <button id="btn-zoom-out" class="zoom-btn" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="btn-zoom-auto" class="zoom-btn zoom-label" type="button" title="Reset to Auto-Fit width">Auto</button>
+            <button id="btn-zoom-in" class="zoom-btn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
         </div>
       </section>
     </main>
@@ -452,8 +493,8 @@
               <span>Combine multiple <code>.md</code>/<code>.txt</code> chapters with auto-headings &amp; page breaks.</span>
             </li>
             <li>
-              <strong>Advanced PDF &amp; Branding Suite</strong>
-              <span>Single-Page Continuous PDF, Header/Footer page numbers, Document Accent colors &amp; Quick Styles.</span>
+              <strong>Advanced PDF &amp; Document Accent Colors</strong>
+              <span>Single-Page Continuous PDF, Header/Footer page numbers, Document Accent Colors (Ruby, Indigo, Emerald, Slate) &amp; Quick Styles.</span>
             </li>
           </ul>
         </section>
@@ -549,6 +590,28 @@
       </ol>
       <div class="modal-footer">
         <button id="btn-copy-extensions-url" class="btn btn-primary" type="button">Copy chrome://extensions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Mermaid Pan & Zoom Modal -->
+  <div id="mermaid-zoom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mermaid-zoom-title">
+    <div class="modal-card mermaid-zoom-card">
+      <div class="modal-header">
+        <h2 id="mermaid-zoom-title" class="modal-title">Mermaid Diagram Viewer</h2>
+        <div class="mermaid-zoom-controls">
+          <button id="btn-mmd-zoom-out" class="btn btn-sm" type="button" aria-label="Zoom out">−</button>
+          <span id="mmd-zoom-pct" class="btn btn-sm" style="min-width: 58px; cursor: default;">100%</span>
+          <button id="btn-mmd-zoom-in" class="btn btn-sm" type="button" aria-label="Zoom in">+</button>
+          <button id="btn-mmd-zoom-reset" class="btn btn-sm" type="button">Reset</button>
+          <button id="btn-mmd-zoom-copy" class="btn btn-sm" type="button">Copy PNG</button>
+          <button id="btn-mmd-zoom-png" class="btn btn-sm" type="button">PNG</button>
+          <button id="btn-mmd-zoom-svg" class="btn btn-sm" type="button">SVG</button>
+          <button id="btn-close-mermaid-zoom" class="btn btn-sm" type="button" aria-label="Close diagram viewer">✕</button>
+        </div>
+      </div>
+      <div id="mermaid-zoom-viewport" class="mermaid-zoom-viewport">
+        <div id="mermaid-zoom-canvas" class="mermaid-zoom-canvas"></div>
       </div>
     </div>
   </div>

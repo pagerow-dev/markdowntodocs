@@ -32,33 +32,33 @@ export interface DocAccentMeta {
 }
 
 export const DOC_ACCENTS: Record<DocAccent, DocAccentMeta> = {
-  slate: {
-    id: 'slate',
-    label: 'Classic Slate / Black',
-    hex: '#111827',
-    darkHex: '#F8FAFC',
-    docxHex: '111827',
-  },
-  navy: {
-    id: 'navy',
-    label: 'Corporate Navy',
-    hex: '#1E3A8A',
-    darkHex: '#93C5FD',
-    docxHex: '1E3A8A',
-  },
   crimson: {
     id: 'crimson',
-    label: 'Editorial Crimson',
+    label: 'Ruby',
     hex: '#C62828',
     darkHex: '#FCA5A5',
     docxHex: 'C62828',
   },
+  navy: {
+    id: 'navy',
+    label: 'Indigo',
+    hex: '#4F46E5',
+    darkHex: '#A5B4FC',
+    docxHex: '4F46E5',
+  },
   emerald: {
     id: 'emerald',
-    label: 'Forest Emerald',
-    hex: '#065F46',
+    label: 'Emerald',
+    hex: '#059669',
     darkHex: '#6EE7B7',
-    docxHex: '065F46',
+    docxHex: '059669',
+  },
+  slate: {
+    id: 'slate',
+    label: 'Slate',
+    hex: '#1E293B',
+    darkHex: '#F8FAFC',
+    docxHex: '1E293B',
   },
 };
 
@@ -347,6 +347,7 @@ export interface StorageSchema {
   lineSpacing: LineSpacingOption;
   quickStyle: QuickStyleId;
   docAccent: DocAccent;
+  previewZoom: 'auto' | number;
   viewMode: ViewMode;
   showDocTitleHeader: boolean;
   showPageNumbers: boolean;
@@ -375,6 +376,7 @@ export const DEFAULT_STORAGE: StorageSchema = {
   lineSpacing: '1.15',
   quickStyle: 'clean-sans',
   docAccent: 'slate',
+  previewZoom: 'auto',
   viewMode: 'split',
   showDocTitleHeader: false,
   showPageNumbers: false,

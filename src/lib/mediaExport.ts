@@ -1,4 +1,5 @@
 import mermaid from 'mermaid';
+import { normalizeMermaidSyntax } from '../ai-cleaner';
 
 export interface RasterizedMedia {
   dataUrl: string;
@@ -107,6 +108,34 @@ export function extractMarkdownImageUrls(markdown: string): string[] {
   }
 
   return urls;
+}
+
+export function repairMermaidCode(rawCode: string): string {
+  return normalizeMermaidSyntax(rawCode);
+}
+
+export async function renderMermaidToSvgWithMeta(
+  code: string
+): Promise<{ svg: string | null; repaired: boolean; code: string }> {
+  const trimmed = code.trim();
+  if (!trimmed || typeof document === 'undefined') {
+    return { svg: null, repaired: false, code: trimmed };
+  }
+
+  const direct = await renderMermaidToSvg(trimmed);
+  if (direct) {
+    return { svg: direct, repaired: false, code: trimmed };
+  }
+
+  const fixed = repairMermaidCode(trimmed);
+  if (fixed && fixed !== trimmed) {
+    const retried = await renderMermaidToSvg(fixed);
+    if (retried) {
+      return { svg: retried, repaired: true, code: fixed };
+    }
+  }
+
+  return { svg: null, repaired: false, code: trimmed };
 }
 
 export async function renderMermaidToSvg(
@@ -219,7 +248,8 @@ function loadHtmlImage(src: string, crossOrigin?: string): Promise<HTMLImageElem
 export async function rasterizeSvgToRetinaPng(
   svgMarkup: string,
   alt = 'Mermaid Diagram',
-  scale = 2
+  scale = 2,
+  bg: 'white' | 'transparent' = 'white'
 ): Promise<RasterizedMedia | null> {
   if (!svgMarkup || typeof document === 'undefined') return null;
 
@@ -239,8 +269,12 @@ export async function rasterizeSvgToRetinaPng(
   if (!ctx) return null;
 
   try {
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (bg === 'white') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const dataUrl = canvas.toDataURL('image/png');
     return {
@@ -327,4 +361,30 @@ export async function prepareDocumentMediaForExport(
   }
 
   return { mermaidPngs, imagePngs };
+}
+
+export async function copyPngBytesToClipboard(pngBytes: Uint8Array): Promise<void> {
+  if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+    throw new Error('Clipboard image API unavailable');
+  }
+  const copy = new Uint8Array(pngBytes.byteLength);
+  copy.set(pngBytes);
+  const blob = new Blob([copy.buffer], { type: 'image/png' });
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+}
+
+export function downloadDataUrl(dataUrl: string, filename: string): void {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+export function downloadSvgMarkup(svgMarkup: string, filename: string): void {
+  const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  downloadDataUrl(url, filename);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

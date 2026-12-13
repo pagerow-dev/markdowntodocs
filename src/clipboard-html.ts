@@ -2,6 +2,7 @@ import { renderMarkdownToHtml } from './markdown-engine';
 import { isSimpleInlineFormula, isSimpleSingleVariable, latexToRichHtml, parseLatexAst } from './omml';
 import { renderFormulaToRetinaPng, type FormulaPngRenderer } from './math-png';
 import type { PreparedDocumentMedia } from './lib/mediaExport';
+import { computeSmartColumnWidths, computeProportionalColumnWidths } from './lib/tableLayout';
 import {
   DOC_ACCENTS,
   OFFICE_FONTS,
@@ -166,9 +167,30 @@ function styleElements(
 
   const cellFontPt = Math.max(9.5, fontSizePt - 0.5);
   container.querySelectorAll('table').forEach((table) => {
+    const smartPercentages = computeSmartColumnWidths(table as HTMLTableElement);
+    const allRows = Array.from(table.querySelectorAll('tr'));
+    const firstRowCells = allRows[0] ? Array.from(allRows[0].querySelectorAll('th, td')) : [];
+    const hasHeader = firstRowCells.some((c) => c.tagName === 'TH');
+    const headers = hasHeader
+      ? firstRowCells.map((c) => (c.textContent || '').trim())
+      : [];
+    const bodyRows = (hasHeader ? allRows.slice(1) : allRows).map((tr) =>
+      Array.from(tr.querySelectorAll('th, td')).map((c) => (c.textContent || '').trim())
+    );
+    const layout = computeProportionalColumnWidths(headers, bodyRows);
+
+    table.querySelectorAll('colgroup').forEach((cg) => cg.remove());
+    const colgroup = document.createElement('colgroup');
+    for (const pct of smartPercentages) {
+      const col = document.createElement('col');
+      col.setAttribute('style', `width: ${pct}%;`);
+      colgroup.appendChild(col);
+    }
+    table.prepend(colgroup);
+
     table.setAttribute(
       'style',
-      `border-collapse: collapse; width: 100%; margin: 12px 0; font-size: ${cellFontPt}pt;`
+      `border-collapse: collapse; table-layout: fixed; width: 100%; margin: 12px 0; font-size: ${cellFontPt}pt;`
     );
 
     const indexCols = new Set<number>();
@@ -184,18 +206,22 @@ function styleElements(
       const cells = tr.querySelectorAll('th, td');
       cells.forEach((cell, colIdx) => {
         const align = getAlignment(cell);
-        const nowrapCss = indexCols.has(colIdx)
-          ? ' white-space: nowrap; min-width: 36px;'
-          : '';
+        const colPct = smartPercentages[colIdx];
+        const widthCss = colPct ? ` width: ${colPct}%;` : '';
+        const wrapCss = ' overflow-wrap: break-word; word-break: normal; hyphens: none; vertical-align: top;';
+        const nowrapCss =
+          indexCols.has(colIdx) || layout.compactCols[colIdx]
+            ? ' white-space: nowrap; min-width: 36px;'
+            : '';
         if (cell.tagName === 'TH') {
           cell.setAttribute(
             'style',
-            `border: 1px solid ${s.borderColor}; background-color: ${s.tableHeaderBg}; padding: 7px 10px; text-align: ${align}; font-weight: 700; color: ${s.textColor};${nowrapCss}`
+            `border: 1px solid ${s.borderColor}; background-color: ${s.tableHeaderBg}; padding: 7px 10px; text-align: ${align}; font-weight: 700; color: ${s.textColor};${widthCss}${wrapCss}${nowrapCss}`
           );
         } else {
           cell.setAttribute(
             'style',
-            `border: 1px solid ${s.borderColor}; padding: 7px 10px; text-align: ${align}; color: ${s.textColor};${nowrapCss}`
+            `border: 1px solid ${s.borderColor}; padding: 7px 10px; text-align: ${align}; color: ${s.textColor};${widthCss}${wrapCss}${nowrapCss}`
           );
         }
       });

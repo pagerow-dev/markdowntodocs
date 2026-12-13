@@ -254,8 +254,146 @@ function cleanProseSegment(chunk: string): string {
 }
 
 /**
+ * Normalizes AI-generated Mermaid diagrams by fixing curly quotes, Unicode arrows,
+ * `<br>` tags, bare `flowchart`/`graph` headers, unclosed `subgraph` blocks, and
+ * quoting node labels (`[...]`, `(...)`, `{...}`) that contain unescaped parentheses
+ * or special characters that break the Mermaid parser.
+ */
+export function normalizeMermaidSyntax(rawCode: string): string {
+  let code = rawCode
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\u00A0/g, ' ')
+    .trim();
+
+  code = code
+    .replace(/^\s*```(?:mermaid)?[ \t]*\n/i, '')
+    .replace(/\n[ \t]*```\s*$/i, '')
+    .trim();
+
+  if (!code) return '';
+
+  code = code
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/[→➔➜]/g, '-->')
+    .replace(/[—–]+>/g, '-->')
+    .replace(/↔/g, '<-->')
+    .replace(/<br\s*\/?>/gi, '\\n');
+
+  const lines = code.split('\n');
+  if (lines.length > 0) {
+    const firstTrim = lines[0].trim();
+    if (/^(flowchart|graph)$/i.test(firstTrim)) {
+      lines[0] = `${firstTrim} TD`;
+    }
+  }
+
+  const quoteParenNodes = (line: string): string => {
+    let out = '';
+    let i = 0;
+    while (i < line.length) {
+      const m = line.slice(i).match(/^(\b[A-Za-z0-9_-]+)\(/);
+      if (!m) {
+        out += line[i];
+        i++;
+        continue;
+      }
+      const id = m[1];
+      const openIdx = i + id.length;
+      const nextCh = line[openIdx + 1] ?? '';
+      // Skip ((circle)), ([stadium]), ("already quoted")
+      if (nextCh === '(' || nextCh === '[' || nextCh === '"') {
+        out += id + '(';
+        i = openIdx + 1;
+        continue;
+      }
+      // Find matching closing ')' allowing balanced inner parentheses like Process (v2)
+      let depth = 1;
+      let j = openIdx + 1;
+      while (j < line.length && depth > 0) {
+        if (line[j] === '(') depth++;
+        else if (line[j] === ')') depth--;
+        j++;
+      }
+      if (depth !== 0) {
+        out += line[i];
+        i++;
+        continue;
+      }
+      const label = line.slice(openIdx + 1, j - 1).trim();
+      if (/[():/&,;#%"]/.test(label)) {
+        out += `${id}("${label.replace(/"/g, "'")}")`;
+      } else {
+        out += line.slice(i, j);
+      }
+      i = j;
+    }
+    return out;
+  };
+
+  const fixedLines = lines.map((line) => {
+    const trimmed = line.trim();
+    if (
+      !trimmed ||
+      trimmed.startsWith('%%') ||
+      /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph|journey|mindmap|timeline|subgraph|end|style|classDef|class|linkStyle|click|participant|actor)\b/i.test(
+        trimmed
+      )
+    ) {
+      return line;
+    }
+
+    // Quote unquoted square bracket node labels id[label]
+    let out = line.replace(
+      /(\b[A-Za-z0-9_-]+)\[(?![(\[/\\])([^\]\n]+?)\]/g,
+      (full, id: string, label: string) => {
+        const clean = label.trim();
+        const isFullyQuoted = clean.startsWith('"') && clean.endsWith('"') && clean.length >= 2;
+        if (isFullyQuoted) {
+          const inner = clean.slice(1, -1);
+          if (!inner.includes('"')) return full;
+          return `${id}["${inner.replace(/"/g, "'")}"]`;
+        }
+        if (!/[():/&,;#%"]/.test(clean)) return full;
+        return `${id}["${clean.replace(/"/g, "'")}"]`;
+      }
+    );
+
+    // Quote unquoted round node labels id(label) when containing nested parens/special chars
+    out = quoteParenNodes(out);
+
+    // Quote unquoted diamond node labels id{label}
+    out = out.replace(
+      /(\b[A-Za-z0-9_-]+)\{(?!["{])([^}\n]+?)\}/g,
+      (full, id: string, label: string) => {
+        const clean = label.trim();
+        if (!/[():/&,;#%"]/.test(clean)) return full;
+        return `${id}{"${clean.replace(/"/g, "'")}"}`;
+      }
+    );
+
+    return out;
+  });
+
+  let subgraphCount = 0;
+  let endCount = 0;
+  for (const l of fixedLines) {
+    const t = l.trim();
+    if (/^subgraph\b/i.test(t)) subgraphCount++;
+    else if (/^end$/i.test(t)) endCount++;
+  }
+  while (endCount < subgraphCount) {
+    fixedLines.push('end');
+    endCount++;
+  }
+
+  return fixedLines.join('\n').trim();
+}
+
+/**
  * Removes internal AI assistant citation tokens and broken sandbox:/ links
- * from prose while leaving fenced and inline code untouched.
+ * from prose while normalizing ```mermaid blocks and leaving other code untouched.
  */
 export function cleanAiArtifacts(input: string): string {
   const markdown = convertTsvTables(input);
@@ -267,8 +405,17 @@ export function cleanAiArtifacts(input: string): string {
     if (idx > lastIndex) {
       segments.push(cleanProseSegment(markdown.slice(lastIndex, idx)));
     }
-    segments.push(match[0]);
-    lastIndex = idx + match[0].length;
+    const block = match[0];
+    const mermaidMatch = block.match(/^([ \t]*)```mermaid[ \t]*\r?\n([\s\S]*?)\r?\n([ \t]*)```[ \t]*$/i);
+    if (mermaidMatch) {
+      const indent = mermaidMatch[1] ?? '';
+      const inner = mermaidMatch[2] ?? '';
+      const normalized = normalizeMermaidSyntax(inner);
+      segments.push(`${indent}\`\`\`mermaid\n${normalized}\n${indent}\`\`\``);
+    } else {
+      segments.push(block);
+    }
+    lastIndex = idx + block.length;
   }
 
   if (lastIndex < markdown.length) {
@@ -283,4 +430,34 @@ export function cleanAiArtifacts(input: string): string {
 
 export function hasAiArtifacts(markdown: string): boolean {
   return cleanAiArtifacts(markdown) !== markdown;
+}
+
+/**
+ * Detects HTML snippets or full standalone HTML documents exported by PageRow
+ * (e.g., via "Copy Clean HTML" or "Download Standalone .html") so clipboard paste
+ * or draft restore never overwrites the Markdown editor with rendered HTML tags.
+ */
+export function isExportedHtmlPayload(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+
+  // Reject HTML-escaped heading/mermaid dumps too
+  if (/&lt;(?:h[1-6]\s+id=["']md-h-|svg\s+id=["']md_mmd_)/i.test(trimmed)) {
+    return true;
+  }
+
+  // Must start like HTML or contain multiple HTML tags produced by our exporter
+  const hasOurMarkers =
+    /<h[1-6]\s+id=["']md-h-/i.test(trimmed) ||
+    /id=["']md_mmd_\d+["']/i.test(trimmed) ||
+    /class=["'][^"']*\b(?:pagerow-sheet|md-mermaid-block|md-table-wrap)\b/i.test(trimmed);
+  if (hasOurMarkers && /^<[a-z!/]/i.test(trimmed)) {
+    return true;
+  }
+
+  if (/^(?:<!doctype\s+html|<html[\s>])/i.test(trimmed) && /<body[\s>]/i.test(trimmed)) {
+    return true;
+  }
+
+  return false;
 }

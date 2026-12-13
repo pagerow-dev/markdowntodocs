@@ -45,16 +45,17 @@ function getRawMarkdownText(): { rawText: string; rawPre: HTMLPreElement | null 
 
 function buildViewerStyles(theme: ThemeMode): string {
   const isDark = theme === 'dark';
-  const bgApp = isDark ? '#14171E' : '#F7F8FA';
-  const bgSurface = isDark ? '#1A1E26' : '#FFFFFF';
-  const bgToolbar = isDark ? '#252A34' : '#FFFFFF';
-  const bgElevated = isDark ? '#333A48' : '#F1F3F6';
-  const border = isDark ? '#363E4D' : '#E2E6EC';
-  const borderStrong = isDark ? '#4B5568' : '#CBD2DC';
-  const text = isDark ? '#F1F5F9' : '#0F172A';
-  const muted = isDark ? '#CBD5E1' : '#475569';
-  const accent = '#C62828';
-  const accentHover = '#A61C1C';
+  const bgApp = isDark ? '#161615' : '#FAF9F6';
+  const bgSurface = isDark ? '#1F1F1D' : '#FFFFFF';
+  const bgToolbar = isDark ? '#222220' : '#FAF9F6';
+  const bgElevated = isDark ? '#2A2A27' : '#F3F1EC';
+  const border = isDark ? '#2E2E2B' : '#E7E4DC';
+  const borderStrong = isDark ? '#3E3E3A' : '#D6D2C7';
+  const text = isDark ? '#F5F4F0' : '#1C1C1B';
+  const muted = isDark ? '#B8B5AC' : '#575550';
+  const accent = isDark ? '#F5F4F0' : '#1C1C1B';
+  const accentFg = isDark ? '#1C1C1B' : '#FAF9F6';
+  const accentHover = isDark ? '#E2DFD7' : '#333330';
 
   return `
     :host {
@@ -91,12 +92,12 @@ function buildViewerStyles(theme: ThemeMode): string {
       height: 32px;
       border-radius: 9px;
       background-color: ${accent};
-      color: #FFFFFF;
+      color: ${accentFg};
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
     }
     .controls {
       display: flex;
@@ -146,7 +147,7 @@ function buildViewerStyles(theme: ThemeMode): string {
     .btn-primary {
       background-color: ${accent};
       border-color: ${accent};
-      color: #FFFFFF;
+      color: ${accentFg};
     }
     .btn-primary:hover {
       background-color: ${accentHover};
@@ -156,8 +157,8 @@ function buildViewerStyles(theme: ThemeMode): string {
       margin: 16px auto 0;
       padding: 12px 16px;
       border-radius: 10px;
-      border: 1.5px solid ${isDark ? '#7F2B30' : '#FFCDD2'};
-      background-color: ${isDark ? '#3D1F23' : '#FFEBEE'};
+      border: 1px solid ${borderStrong};
+      background-color: ${bgElevated};
       color: ${text};
       display: flex;
       align-items: center;
@@ -215,13 +216,18 @@ function buildViewerStyles(theme: ThemeMode): string {
     .container pre code { background: transparent; padding: 0; }
     .container table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       margin: 1em 0;
     }
     .container th, .container td {
-      border: 1.5px solid ${border};
+      border: 1px solid ${border};
       padding: 8px 12px;
       text-align: left;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: none;
+      vertical-align: top;
     }
     .container th {
       background-color: ${bgElevated};
@@ -269,9 +275,9 @@ async function mountMarkdownViewer(): Promise<void> {
   brand.className = 'brand';
   const mark = document.createElement('span');
   mark.className = 'mark';
-  mark.textContent = 'M↓';
+  mark.textContent = 'PR';
   const title = document.createElement('span');
-  title.textContent = filename;
+  title.textContent = `PageRow · ${filename}`;
   brand.append(mark, title);
 
   const controls = document.createElement('div');
@@ -302,7 +308,7 @@ async function mountMarkdownViewer(): Promise<void> {
   const btnStudio = document.createElement('button');
   btnStudio.type = 'button';
   btnStudio.className = 'btn btn-primary';
-  btnStudio.textContent = 'Open in Docs & PDF Studio';
+  btnStudio.textContent = 'Open in PageRow';
 
   controls.append(seg, btnTheme, btnCopy, btnStudio);
   toolbar.append(brand, controls);

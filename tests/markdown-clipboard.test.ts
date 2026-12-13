@@ -144,8 +144,8 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     const { html: navyHtml } = buildRichTextHtml('# Heading\n\n[Docs](https://docs.new)\n\n> Quoted line', {
       docAccent: 'navy',
     });
-    expect(navyHtml).toContain('color: #1E3A8A');
-    expect(navyHtml).toContain('border-left: 4px solid #1E3A8A');
+    expect(navyHtml).toContain('color: #4F46E5');
+    expect(navyHtml).toContain('border-left: 4px solid #4F46E5');
 
     const md =
       'Simple $N$, $O(N)$, $x^2$, $a_i$, complex $\\frac{a}{b}$, and display:\n\n' +

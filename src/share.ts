@@ -11,17 +11,17 @@ export const STUDIO_TOOLS: StudioToolItem[] = [
   {
     name: 'JSON Formatter, Viewer & CSV Table',
     description: 'Inspect nested JSON, filter keys & export clean CSV tables offline.',
-    url: 'https://webutilitystudio.github.io/?utm_source=extension_share&tool=json-formatter',
+    url: 'https://markdowntodocs.com/markdown-to-html/?utm_source=extension_share&tool=json-formatter',
   },
   {
     name: 'Barcode Label Maker',
     description: 'Generate print-ready Code 128, EAN-13 & QR labels locally in Chrome.',
-    url: 'https://webutilitystudio.github.io/?utm_source=extension_share&tool=barcode-label-maker',
+    url: 'https://markdowntodocs.com/markdown-to-pdf/?utm_source=extension_share&tool=barcode-label-maker',
   },
   {
     name: 'SRT Subtitle Translator',
     description: 'Clean, time-shift & translate .srt / .vtt subtitle files privately.',
-    url: 'https://webutilitystudio.github.io/?utm_source=extension_share&tool=srt-subtitle-translator',
+    url: 'https://markdowntodocs.com/support.html?utm_source=extension_share&tool=srt-subtitle-translator',
   },
 ];
 
@@ -29,7 +29,7 @@ export function getShareUrl(): string {
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
     return `https://chromewebstore.google.com/detail/${chrome.runtime.id}?utm_source=extension_share`;
   }
-  return 'https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/?utm_source=extension_share';
+  return 'https://markdowntodocs.com/?utm_source=extension_share';
 }
 
 export interface ShareLinks {

@@ -289,6 +289,7 @@ html, body {
 }
 .document-sheet table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   margin: 1em 0;
   font-size: 0.94em;
@@ -305,8 +306,10 @@ html, body {
 }
 .document-sheet th,
 .document-sheet td {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+  vertical-align: top;
   border: 1px solid #CBD5E1;
   padding: 8px 12px;
   color: #111827;

@@ -1,5 +1,4 @@
-const UNINSTALL_URL =
-  'https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/uninstall.html';
+const UNINSTALL_URL = 'https://markdowntodocs.com/uninstall.html';
 
 function configureUninstallUrl(): void {
   if (typeof chrome !== 'undefined' && chrome.runtime?.setUninstallURL) {

@@ -188,14 +188,14 @@ describe('DOCX OOXML Export, Word OMML Math & Multi-File Merge', () => {
         generateDocxBytes('# Accent Test', { docAccent: 'navy' })
       )['word/styles.xml']
     );
-    expect(navyStyles).toContain('<w:color w:val="1E3A8A"/>');
+    expect(navyStyles).toContain('<w:color w:val="4F46E5"/>');
 
     const emeraldStyles = strFromU8(
       unzipSync(
         generateDocxBytes('# Accent Test', { docAccent: 'emerald' })
       )['word/styles.xml']
     );
-    expect(emeraldStyles).toContain('<w:color w:val="065F46"/>');
+    expect(emeraldStyles).toContain('<w:color w:val="059669"/>');
   });
 
   it('merges demo chapters and multiple Markdown files with optional page breaks', () => {

@@ -51,11 +51,19 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       'index.html',
       'privacy.html',
       'PRIVACY.md',
+      'support.html',
       'uninstall.html',
       'llms.txt',
       'robots.txt',
       'sitemap.xml',
       'cws-submission-checklist.md',
+      'markdown-to-google-docs/index.html',
+      'markdown-to-word/index.html',
+      'markdown-to-pdf/index.html',
+      'markdown-to-html/index.html',
+      'markdown-to-rich-text/index.html',
+      'mermaid-to-png/index.html',
+      'mermaid-to-svg/index.html',
     ];
     for (const f of requiredDocs) {
       expect(fs.existsSync(path.join(ROOT, 'docs', f))).toBe(true);
@@ -64,8 +72,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('"@type": "SoftwareApplication"');
     expect(indexHtml).toContain('"@type": "FAQPage"');
-    expect(indexHtml).toContain('https://www.youtube.com/@webutilitystudio');
+    expect(indexHtml).toContain('PageRow');
+    expect(indexHtml).toContain('support@markdowntodocs.com');
     expect(indexHtml).toContain('https://markdowntodocs.com/');
+    expect(indexHtml).toContain('Get Chrome Extension — Auto-Open .md &amp; 1-Click Paste AI');
     expect(indexHtml).toContain('Turn Markdown and AI responses into polished documents');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
     expect(indexHtml).toContain('AI Report &amp; Equations');
@@ -73,6 +83,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('DeepSeek / Kimi Math');
     expect(indexHtml).toContain('DeepSeek');
     expect(indexHtml).toContain('Kimi');
+    expect(indexHtml).not.toMatch(/webutilitystudio/i);
 
     const chatgptGuide = fs.readFileSync(
       path.join(ROOT, 'docs', 'chatgpt-to-google-docs.html'),
@@ -80,9 +91,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     );
     expect(chatgptGuide).toContain('https://markdowntodocs.com/chatgpt-to-google-docs.html');
     expect(chatgptGuide).toContain('Why not just native Google Docs Markdown?');
+    expect(chatgptGuide).not.toMatch(/webutilitystudio/i);
 
     const sitemap = fs.readFileSync(path.join(ROOT, 'docs', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('https://markdowntodocs.com/');
+    expect(sitemap).toContain('https://markdowntodocs.com/markdown-to-google-docs/');
+    expect(sitemap).toContain('https://markdowntodocs.com/mermaid-to-svg/');
+    expect(sitemap).toContain('https://markdowntodocs.com/support.html');
   });
 
   it('verifies content.ts does not import docx-export or fflate and studio.ts avoids noopener on welcome.html', () => {
