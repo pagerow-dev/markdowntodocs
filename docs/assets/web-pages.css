@@ -1010,32 +1010,7 @@ table.cmp tr:last-child td {
 }
 
 .footer-chrome-wrap {
-  margin-bottom: 14px;
-}
-
-.footer-contacts {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-}
-
-.footer-contacts a,
-.footer-contacts a:link,
-.footer-contacts a:visited {
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.footer-contacts a:hover {
-  text-decoration: underline;
-}
-
-.footer-contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  margin-bottom: 0;
 }
 
 .footer-col h4 {

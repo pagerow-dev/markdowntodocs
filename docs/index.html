@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214c" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214c" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214d" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261214d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -152,7 +152,7 @@
     <section class="web-hero" aria-label="Product overview">
       <h1>Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF</h1>
       <p class="web-hero-sub">
-        Paste from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral Le Chat, DeepL Write &amp; Perplexity — or open local <code>.md</code> files. Tables, math equations, and Mermaid diagrams stay crisp and private.
+        Paste from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral, DeepL Write &amp; Perplexity — or open local <code>.md</code> files locally.
       </p>
 
       <div class="logo-flow-showcase" aria-label="Supported AI inputs and office export formats">
@@ -207,7 +207,7 @@
 
       <div class="web-hero-cta">
         <a class="btn btn-primary btn-hero-studio" href="#live-studio">Start Editing in Live Studio ↓</a>
-        <span class="web-hero-note">100% Local in Browser · Zero File Uploads · Free Forever Core</span>
+        <span class="web-hero-note">100% Local in Browser · Zero File Uploads</span>
       </div>
     </section>
   </div>
@@ -604,14 +604,12 @@
         <article class="feature-row">
           <div class="feature-copy">
             <span class="feature-kicker">01 · AI Chats to Google Docs</span>
-            <h3>Paste Cleanly Without <code>#</code> Symbols, <code>**</code> Stars, or AI Clutter</h3>
-            <p>
-              Paste responses from ChatGPT, Claude, Gemini, DeepSeek, Mistral &amp; Perplexity in 1 click. Reference tags and broken file links disappear automatically, while math formulas arrive as razor-sharp images and table columns keep readable proportions.
-            </p>
-            <div class="feature-meta-badges">
-              <span class="ui-preview-tag">Sharp Retina Math</span>
-              <span class="ui-preview-tag">Zero Google Login Needed</span>
-            </div>
+            <h3>Clean AI Clutter, Equations &amp; Balanced Tables</h3>
+            <ul class="feature-bullets">
+              <li><span class="feature-bullet-mark">✓</span><span>Strips ChatGPT, Claude, Gemini, DeepSeek &amp; Mistral citation tags</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Pastes formulas cleanly without raw <code>#</code> or <code>**</code> syntax</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Zero Google Drive login required</span></li>
+            </ul>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
             </div>
@@ -648,81 +646,108 @@ $$T = \frac{N}{R_{parse}}$$
           </div>
         </article>
 
-        <!-- Row 2: Visual Left, Text Right -->
+        <!-- Row 2: Visual Left, Text Right — Merge .md Files + Word .docx -->
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
-            <span class="feature-kicker">02 · Editable Word (.docx) &amp; Batch Merge .md Files</span>
-            <h3>Real Word Documents &amp; Multi-File Chapters Combined in Seconds</h3>
-            <p>
-              Download native Microsoft Word <code>.docx</code> files where equations stay editable in Word's equation editor and wide tables fit neatly across the page. Need to assemble a report from multiple drafts or AI chats? Open <strong>Merge .md Files</strong> to combine chapters, reorder sections, add dividers or page breaks, and export as one unified file.
-            </p>
-            <div class="feature-meta-badges">
-              <span class="ui-preview-tag">Editable Word Equations</span>
-              <span class="ui-preview-tag">Batch Merge .md Files</span>
-            </div>
+            <span class="feature-kicker">02 · Merge .md Files &amp; Editable Word (.docx)</span>
+            <h3>Combine Multiple Chapters into One Polished Document</h3>
+            <ul class="feature-bullets">
+              <li><span class="feature-bullet-mark">✓</span><span>Reorder <code>.md</code> files and AI answers with one click (<code>↑↓</code>)</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Separate chapters with Page Breaks or Horizontal Lines</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Export combined reports directly to Word <code>.docx</code> (with editable equations) or PDF</span></li>
+            </ul>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">Load in Live Studio ↑</button>
             </div>
           </div>
 
           <div class="feature-visual">
-            <div class="ui-mock-sheet" aria-label="Word docx and Batch Merge preview mockup">
+            <div class="ui-mock-sheet" aria-label="Merge .md Files visual workflow mockup">
               <div class="mock-chrome-top">
-                <span>Microsoft Word · Combined_Brief.docx</span>
-                <span class="mock-pill">Batch Merge + Native .docx</span>
+                <span>Merge .md Files · 3 Chapters Selected</span>
+                <span class="mock-pill">Batch Merge + Word .docx</span>
               </div>
-              <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Chapter 1 + Chapter 2 · Running Header · Page 1 of 4</div>
-              <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Editable Equation)</span></div>
-              <table class="mock-table">
-                <thead><tr><th>Step</th><th>Merged Chapter</th><th>Separator</th></tr></thead>
-                <tbody>
-                  <tr><td>01</td><td>Architecture Overview.md</td><td>H2 Heading + Divider</td></tr>
-                  <tr><td>02</td><td>Cost &amp; Rollout.md</td><td>Clean Page Break</td></tr>
-                </tbody>
-              </table>
+              <div class="mock-merge-list">
+                <div class="mock-merge-row">
+                  <span>01-executive-summary.md</span>
+                  <span class="mock-merge-order">↑ ↓</span>
+                </div>
+                <div class="mock-merge-row">
+                  <span>02-architecture.md</span>
+                  <span class="mock-merge-order">↑ ↓</span>
+                </div>
+                <div class="mock-merge-row">
+                  <span>03-appendix.md</span>
+                  <span class="mock-merge-order">↑ ↓</span>
+                </div>
+              </div>
+              <div class="mock-merge-sep">
+                <span>Separator:</span>
+                <span class="mock-seg-group">
+                  <span class="mock-seg-active">Page Break</span>
+                  <span class="mock-seg-idle">Horizontal Line</span>
+                </span>
+              </div>
+              <div class="mock-merge-out">
+                <span>→ Combined_Report.docx / .pdf</span>
+                <span>Editable Equations</span>
+              </div>
             </div>
             <div class="editorial-stamp">
               <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
-              <span>Word + Batch Merge</span>
+              <span>Merge .md + Word</span>
             </div>
           </div>
         </article>
 
-        <!-- Row 3: Text Left, Visual Right -->
+        <!-- Row 3: Text Left, Visual Right — Page & PDF + Quick Styles -->
         <article class="feature-row">
           <div class="feature-copy">
-            <span class="feature-kicker">03 · Full Page, Typography &amp; Single-Page PDF Controls</span>
-            <h3>Exact Margins, Fonts, Landscape Mode &amp; Continuous Single-Page PDF</h3>
-            <p>
-              Tailor every page inside <strong>Document Preview</strong>: pick from 10 classic fonts (<code>Arial</code>, <code>Calibri</code>, <code>Times New Roman</code>, <code>Georgia</code>), adjust text size (<code>10–20 pt</code>), choose paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), switch to <code>Landscape</code> for wide tables, customize margins and accent colors, or export a seamless <strong>Single-Page Continuous PDF</strong> with zero mid-chart cuts or browser URL footers.
-            </p>
-            <div class="feature-meta-badges">
-              <span class="ui-preview-tag">Portrait &amp; Landscape</span>
-              <span class="ui-preview-tag">Single-Page Continuous PDF</span>
-            </div>
+            <span class="feature-kicker">03 · Page &amp; PDF + Quick Styles Controls</span>
+            <h3>Fonts, Landscape Tables &amp; Continuous Single-Page PDF</h3>
+            <ul class="feature-bullets">
+              <li><span class="feature-bullet-mark">✓</span><span>Office fonts (<code>Arial</code>, <code>Calibri</code>, <code>Times New Roman</code>, <code>Georgia</code>) &amp; <code>10–20 pt</code> sizes</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), Portrait / Landscape &amp; margins</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Document accent colors &amp; <strong>Single-Page Continuous PDF</strong> with zero breaks or URL footers</span></li>
+            </ul>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="pdf">Load PDF Demo ↑</button>
             </div>
           </div>
 
           <div class="feature-visual">
-            <div class="ui-mock-sheet" aria-label="Page and PDF settings preview mockup">
+            <div class="ui-mock-sheet" aria-label="Page & PDF and Quick Styles visual settings card">
               <div class="mock-chrome-top">
-                <span>Page &amp; PDF Controls · A4 Landscape / Continuous</span>
+                <span>Page &amp; PDF + Quick Styles</span>
                 <span class="mock-pill mock-pill-ruby">Zero Browser URLs</span>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:10px;">
-                <span class="mock-pill">Font: Georgia 11 pt</span>
-                <span class="mock-pill">Paper: A4 / Letter</span>
-                <span class="mock-pill">Mode: Single-Page Continuous</span>
+              <div class="mock-settings-grid">
+                <div class="mock-setting-box">
+                  <strong>Typography</strong>
+                  <span class="mock-setting-val">Arial · Calibri · Times · Georgia</span>
+                  <span style="font-size:10px;color:#6E6D68;">Size: 10–20 pt · Line 1.15–2.0</span>
+                </div>
+                <div class="mock-setting-box">
+                  <strong>Paper &amp; Orientation</strong>
+                  <span class="mock-setting-val">A4 / Letter / Legal</span>
+                  <span style="font-size:10px;color:#6E6D68;">Portrait · Landscape (Wide Tables)</span>
+                </div>
+                <div class="mock-setting-box">
+                  <strong>Margins &amp; Accent</strong>
+                  <div class="mock-swatch-row">
+                    <span class="mock-swatch-dot" style="background:#1C1C1B;" title="Ink Black"></span>
+                    <span class="mock-swatch-dot" style="background:#C62828;" title="Ruby"></span>
+                    <span class="mock-swatch-dot" style="background:#2563EB;" title="Cobalt"></span>
+                    <span class="mock-swatch-dot" style="background:#059669;" title="Emerald"></span>
+                  </div>
+                  <span style="font-size:10px;color:#6E6D68;">Normal · Narrow · Wide · None</span>
+                </div>
+                <div class="mock-setting-box">
+                  <strong>PDF Pagination Mode</strong>
+                  <span class="mock-toggle-pill">Single-Page Continuous</span>
+                  <span style="font-size:10px;color:#6E6D68;">1 continuous tall page · 0 cuts</span>
+                </div>
               </div>
-              <table class="mock-table">
-                <thead><tr><th>Control</th><th>Options Available</th></tr></thead>
-                <tbody>
-                  <tr><td>Typography &amp; Color</td><td>10 Fonts · 10–24 pt · Document Accent Colors</td></tr>
-                  <tr><td>Pagination &amp; Sheets</td><td>Multi-Page or Single-Page · 5 Paper Sizes · Custom Margins</td></tr>
-                </tbody>
-              </table>
             </div>
             <div class="editorial-stamp">
               <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
@@ -731,18 +756,16 @@ $$T = \frac{N}{R_{parse}}$$
           </div>
         </article>
 
-        <!-- Row 4: Visual Left, Text Right -->
+        <!-- Row 4: Visual Left, Text Right — Mermaid -->
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
             <span class="feature-kicker">04 · Auto-Repaired Mermaid Diagrams</span>
-            <h3>Fix Broken AI Flowchart Syntax &amp; Export High-DPI Assets</h3>
-            <p>
-              <strong>Paste AI</strong> automatically fixes unquoted parentheses and colons inside chart labels and cleans up arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy or download crisp 2x PNG (White or Transparent background), download scalable SVG, or inspect with Pan &amp; Zoom.
-            </p>
-            <div class="feature-meta-badges">
-              <span class="ui-preview-tag">Auto-Repair Brackets</span>
-              <span class="ui-preview-tag">White / Transparent PNG + SVG</span>
-            </div>
+            <h3>Fix Broken AI Chart Syntax &amp; Export High-DPI Assets</h3>
+            <ul class="feature-bullets">
+              <li><span class="feature-bullet-mark">✓</span><span>Auto-repairs unquoted brackets, colons &amp; arrows from AI chats</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Export 2x PNG (White or Transparent background) &amp; scalable SVG</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Built-in Pan &amp; Zoom modal for complex architecture graphs</span></li>
+            </ul>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
             </div>
@@ -778,17 +801,11 @@ $$T = \frac{N}{R_{parse}}$$
           <div class="feature-copy">
             <span class="feature-kicker">05 · Instant Local .md Viewer &amp; Tables to Excel</span>
             <h3>Auto-Open Local <code>.md</code> Files &amp; Copy Tables to Excel / Sheets</h3>
-            <p>
-              Hover any table in <strong>Live Studio</strong> to copy clean cells straight into Microsoft Excel or Google Sheets, or download a UTF-8 CSV file. Install the Chrome extension and turn on file access once so any double-clicked local <code>.md</code> file opens beautifully styled right inside Chrome:
-            </p>
-            <ol class="feature-steps-list">
-              <li>Open <code>chrome://extensions</code> and click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong>.</li>
-              <li>Turn on <strong>Allow access to file URLs</strong>.</li>
-            </ol>
-            <div class="feature-meta-badges">
-              <span class="ui-preview-tag">1-Click Copy for Excel / Sheets</span>
-              <span class="ui-preview-tag">UTF-8 CSV Export</span>
-            </div>
+            <ul class="feature-bullets">
+              <li><span class="feature-bullet-mark">✓</span><span>Hover any table to copy directly into Excel / Sheets or download UTF-8 CSV</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Open <code>chrome://extensions</code> → <strong>Details</strong> → enable <strong>Allow access to file URLs</strong></span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Double-click any local <code>file:///*.md</code> file to view cleanly in Chrome</span></li>
+            </ul>
             <div class="feature-actions">
               <a class="btn btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -895,6 +912,45 @@ $$T = \frac{N}{R_{parse}}$$
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- 4. Honest Free Forever vs. PRO Comparison -->
+    <section id="pricing" class="landing-section">
+      <div class="section-head">
+        <h2>Free Forever vs. PRO</h2>
+        <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits — PRO adds extra layout tools for large reports.</p>
+      </div>
+      <div class="plans-compare-grid">
+        <article class="plan-tier-card plan-tier-free">
+          <div class="plan-tier-head">
+            <h3>Free Forever</h3>
+            <span class="plan-tier-badge plan-tier-badge-free">$0 · No Limits</span>
+          </div>
+          <p class="plan-tier-sub">Complete everyday Markdown &amp; AI studio — no sign-up required.</p>
+          <ul class="plan-tier-list">
+            <li><span class="plan-check-green">✓</span><span>Full <strong>Live Studio</strong> online &amp; inside Chrome</span></li>
+            <li><span class="plan-check-green">✓</span><span>Auto-open local <code>.md</code> files (<code>file://</code>) on double-click</span></li>
+            <li><span class="plan-check-green">✓</span><span>AI cleanup (<code>Paste AI</code>) &amp; 1-click Google Docs Rich Text</span></li>
+            <li><span class="plan-check-green">✓</span><span>Word (<code>.docx</code>) export with editable equations &amp; Multi-Page PDF</span></li>
+            <li><span class="plan-check-green">✓</span><span>Proportional tables, Excel/CSV export &amp; Mermaid diagrams</span></li>
+          </ul>
+        </article>
+
+        <article class="plan-tier-card plan-tier-pro">
+          <div class="plan-tier-head">
+            <h3>PRO Upgrade</h3>
+            <span class="plan-tier-badge plan-tier-badge-pro">Power Workflows</span>
+          </div>
+          <p class="plan-tier-sub">Built for multi-chapter reports, custom branding &amp; high-res publishing.</p>
+          <ul class="plan-tier-list">
+            <li><span class="plan-check-ruby">✓</span><span><strong>Batch Merge <code>.md</code> Files</strong> with chapter ordering &amp; page breaks</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Single-Page Continuous PDF</strong> with zero breaks across diagrams</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Running Headers &amp; Footers</strong> with document title &amp; page numbers</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>3x Ultra-Retina</strong> export for complex equations &amp; Mermaid charts</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Custom Document Accent</strong> color palettes</span></li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -1061,13 +1117,6 @@ $$T = \frac{N}{R_{parse}}$$
               <span>Get Chrome Extension</span>
             </a>
           </div>
-          <div class="footer-contacts">
-            <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
-            <div class="footer-contact-links">
-              <a href="./support.html">Support Center</a>
-              <a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a>
-            </div>
-          </div>
         </div>
 
         <div class="footer-col">
@@ -1102,12 +1151,13 @@ $$T = \frac{N}{R_{parse}}$$
         </div>
 
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <h4>Support &amp; Legal</h4>
           <ul>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
             <li><a href="./support.html">Support Center</a></li>
             <li><a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
             <li><a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a></li>
+            <li><span>Published by PageRow</span></li>
           </ul>
         </div>
       </div>
@@ -1295,6 +1345,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214c" defer></script>
+  <script src="./assets/studio-web.js?v=20261214d" defer></script>
 </body>
 </html>

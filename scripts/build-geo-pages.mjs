@@ -18,7 +18,7 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
-const ASSET_VER = '20261214c';
+const ASSET_VER = '20261214d';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -99,13 +99,6 @@ function renderSiteFooter(prefix) {
               <span>Get Chrome Extension</span>
             </a>
           </div>
-          <div class="footer-contacts">
-            <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
-            <div class="footer-contact-links">
-              <a href="${prefix}support.html">Support Center</a>
-              <a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer">Send Feedback</a>
-            </div>
-          </div>
         </div>
 
         <div class="footer-col">
@@ -140,12 +133,13 @@ function renderSiteFooter(prefix) {
         </div>
 
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <h4>Support &amp; Legal</h4>
           <ul>
-            <li><a href="${prefix}privacy.html">Privacy Policy</a></li>
             <li><a href="${prefix}support.html">Support Center</a></li>
             <li><a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
+            <li><a href="${prefix}privacy.html">Privacy Policy</a></li>
             <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
+            <li><span>Published by PageRow</span></li>
           </ul>
         </div>
       </div>
@@ -747,6 +741,7 @@ function renderPage(p, isNestedDir) {
       </div>
       <div class="nav">
         <a class="btn btn-primary" href="${demoHref}">Try This Workflow in Live Studio →</a>
+        <a class="btn btn-key-action" href="${prefix}index.html#live-studio">← Live Studio</a>
       </div>
     </section>
 
