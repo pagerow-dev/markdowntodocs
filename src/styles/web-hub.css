@@ -2,15 +2,17 @@
 html[data-web-hub] {
   scroll-behavior: smooth;
   height: auto;
-  overflow-x: clip;
+  max-width: 100%;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
 body.web-hub-page {
   height: auto;
   min-height: 100vh;
+  max-width: 100%;
   display: block;
-  overflow-x: clip;
+  overflow-x: hidden;
   overflow-y: visible;
   background-color: var(--bg-app);
 }
@@ -210,6 +212,13 @@ body.web-hub-page {
     flex-wrap: wrap;
     gap: 6px;
     padding: 6px 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .web-hub-page #btn-view-mode,
+  .web-hub-page .studio-action-bar .header-divider {
+    display: none !important;
   }
 }
 

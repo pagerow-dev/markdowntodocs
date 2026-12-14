@@ -171,48 +171,39 @@
   color: #FFFFFF;
 }
 
-/* Editorial Paper & Ink Hero (subtle 32px coordinate grid + warm radial accent) */
+/* Clean Warm-Paper Hero (no background grid, soft subtle upper glow) */
 .web-hero-wrap {
   width: 100%;
   background-color: var(--bg-app, #FAF9F6);
-  background-image:
-    radial-gradient(ellipse at top, rgba(198, 40, 40, 0.05), transparent 68%),
-    linear-gradient(to right, rgba(28, 28, 27, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 28, 27, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
-  background-position: top center, top center, top center;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(198, 40, 40, 0.045), transparent);
 }
 
 [data-theme='dark'] .web-hero-wrap {
   background-color: var(--bg-app, #14171E);
-  background-image:
-    radial-gradient(ellipse at top, rgba(239, 68, 68, 0.085), transparent 68%),
-    linear-gradient(to right, rgba(248, 250, 252, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(248, 250, 252, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(239, 68, 68, 0.08), transparent);
 }
 
 .web-hero {
-  max-width: 980px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 44px 24px 36px;
+  padding: 28px 24px 24px;
   text-align: center;
 }
 
 .web-hero h1 {
-  margin: 0 0 12px;
-  font-size: clamp(28px, 3.6vw, 42px);
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.1vw, 36px);
   font-weight: 800;
-  line-height: 1.16;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary, #1C1C1B);
 }
 
 .web-hero-sub {
-  margin: 0 auto 22px;
-  max-width: 730px;
-  font-size: 16px;
-  line-height: 1.6;
+  margin: 0 auto 16px;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--text-secondary, #4A4945);
 }
 
@@ -231,8 +222,8 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px 12px;
-  margin: 0 auto 24px;
+  gap: 8px 10px;
+  margin: 0 auto 18px;
   max-width: 940px;
 }
 
@@ -299,9 +290,9 @@
 
 .btn-hero-studio,
 .btn-hero-studio:visited {
-  height: 44px;
-  padding: 0 22px;
-  font-size: 14.5px;
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
   border-radius: 10px;
   color: #FFFFFF;
   text-decoration: none;
@@ -316,11 +307,15 @@
 .web-landing {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 24px 72px;
+  padding: 24px 24px 0;
 }
 
 .landing-section {
-  padding: 48px 0;
+  padding: 40px 0;
+}
+
+.landing-section:last-child {
+  padding-bottom: 0;
 }
 
 .section-head {
@@ -1045,7 +1040,7 @@ table.landing-cmp code {
 /* Branded 5-Column Product Footer */
 .site-footer {
   width: 100%;
-  margin-top: 64px;
+  margin-top: 56px;
   border-top: 1px solid #E4E1D8;
   background-color: #F5F3EE;
   color: var(--text-secondary, #4A4945);
@@ -1059,7 +1054,7 @@ table.landing-cmp code {
 .site-footer-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 52px 24px 28px;
+  padding: 44px 24px 28px;
 }
 
 .footer-grid {
@@ -1190,11 +1185,15 @@ table.landing-cmp code {
 
 @media (max-width: 900px) {
   .web-landing {
-    padding: 16px 14px 48px;
+    padding: 16px 14px 0;
   }
 
   .landing-section {
     padding: 28px 0;
+  }
+
+  .landing-section:last-child {
+    padding-bottom: 0;
   }
 
   .ui-preview-split {

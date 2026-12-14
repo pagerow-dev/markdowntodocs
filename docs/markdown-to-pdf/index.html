@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://markdowntodocs.com/markdown-to-pdf/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../assets/web-pages.css?v=20261214b" />
+  <link rel="stylesheet" href="../assets/web-pages.css?v=20261214c" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do other web converters shrink PDFs?","acceptedAnswer":{"@type":"Answer","text":"They fail to reset flex/overflow containers in @media print. Live Studio prints from a clean block-level document frame."}},{"@type":"Question","name":"Can I export Landscape PDFs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Toggle Orientation to Landscape for wide tables and diagrams."}}]},{"@type":"HowTo","name":"Markdown to PDF Offline — Portrait, Landscape, Zero URL Headers","step":[{"@type":"HowToStep","position":1,"name":"Choose PDF Mode","text":"Pick Multi-Page for standard sheets or Single-Page Continuous for tall dashboards."},{"@type":"HowToStep","position":2,"name":"Adjust Zoom & Margins","text":"Inspect with - Auto + zoom, set Normal/Narrow/Wide/Borderless margins."},{"@type":"HowToStep","position":3,"name":"Download PDF","text":"Save directly from Chrome Print dialog with 100% local rendering and zero URL headers."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live Studio","item":"https://markdowntodocs.com/"},{"@type":"ListItem","position":2,"name":"Guides & Converters","item":"https://markdowntodocs.com/#guides-converters"},{"@type":"ListItem","position":3,"name":"Markdown to PDF","item":"https://markdowntodocs.com/markdown-to-pdf/"}]},{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}]}</script>
 </head>
 <body>
@@ -50,11 +50,7 @@
   <div class="wrap">
     <section class="page-hero">
       <h1>Markdown to PDF — Multi-Page &amp; Single-Page</h1>
-      <p>Print through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.</p>
-      <div class="nav">
-        <a class="btn btn-primary" href="../index.html?demo=pdf#live-studio">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-key-action" href="../index.html#live-studio">← Live Studio</a>
-      </div>
+      <p style="margin-bottom: 0;">Print through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.</p>
     </section>
 
     <section class="surface-card">
@@ -123,7 +119,7 @@ Margins: Normal (25.4 mm)</pre>
         </a>
         <a class="tool-card" href="../markdown-to-word/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Native OMML math &amp; DXA tables</span></div>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Editable equations &amp; clean tables</span></div>
         </a>
         <a class="tool-card" href="../markdown-to-pdf/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
@@ -143,7 +139,7 @@ Margins: Normal (25.4 mm)</pre>
         </a>
         <a class="tool-card" href="../markdown-to-html/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Sanitized HTML &amp; standalone .html</span></div>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Safe clean HTML &amp; offline files</span></div>
         </a>
         <a class="tool-card" href="../markdown-tables-to-excel/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
@@ -224,8 +220,8 @@ Margins: Normal (25.4 mm)</pre>
           <h4>Company &amp; Legal</h4>
           <ul>
             <li><a href="../privacy.html">Privacy Policy</a></li>
-            <li><a href="../uninstall.html">Uninstall Feedback</a></li>
-            <li><span>Published by PageRow</span></li>
+            <li><a href="../support.html">Support Center</a></li>
+            <li><a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
             <li><a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a></li>
           </ul>
         </div>

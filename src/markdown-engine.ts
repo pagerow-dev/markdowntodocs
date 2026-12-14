@@ -450,24 +450,24 @@ export function countMarkdownArtifacts(rawMarkdown: string, cleanedMarkdown: str
 export const SAMPLE_AI_DOC = `# Quarterly Product Brief
 
 > [!TIP]
-> Rendered ==100% locally== in your browser — ready for **Google Docs**, **Word (.docx)**, or **PDF** with zero cloud uploads.
+> Rendered ==100% locally== in your browser — ready for **Google Docs**, **Word (.docx)**, or **PDF** with zero file uploads.
 
 ## Performance & Privacy
 
-Client-side Markdown parsing, math typesetting, and OOXML packaging scale linearly in $T = O(N)$ time inside browser memory with zero network requests.
+Every document is formatted directly inside your browser tab, turning notes, tables, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ into office-ready output with zero network requests.
 
 ## Export Format Comparison
 
-| Output | Engine | Network |
+| Output | What You Get | Privacy |
 |:---|:---|---:|
-| **Google Docs / Word** | Clean HTML + 3x PNG Math | 0 bytes |
-| **Word (.docx)** | Offline OOXML + Native OMML | 0 bytes |
-| **Clean PDF** | Isolated \`@page\` Print Frame | 0 bytes |
+| **Google Docs / Word** | Formatted HTML + Sharp Math | 0 bytes uploaded |
+| **Word (.docx)** | Native File + Editable Math | 0 bytes uploaded |
+| **Clean PDF** | Symmetrical Pages + Zero URLs | 0 bytes uploaded |
 
 ## Local Pipeline
 
 \`\`\`mermaid
 flowchart LR
-  A[Markdown / AI Chat] --> B[Local Parser] --> C[Google Docs & Word]
+  A[Markdown / AI Chat] --> B[Local Preview] --> C[Google Docs & Word]
 \`\`\`
 `;

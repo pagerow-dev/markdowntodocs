@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
-  <meta name="description" content="Get support for Markdown Viewer, Editor & Converter to Google Docs, Word & PDF (markdowntodocs.com), published by PageRow: local .md file setup, Google Docs Rich Text paste, Word .docx OMML equations, Mermaid diagrams, and PDF printing." />
+  <title>Support &amp; Help Center — Markdown Viewer, Editor &amp; Converter | markdowntodocs.com</title>
+  <meta name="description" content="Get help with Markdown Viewer, Editor & Converter to Google Docs, Word & PDF (markdowntodocs.com), published by PageRow: local .md file setup, Google Docs pasting, Word equations, PDF & file merging." />
   <link rel="canonical" href="https://markdowntodocs.com/support.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css?v=20261214b" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=20261214c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,41 +60,33 @@
   </div>
 
   <div class="wrap">
+    <!-- Quick Solutions First Hero -->
     <section class="page-hero">
-      <h1>Support &amp; Troubleshooting</h1>
+      <h1>Support &amp; Help Center</h1>
       <p>
-        Need help with <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> (published by <strong>PageRow</strong>)? Pick a topic below to open the Support Form or send a pre-filled email to <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>.
+        Quick answers for <strong>Markdown Viewer, Editor &amp; Converter</strong> — start with the 30-second setup for local <code>.md</code> files, browse the FAQ below, or message our team at the bottom of the page.
       </p>
+      <div class="support-anchors" aria-label="Quick help links">
+        <a class="support-anchor-link" href="#local-md">Local .md Files</a>
+        <a class="support-anchor-link" href="#faq-google-docs">Google Docs &amp; Tables</a>
+        <a class="support-anchor-link" href="#faq-word-math">Word &amp; Math</a>
+        <a class="support-anchor-link" href="#faq-pdf-merge">PDF &amp; Merge</a>
+        <a class="support-anchor-link support-anchor-accent" href="#contact-support">Contact Support ↓</a>
+      </div>
     </section>
 
-    <div class="surface-card">
-      <div class="feedback-card" id="support-card" style="margin-top: 0;">
-        <strong style="font-size: 14.5px;">1. Pick a topic in 1 click:</strong>
-        <div class="topic-chips" role="group" aria-label="Support topic">
-          <button class="topic-chip is-selected" type="button" data-topic="Local .md Auto-Open">Local .md Auto-Open</button>
-          <button class="topic-chip" type="button" data-topic="Google Docs Paste">Google Docs Paste</button>
-          <button class="topic-chip" type="button" data-topic="Word (.docx) & OMML">Word (.docx) &amp; OMML</button>
-          <button class="topic-chip" type="button" data-topic="Mermaid Diagrams">Mermaid Diagrams</button>
-          <button class="topic-chip" type="button" data-topic="Tables to Excel / CSV">Tables to Excel / CSV</button>
-          <button class="topic-chip" type="button" data-topic="Bug / Feature Request">Bug / Feature Request</button>
-        </div>
-        <label for="support-note" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">2. Describe your question or environment (optional):</label>
-        <textarea id="support-note" class="feedback-textarea" placeholder="Chrome version, OS, or example Markdown snippet..."></textarea>
-        <div class="nav">
-          <a id="support-form-btn" class="btn btn-primary" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Open Support Form →</a>
-          <a id="support-mailto-btn" class="btn btn-key-action" href="mailto:support@markdowntodocs.com?subject=Support%3A%20Local%20.md%20Auto-Open">Email support@markdowntodocs.com</a>
-          <a class="btn btn-utility" href="./index.html#live-studio">← Live Studio</a>
-        </div>
-      </div>
-    </div>
-
-    <section id="walkthrough" class="section-block">
-      <h2>Enable Auto-Open for Local <code>.md</code> Files</h2>
+    <!-- Block #1: Most Common Question — Local .md Auto-Open Setup -->
+    <section id="local-md" class="section-block" style="margin-top: 18px;">
+      <h2>Enable Auto-Open for Local <code>.md</code> Files (3 Steps)</h2>
       <div class="surface-card">
         <p style="margin-top: 0;">
-          If opening a local <code>file:///.../README.md</code> file shows raw Markdown text in Chrome, turn on file access once:
-          open <code>chrome://extensions</code> → click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong> → enable <strong>Allow access to file URLs</strong>.
+          If opening a local <code>file:///.../README.md</code> file shows raw Markdown text in Chrome, turn on local file permission once:
         </p>
+        <ol style="margin: 0 0 16px; padding-left: 20px; color: var(--muted);">
+          <li>Open <code>chrome://extensions</code> in a new Chrome tab.</li>
+          <li>Click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong>.</li>
+          <li>Turn on <strong>Allow access to file URLs</strong> — then refresh your local <code>.md</code> tab.</li>
+        </ol>
         <div class="chrome-ext-card" aria-label="Chrome extensions Allow access to file URLs UI card">
           <div class="chrome-ext-bar">
             <span>chrome://extensions/?id=markdown-viewer</span>
@@ -122,34 +114,72 @@
       </div>
     </section>
 
-    <section class="section-block">
-      <h2>Common Questions</h2>
+    <!-- Block #2: Self-Serve FAQ Accordion -->
+    <section id="faq" class="section-block">
+      <h2>Frequently Asked Questions</h2>
       <div class="faq-accordion">
-        <details class="faq-item" open>
+        <details id="faq-google-docs" class="faq-item" open>
           <summary>How do I paste wide tables cleanly into Google Docs?</summary>
           <div class="faq-body">
-            Open <strong>Page &amp; PDF ▾</strong> in <strong>Live Studio</strong>, switch Orientation to <strong>Landscape</strong> before clicking <strong>Copy for Google Docs / Word</strong>, then set <em>File → Page setup → Landscape</em> in Google Docs before pressing <code>Cmd+V</code> / <code>Ctrl+V</code>.
+            Open <strong>Page &amp; PDF ▾</strong> in <strong>Live Studio</strong> and set Orientation to <strong>Landscape</strong> before clicking <strong>Copy for Google Docs / Word</strong>. Then set <em>File → Page setup → Landscape</em> in Google Docs before pressing <code>Cmd+V</code> / <code>Ctrl+V</code> so wide columns never squash or wrap mid-word.
+          </div>
+        </details>
+        <details id="faq-word-math" class="faq-item">
+          <summary>Are equations in downloaded Word (.docx) files editable?</summary>
+          <div class="faq-body">
+            Yes. <strong>Download Word (.docx)</strong> creates genuine Microsoft Word documents locally in your browser. Inline and block math convert into native editable Word equations, and table column widths match your paper format and margins automatically.
+          </div>
+        </details>
+        <details id="faq-pdf-merge" class="faq-item">
+          <summary>How do I export a continuous Single-Page PDF or combine multiple .md files?</summary>
+          <div class="faq-body">
+            Inside <strong>Page &amp; PDF ▾</strong>, switch PDF Mode from <strong>Multi-Page</strong> to <strong>Single-Page (No Breaks)</strong>, choose A4, Letter, Legal, A3, or A5 paper, adjust font and margins, and click <strong>Download PDF</strong> (all browser URL headers are stripped automatically). To merge several drafts or AI answers into one file, click <strong>Merge .md Files</strong>, order your files, and pick page breaks or dividers.
           </div>
         </details>
         <details class="faq-item">
           <summary>How do I fix broken Mermaid diagrams from ChatGPT, Claude, or Mistral?</summary>
           <div class="faq-body">
-            Click <strong>Paste AI</strong> to auto-quote node labels containing unescaped parentheses or colons. Hover any rendered diagram to copy 2x Retina PNG (White or Transparent), download vector SVG, or inspect with Pan &amp; Zoom.
+            Click <strong>Paste AI</strong> to automatically repair unquoted parentheses, colons, and arrows in AI-generated Mermaid code. Hover any diagram to copy or download sharp 2x PNG (White or Transparent background), download vector SVG, or inspect with Pan &amp; Zoom.
           </div>
         </details>
         <details class="faq-item">
-          <summary>How do I export tables directly to Excel or Google Sheets?</summary>
+          <summary>How do I copy Markdown tables directly into Excel or Google Sheets?</summary>
           <div class="faq-body">
-            Hover any rendered table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> or <strong>CSV</strong> (exported with UTF-8 BOM so accents and Cyrillic open cleanly in Microsoft Excel).
+            Hover any table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> to copy clean spreadsheet cells, or click <strong>CSV</strong> to download a UTF-8 CSV file that opens with accents and Cyrillic characters intact in Microsoft Excel.
           </div>
         </details>
       </div>
-      <p style="margin-top: 18px; font-size: 13.5px;">
-        Publisher: <strong>PageRow</strong> · Canonical URL: <a href="https://markdowntodocs.com/support.html">https://markdowntodocs.com/support.html</a> · Support Email: <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
-      </p>
     </section>
 
+    <!-- Block #3: Contact Support Form (Bottom) -->
+    <section id="contact-support" class="section-block">
+      <h2>Still Need Help? Contact Support</h2>
+      <div class="surface-card">
+        <div class="feedback-card" id="support-card" style="margin-top: 0;">
+          <strong style="font-size: 14.5px;">1. Pick a topic in 1 click:</strong>
+          <div class="topic-chips" role="group" aria-label="Support topic">
+            <button class="topic-chip is-selected" type="button" data-topic="Local .md Auto-Open">Local .md Auto-Open</button>
+            <button class="topic-chip" type="button" data-topic="Google Docs Paste">Google Docs Paste</button>
+            <button class="topic-chip" type="button" data-topic="Word (.docx) & Math">Word (.docx) &amp; Math</button>
+            <button class="topic-chip" type="button" data-topic="PDF & Merge .md">PDF &amp; Merge .md</button>
+            <button class="topic-chip" type="button" data-topic="Mermaid Diagrams">Mermaid Diagrams</button>
+            <button class="topic-chip" type="button" data-topic="Bug / Feature Request">Bug / Feature Request</button>
+          </div>
+          <label for="support-note" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">2. Describe your question or environment (optional):</label>
+          <textarea id="support-note" class="feedback-textarea" placeholder="Chrome version, OS, or example Markdown snippet..."></textarea>
+          <div class="nav">
+            <a id="support-form-btn" class="btn btn-primary" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Open Support Form →</a>
+            <a id="support-mailto-btn" class="btn btn-key-action" href="mailto:support@markdowntodocs.com?subject=Support%3A%20Local%20.md%20Auto-Open">Email support@markdowntodocs.com</a>
+            <a class="btn btn-utility" href="./index.html#live-studio">← Live Studio</a>
+          </div>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 13.5px;">
+          Publisher: <strong>PageRow</strong> · Canonical URL: <a href="https://markdowntodocs.com/support.html">https://markdowntodocs.com/support.html</a> · Email: <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
+        </p>
+      </div>
+    </section>
   </div>
+
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-grid">
@@ -221,8 +251,8 @@
           <h4>Company &amp; Legal</h4>
           <ul>
             <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./uninstall.html">Uninstall Feedback</a></li>
-            <li><span>Published by PageRow</span></li>
+            <li><a href="./support.html">Support Center</a></li>
+            <li><a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
             <li><a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a></li>
           </ul>
         </div>

@@ -99,9 +99,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
     expect(indexHtml).toContain('id="btn-footer-theme-cycle"');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214b"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214b"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214b"');
+    expect(indexHtml).toContain('id="popover-mobile-backdrop"');
+    expect(indexHtml).toContain('class="popover-mobile-close"');
+    expect(indexHtml).toContain('Batch Merge .md Files');
+    expect(indexHtml).toContain('Single-Page Continuous PDF');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214c"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214c"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214c"');
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('class="logo-flow-showcase"');
     expect(indexHtml).toContain('class="feature-row"');
@@ -111,12 +115,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('© 2026 PageRow');
     expect(indexHtml).toContain('#EA4335');
     expect(indexHtml).toContain('System');
+    expect(indexHtml).not.toContain('./uninstall.html');
 
     const landingCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'landing.css'), 'utf8');
     expect(landingCss).toContain('.nav-text-link');
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
     expect(landingCss).toContain('.site-footer');
+    expect(landingCss).not.toContain('32px 32px');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
@@ -156,7 +162,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('data-theme-toggle="true"');
     expect(tablesPage).toContain('class="site-footer"');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214b');
+    expect(tablesPage).toContain('web-pages.css?v=20261214c');
+    expect(tablesPage.match(/Try This Workflow in Live Studio/g)?.length).toBe(1);
+    expect(tablesPage).not.toContain('uninstall.html');
     expect(tablesPage).toContain('#EA4335');
     expect(tablesPage).toContain('<details class="faq-item"');
     expect(tablesPage).not.toContain('Direct technical answer:');
@@ -169,10 +177,16 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(supportHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
     expect(supportHtml).toContain('class="site-footer"');
     expect(supportHtml).toContain('data-theme-toggle="true"');
+    expect(supportHtml).toContain('Still Need Help? Contact Support');
+    expect(supportHtml.indexOf('id="local-md"')).toBeLessThan(supportHtml.indexOf('id="faq"'));
+    expect(supportHtml.indexOf('id="faq"')).toBeLessThan(supportHtml.indexOf('id="contact-support"'));
+    expect(supportHtml).not.toContain('./uninstall.html');
     expect(privacyHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
     expect(privacyHtml).toContain('class="site-footer"');
+    expect(privacyHtml).not.toContain('./uninstall.html');
     expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(uninstallHtml).toContain('class="site-footer"');
+    expect(uninstallHtml).not.toContain('./uninstall.html');
     expect(bgTs).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(supportHtml + privacyHtml + uninstallHtml + bgTs).not.toContain('5cNPYt1mq9QMNvqy5');
 

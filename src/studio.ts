@@ -121,6 +121,7 @@ const btnFormatMenu = el<HTMLButtonElement>('btn-format-menu');
 const formatMenuPopover = el<HTMLDivElement>('format-menu-popover');
 const btnMoreMenu = el<HTMLButtonElement>('btn-more-menu');
 const moreMenuPopover = el<HTMLDivElement>('more-menu-popover');
+const popoverMobileBackdrop = optEl<HTMLDivElement>('popover-mobile-backdrop');
 const selectDocFont = el<HTMLSelectElement>('select-doc-font');
 const selectFontSize = el<HTMLSelectElement>('select-font-size');
 const selectPageSize = el<HTMLSelectElement>('select-page-size');
@@ -1856,6 +1857,17 @@ document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => 
   });
 });
 
+function syncMobilePopoverBackdrop(): void {
+  if (!popoverMobileBackdrop) return;
+  const anyOpen =
+    !formatMenuPopover.classList.contains('hidden') ||
+    !outlineMenuPopover.classList.contains('hidden') ||
+    !quickStylesPopover.classList.contains('hidden') ||
+    !pageSetupPopover.classList.contains('hidden') ||
+    !moreMenuPopover.classList.contains('hidden');
+  popoverMobileBackdrop.classList.toggle('hidden', !anyOpen);
+}
+
 function closeAllToolbarPopovers(): void {
   formatMenuPopover.classList.add('hidden');
   btnFormatMenu.setAttribute('aria-expanded', 'false');
@@ -1867,7 +1879,19 @@ function closeAllToolbarPopovers(): void {
   btnPageSetup.setAttribute('aria-expanded', 'false');
   moreMenuPopover.classList.add('hidden');
   btnMoreMenu.setAttribute('aria-expanded', 'false');
+  syncMobilePopoverBackdrop();
 }
+
+popoverMobileBackdrop?.addEventListener('click', () => {
+  closeAllToolbarPopovers();
+});
+
+document.querySelectorAll<HTMLButtonElement>('.popover-mobile-close').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeAllToolbarPopovers();
+  });
+});
 
 // Populate & wire Share links inside More ▾ Popover
 function initSharePopoverLinks(): void {
@@ -1893,6 +1917,7 @@ function toggleMorePopover(e: Event, forceOpen = false): void {
   closeAllToolbarPopovers();
   moreMenuPopover.classList.toggle('hidden', !willOpen);
   btnMoreMenu.setAttribute('aria-expanded', String(willOpen));
+  syncMobilePopoverBackdrop();
 }
 
 btnMoreMenu.addEventListener('click', (e) => toggleMorePopover(e));
@@ -1933,6 +1958,7 @@ btnOutlineMenu.addEventListener('click', (e) => {
   }
   outlineMenuPopover.classList.toggle('hidden', !willOpen);
   btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
+  syncMobilePopoverBackdrop();
 });
 outlineMenuPopover.addEventListener('click', (e) => e.stopPropagation());
 
@@ -1943,6 +1969,7 @@ btnFormatMenu.addEventListener('click', (e) => {
   closeAllToolbarPopovers();
   formatMenuPopover.classList.toggle('hidden', !willOpen);
   btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
+  syncMobilePopoverBackdrop();
 });
 formatMenuPopover.addEventListener('click', (e) => e.stopPropagation());
 
@@ -1953,6 +1980,7 @@ btnQuickStyles.addEventListener('click', (e) => {
   closeAllToolbarPopovers();
   quickStylesPopover.classList.toggle('hidden', !willOpen);
   btnQuickStyles.setAttribute('aria-expanded', String(willOpen));
+  syncMobilePopoverBackdrop();
 });
 quickStylesPopover.addEventListener('click', (e) => e.stopPropagation());
 document.querySelectorAll<HTMLButtonElement>('.quick-style-item').forEach((item) => {
@@ -1990,6 +2018,7 @@ function togglePageSetupPopover(e: Event): void {
   closeAllToolbarPopovers();
   pageSetupPopover.classList.toggle('hidden', !willOpen);
   btnPageSetup.setAttribute('aria-expanded', String(willOpen));
+  syncMobilePopoverBackdrop();
 }
 
 btnPageSetup.addEventListener('click', togglePageSetupPopover);

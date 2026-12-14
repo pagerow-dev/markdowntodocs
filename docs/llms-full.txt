@@ -25,12 +25,12 @@ All Markdown parsing (marked), HTML sanitization (DOMPurify), math typesetting (
 
 ## Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral
 URL: https://markdowntodocs.com/markdown-to-google-docs/
-Summary: Convert Markdown and AI outputs from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep proportional widths (12%–40%) without mid-word breaks, and equations paste as 3x Retina PNGs with zero Google Drive OAuth.
+Summary: Turn Markdown and AI chats from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs in 1 click. Headings, checklists, balanced tables, and equations paste crisply with zero Google Drive permissions and zero server uploads.
 
 Steps:
-1. Paste Markdown or AI output: Click Paste AI in Live Studio to strip citations, convert TSV tables, and auto-repair Mermaid syntax.
-2. Pick typography & orientation: Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.
-3. Copy for Google Docs / Word: Writes table-layout: fixed HTML tables and 3x Retina PNG formulas directly to your clipboard.
+1. Paste Markdown or AI output: Click Paste AI in Live Studio to strip citations, convert copied tables, and auto-repair Mermaid charts.
+2. Pick font & orientation: Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.
+3. Copy for Google Docs / Word: Copies clean Rich Text, proportional tables, and crisp math formulas straight to your clipboard.
 4. Paste into docs.new: Press Cmd+V or Ctrl+V in Google Docs. In Landscape mode, set File → Page setup → Landscape first.
 
 FAQ:
@@ -40,21 +40,21 @@ A: No. It uses your local browser clipboard only — zero Google Drive permissio
 Q: How do I paste wide tables cleanly?
 A: Switch to Landscape, click Copy for Google Docs / Word, and set File → Page setup → Landscape in Google Docs before pasting.
 
-## Markdown to Word (.docx) Converter — Native OMML Equations & Fixed Tables
+## Markdown to Word (.docx) Converter — Editable Equations & Clean Tables
 URL: https://markdowntodocs.com/markdown-to-word/
-Summary: Build genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` equation turns into native editable Word OMML (`Cambria Math`), and every table receives exact proportional DXA column widths.
+Summary: Create genuine Microsoft Word (.docx) files completely locally in your browser. Every math equation turns into an editable native Word equation, and every table gets balanced column widths matched to your chosen paper format and margins.
 
 Steps:
-1. Load or paste Markdown: Supports GFM tables, callouts, checklists, images, Mermaid PNGs, and LaTeX.
+1. Load or paste Markdown: Supports tables, callouts, checklists, images, Mermaid charts, and math equations.
 2. Select paper & margins: Choose A4, Letter, Legal, A3, or A5 in Portrait or Landscape with Word-standard margins.
-3. Download Word (.docx): Generates word/document.xml, styles.xml, settings.xml, and embedded media offline.
+3. Download Word (.docx): Builds your finished .docx document right on your computer with zero cloud uploads.
 
 FAQ:
 Q: Are Word equations editable?
-A: Yes. Live Studio emits native Word OMML XML rather than flat text or bitmaps.
+A: Yes. Live Studio saves real editable Microsoft Word equations rather than flat pictures.
 
-Q: Are table words broken mid-word?
-A: No. Proportional DXA column widths (12%–40%) and normal word-breaking prevent mid-word splits.
+Q: Are table words broken in the middle?
+A: No. Columns automatically balance to text length and wrap whole words cleanly between spaces.
 
 ## Markdown to PDF Offline — Portrait, Landscape, Zero URL Headers
 URL: https://markdowntodocs.com/markdown-to-pdf/
@@ -106,7 +106,7 @@ A: Yes. Both 2x PNG and SVG downloads are available inside the modal.
 
 ## Markdown to Rich Text Converter — Gmail, Notion, Confluence & Slack
 URL: https://markdowntodocs.com/markdown-to-rich-text/
-Summary: Write clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.
+Summary: Copy crisp formatted text straight to your clipboard — stripping dark AI chat backgrounds and raw ** or ### symbols so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word keeps headings, checklists, callouts, and tables clean.
 
 Steps:
 1. Click Paste AI: Automatically strips ChatGPT, Claude, Gemini, DeepSeek, Mistral, and Perplexity reference tags.
@@ -122,19 +122,19 @@ A: Yes. Task lists convert cleanly for pasting.
 
 ## Markdown to Clean HTML & Standalone .html File
 URL: https://markdowntodocs.com/markdown-to-html/
-Summary: Render Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.
+Summary: Convert Markdown into clean, safe HTML with balanced tables, crisp equations, and inline vector Mermaid diagrams — ready for blogs, newsletters, help centers, or standalone offline .html files with zero external scripts.
 
 Steps:
-1. Author or paste Markdown: Preview headings, proportional tables, math, and Mermaid diagrams live in Live Studio.
+1. Author or paste Markdown: Preview headings, balanced tables, math, and Mermaid diagrams live in Live Studio.
 2. Inspect Clean Output: Verify Outline, typography, and table column proportions in real time.
-3. Export & Reuse: Copy formatted HTML via Rich Text clipboard or print/save cleanly offline.
+3. Export & Reuse: Copy formatted HTML in 1 click or print/save cleanly offline.
 
 FAQ:
 Q: Does generated HTML load any external fonts or CDNs?
-A: No. All rendered MathML and SVG elements are self-contained and work offline.
+A: No. All rendered equations and diagrams are self-contained and work offline.
 
-Q: Is unsafe HTML sanitized?
-A: Yes. DOMPurify sanitizes output automatically.
+Q: Is unsafe HTML cleaned automatically?
+A: Yes. Potentially harmful scripts and attributes are stripped automatically in the browser.
 
 ## Markdown Tables to Excel, Google Sheets & UTF-8 CSV — 1-Click Copy
 URL: https://markdowntodocs.com/markdown-tables-to-excel/
@@ -154,13 +154,13 @@ A: Yes. Clicking Paste AI detects consecutive tab-separated rows outside code bl
 
 ## ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas
 URL: https://markdowntodocs.com/chatgpt-to-google-docs.html
-Summary: Paste any AI response into Live Studio, click Paste AI to strip citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%), and LaTeX math arrive in Google Docs as clean Rich Text with 3x Retina PNG equations — zero cloud uploads.
+Summary: Paste any AI response into Live Studio, click Paste AI to remove citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, balanced tables, and math equations arrive in Google Docs crisp and clean — zero Google Drive login or file uploads.
 
 Steps:
-1. Open Live Studio: Paste the AI answer (or open a .md file) in the split-screen editor.
-2. Auto-clean artifacts: Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.
-3. Copy for Google Docs / Word: One click writes text/html and text/plain to the clipboard through the ClipboardItem API.
-4. Paste in Docs: Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional.
+1. Open Live Studio: Paste your AI response (or open a .md file) in the split-screen editor.
+2. Auto-clean clutter: Citation tags, broken file links, messy tables, and Mermaid syntax quirks are repaired locally.
+3. Copy for Google Docs / Word: One click copies clean formatted headings, sharp equation images, and balanced tables straight to your clipboard.
+4. Paste in Docs: Press Ctrl+V or Cmd+V. Everything lands formatted cleanly without raw # or ** symbols.
 
 FAQ:
 Q: How do I copy ChatGPT or Mistral output to Google Docs with formulas?
@@ -178,31 +178,31 @@ A: Yes. Rich Text copy turns Markdown into formatted headings, bold text and lis
 Q: Does the text leave my computer?
 A: No. Parsing, cleanup, equation rendering and copying all run inside the browser with zero network requests.
 
-## DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape
+## DeepSeek, Kimi, Mistral & Qwen to Word: Editable Math & Landscape Tables
 URL: https://markdowntodocs.com/deepseek-kimi-to-word.html
-Summary: Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Bracket math (\[...\], \(...\)) converts into editable native Word OMML equations, while tables export with exact proportional DXA column widths.
+Summary: Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Math formulas become editable equations inside Microsoft Word, while wide tables export with balanced columns that match your page orientation.
 
 Steps:
-1. Paste the answer: Bracket notation \[...\] and \(...\) is recognised alongside dollar notation.
-2. Check the preview: Equations and proportional tables render live with synchronized scrolling.
+1. Paste the answer: Both bracket math and dollar math are recognized automatically alongside tables and code.
+2. Check the preview: Equations and balanced tables render live side by side with synced scrolling.
 3. Pick orientation: Choose Landscape for wide tables or Portrait for text-heavy notes in Page & PDF ▾.
-4. Download .docx: The OOXML package is generated in the browser. Equations are editable in Word.
+4. Download .docx: Your Word document saves locally right away — with formulas you can click and edit in Word.
 
 FAQ:
 Q: How do I convert a DeepSeek answer to Word with formulas?
-A: Paste it into Live Studio at markdowntodocs.com and download the .docx. Formulas become native Word equations (OMML), not flat bitmaps.
+A: Paste it into Live Studio at markdowntodocs.com and click Download Word (.docx). Formulas become editable native Word equations rather than flat screenshots.
 
 Q: Does Kimi, Mistral or Qwen output work the same way?
-A: Yes. Bracket math and GFM tables are parsed identically into OOXML.
+A: Yes. All math notations and tables convert cleanly into real Word documents.
 
 Q: How do I keep a wide table readable in Word?
-A: Select Landscape before downloading. Proportional DXA column widths adapt automatically to the wider printable area.
+A: Select Landscape before downloading. Column widths adapt automatically to the wider printable area.
 
 Q: Can I merge several answers into one Word file?
 A: Yes. Use Merge .md Files right in Live Studio to join multiple documents with page breaks and a shared header or footer.
 
-Q: Is the conversion done on a server?
-A: No. The DOCX package is assembled locally with bundled fflate.
+Q: Is anything sent to an external server?
+A: No. Your Word file is built completely locally inside your browser.
 
 ## Offline Markdown to PDF: Multi-Page and Single-Page, No Upload
 URL: https://markdowntodocs.com/offline-markdown-to-pdf.html

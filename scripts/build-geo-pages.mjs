@@ -18,7 +18,7 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
-const ASSET_VER = '20261214b';
+const ASSET_VER = '20261214c';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -143,8 +143,8 @@ function renderSiteFooter(prefix) {
           <h4>Company &amp; Legal</h4>
           <ul>
             <li><a href="${prefix}privacy.html">Privacy Policy</a></li>
-            <li><a href="${prefix}uninstall.html">Uninstall Feedback</a></li>
-            <li><span>Published by PageRow</span></li>
+            <li><a href="${prefix}support.html">Support Center</a></li>
+            <li><a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
             <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
           </ul>
         </div>
@@ -184,15 +184,15 @@ function renderVisualPreview(previewType) {
       return `<div class="ui-mock-sheet" aria-label="Native Word docx preview">
             <div class="mock-chrome-top">
               <span>Microsoft Word · Report.docx</span>
-              <span class="mock-pill">Native .docx (Zero Cloud)</span>
+              <span class="mock-pill">Editable Math · Zero Cloud</span>
             </div>
             <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Header: Technical Brief · Page 1 of 2</div>
-            <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Cambria Math OMML)</span></div>
+            <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Editable Word Equation)</span></div>
             <table class="mock-table">
-              <thead><tr><th>Element</th><th>OOXML Output</th><th>Width</th></tr></thead>
+              <thead><tr><th>Element</th><th>Word Result</th><th>Layout</th></tr></thead>
               <tbody>
-                <tr><td>Equation</td><td>&lt;m:oMathPara&gt;</td><td>Full</td></tr>
-                <tr><td>Table</td><td>Fixed DXA Twips</td><td>12%–40%</td></tr>
+                <tr><td>Math Equation</td><td>Native Word Equation</td><td>Full Width</td></tr>
+                <tr><td>Table Columns</td><td>Balanced Widths</td><td>No Word Splits</td></tr>
               </tbody>
             </table>
           </div>`;
@@ -259,8 +259,8 @@ function renderVisualPreview(previewType) {
     case 'html':
       return `<div class="ui-mock-sheet" aria-label="Clean HTML preview">
             <div class="mock-chrome-top">
-              <span>Sanitized Output</span>
-              <span class="mock-pill">DOMPurify Sanitized</span>
+              <span>Clean Safe HTML</span>
+              <span class="mock-pill">Offline Ready</span>
             </div>
             <pre class="mock-code-hl"><span class="mock-tag">&lt;article&gt;</span>
   <span class="mock-tag">&lt;h1&gt;</span>Release Notes<span class="mock-tag">&lt;/h1&gt;</span>
@@ -297,14 +297,14 @@ const ROOT_PAGES = [
     title: 'ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas',
     desc: 'Copy ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write and Perplexity answers into Google Docs with tables, headings and 3x Retina PNG formulas. Runs 100% locally in Chrome.',
     h1: 'Move ChatGPT, Claude, Gemini, Mistral &amp; Perplexity Answers into Google Docs',
-    answer: 'Paste any AI response into Live Studio, click Paste AI to strip citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%), and LaTeX math arrive in Google Docs as clean Rich Text with 3x Retina PNG equations — zero cloud uploads.',
+    answer: 'Paste any AI response into Live Studio, click Paste AI to remove citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, balanced tables, and math equations arrive in Google Docs crisp and clean — zero Google Drive login or file uploads.',
     beforeTitle: 'Raw AI Clipboard (ChatGPT / Mistral / Gemini)',
     beforeCode: 'Summary :chatgpt-content-reference{index="1"}\nDownload [Spec](sandbox:/mnt/data/spec.pdf)\n$$\\alpha = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$\n| Cluster | P95 | QPS |',
     steps: [
-      ['Open Live Studio', 'Paste the AI answer (or open a .md file) in the split-screen editor.'],
-      ['Auto-clean artifacts', 'Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.'],
-      ['Copy for Google Docs / Word', 'One click writes text/html and text/plain to the clipboard through the ClipboardItem API.'],
-      ['Paste in Docs', 'Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional.'],
+      ['Open Live Studio', 'Paste your AI response (or open a .md file) in the split-screen editor.'],
+      ['Auto-clean clutter', 'Citation tags, broken file links, messy tables, and Mermaid syntax quirks are repaired locally.'],
+      ['Copy for Google Docs / Word', 'One click copies clean formatted headings, sharp equation images, and balanced tables straight to your clipboard.'],
+      ['Paste in Docs', 'Press Ctrl+V or Cmd+V. Everything lands formatted cleanly without raw # or ** symbols.'],
     ],
     table: {
       head: ['Capability', 'markdowntodocs.com (100% Local)', 'Native Google Docs Markdown'],
@@ -329,33 +329,33 @@ const ROOT_PAGES = [
     name: 'DeepSeek, Kimi & Qwen to Word',
     demoKey: 'word',
     previewType: 'word',
-    title: 'DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape',
-    desc: 'Convert DeepSeek, Kimi, Mistral and Qwen answers to Word DOCX locally. Display math becomes native OMML equations and wide tables export with proportional DXA widths.',
-    h1: 'DeepSeek, Kimi &amp; Qwen to Word: Native Equations and Proportional Tables',
-    answer: 'Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Bracket math (\\[...\\], \\(...\\)) converts into editable native Word OMML equations, while tables export with exact proportional DXA column widths.',
+    title: 'DeepSeek, Kimi, Mistral & Qwen to Word: Editable Math & Landscape Tables',
+    desc: 'Convert DeepSeek, Kimi, Mistral and Qwen answers to Word DOCX locally. Formulas become editable native Word equations and wide tables fit neatly without broken words.',
+    h1: 'DeepSeek, Kimi &amp; Qwen to Word: Native Equations and Clean Tables',
+    answer: 'Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Math formulas become editable equations inside Microsoft Word, while wide tables export with balanced columns that match your page orientation.',
     beforeTitle: 'DeepSeek / Kimi Math Output',
     beforeCode: '\\[\nE \\le \\sum_{k=1}^{M} \\alpha_k \\cdot \\sqrt{\\Delta_k}\n\\]\n| Element | Width |\n|---|---|',
     steps: [
-      ['Paste the answer', 'Bracket notation \\[...\\] and \\(...\\) is recognised alongside dollar notation.'],
-      ['Check the preview', 'Equations and proportional tables render live with synchronized scrolling.'],
+      ['Paste the answer', 'Both bracket math and dollar math are recognized automatically alongside tables and code.'],
+      ['Check the preview', 'Equations and balanced tables render live side by side with synced scrolling.'],
       ['Pick orientation', 'Choose Landscape for wide tables or Portrait for text-heavy notes in Page & PDF ▾.'],
-      ['Download .docx', 'The OOXML package is generated in the browser. Equations are editable in Word.'],
+      ['Download .docx', 'Your Word document saves locally right away — with formulas you can click and edit in Word.'],
     ],
     table: {
       head: ['Element in the answer', 'Result in Word', 'Editable'],
       rows: [
-        ['Display formula in \\[...\\]', 'Native OMML equation block', 'Yes'],
-        ['Inline formula in \\(...\\)', 'Inline OMML equation', 'Yes'],
-        ['GFM table', 'Fixed-layout Word table with proportional DXA widths', 'Yes'],
-        ['Code block', 'Monospace paragraph with shading', 'Yes'],
+        ['Display formula in \\[...\\]', 'Native centered Word equation', 'Yes'],
+        ['Inline formula in \\(...\\)', 'Inline editable Word equation', 'Yes'],
+        ['Markdown table', 'Balanced table columns without mid-word breaks', 'Yes'],
+        ['Code block', 'Monospace block with light shading', 'Yes'],
       ],
     },
     faq: [
-      ['How do I convert a DeepSeek answer to Word with formulas?', 'Paste it into Live Studio at markdowntodocs.com and download the .docx. Formulas become native Word equations (OMML), not flat bitmaps.'],
-      ['Does Kimi, Mistral or Qwen output work the same way?', 'Yes. Bracket math and GFM tables are parsed identically into OOXML.'],
-      ['How do I keep a wide table readable in Word?', 'Select Landscape before downloading. Proportional DXA column widths adapt automatically to the wider printable area.'],
+      ['How do I convert a DeepSeek answer to Word with formulas?', 'Paste it into Live Studio at markdowntodocs.com and click Download Word (.docx). Formulas become editable native Word equations rather than flat screenshots.'],
+      ['Does Kimi, Mistral or Qwen output work the same way?', 'Yes. All math notations and tables convert cleanly into real Word documents.'],
+      ['How do I keep a wide table readable in Word?', 'Select Landscape before downloading. Column widths adapt automatically to the wider printable area.'],
       ['Can I merge several answers into one Word file?', 'Yes. Use Merge .md Files right in Live Studio to join multiple documents with page breaks and a shared header or footer.'],
-      ['Is the conversion done on a server?', 'No. The DOCX package is assembled locally with bundled fflate.'],
+      ['Is anything sent to an external server?', 'No. Your Word file is built completely locally inside your browser.'],
     ],
   },
   {
@@ -404,23 +404,23 @@ const LANDING_PAGES = [
     demoKey: 'google-docs',
     previewType: 'gdocs',
     title: 'Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral',
-    desc: 'Convert Markdown and AI chats (ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat) into Google Docs Rich Text locally with proportional tables and 3x Retina PNG formulas.',
+    desc: 'Convert Markdown and AI chats (ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat) into Google Docs locally with clean headings, balanced tables, and sharp math formulas.',
     h1: 'Markdown to Google Docs Converter',
-    answer: 'Convert Markdown and AI outputs from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep proportional widths (12%–40%) without mid-word breaks, and equations paste as 3x Retina PNGs with zero Google Drive OAuth.',
+    answer: 'Turn Markdown and AI chats from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs in 1 click. Headings, checklists, balanced tables, and equations paste crisply with zero Google Drive permissions and zero server uploads.',
     beforeTitle: 'ChatGPT / Claude / Mistral Markdown',
     beforeCode: '## Findings :contentReference[oaicite:0]{index=0}\n$$\\alpha = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$\n| Cluster | P95 | QPS |\n|---|---|---|',
     steps: [
-      ['Paste Markdown or AI output', 'Click Paste AI in Live Studio to strip citations, convert TSV tables, and auto-repair Mermaid syntax.'],
-      ['Pick typography & orientation', 'Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.'],
-      ['Copy for Google Docs / Word', 'Writes table-layout: fixed HTML tables and 3x Retina PNG formulas directly to your clipboard.'],
+      ['Paste Markdown or AI output', 'Click Paste AI in Live Studio to strip citations, convert copied tables, and auto-repair Mermaid charts.'],
+      ['Pick font & orientation', 'Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.'],
+      ['Copy for Google Docs / Word', 'Copies clean Rich Text, proportional tables, and crisp math formulas straight to your clipboard.'],
       ['Paste into docs.new', 'Press Cmd+V or Ctrl+V in Google Docs. In Landscape mode, set File → Page setup → Landscape first.'],
     ],
     table: {
-      head: ['Feature', 'Live Studio Bridge', 'Plain Paste'],
+      head: ['Feature', 'Live Studio', 'Plain Copy & Paste'],
       rows: [
         ['Headings, Lists, Checklists', 'Formatted Google Docs styles', 'Raw # and ** symbols'],
-        ['Proportional Tables', 'Explicit <colgroup> widths (12%–40%)', 'Broken pipes or equal squished columns'],
-        ['LaTeX & Mermaid', '2x/3x Retina PNG images (White/Transparent)', 'Raw LaTeX and code fences'],
+        ['Readable Tables', 'Balanced columns that keep words intact', 'Broken pipes or squished columns'],
+        ['Math & Diagrams', 'Crisp Retina images (White or Transparent)', 'Raw LaTeX and code blocks'],
       ],
     },
     faq: [
@@ -434,28 +434,28 @@ const LANDING_PAGES = [
     name: 'Markdown to Word (.docx)',
     demoKey: 'word',
     previewType: 'word',
-    title: 'Markdown to Word (.docx) Converter — Native OMML Equations & Fixed Tables',
-    desc: 'Export Markdown and DeepSeek/ChatGPT/Mistral responses to native Word (.docx) locally with editable OMML formulas and proportional DXA table widths.',
+    title: 'Markdown to Word (.docx) Converter — Editable Equations & Clean Tables',
+    desc: 'Export Markdown and DeepSeek/ChatGPT/Mistral responses to Word (.docx) locally with editable math formulas, balanced tables, and custom page margins.',
     h1: 'Markdown to Word (.docx) with Editable Equations',
-    answer: 'Build genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\\(...\\)`, and `\\[...\\]` equation turns into native editable Word OMML (`Cambria Math`), and every table receives exact proportional DXA column widths.',
-    beforeTitle: 'Markdown + LaTeX Source',
+    answer: 'Create genuine Microsoft Word (.docx) files completely locally in your browser. Every math equation turns into an editable native Word equation, and every table gets balanced column widths matched to your chosen paper format and margins.',
+    beforeTitle: 'Markdown + Math Source',
     beforeCode: '\\[ E \\le \\sum_{k=1}^{M} \\alpha_k \\sqrt{\\Delta_k} \\]\n| Element | Width |\n|---|---|',
     steps: [
-      ['Load or paste Markdown', 'Supports GFM tables, callouts, checklists, images, Mermaid PNGs, and LaTeX.'],
+      ['Load or paste Markdown', 'Supports tables, callouts, checklists, images, Mermaid charts, and math equations.'],
       ['Select paper & margins', 'Choose A4, Letter, Legal, A3, or A5 in Portrait or Landscape with Word-standard margins.'],
-      ['Download Word (.docx)', 'Generates word/document.xml, styles.xml, settings.xml, and embedded media offline.'],
+      ['Download Word (.docx)', 'Builds your finished .docx document right on your computer with zero cloud uploads.'],
     ],
     table: {
-      head: ['Markdown Input', 'Word (.docx) Output', 'Compatibility'],
+      head: ['Markdown Input', 'Word (.docx) Result', 'Compatibility'],
       rows: [
-        ['$...$ / $$...$$ / \\[...\\]', 'Native <m:oMath> & <m:oMathPara>', 'Word, LibreOffice, Pages'],
-        ['GFM Pipe Tables', 'Fixed-layout DXA TableCell widths', 'Word 2016+ & Office 365'],
-        ['Mermaid Diagrams', 'Embedded high-DPI PNG in word/media/', 'All DOCX viewers'],
+        ['Inline & display math', 'Editable native Word equations', 'Word, LibreOffice, Apple Pages'],
+        ['Tables', 'Balanced column widths without word splitting', 'Word 2016+ & Office 365'],
+        ['Mermaid Diagrams', 'High-resolution embedded PNG images', 'All Word & DOCX viewers'],
       ],
     },
     faq: [
-      ['Are Word equations editable?', 'Yes. Live Studio emits native Word OMML XML rather than flat text or bitmaps.'],
-      ['Are table words broken mid-word?', 'No. Proportional DXA column widths (12%–40%) and normal word-breaking prevent mid-word splits.'],
+      ['Are Word equations editable?', 'Yes. Live Studio saves real editable Microsoft Word equations rather than flat pictures.'],
+      ['Are table words broken in the middle?', 'No. Columns automatically balance to text length and wrap whole words cleanly between spaces.'],
     ],
   },
   {
@@ -557,7 +557,7 @@ const LANDING_PAGES = [
     title: 'Markdown to Rich Text Converter — Gmail, Notion, Confluence & Slack',
     desc: 'Copy formatted Rich Text from Markdown and AI chats into Gmail, Notion, Confluence, Slack, Google Docs, and Word with zero dark backgrounds or raw symbols.',
     h1: 'Markdown to Rich Text for Gmail, Notion &amp; Slack',
-    answer: 'Write clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.',
+    answer: 'Copy crisp formatted text straight to your clipboard — stripping dark AI chat backgrounds and raw ** or ### symbols so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word keeps headings, checklists, callouts, and tables clean.',
     beforeTitle: 'Markdown / AI Chat Output',
     beforeCode: '# Weekly Update\n- [x] Local Rich Text bridge\n> Clean headings, lists & quotes',
     steps: [
@@ -587,25 +587,25 @@ const LANDING_PAGES = [
     title: 'Markdown to Clean HTML & Standalone .html File',
     desc: 'Generate sanitized semantic HTML snippets or self-contained standalone .html documents with proportional tables and embedded Mermaid SVGs offline.',
     h1: 'Markdown to Clean Semantic HTML',
-    answer: 'Render Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.',
+    answer: 'Convert Markdown into clean, safe HTML with balanced tables, crisp equations, and inline vector Mermaid diagrams — ready for blogs, newsletters, help centers, or standalone offline .html files with zero external scripts.',
     beforeTitle: 'Markdown Source',
-    beforeCode: '# Release Notes\n| Module | Status |\n|---|---|\n| Sanitizer | DOMPurify |',
+    beforeCode: '# Release Notes\n| Module | Status |\n|---|---|\n| HTML Export | Safe & Clean |',
     steps: [
-      ['Author or paste Markdown', 'Preview headings, proportional tables, math, and Mermaid diagrams live in Live Studio.'],
+      ['Author or paste Markdown', 'Preview headings, balanced tables, math, and Mermaid diagrams live in Live Studio.'],
       ['Inspect Clean Output', 'Verify Outline, typography, and table column proportions in real time.'],
-      ['Export & Reuse', 'Copy formatted HTML via Rich Text clipboard or print/save cleanly offline.'],
+      ['Export & Reuse', 'Copy formatted HTML in 1 click or print/save cleanly offline.'],
     ],
     table: {
       head: ['HTML Capability', 'Behavior', 'Best For'],
       rows: [
-        ['DOMPurify Sanitization', 'Strips unsafe scripts & attributes', 'CMS, blogs, knowledge bases'],
-        ['Proportional Tables', 'Explicit <colgroup> + word-break: normal', 'Responsive documentation'],
-        ['Zero External CDNs', '100% inline MathML & SVG', 'Offline archiving & emails'],
+        ['Automatic Safety Cleanup', 'Removes unsafe scripts and clutter', 'CMS, blogs, knowledge bases'],
+        ['Balanced Tables', 'Explicit column proportions + clean wrapping', 'Responsive documentation'],
+        ['Zero External Scripts', 'Self-contained equations & diagrams', 'Offline archiving & emails'],
       ],
     },
     faq: [
-      ['Does generated HTML load any external fonts or CDNs?', 'No. All rendered MathML and SVG elements are self-contained and work offline.'],
-      ['Is unsafe HTML sanitized?', 'Yes. DOMPurify sanitizes output automatically.'],
+      ['Does generated HTML load any external fonts or CDNs?', 'No. All rendered equations and diagrams are self-contained and work offline.'],
+      ['Is unsafe HTML cleaned automatically?', 'Yes. Potentially harmful scripts and attributes are stripped automatically in the browser.'],
     ],
   },
   {
@@ -734,11 +734,7 @@ function renderPage(p, isNestedDir) {
   <div class="wrap">
     <section class="page-hero">
       <h1>${p.h1}</h1>
-      <p>${esc(p.answer)}</p>
-      <div class="nav">
-        <a class="btn btn-primary" href="${demoHref}">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-key-action" href="${prefix}index.html#live-studio">← Live Studio</a>
-      </div>
+      <p style="margin-bottom: 0;">${esc(p.answer)}</p>
     </section>
 
     <section class="surface-card">
@@ -791,7 +787,7 @@ function renderPage(p, isNestedDir) {
         </a>
         <a class="tool-card" href="${prefix}markdown-to-word/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Native OMML math &amp; DXA tables</span></div>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Editable equations &amp; clean tables</span></div>
         </a>
         <a class="tool-card" href="${prefix}markdown-to-pdf/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
@@ -811,7 +807,7 @@ function renderPage(p, isNestedDir) {
         </a>
         <a class="tool-card" href="${prefix}markdown-to-html/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Sanitized HTML &amp; standalone .html</span></div>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Safe clean HTML &amp; offline files</span></div>
         </a>
         <a class="tool-card" href="${prefix}markdown-tables-to-excel/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>

@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214b" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214b" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214c" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261214c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -152,7 +152,7 @@
     <section class="web-hero" aria-label="Product overview">
       <h1>Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF</h1>
       <p class="web-hero-sub">
-        Paste responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral Le Chat, DeepL Write &amp; Perplexity or open local <code>.md</code> files. Keep proportional tables, math equations, and Mermaid diagrams intact — 100% locally in your browser.
+        Paste from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral Le Chat, DeepL Write &amp; Perplexity — or open local <code>.md</code> files. Tables, math equations, and Mermaid diagrams stay crisp and private.
       </p>
 
       <div class="logo-flow-showcase" aria-label="Supported AI inputs and office export formats">
@@ -262,6 +262,7 @@
               <span>More ▾</span>
             </button>
             <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options and Navigation">
+              <button class="popover-mobile-close" type="button" aria-label="Close menu">✕</button>
               <div class="popover-section-title">Live Studio &amp; Guides</div>
               <div class="more-menu-actions web-more-nav">
                 <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
@@ -362,6 +363,7 @@
                 <div class="popover-anchor">
                   <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
                   <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
+                    <button class="popover-mobile-close" type="button" aria-label="Close outline">✕</button>
                     <div class="outline-popover-title">Document Outline</div>
                     <nav id="outline-list" class="outline-list"></nav>
                   </div>
@@ -369,6 +371,7 @@
                 <div class="popover-anchor">
                   <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
                   <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
+                    <button class="popover-mobile-close" type="button" aria-label="Close formatting tools">✕</button>
                     <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
                     <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
                     <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
@@ -439,6 +442,7 @@
                     <span>Quick Styles ▾</span>
                   </button>
                   <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
+                    <button class="popover-mobile-close" type="button" aria-label="Close Quick Styles">✕</button>
                     <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
                       <span class="quick-style-title">Clean Sans (Modern Docs)</span>
                       <span class="quick-style-sub">Arial · 11 pt · 1.15 Spacing · Portrait · Normal Margins</span>
@@ -484,6 +488,7 @@
                 <div class="popover-anchor">
                   <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent">Page &amp; PDF ▾</button>
                   <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
+                    <button class="popover-mobile-close" type="button" aria-label="Close Page &amp; PDF Settings">✕</button>
                     <div class="popover-section-title">Sheet &amp; PDF</div>
                     <div class="popover-row">
                       <label class="popover-label" for="select-page-size">Paper Format</label>
@@ -590,8 +595,8 @@
     <!-- 1. Alternating 2-Column Visual Showcase -->
     <section id="how-it-works" class="landing-section">
       <div class="section-head">
-        <h2>Designed for Every Workflow — From AI Chats to Print-Ready Documents</h2>
-        <p>Every transformation executes locally inside browser memory with zero external uploads or OAuth prompts. Click any card CTA to test that sample live.</p>
+        <h2>Everything You Need — From AI Chats to Print-Ready Documents</h2>
+        <p>Every conversion runs locally right inside your browser tab with zero server uploads or Google Drive logins. Click any example button to try it live.</p>
       </div>
 
       <div class="feature-rows">
@@ -599,13 +604,13 @@
         <article class="feature-row">
           <div class="feature-copy">
             <span class="feature-kicker">01 · AI Chats to Google Docs</span>
-            <h3>Clean AI Artifacts, Equations &amp; Tables Before Pasting</h3>
+            <h3>Paste Cleanly Without <code>#</code> Symbols, <code>**</code> Stars, or AI Clutter</h3>
             <p>
-              Strip ChatGPT <code>sandbox:/</code> chips, Claude &amp; Gemini citations, Mistral Le Chat &amp; DeepSeek tokens in 1 click. Copy clean light-mode HTML directly via <code>ClipboardItem</code> with 2x/3x Retina PNG formulas and proportional columns.
+              Paste responses from ChatGPT, Claude, Gemini, DeepSeek, Mistral &amp; Perplexity in 1 click. Reference tags and broken file links disappear automatically, while math formulas arrive as razor-sharp images and table columns keep readable proportions.
             </p>
             <div class="feature-meta-badges">
-              <span class="ui-preview-tag">3x Retina PNG Math</span>
-              <span class="ui-preview-tag">Zero Google Drive OAuth</span>
+              <span class="ui-preview-tag">Sharp Retina Math</span>
+              <span class="ui-preview-tag">Zero Google Login Needed</span>
             </div>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
@@ -626,7 +631,7 @@ $$T = \frac{N}{R_{parse}}$$
               <div class="ui-mock-sheet" aria-label="Google Docs rendered preview mockup">
                 <div class="mock-chrome-top">
                   <span>Google Docs · Untitled</span>
-                  <span class="mock-pill mock-pill-ruby">3x Retina PNG</span>
+                  <span class="mock-pill mock-pill-ruby">Clean Rich Text</span>
                 </div>
                 <p class="mock-h2">Latency Summary</p>
                 <div class="mock-math-box"><em>T</em> = <em>N</em> / <em>R</em><sub>parse</sub></div>
@@ -646,14 +651,14 @@ $$T = \frac{N}{R_{parse}}$$
         <!-- Row 2: Visual Left, Text Right -->
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
-            <span class="feature-kicker">02 · Native Word (.docx) with Editable Math</span>
-            <h3>Offline OOXML Archive with Cambria Math &amp; Fixed Tables</h3>
+            <span class="feature-kicker">02 · Editable Word (.docx) &amp; Batch Merge .md Files</span>
+            <h3>Real Word Documents &amp; Multi-File Chapters Combined in Seconds</h3>
             <p>
-              Generate genuine Microsoft Word <code>.docx</code> files using offline <code>fflate</code> OOXML assembly. LaTeX math converts into native editable Word OMML equations (<code>&lt;m:oMath&gt;</code> &amp; <code>&lt;m:oMathPara&gt;</code>), while table columns receive explicit DXA twip widths matched to your paper size and margins.
+              Download native Microsoft Word <code>.docx</code> files where equations stay editable in Word's equation editor and wide tables fit neatly across the page. Need to assemble a report from multiple drafts or AI chats? Open <strong>Merge .md Files</strong> to combine chapters, reorder sections, add dividers or page breaks, and export as one unified file.
             </p>
             <div class="feature-meta-badges">
-              <span class="ui-preview-tag">Native OMML Equations</span>
-              <span class="ui-preview-tag">Fixed DXA Table Widths</span>
+              <span class="ui-preview-tag">Editable Word Equations</span>
+              <span class="ui-preview-tag">Batch Merge .md Files</span>
             </div>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">Load in Live Studio ↑</button>
@@ -661,24 +666,24 @@ $$T = \frac{N}{R_{parse}}$$
           </div>
 
           <div class="feature-visual">
-            <div class="ui-mock-sheet" aria-label="Word docx preview mockup">
+            <div class="ui-mock-sheet" aria-label="Word docx and Batch Merge preview mockup">
               <div class="mock-chrome-top">
-                <span>Microsoft Word · Technical_Report.docx</span>
-                <span class="mock-pill">Native .docx (Zero Cloud)</span>
+                <span>Microsoft Word · Combined_Brief.docx</span>
+                <span class="mock-pill">Batch Merge + Native .docx</span>
               </div>
-              <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Running Header: Architecture Brief · Page 1 of 2</div>
-              <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Cambria Math OMML)</span></div>
+              <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Chapter 1 + Chapter 2 · Running Header · Page 1 of 4</div>
+              <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Editable Equation)</span></div>
               <table class="mock-table">
-                <thead><tr><th>Element</th><th>OOXML Tag</th><th>DXA Width</th></tr></thead>
+                <thead><tr><th>Step</th><th>Merged Chapter</th><th>Separator</th></tr></thead>
                 <tbody>
-                  <tr><td>Inline &amp; Display Math</td><td>&lt;m:oMathPara&gt;</td><td>Editable Native</td></tr>
-                  <tr><td>Proportional Columns</td><td>&lt;w:tblGrid&gt;</td><td>12%–40% Twips</td></tr>
+                  <tr><td>01</td><td>Architecture Overview.md</td><td>H2 Heading + Divider</td></tr>
+                  <tr><td>02</td><td>Cost &amp; Rollout.md</td><td>Clean Page Break</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="editorial-stamp">
               <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
-              <span>Native OOXML</span>
+              <span>Word + Batch Merge</span>
             </div>
           </div>
         </article>
@@ -686,14 +691,57 @@ $$T = \frac{N}{R_{parse}}$$
         <!-- Row 3: Text Left, Visual Right -->
         <article class="feature-row">
           <div class="feature-copy">
-            <span class="feature-kicker">03 · Auto-Repaired Mermaid Diagrams</span>
+            <span class="feature-kicker">03 · Full Page, Typography &amp; Single-Page PDF Controls</span>
+            <h3>Exact Margins, Fonts, Landscape Mode &amp; Continuous Single-Page PDF</h3>
+            <p>
+              Tailor every page inside <strong>Document Preview</strong>: pick from 10 classic fonts (<code>Arial</code>, <code>Calibri</code>, <code>Times New Roman</code>, <code>Georgia</code>), adjust text size (<code>10–20 pt</code>), choose paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), switch to <code>Landscape</code> for wide tables, customize margins and accent colors, or export a seamless <strong>Single-Page Continuous PDF</strong> with zero mid-chart cuts or browser URL footers.
+            </p>
+            <div class="feature-meta-badges">
+              <span class="ui-preview-tag">Portrait &amp; Landscape</span>
+              <span class="ui-preview-tag">Single-Page Continuous PDF</span>
+            </div>
+            <div class="feature-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="pdf">Load PDF Demo ↑</button>
+            </div>
+          </div>
+
+          <div class="feature-visual">
+            <div class="ui-mock-sheet" aria-label="Page and PDF settings preview mockup">
+              <div class="mock-chrome-top">
+                <span>Page &amp; PDF Controls · A4 Landscape / Continuous</span>
+                <span class="mock-pill mock-pill-ruby">Zero Browser URLs</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;font-size:10px;">
+                <span class="mock-pill">Font: Georgia 11 pt</span>
+                <span class="mock-pill">Paper: A4 / Letter</span>
+                <span class="mock-pill">Mode: Single-Page Continuous</span>
+              </div>
+              <table class="mock-table">
+                <thead><tr><th>Control</th><th>Options Available</th></tr></thead>
+                <tbody>
+                  <tr><td>Typography &amp; Color</td><td>10 Fonts · 10–24 pt · Document Accent Colors</td></tr>
+                  <tr><td>Pagination &amp; Sheets</td><td>Multi-Page or Single-Page · 5 Paper Sizes · Custom Margins</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="editorial-stamp">
+              <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
+              <span>Clean Print Engine</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: Visual Left, Text Right -->
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <span class="feature-kicker">04 · Auto-Repaired Mermaid Diagrams</span>
             <h3>Fix Broken AI Flowchart Syntax &amp; Export High-DPI Assets</h3>
             <p>
-              <strong>Paste AI</strong> automatically quotes unescaped parentheses and colons inside node labels and fixes Unicode arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.
+              <strong>Paste AI</strong> automatically fixes unquoted parentheses and colons inside chart labels and cleans up arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy or download crisp 2x PNG (White or Transparent background), download scalable SVG, or inspect with Pan &amp; Zoom.
             </p>
             <div class="feature-meta-badges">
               <span class="ui-preview-tag">Auto-Repair Brackets</span>
-              <span class="ui-preview-tag">White / Transparent 2x PNG + SVG</span>
+              <span class="ui-preview-tag">White / Transparent PNG + SVG</span>
             </div>
             <div class="feature-actions">
               <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
@@ -720,18 +768,18 @@ $$T = \frac{N}{R_{parse}}$$
             </div>
             <div class="editorial-stamp">
               <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
-              <span>Mermaid v12 Local</span>
+              <span>Mermaid Local Viewer</span>
             </div>
           </div>
         </article>
 
-        <!-- Row 4: Visual Left, Text Right (Local .md Auto-Open + Excel/Sheets) -->
-        <article id="local-setup" class="feature-row feature-row-reverse">
+        <!-- Row 5: Text Left, Visual Right (Local .md Auto-Open + Excel/Sheets) -->
+        <article id="local-setup" class="feature-row">
           <div class="feature-copy">
-            <span class="feature-kicker">04 · Instant Local .md Viewer &amp; Tables to Excel</span>
+            <span class="feature-kicker">05 · Instant Local .md Viewer &amp; Tables to Excel</span>
             <h3>Auto-Open Local <code>.md</code> Files &amp; Copy Tables to Excel / Sheets</h3>
             <p>
-              Hover any table in <strong>Live Studio</strong> to copy clean cells into Microsoft Excel / Google Sheets or download UTF-8 BOM CSV. Install the Chrome extension and enable file access once so any local <code>file:///...md</code> opens cleanly formatted on double-click:
+              Hover any table in <strong>Live Studio</strong> to copy clean cells straight into Microsoft Excel or Google Sheets, or download a UTF-8 CSV file. Install the Chrome extension and turn on file access once so any double-clicked local <code>.md</code> file opens beautifully styled right inside Chrome:
             </p>
             <ol class="feature-steps-list">
               <li>Open <code>chrome://extensions</code> and click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong>.</li>
@@ -739,7 +787,7 @@ $$T = \frac{N}{R_{parse}}$$
             </ol>
             <div class="feature-meta-badges">
               <span class="ui-preview-tag">1-Click Copy for Excel / Sheets</span>
-              <span class="ui-preview-tag">UTF-8 BOM CSV</span>
+              <span class="ui-preview-tag">UTF-8 CSV Export</span>
             </div>
             <div class="feature-actions">
               <a class="btn btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
@@ -770,7 +818,7 @@ $$T = \frac{N}{R_{parse}}$$
                 </svg>
                 <div>
                   <strong>Markdown Viewer, Editor &amp; Converter</strong>
-                  <span>100% Local · Manifest V3</span>
+                  <span>100% Local · Chrome Extension</span>
                 </div>
               </div>
               <div class="chrome-ext-toggle-row">
@@ -797,7 +845,7 @@ $$T = \frac{N}{R_{parse}}$$
             </div>
             <div class="editorial-stamp">
               <span class="editorial-stamp-left"><span class="editorial-stamp-dot" aria-hidden="true"></span><span>0 KB Uploaded · 100% Client-Side</span></span>
-              <span>Chrome MV3 + Web</span>
+              <span>Chrome Extension + Web</span>
             </div>
           </div>
         </article>
@@ -808,42 +856,42 @@ $$T = \frac{N}{R_{parse}}$$
     <section id="comparison" class="landing-section">
       <div class="section-head">
         <h2>Why 100% Local Beats Cloud Converters</h2>
-        <p>Why not just native Google Docs Markdown? Cloud services upload confidential notes to external servers, and native paste leaves formulas, Mermaid diagrams, and wide tables broken.</p>
+        <p>Why not just native Google Docs Markdown? Cloud services upload your private files to third-party servers, and native Docs paste leaves formulas, Mermaid charts, and wide tables broken.</p>
       </div>
       <div class="surface-card landing-table-wrap">
         <table class="landing-cmp">
           <thead>
             <tr>
-              <th>Capability</th>
-              <th>markdowntodocs.com (100% Local · GDPR)</th>
+              <th>What Matters</th>
+              <th>markdowntodocs.com (100% Local)</th>
               <th>Cloud Converters &amp; Native Paste</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Privacy &amp; Zero Uploads</td>
-              <td>100% client-side execution in browser memory — zero files or prompts sent over the network</td>
-              <td>Cloud tools upload documents to external servers; Drive import stores drafts remotely</td>
+              <td>Complete Document Privacy</td>
+              <td>Everything runs locally inside your browser — zero notes or AI chats ever leave your device</td>
+              <td>Online tools upload files to external servers or store drafts remotely</td>
             </tr>
             <tr>
-              <td>Word Equations (OMML) &amp; LaTeX</td>
-              <td>Native editable <code>&lt;m:oMath&gt;</code> in <code>.docx</code> and crisp 2x/3x Retina PNG equations in Google Docs</td>
-              <td>Native paste leaves raw <code>\frac&#123;a&#125;&#123;b&#125;</code>; most converters flatten math into blurry bitmaps</td>
+              <td>Math Equations in Word &amp; Docs</td>
+              <td>Editable equations in Word (<code>.docx</code>) and sharp Retina equations in Google Docs</td>
+              <td>Leaves raw <code>\frac&#123;a&#125;&#123;b&#125;</code> code or blurry screenshots</td>
             </tr>
             <tr>
-              <td>Proportional Tables Without Word Splitting</td>
-              <td>Bounded 12%–40% widths, DXA table cells in Word, and <code>word-break: normal</code> keep words intact</td>
-              <td>Equal squished columns or broken words mid-character across narrow cells</td>
+              <td>Readable Tables &amp; Single-Page PDF</td>
+              <td>Balanced columns without mid-word splitting, plus Single-Page or Multi-Page PDF export</td>
+              <td>Squished columns, clipped tables, and browser URLs stamped across page margins</td>
             </tr>
             <tr>
-              <td>Zero Google OAuth or Accounts</td>
-              <td>Writes directly via the browser <code>ClipboardItem</code> API — no Google Drive OAuth or login required</td>
-              <td>Requires Drive OAuth permissions, accounts, or file upload limits</td>
+              <td>Multi-File Merge &amp; Zero Logins</td>
+              <td>Combine multiple <code>.md</code> chapters and paste directly into Google Docs with zero account permissions</td>
+              <td>Requires Drive sign-ins, uploads, or manual copy-pasting chapter by chapter</td>
             </tr>
             <tr>
               <td>Mermaid Diagrams &amp; AI Cleanup</td>
-              <td>Auto-repairs Mermaid labels, exports 2x PNG (White/Transparent) &amp; SVG, strips AI chat artifacts</td>
-              <td>Leaves raw <code>```mermaid</code> code blocks and dead <code>sandbox:/</code> links</td>
+              <td>Repairs broken chart brackets automatically, exports PNG/SVG, and removes AI citation clutter</td>
+              <td>Pastes raw <code>```mermaid</code> blocks and dead links</td>
             </tr>
           </tbody>
         </table>
@@ -854,43 +902,43 @@ $$T = \frac{N}{R_{parse}}$$
     <section id="faq" class="landing-section">
       <div class="section-head" style="margin-left: auto; margin-right: auto; text-align: center;">
         <h2>Frequently Asked Questions</h2>
-        <p>Everything you need to know about local conversion, Word OMML math, Google Docs pasting, and privacy.</p>
+        <p>Answers on Google Docs pasting, Word equations, continuous PDFs, merging files, and local privacy.</p>
       </div>
       <div class="faq-accordion">
         <details class="faq-item" open>
           <summary>How does Google Docs conversion work, and why not just native Google Docs Markdown?</summary>
           <div class="faq-body">
-            Native Docs leaves math equations and <code>```mermaid</code> blocks as raw text and keeps AI citation markers. Clicking <strong>Copy for Google Docs / Word</strong> writes clean Rich Text (<code>text/html</code> + <code>text/plain</code>) locally via <code>ClipboardItem</code> with 2x/3x Retina PNG formulas and proportional tables, with zero Google Drive OAuth.
+            Native Google Docs leaves math equations and <code>```mermaid</code> blocks as raw code and keeps AI citation markers. Clicking <strong>Copy for Google Docs / Word</strong> prepares clean Rich Text in one step with crisp formulas and balanced tables — ready to paste with <code>Cmd+V</code> / <code>Ctrl+V</code> and zero Google Drive sign-in.
           </div>
         </details>
         <details class="faq-item">
-          <summary>Are Word (.docx) equations editable, and do wide tables stay readable?</summary>
+          <summary>Are Word (.docx) equations editable, and how do I merge multiple .md files?</summary>
           <div class="faq-body">
-            Yes. <strong>Download Word (.docx)</strong> builds an OOXML archive locally with <code>fflate</code>, turning LaTeX math into native Word OMML equations (<code>&lt;m:oMath&gt;</code>) and setting proportional DXA column widths based on your paper size, margins, and Portrait or Landscape selection.
+            Yes. <strong>Download Word (.docx)</strong> creates genuine Word documents with editable equations and clean table columns matched to your page layout. To combine several files or AI answers into one report, click <strong>Merge .md Files</strong>, add your files in order, choose dividers or page breaks, and insert them straight into the editor.
           </div>
         </details>
         <details class="faq-item">
-          <summary>How do I export a PDF without clipped pages or browser URL headers?</summary>
+          <summary>Can I control fonts, page sizes, or export a continuous Single-Page PDF without page breaks?</summary>
           <div class="faq-body">
-            <strong>Download PDF</strong> prints from an isolated <code>@page</code> document iframe with zero browser URL footers. Pick Multi-Page or Single-Page Continuous layout, Portrait or Landscape orientation, and A4, Letter, Legal, A3, or A5 paper.
+            Yes. Pick from 10 office fonts (including Arial, Calibri, Times New Roman, and Georgia) and 10–20 pt sizes right above the preview. Open <strong>Page &amp; PDF ▾</strong> to choose A4, Letter, Legal, A3, or A5 paper, Portrait or Landscape orientation, custom margins, and <strong>Single-Page (No Breaks)</strong> mode — all exported cleanly without browser URL headers.
           </div>
         </details>
         <details class="faq-item">
           <summary>Can it repair and export Mermaid diagrams from AI chats?</summary>
           <div class="faq-body">
-            Yes. <strong>Paste AI</strong> auto-quotes unescaped parentheses and colons inside Mermaid labels and normalizes arrows. Hover any diagram to copy or download 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.
+            Yes. <strong>Paste AI</strong> automatically quotes tricky labels and fixes arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy or download sharp 2x PNG (White or Transparent background), download vector SVG, or inspect with Pan &amp; Zoom.
           </div>
         </details>
         <details class="faq-item">
           <summary>Can I copy Markdown tables to Excel / Google Sheets or paste Rich Text into Gmail &amp; Notion?</summary>
           <div class="faq-body">
-            Yes. Hover any table in <strong>Live Studio</strong> to copy it for <strong>Google Sheets / Excel</strong> or download <strong>CSV</strong> (UTF-8 BOM). <strong>Copy for Google Docs / Word</strong> also pastes cleanly into Gmail, Notion, Confluence, and Slack.
+            Yes. Hover any table in <strong>Live Studio</strong> to copy it directly for <strong>Google Sheets / Excel</strong> or download a UTF-8 <strong>CSV</strong> file. <strong>Copy for Google Docs / Word</strong> also pastes cleanly into Gmail, Notion, Confluence, and Slack without dark backgrounds.
           </div>
         </details>
         <details class="faq-item">
           <summary>Does my Markdown or AI chat text (ChatGPT, Claude, Mistral, DeepL Write) ever leave my device?</summary>
           <div class="faq-body">
-            Never. All libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled locally with zero servers, zero telemetry, and zero external CDNs — 100% GDPR-friendly.
+            Never. Everything runs 100% locally inside your browser tab with zero servers, zero tracking, and zero cloud uploads.
           </div>
         </details>
       </div>
@@ -918,7 +966,7 @@ $$T = \frac{N}{R_{parse}}$$
           </span>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div>
-            <span>Offline OOXML with editable OMML equations</span>
+            <span>Editable Word math &amp; proportional tables</span>
           </div>
         </a>
         <a class="tool-card" href="./markdown-to-pdf/">
@@ -963,7 +1011,7 @@ $$T = \frac{N}{R_{parse}}$$
           </span>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div>
-            <span>DOMPurify-sanitized HTML &amp; standalone .html</span>
+            <span>Safe, clean HTML &amp; standalone web files</span>
           </div>
         </a>
         <a class="tool-card" href="./markdown-tables-to-excel/">
@@ -1057,8 +1105,8 @@ $$T = \frac{N}{R_{parse}}$$
           <h4>Company &amp; Legal</h4>
           <ul>
             <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./uninstall.html">Uninstall Feedback</a></li>
-            <li><span>Published by PageRow</span></li>
+            <li><a href="./support.html">Support Center</a></li>
+            <li><a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
             <li><a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a></li>
           </ul>
         </div>
@@ -1074,7 +1122,8 @@ $$T = \frac{N}{R_{parse}}$$
     </div>
   </footer>
 
-  <!-- Studio Modals, Toasts & Isolated Print Frame -->
+  <!-- Mobile Popover Backdrop & Studio Modals -->
+  <div id="popover-mobile-backdrop" class="popover-mobile-backdrop hidden" aria-hidden="true"></div>
   <div id="license-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
     <div class="modal-card modal-card-wide">
       <div class="modal-header">
@@ -1246,6 +1295,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214b" defer></script>
+  <script src="./assets/studio-web.js?v=20261214c" defer></script>
 </body>
 </html>

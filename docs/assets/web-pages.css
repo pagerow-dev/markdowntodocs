@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -40,6 +42,8 @@ body {
   line-height: 1.65;
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* Unified Site Top Bar */
@@ -308,7 +312,49 @@ body {
 .wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 24px 72px;
+  padding: 36px 24px 0;
+}
+
+.support-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.support-anchor-link,
+.support-anchor-link:link,
+.support-anchor-link:visited {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.support-anchor-link:hover {
+  border-color: #C62828;
+  background-color: var(--toolbar);
+}
+
+.support-anchor-accent,
+.support-anchor-accent:link,
+.support-anchor-accent:visited {
+  border-color: rgba(198, 40, 40, 0.35);
+  color: #C62828;
+}
+
+[data-theme='dark'] .support-anchor-accent,
+[data-theme='dark'] .support-anchor-accent:link,
+[data-theme='dark'] .support-anchor-accent:visited {
+  color: #FCA5A5;
 }
 
 .page-hero {
@@ -929,7 +975,7 @@ table.cmp tr:last-child td {
 .site-footer-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 52px 24px 28px;
+  padding: 44px 24px 28px;
 }
 
 .footer-grid {
@@ -1065,7 +1111,7 @@ table.cmp tr:last-child td {
   }
 
   .wrap {
-    padding: 24px 14px 48px;
+    padding: 24px 14px 0;
   }
 
   .seo-demo-grid {
