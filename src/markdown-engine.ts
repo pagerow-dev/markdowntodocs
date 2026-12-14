@@ -454,14 +454,14 @@ export const SAMPLE_AI_DOC = `# Quarterly Product Brief
 
 ## Executive Summary & Export Fidelity
 
-Every document is formatted directly inside your browser memory, turning AI chats, wide tables, Mermaid charts, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ into office-ready output with zero cloud uploads.
+Format AI chats, tables, Mermaid charts, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ directly in browser memory.
 
-| Export Format | Output Fidelity | Equations & Diagrams | Privacy |
-|:---|:---|:---|---:|
-| **Google Docs / Word** | Clean Rich Text + Proportional Tables | 3x Retina PNG Math | 0 bytes uploaded |
-| **Word (.docx)** | Native OOXML + Word Margins | Editable OMML Equations | 0 bytes uploaded |
-| **Clean PDF** | Multi-Page or Single-Page Continuous | Vector Math & Charts | 0 bytes uploaded |
-| **Excel & Sheets** | 1-Click TSV Copy & UTF-8 BOM CSV | Preserves Accents & Cyrillic | 0 bytes uploaded |
+| Export Format | Output Fidelity | Equations & Diagrams |
+|:---|:---|:---|
+| **Google Docs / Word** | Clean Rich Text + Proportional Tables | 3x Retina PNG Math |
+| **Word (.docx)** | Native OOXML + Word Margins | Editable OMML Equations |
+| **Clean PDF** | Multi-Page or Continuous Single-Page | Vector Math & Charts |
+| **Excel & Sheets** | 1-Click TSV Copy & UTF-8 BOM CSV | Preserves Accents & Cyrillic |
 
 ## Throughput & Latency Formula
 
@@ -473,14 +473,13 @@ $$
 
 \`\`\`mermaid
 flowchart LR
-  A["Markdown / AI Chat"] --> B["Clean Citations & Repair"]
-  B --> C["Google Docs (3x PNG)"]
-  B --> D["Word .docx (OMML)"]
-  B --> E["Single-Page PDF"]
+  A["AI Chat / .md"] --> B["Clean & Repair"]
+  B --> C["Google Docs / Word (.docx)"]
+  B --> D["Clean PDF / Excel"]
 \`\`\`
 
 ## Ready-to-Ship Checklist
 
 - [x] Paste from ChatGPT, Claude, Mistral Le Chat, DeepSeek, or Gemini
-- [x] Export editable Word (.docx) equations or continuous Single-Page PDF
+- [x] Export editable Word (.docx) math or continuous Single-Page PDF
 `;

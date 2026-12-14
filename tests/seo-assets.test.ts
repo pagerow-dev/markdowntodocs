@@ -126,9 +126,19 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214h"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214h"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214h"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214i"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214i"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214i"');
+    expect(indexHtml).toContain('id="pro-comparison"');
+    expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
+    expect(indexHtml).toContain('PRO · Early Access: Unlocked Free ↓');
+    expect(indexHtml).toContain('Share Live Studio');
+    expect(indexHtml).toContain('Copy Website Link');
+    expect(indexHtml).toContain('id="btn-copy-share-link"');
+    expect(indexHtml).toContain('id="share-telegram"');
+    expect(indexHtml).toContain('id="share-reddit"');
+    expect(indexHtml).toContain('class="web-hero-left"');
+    expect(indexHtml).toContain('class="web-hero-right"');
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('class="logo-flow-showcase"');
     expect(indexHtml).toContain('class="ai-cascade-rows"');
@@ -176,6 +186,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('.nav-text-link');
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('.btn-sample-load');
+    expect(landingCss).toContain('grid-template-columns: 1.15fr 1fr;');
+    expect(landingCss).toContain('@media (min-width: 1180px)');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(landingCss).not.toContain('@media (max-width: 580px)');
@@ -192,6 +204,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).not.toContain('32px 32px');
 
     const webPagesCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'web-pages.css'), 'utf8');
+    expect(webPagesCss).toContain('max-width: 1800px;');
     expect(webPagesCss).toContain('#14161B');
     expect(webPagesCss).toContain('#232730');
     expect(webPagesCss).toContain('#323846');
@@ -255,7 +268,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214h');
+    expect(tablesPage).toContain('web-pages.css?v=20261214i');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
@@ -294,6 +307,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(privacyHtml).toContain('>markdowntodocs.com</a>');
     expect(privacyHtml).not.toContain('./uninstall.html');
     expect(privacyHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
+
+    const welcomeHtml = fs.readFileSync(path.join(ROOT, 'welcome.html'), 'utf8');
+    expect(welcomeHtml).toContain('Open Live Studio →');
+    expect(welcomeHtml).toContain('Support &amp; Help Center ↗');
+    expect(welcomeHtml).toContain('https://markdowntodocs.com/');
+    expect(welcomeHtml).not.toContain('Open Markdown Workspace');
+    expect(welcomeHtml).not.toContain('Support &amp; Documentation');
+    expect(welcomeHtml).not.toContain('/index.html');
 
     const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
     expect(studioHtml).toContain('Online Live Studio ↗');

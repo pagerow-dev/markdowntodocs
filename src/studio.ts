@@ -2038,7 +2038,7 @@ function initSharePopoverLinks(): void {
   const li = optEl<HTMLAnchorElement>('share-linkedin');
   const rd = optEl<HTMLAnchorElement>('share-reddit');
   if (!tg && !wa && !x && !li && !rd) return;
-  const shareUrl = getShareUrl();
+  const shareUrl = isWebHub ? 'https://markdowntodocs.com/' : getShareUrl();
   const links = buildShareLinks(shareUrl);
   if (tg) tg.href = links.telegram;
   if (wa) wa.href = links.whatsapp;
@@ -2075,13 +2075,16 @@ moreMenuPopover.addEventListener('click', (e) => {
 optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async () => {
   const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
   if (!copyBtn) return;
-  const shareUrl = getShareUrl();
+  const shareUrl = isWebHub ? 'https://markdowntodocs.com/' : getShareUrl();
+  const defaultLabel =
+    copyBtn.dataset.defaultLabel ||
+    (isWebHub ? 'Copy Website Link' : 'Copy Chrome Web Store Link');
   try {
     await navigator.clipboard.writeText(shareUrl);
-    copyBtn.textContent = '✓ Link Copied!';
-    showToast('Copied Chrome Web Store link');
+    copyBtn.textContent = isWebHub ? '✓ Copied!' : '✓ Link Copied!';
+    showToast(isWebHub ? 'Copied https://markdowntodocs.com/' : 'Copied Chrome Web Store link');
     window.setTimeout(() => {
-      copyBtn.textContent = 'Copy Chrome Web Store Link';
+      copyBtn.textContent = defaultLabel;
     }, 2200);
   } catch {
     showToast(shareUrl);
