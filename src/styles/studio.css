@@ -1641,6 +1641,36 @@ body {
   font-weight: 700;
 }
 
+[data-theme='dark'] .paper-sheet .doc-body code {
+  background-color: #2A3140;
+  color: #F1F5F9;
+  border: 1px solid #3B4454;
+}
+
+[data-theme='dark'] .paper-sheet .doc-body pre {
+  background-color: #202632;
+  border-color: #384152;
+  color: #F1F5F9;
+}
+
+[data-theme='dark'] .paper-sheet .doc-body pre code {
+  background-color: transparent;
+  border: none;
+  color: #F1F5F9;
+}
+
+[data-theme='dark'] .paper-sheet .doc-body th {
+  background-color: #252C3A;
+  color: #F8FAFC;
+  border-color: #3B4454;
+}
+
+[data-theme='dark'] .paper-sheet .doc-body td {
+  background-color: transparent;
+  color: #F1F5F9;
+  border-color: #3B4454;
+}
+
 .doc-body hr {
   border: none;
   border-top: 1px solid var(--paper-border);

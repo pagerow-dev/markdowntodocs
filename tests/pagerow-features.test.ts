@@ -212,14 +212,20 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
 
     const docsIndex = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(docsIndex).toContain('PageRow');
-    expect(docsIndex).toContain('id="web-copy-html-btn"');
-    expect(docsIndex).toContain('id="web-html-btn"');
-    expect(docsIndex).toContain('id="web-outline-btn"');
-    expect(docsIndex).toContain('id="web-zoom-auto"');
-    expect(docsIndex).toContain('id="web-mermaid-zoom-modal"');
+    expect(docsIndex).toContain('./assets/studio-web.js');
+    expect(docsIndex).toContain('./assets/studio-web.css');
+    expect(docsIndex).toContain('id="btn-copy-rich"');
+    expect(docsIndex).toContain('id="btn-download-docx"');
+    expect(docsIndex).toContain('id="btn-download-pdf"');
+    expect(docsIndex).toContain('id="btn-merge-files"');
+    expect(docsIndex).toContain('id="btn-paste-ai"');
+    expect(docsIndex).toContain('id="btn-outline-menu"');
+    expect(docsIndex).toContain('id="btn-zoom-auto"');
+    expect(docsIndex).toContain('id="mermaid-zoom-modal"');
+    expect(docsIndex).toContain('id="mobile-pane-switcher"');
     expect(docsIndex).toContain('./markdown-to-google-docs/');
     expect(docsIndex).toContain('./mermaid-to-png/');
-    expect(docsIndex).not.toMatch(/webutilitystudio/i);
+    expect(docsIndex).not.toMatch(/webutilitystudio|zoronext/i);
 
     const llmsTxt = fs.readFileSync(path.join(ROOT, 'docs', 'llms.txt'), 'utf8');
     expect(llmsTxt).toContain('PageRow');

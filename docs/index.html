@@ -1,423 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-web-hub="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
-  <meta name="description" content="Convert Markdown and AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity) into Google Docs, Word (.docx) with native OMML equations, clean HTML, CSV, and PDF — 100% locally in your browser with zero uploads." />
+  <meta name="description" content="Convert Markdown and AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity) into Google Docs, Word (.docx) with native OMML equations, and PDF — 100% locally in your browser with zero uploads." />
   <link rel="canonical" href="https://markdowntodocs.com/" />
-  <style>
-    :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --toolbar: #F5F3EE;
-      --control: #FFFFFF;
-      --hover: #EFECE6;
-      --border: #E6E4DF;
-      --border-strong: #DFDDD7;
-      --text: #1C1C1B;
-      --muted: #4A4945;
-      --subtle-text: #78756E;
-      --accent: #1C1C1B;
-      --accent-fg: #FFFFFF;
-      --accent-hover: #323230;
-      --accent-soft: #EFECE6;
-      --accent-border: #DFDDD7;
-    }
-    [data-theme='dark'] {
-      --bg: #161615;
-      --surface: #1F1F1D;
-      --toolbar: #222220;
-      --control: #2A2A27;
-      --hover: #353531;
-      --border: #2E2E2B;
-      --border-strong: #3E3E3A;
-      --text: #F5F4F0;
-      --muted: #B8B5AC;
-      --subtle-text: #8E8B82;
-      --accent: #F5F4F0;
-      --accent-fg: #1C1C1B;
-      --accent-hover: #E2DFD7;
-      --accent-soft: #2B2A27;
-      --accent-border: #44423C;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 15px;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px 64px; }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding: 10px 16px;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 320px; }
-    .brand-title-wrap { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-    .brand-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand-title:hover { text-decoration: underline; text-underline-offset: 2px; }
-    .brand-sub { font-size: 12px; font-weight: 500; color: var(--subtle-text); line-height: 1.2; }
-    .mark {
-      width: 34px; height: 34px; border-radius: 9px;
-      background-color: #C62828; color: #FFFFFF;
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0; overflow: hidden; flex-shrink: 0;
-    }
-    .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      height: 34px; padding: 0 13px; border-radius: 8px;
-      border: 1px solid var(--border-strong); background-color: var(--control);
-      color: var(--text); font-size: 13px; font-weight: 600;
-      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap;
-      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
-    }
-    .btn:hover { background-color: var(--hover); }
-    /* Tier 1: Ruby Primary CTA */
-    .btn-primary { background-color: #C62828; border-color: #C62828; color: #FFFFFF; font-weight: 600; }
-    .btn-primary:hover { background-color: #A61D1D; border-color: #A61D1D; color: #FFFFFF; }
-    /* Tier 2: Clean White Key CTAs */
-    .btn-key-paste,
-    .btn-key-action {
-      background-color: #FFFFFF;
-      border: 1px solid #D5D2C8;
-      box-shadow: none;
-      font-weight: 600;
-      color: #1C1C1B;
-    }
-    .btn-key-paste svg { color: #C62828; flex-shrink: 0; }
-    .btn-key-paste:hover,
-    .btn-key-action:hover {
-      background-color: #FFFFFF;
-      color: #1C1C1B;
-      border-color: #C62828;
-    }
-    [data-theme='dark'] .btn-key-paste,
-    [data-theme='dark'] .btn-key-action {
-      border: 1px solid rgba(239, 68, 68, 0.55);
-      background-color: #222731;
-      color: #FFFFFF;
-    }
-    [data-theme='dark'] .btn-key-paste svg { color: #EF4444; }
-    [data-theme='dark'] .btn-key-paste:hover,
-    [data-theme='dark'] .btn-key-action:hover {
-      background-color: #2B313E;
-      border-color: #EF4444;
-      color: #FFFFFF;
-    }
-    /* Tier 3: Flat Tonal Utility Controls */
-    .btn-utility {
-      background-color: #F2F0EB;
-      border: 1px solid transparent;
-      box-shadow: none;
-      color: #4A4945;
-      font-weight: 500;
-    }
-    .btn-utility:hover { background-color: #E8E5DE; color: #1C1C1B; }
-    [data-theme='dark'] .btn-utility {
-      background-color: var(--control);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-    [data-theme='dark'] .btn-utility:hover { background-color: var(--hover); color: #FFFFFF; }
-    .btn-sm { height: 29px; padding: 0 10px; font-size: 12.5px; border-radius: 7px; }
-    .btn-xs { height: 24px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
-    .btn-active {
-      border-color: #C62828;
-      background-color: #FFFFFF;
-      color: #1C1C1B;
-      font-weight: 600;
-    }
-    [data-theme='dark'] .btn-active {
-      border-color: #EF4444;
-      background-color: var(--accent-soft);
-      color: #FFFFFF;
-    }
-    .select-sm {
-      height: 29px; padding: 0 8px; border-radius: 7px;
-      border: 1px solid var(--border-strong); background-color: var(--control);
-      color: var(--text); font-size: 12.5px; font-weight: 600;
-    }
-    .card {
-      background-color: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 24px; margin-bottom: 18px;
-    }
-    .studio-card { padding: 16px; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .trust-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 28px; padding: 0 10px; border-radius: 999px;
-      background-color: var(--toolbar); border: 1px solid var(--border-strong);
-      font-size: 12px; font-weight: 600; color: var(--muted);
-    }
-    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.22; letter-spacing: -0.015em; }
-    .hero-sub { font-size: 16px; color: var(--text); font-weight: 500; margin: 0 0 14px; }
-    .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    h2 { margin: 0 0 10px; font-size: 19px; }
-    h3 { margin: 0 0 6px; font-size: 15.5px; }
-    p { margin: 0 0 12px; color: var(--muted); }
-    .tldr {
-      background-color: var(--toolbar); border-left: 3px solid #C62828;
-      padding: 13px 16px; border-radius: 0 8px 8px 0; margin: 14px 0 16px;
-      color: var(--text); font-size: 14px;
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin: 14px 0 16px;
-    }
-    .step-card {
-      background-color: var(--toolbar);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 24px; height: 24px; border-radius: 999px;
-      background-color: #C62828; color: #FFFFFF;
-      font-size: 12px; font-weight: 700; margin-bottom: 8px;
-    }
-    .step-card p { margin: 0; font-size: 13.5px; }
-    .setup-callout {
-      background-color: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid #C62828;
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-top: 14px;
-    }
-    .setup-callout h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text); }
-    .setup-callout ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
-    .setup-callout li { margin-bottom: 4px; }
-    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-    .faq-item {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background-color: var(--bg);
-    }
-    .faq-item strong { display: block; color: var(--text); margin-bottom: 4px; }
-    .faq-item span { color: var(--muted); font-size: 14px; }
-    .guides-strip { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .guides-strip p { margin: 6px 0; font-size: 14px; }
-    .guides-strip a { color: var(--text); font-weight: 600; }
-    .popover-anchor { position: relative; }
-    .web-outline-popover {
-      position: absolute; top: calc(100% + 6px); left: 0; width: 256px; max-height: 300px;
-      padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong);
-      box-shadow: 0 10px 26px rgba(28, 28, 27, 0.14); z-index: 60;
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .web-outline-title {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-      color: var(--subtle-text); padding: 2px 6px 4px; border-bottom: 1px solid var(--border);
-    }
-    .web-outline-list {
-      overflow-y: auto; max-height: 248px; display: flex; flex-direction: column; gap: 2px;
-    }
-    .web-outline-item {
-      border: none; background: transparent; text-align: left; padding: 5px 8px; border-radius: 5px;
-      font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis;
-    }
-    .web-outline-item:hover { background-color: var(--hover); color: var(--text); }
-    .web-outline-item.lvl-1 { font-weight: 700; color: var(--text); }
-    .web-outline-item.lvl-2 { padding-left: 14px; }
-    .web-outline-item.lvl-3 { padding-left: 22px; font-size: 11.5px; }
-    /* Live Online Converter */
-    .demo-toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 8px; padding: 9px 12px;
-      background-color: var(--toolbar); border: 1px solid var(--border);
-      border-bottom: none; border-radius: 10px 10px 0 0;
-    }
-    .demo-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0;
-      border: 1px solid var(--border); border-radius: 0 0 10px 10px; overflow: hidden;
-    }
-    .demo-editor {
-      width: 100%; min-width: 0; min-height: 480px; padding: 14px; border: none; outline: none;
-      resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px; line-height: 1.55; background-color: var(--surface); color: var(--text);
-      border-right: 1px solid var(--border);
-    }
-    .demo-preview-wrap {
-      min-width: 0; padding: 16px; background-color: var(--bg); overflow: auto; max-height: 560px; min-height: 480px;
-    }
-    .demo-paper {
-      margin: 0 auto; background-color: #FFFFFF; color: #1C1C1B;
-      border: 1px solid var(--border-strong); border-radius: 6px; padding: 24px 28px;
-      max-width: 580px; font-size: 13.5px; line-height: 1.45;
-      box-shadow: 0 2px 10px rgba(28, 28, 27, 0.04);
-    }
-    .demo-paper.landscape { max-width: 780px; }
-    .demo-paper h1, .demo-paper h2, .demo-paper h3 { color: #1C1C1B; margin: 10px 0 6px; }
-    .demo-paper h1 { font-size: 19px; border-bottom: 1px solid #E6E4DF; padding-bottom: 4px; margin-top: 0; }
-    .demo-paper h2 { font-size: 15.5px; border-bottom: 1px solid #E6E4DF; padding-bottom: 3px; }
-    .demo-paper .table-scroll-wrap {
-      position: relative; max-width: 100%; overflow-x: auto; margin: 10px 0;
-      display: flex; flex-direction: column;
-    }
-    .demo-paper .table-scroll-wrap > table { margin-top: 0 !important; margin-bottom: 0; }
-    .demo-paper table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; font-size: 12.5px; }
-    .demo-paper th, .demo-paper td {
-      border: 1px solid #DFDDD7; padding: 6px 8px; text-align: left;
-      overflow-wrap: break-word; word-break: normal; hyphens: none; vertical-align: top;
-    }
-    .demo-paper th { background-color: #F5F3EE; font-weight: 700; }
-    .demo-paper pre { background-color: #FAF9F6; border: 1px solid #E6E4DF; padding: 8px 10px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
-    .demo-paper .mermaid-block { position: relative; margin: 12px 0; padding: 10px; border: 1px solid #E6E4DF; border-radius: 8px; background: #FAF9F6; text-align: center; }
-    .demo-paper .mermaid-block.mermaid-ready .mermaid-status,
-    .demo-paper .mermaid-block.mermaid-ready .mermaid-source { display: none; }
-    .demo-paper .mermaid-block svg { max-width: 100%; height: auto; }
-    /* Unified Hover Toolbars matching Extension Studio */
-    .preview-float-toolbar,
-    .table-hover-toolbar,
-    .mermaid-hover-toolbar {
-      display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 8px;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      border: 1px solid #DFDDD7; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      opacity: 0; pointer-events: none; transition: opacity 0.14s ease; z-index: 25;
-    }
-    .mermaid-hover-toolbar { position: absolute; top: 8px; right: 8px; }
-    .table-hover-toolbar { position: static; align-self: flex-end; margin: 0 0 4px auto; }
-    .table-scroll-wrap:hover .preview-float-toolbar,
-    .table-scroll-wrap:focus-within .preview-float-toolbar,
-    .table-scroll-wrap:hover .table-hover-toolbar,
-    .table-scroll-wrap:focus-within .table-hover-toolbar,
-    .mermaid-block:hover .preview-float-toolbar,
-    .mermaid-block:focus-within .preview-float-toolbar,
-    .mermaid-block:hover .mermaid-hover-toolbar,
-    .mermaid-block:focus-within .mermaid-hover-toolbar {
-      opacity: 1; pointer-events: auto;
-    }
-    .preview-float-btn,
-    .hover-export-btn {
-      height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid transparent;
-      background-color: transparent; color: #1C1C1B; font-size: 11.5px; font-weight: 600;
-      line-height: 1; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; white-space: nowrap;
-    }
-    .preview-float-btn:hover,
-    .hover-export-btn:hover { background-color: #F2F0EB; color: #1C1C1B; border-color: transparent; }
-    .mermaid-bg-toggle {
-      min-width: 82px; justify-content: center;
-      border-left: 1px solid #DFDDD7; border-radius: 0 5px 5px 0; padding-left: 9px;
-    }
-    .mermaid-repaired-badge { font-size: 10.5px; font-weight: 600; color: #6E6D68; padding: 0 6px; white-space: nowrap; }
-    [data-theme='dark'] .preview-float-toolbar,
-    [data-theme='dark'] .table-hover-toolbar,
-    [data-theme='dark'] .mermaid-hover-toolbar {
-      background-color: rgba(30, 35, 44, 0.95);
-      border-color: #3E4656;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-    }
-    [data-theme='dark'] .preview-float-btn,
-    [data-theme='dark'] .hover-export-btn { color: #F1F5F9; }
-    [data-theme='dark'] .preview-float-btn:hover,
-    [data-theme='dark'] .hover-export-btn:hover { background-color: #2E3646; color: #FFFFFF; }
-    [data-theme='dark'] .mermaid-bg-toggle { border-left-color: #3E4656; }
-    .demo-statusbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted);
-    }
-    .web-zoom-control {
-      display: inline-flex; align-items: center; border: 1px solid var(--border-strong);
-      border-radius: 6px; background-color: var(--control); overflow: hidden;
-    }
-    .web-zoom-btn {
-      height: 24px; min-width: 24px; padding: 0 7px; border: none; background: transparent;
-      color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .web-zoom-btn:hover { background-color: var(--hover); }
-    .web-zoom-label { border-left: 1px solid var(--border); border-right: 1px solid var(--border); min-width: 46px; }
-    .web-docs-bar {
-      margin-top: 10px; padding: 10px 14px; border-radius: 8px;
-      background-color: var(--accent-soft); border: 1px solid var(--accent-border);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      font-size: 13px; font-weight: 600; color: var(--text);
-    }
-    .web-landscape-hint {
-      font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
-      background-color: var(--control); border: 1px solid var(--border-strong); color: var(--muted);
-    }
-    .web-toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      padding: 10px 16px; border-radius: 10px; z-index: 20000;
-      background-color: #1C1C1B; border: 1px solid #3E3E3A; color: #FAF9F6;
-      font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 28px rgba(28, 28, 27, 0.24);
-    }
-    .web-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(24, 24, 22, 0.72);
-      display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 1500;
-    }
-    .web-zoom-modal-card {
-      width: min(94vw, 1180px); height: min(86vh, 820px); background: var(--surface);
-      border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .web-zoom-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .web-zoom-viewport {
-      flex: 1; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 8px;
-      background-color: #FFFFFF; background-image: radial-gradient(#E6E4DF 1px, transparent 1px); background-size: 16px 16px;
-      cursor: grab; display: flex; align-items: center; justify-content: center; user-select: none;
-    }
-    .web-zoom-viewport.is-panning { cursor: grabbing; }
-    .web-zoom-canvas { transform-origin: center center; display: inline-flex; padding: 20px; }
-    .web-zoom-canvas svg { max-width: none !important; height: auto; }
-    .hidden { display: none !important; }
-    .print-frame { position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; opacity: 0; pointer-events: none; }
-    .routes-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px;
-    }
-    .route-card {
-      display: flex; flex-direction: column; gap: 4px; padding: 12px 14px;
-      border-radius: 9px; border: 1px solid var(--border-strong); background: var(--toolbar);
-      text-decoration: none; color: var(--text);
-    }
-    .route-card:hover { background: var(--hover); border-color: #C62828; }
-    .route-card strong { font-size: 13.5px; }
-    .route-card span { font-size: 12.5px; color: var(--muted); }
-    table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    table.cmp th, table.cmp td {
-      border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 14px;
-      overflow-wrap: break-word; word-break: normal;
-    }
-    table.cmp th { background-color: var(--toolbar); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background-color: var(--toolbar); padding: 2px 6px; border-radius: 5px; font-size: 13px;
-    }
-    footer { margin-top: 28px; font-size: 13.5px; color: var(--muted); text-align: center; }
-    footer a { color: var(--text); font-weight: 600; }
-    @media (max-width: 820px) {
-      .demo-grid { grid-template-columns: 1fr; }
-      .demo-editor { border-right: none; border-bottom: 1px solid var(--border); min-height: 260px; }
-      .steps-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/studio-web.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -428,7 +17,7 @@
         "url": "https://markdowntodocs.com/",
         "operatingSystem": "Web, Chrome, Windows, macOS, Linux, ChromeOS",
         "applicationCategory": "ProductivityApplication",
-        "description": "100% local browser Markdown viewer, editor, and converter that transforms ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, and .md files into Google Docs, Word (.docx) with native OMML equations, clean HTML, CSV, and PDF with zero uploads.",
+        "description": "100% local browser Markdown viewer, editor, and converter that transforms ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, and .md files into Google Docs, Word (.docx) with native OMML equations, and clean PDF with zero uploads.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -449,7 +38,7 @@
             "name": "Why not just use native Google Docs Markdown paste, and how does Google Docs export work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Native Google Docs Markdown leaves LaTeX formulas ($$...$$), Mermaid code blocks, and AI citation tokens untouched and flattens table columns. At markdowntodocs.com, Copy for Google Docs / Word writes formatted text/html and text/plain locally via ClipboardItem, turning equations into 2x/3x Retina PNGs and tables into proportional non-breaking layouts without Google Drive OAuth."
+              "text": "Native Google Docs Markdown leaves LaTeX formulas ($$...$$), Mermaid code blocks, and AI citation tokens untouched and flattens table columns. Copy for Google Docs / Word writes formatted text/html and text/plain locally via ClipboardItem, turning equations into 2x/3x Retina PNGs and tables into proportional non-breaking layouts without Google Drive OAuth."
             }
           },
           {
@@ -465,7 +54,7 @@
             "name": "How do I export a PDF without browser URL headers or clipped pages?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download PDF prints through an isolated @page document iframe that strips extension/browser UI and URL headers. You can pick Multi-Page or Single-Page Continuous layout, Portrait or Landscape orientation, and standard A4, Letter, Legal, A3, or A5 paper sizes."
+              "text": "Download PDF prints through an isolated @page document iframe that strips extension and browser UI URL headers. You can pick Multi-Page or Single-Page Continuous layout, Portrait or Landscape orientation, and standard A4, Letter, Legal, A3, or A5 paper sizes."
             }
           },
           {
@@ -505,306 +94,764 @@
   }
   </script>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <span class="mark" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+<body class="web-hub-page">
+  <div class="web-header-wrap">
+    <header class="studio-header">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <rect width="128" height="128" rx="28" fill="#C62828"/>
             <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
             <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
           </svg>
         </span>
-        <div class="brand-title-wrap">
-          <a class="brand-title" href="./index.html">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</a>
-          <span class="brand-sub">markdowntodocs.com</span>
+        <div id="app-brand-title" class="brand-title-wrap" data-preserve-title="true">
+          <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
+          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
         </div>
       </div>
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-utility" href="#live-converter">Online Editor</a>
-        <a class="btn btn-sm btn-utility" href="#how-it-works">How It Works</a>
-        <a class="btn btn-sm btn-utility" href="#seo-guides">SEO Guides</a>
-        <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
-        <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
-        <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
-        <a class="btn btn-sm btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
-      </nav>
-    </header>
 
-    <!-- Live Interactive Studio Immediately Above the Fold -->
-    <section id="live-converter" class="card studio-card">
-      <div class="demo-toolbar">
-        <div class="nav">
-          <button id="preset-ai" data-preset="ai" class="btn btn-sm btn-utility btn-active" type="button">AI Report &amp; Equations</button>
-          <button id="preset-mermaid" data-preset="mermaid" class="btn btn-sm btn-utility" type="button">Mermaid Diagram</button>
-          <button id="preset-wide" data-preset="wide" class="btn btn-sm btn-utility" type="button">Wide 10-Column Table</button>
-          <button id="preset-math" data-preset="math" class="btn btn-sm btn-utility" type="button">DeepSeek / Kimi Math</button>
-        </div>
-        <div class="nav">
-          <button id="web-paste-btn" class="btn btn-sm btn-key-paste" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
-            </svg>
-            <span>Paste AI</span>
+      <div class="actions-group">
+        <button id="btn-copy-rich" class="btn btn-primary" type="button">Copy for Google Docs / Word</button>
+        <button id="btn-download-docx" class="btn btn-export btn-key-action" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Download Word (.docx)</span>
+        </button>
+        <button id="btn-download-pdf" class="btn btn-export btn-key-action" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <button
+          id="btn-merge-files"
+          class="btn btn-key-action"
+          type="button"
+          title="Combine multiple .md or .txt files into one document with optional page breaks and headers"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Merge .md Files</span>
+        </button>
+        <span class="header-divider" aria-hidden="true"></span>
+        <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Switch layout: Split / Preview Only / Editor Only">
+          <span id="view-mode-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="view-mode-label">Split</span>
+        </button>
+        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Toggle Light / Dark theme">
+          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Light / Dark</span>
+        </button>
+        <div class="popover-anchor">
+          <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, How It Works, SEO Guides, Support &amp; Privacy">
+            <span>More ▾</span>
           </button>
-          <div class="popover-anchor">
-            <button id="web-outline-btn" class="btn btn-sm btn-utility" type="button" aria-expanded="false">Outline ▾</button>
-            <div id="web-outline-popover" class="web-outline-popover hidden" role="menu" aria-label="Document Outline">
-              <div class="web-outline-title">Document Outline</div>
-              <nav id="web-outline-list" class="web-outline-list"></nav>
+          <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options and Navigation">
+            <div class="popover-section-title">Studio &amp; Guides</div>
+            <div class="more-menu-actions web-more-nav">
+              <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
+                <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <path d="M12 17h.01"></path>
+                </svg>
+                <span>Quick Guide</span>
+              </button>
+              <a class="btn btn-sm more-action-btn" href="#how-it-works">How It Works</a>
+              <a class="btn btn-sm more-action-btn" href="#seo-guides">SEO Guides</a>
+              <a class="btn btn-sm more-action-btn" href="./support.html">Support</a>
+              <a class="btn btn-sm more-action-btn" href="./privacy.html">Privacy</a>
             </div>
           </div>
-          <select id="web-font-select" class="select-sm" aria-label="Document Font">
-            <option value="arial" selected>Arial</option>
-            <option value="calibri">Calibri</option>
-            <option value="times">Times New Roman</option>
-            <option value="georgia">Georgia</option>
-          </select>
-          <select id="web-page-select" class="select-sm" aria-label="Page Format">
-            <option value="a4" selected>A4</option>
-            <option value="letter">Letter</option>
-          </select>
-          <button id="demo-orient-btn" class="btn btn-sm btn-utility" type="button">Orientation: Portrait</button>
+        </div>
+        <a class="btn btn-web-ext" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+      </div>
+    </header>
+  </div>
+
+  <div id="top-studio" class="studio-shell">
+    <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
+      <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
+      <div class="banner-actions">
+        <span id="copy-landscape-hint" class="copy-landscape-hint hidden">Landscape active: set File → Page setup → Landscape before pasting</span>
+        <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs (docs.new) ↗</a>
+        <button id="btn-dismiss-copy-notice" class="btn btn-sm" type="button" aria-label="Close copy notification">✕</button>
+      </div>
+    </div>
+
+    <div id="file-url-hint" class="hint-banner hidden">
+      <span>
+        <strong>Local <code>.md</code> Auto-Open Setup (2 steps):</strong>
+        1) Open <code>chrome://extensions</code> → click <strong>Details</strong> on this extension.
+        2) Enable <strong>Allow access to file URLs</strong> to open local <code>.md</code> files by double-click.
+      </span>
+      <button id="btn-dismiss-file-hint" class="btn btn-sm" type="button">✕ Dismiss</button>
+    </div>
+
+    <section id="quick-guide-card" class="quick-guide hidden" aria-label="Quick Guide">
+      <div class="quick-guide-head">
+        <span class="quick-guide-title">Quick Guide</span>
+        <div class="banner-actions">
+          <button id="btn-open-welcome" class="btn btn-xs" type="button">How It Works ↓</button>
+          <button id="btn-close-quick-guide" class="btn btn-xs" type="button" aria-label="Close Quick Guide">✕</button>
         </div>
       </div>
-      <div class="demo-toolbar" style="border-top: 0; border-radius: 0;">
-        <div class="nav">
-          <button id="web-copy-btn" class="btn btn-sm btn-primary" type="button">Copy for Google Docs / Word</button>
-          <button id="web-docx-btn" class="btn btn-sm btn-key-action" type="button">Download Word (.docx)</button>
-          <button id="web-pdf-btn" class="btn btn-sm btn-key-action" type="button">Download PDF</button>
-          <button id="web-copy-html-btn" class="btn btn-sm btn-key-action" type="button">Copy Clean HTML</button>
-          <button id="web-html-btn" class="btn btn-sm btn-key-action" type="button">Download Standalone .html</button>
+      <div class="quick-guide-grid">
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">01</span>
+            <strong>Clean AI &amp; Markdown Input</strong>
+          </div>
+          <div>
+            Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links) or drop local <code>.md</code> files.
+          </div>
         </div>
-      </div>
-      <div class="demo-grid">
-        <textarea id="demo-input" class="demo-editor" spellcheck="false" aria-label="Markdown input"></textarea>
-        <div id="demo-preview-wrap" class="demo-preview-wrap">
-          <div id="demo-paper" class="demo-paper"></div>
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">02</span>
+            <strong>Word-Class Page Layout</strong>
+          </div>
+          <div>
+            Choose from 10 office fonts, 5 standard paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), <code>Portrait / Landscape</code>, and <code>Page &amp; PDF</code>.
+          </div>
         </div>
-      </div>
-      <div class="demo-statusbar">
-        <span id="web-stats">Saved locally in your browser (localStorage)</span>
-        <div class="nav">
-          <span>Zero external servers · 100% local in browser</span>
-          <div class="web-zoom-control" role="group" aria-label="Preview zoom">
-            <button id="web-zoom-out" class="web-zoom-btn" type="button" aria-label="Zoom out">−</button>
-            <button id="web-zoom-auto" class="web-zoom-btn web-zoom-label" type="button">Auto</button>
-            <button id="web-zoom-in" class="web-zoom-btn" type="button" aria-label="Zoom in">+</button>
+        <div class="guide-step">
+          <div class="guide-step-top">
+            <span class="guide-num">03</span>
+            <strong>Exact 1:1 Export Anywhere</strong>
+          </div>
+          <div>
+            Copy 3x Retina PNG equations (<code>\[...\]</code> &amp; <code>$$...$$</code>) into Google Docs, download Word OMML <code>.docx</code>, or Multi-/Single-Page <code>.pdf</code>.
           </div>
         </div>
       </div>
-      <div id="web-docs-bar" class="web-docs-bar hidden">
-        <span>✓ Formatted Rich Text, equations &amp; Mermaid diagrams copied! Open Google Docs and press Cmd+V / Ctrl+V.</span>
-        <div class="nav">
-          <span id="web-landscape-hint" class="web-landscape-hint hidden">Landscape active: set File → Page setup → Landscape before pasting</span>
-          <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs (docs.new) ↗</a>
-        </div>
-      </div>
     </section>
 
-    <!-- 1. Hero Section -->
-    <section id="overview" class="card">
-      <div class="trust-row">
-        <span class="trust-pill">markdowntodocs.com</span>
-        <span class="trust-pill">100% Local in Browser</span>
-        <span class="trust-pill">Word OMML Equations</span>
-        <span class="trust-pill">Mermaid 2x PNG + SVG</span>
-        <span class="trust-pill">Proportional Tables + CSV</span>
-        <span class="trust-pill">Zero Cloud Uploads</span>
-      </div>
-      <h1>Turn Markdown and AI responses into polished documents</h1>
-      <p class="hero-sub">
-        Works 100% locally inside your browser — convert <strong>ChatGPT, Claude, Gemini, DeepSeek, Kimi &amp; Perplexity</strong> responses into clean <strong>Google Docs</strong> Rich Text, native <strong>Word (<code>.docx</code>)</strong> with editable OMML equations, and symmetrical <strong>PDF</strong> files with zero server uploads.
-      </p>
-      <div class="tldr">
-        Strip AI citation tags &amp; dead <code>sandbox:/</code> links in one click, auto-repair &amp; hover-export <strong>Mermaid diagrams</strong> (Copy PNG / PNG / SVG / Pan &amp; Zoom), export proportional tables to <strong>Sheets / Excel</strong> or <strong>CSV</strong>, or save standalone HTML.
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-key-action" href="#live-converter">Try Online Editor</a>
-        <a class="btn btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Add to Chrome — Auto-Open .md &amp; 1-Click Paste AI</a>
-      </div>
-    </section>
+    <div id="mobile-pane-switcher" class="mobile-pane-switcher" role="tablist" aria-label="Mobile Studio View Switcher">
+      <button id="btn-mobile-editor" class="mobile-pane-tab is-active" type="button" role="tab" aria-selected="true">✎ Write / Paste AI</button>
+      <button id="btn-mobile-preview" class="mobile-pane-tab" type="button" role="tab" aria-selected="false">📄 Document Preview</button>
+    </div>
 
-    <!-- 2. How It Works & Local .md Setup -->
-    <section id="how-it-works" class="card">
-      <h2>How It Works &amp; Local .md Setup</h2>
-      <p>Go from raw AI output or a local <code>.md</code> file to a publication-ready document in three fast steps:</p>
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">1</span>
-          <h3>Paste AI or Load .md</h3>
-          <p>Click <strong>Paste AI</strong> to strip citation artifacts, convert TSV tables, and auto-repair Mermaid syntax, or drop any <code>.md</code> file into the editor.</p>
+    <main id="workspace" class="workspace" data-view-mode="split" data-mobile-pane="editor">
+      <!-- Left Column: Markdown Input -->
+      <section class="pane editor-pane">
+        <div class="pane-toolbar-stack">
+          <div class="pane-header-bar">
+            <span class="pane-title">Markdown Input</span>
+            <div class="pane-controls">
+              <button id="btn-paste-ai" class="btn btn-sm btn-key-paste" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                </svg>
+                <span>Paste AI</span>
+              </button>
+              <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
+              <button id="btn-sample" class="btn btn-sm btn-utility" type="button">Sample</button>
+              <div class="popover-anchor">
+                <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
+                <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
+                  <div class="outline-popover-title">Document Outline</div>
+                  <nav id="outline-list" class="outline-list"></nav>
+                </div>
+              </div>
+              <div class="popover-anchor">
+                <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
+                <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
+                  <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
+                  <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
+                  <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
+                  <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
+                  <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
+                  <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
+                  <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
+                  <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
+                  <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
+                  <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                </div>
+              </div>
+              <button id="btn-find" class="btn btn-icon-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+              <button id="btn-clear" class="btn btn-sm btn-utility" type="button">Clear</button>
+              <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
+            </div>
+          </div>
+          <div id="find-bar" class="find-bar hidden" role="search">
+            <input id="find-input" class="find-input" type="text" placeholder="Find text in Markdown..." autocomplete="off" />
+            <span id="find-count" class="find-count">0 matches</span>
+            <button id="btn-find-prev" class="btn btn-xs" type="button" title="Previous match">↑</button>
+            <button id="btn-find-next" class="btn btn-xs" type="button" title="Next match">↓</button>
+            <button id="btn-find-close" class="btn btn-xs" type="button" aria-label="Close search">✕</button>
+          </div>
         </div>
-        <div class="step-card">
-          <span class="step-num">2</span>
-          <h3>Tune Font, Margins &amp; Layout</h3>
-          <p>Pick Arial, Calibri, Times New Roman, or Georgia, select A4 or Letter, and switch Portrait or Landscape with live Outline navigation.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">3</span>
-          <h3>Export Locally in 1 Click</h3>
-          <p>Copy Rich Text for Google Docs, download native <code>.docx</code> with editable OMML equations, print a clean PDF, or hover tables/diagrams to export CSV, PNG, or SVG.</p>
-        </div>
-      </div>
 
-      <div class="setup-callout">
-        <h3>Auto-Open Local <code>.md</code> Files in Chrome on Double-Click</h3>
-        <p style="margin-bottom: 6px;">Enable local file rendering once in Chrome to turn any <code>file:///.../README.md</code> into a live formatted document with a <code>[Rendered | Raw]</code> toggle:</p>
-        <ol>
-          <li>Open <code>chrome://extensions</code> in your Chrome address bar.</li>
-          <li>Find <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> and click <strong>Details</strong>.</li>
-          <li>Scroll down and turn on <strong>Allow access to file URLs</strong>.</li>
-          <li>Drag any local <code>.md</code> or <code>.markdown</code> file into a Chrome tab (or double-click if Chrome is your default handler) to view and export immediately.</li>
-        </ol>
-      </div>
-    </section>
+        <div id="editor-dropzone" class="editor-wrap">
+          <textarea
+            id="markdown-input"
+            class="markdown-input"
+            spellcheck="false"
+            placeholder="Click 'Paste AI' or paste Markdown from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot — or drag and drop .md / .txt files here..."
+          ></textarea>
+          <div id="drop-overlay" class="drop-overlay hidden">Drop .md / .txt files to load or merge</div>
+        </div>
 
-    <!-- 3. Comparison Table -->
-    <section id="comparison" class="card">
-      <h2>Why 100% Local Beats Cloud Converters</h2>
-      <p>Why not just native Google Docs Markdown? Cloud converters upload confidential drafts to remote servers, and native paste leaves formulas, diagrams, and table columns broken:</p>
-      <table class="cmp">
-        <thead>
-          <tr>
-            <th>Capability</th>
-            <th>markdowntodocs.com (100% Local)</th>
-            <th>Cloud Converters &amp; Native Paste</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Privacy &amp; Zero Uploads</td>
-            <td>All parsing, rendering, and DOCX packaging run locally in browser memory — zero network requests</td>
-            <td>Cloud converters upload your files to remote servers; Google Drive import stores drafts in the cloud</td>
-          </tr>
-          <tr>
-            <td>Native Word Equations (OMML) &amp; LaTeX</td>
-            <td>Converts <code>$...$</code>, <code>$$...$$</code>, <code>\(...\)</code>, <code>\[...\]</code> into Retina PNGs for Docs &amp; editable OMML in Word</td>
-            <td>Native paste leaves raw LaTeX (<code>\frac&#123;a&#125;&#123;b&#125;</code>); many converters flatten formulas to blurry bitmaps</td>
-          </tr>
-          <tr>
-            <td>Proportional Tables Without Mid-Word Breaks</td>
-            <td>Bounded column widths (12%–40%), DXA fixed layout in Word, and <code>word-break: normal</code> keep words intact</td>
-            <td>Squishes wide columns equally, breaks ordinary words mid-word, or pastes raw Markdown pipes</td>
-          </tr>
-          <tr>
-            <td>No Google OAuth or Accounts</td>
-            <td>Uses the native browser <code>ClipboardItem</code> API — zero Google Drive OAuth prompts, zero sign-ins</td>
-            <td>Often demands Google Drive permissions, login walls, or paid daily file quotas</td>
-          </tr>
-          <tr>
-            <td>Mermaid Diagrams &amp; AI Cleanup</td>
-            <td>Auto-repairs AI Mermaid syntax, exports 2x PNG (White/Transparent) &amp; SVG, and strips ChatGPT/Perplexity artifacts</td>
-            <td>Pastes raw <code>```mermaid</code> code fences and leaves dead <code>sandbox:/</code> links intact</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+        <div class="pane-footer">
+          <div class="footer-left-group">
+            <span class="privacy-inline-badge" title="All Markdown parsing, equations, DOCX packaging, and PDF rendering run strictly inside your browser with zero network uploads.">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>100% Local</span>
+            </span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span id="filename-indicator">sample-ai-brief.md</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span id="doc-stats">0 words · 0 min read</span>
+          </div>
+          <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>
+        </div>
+      </section>
 
-    <!-- 4. FAQ (5 items matching FAQPage JSON-LD) -->
-    <section id="faq" class="card">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <strong>1. How does Google Docs conversion work, and why not just native Google Docs Markdown?</strong>
-          <span>Native Docs leaves math equations and <code>```mermaid</code> blocks as raw text and keeps AI citation markers. Clicking <strong>Copy for Google Docs / Word</strong> writes clean Rich Text (<code>text/html</code> + <code>text/plain</code>) to your clipboard locally with 2x/3x Retina PNG formulas and proportional tables, with zero Google Drive OAuth.</span>
+      <!-- Right Column: Document Preview -->
+      <section class="pane preview-pane">
+        <div class="pane-toolbar-stack">
+          <div class="pane-header-bar">
+            <span class="pane-title">Document Preview</span>
+            <div class="preview-single-controls">
+              <div class="popover-anchor">
+                <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
+                  <span>Quick Styles ▾</span>
+                </button>
+                <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
+                  <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
+                    <span class="quick-style-title">Clean Sans (Modern Docs)</span>
+                    <span class="quick-style-sub">Arial · 11 pt · 1.15 Spacing · Portrait · Normal Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="github-tech" type="button" role="menuitem">
+                    <span class="quick-style-title">Technical Spec &amp; Brief</span>
+                    <span class="quick-style-sub">Calibri · 11 pt · 1.15 Spacing · Portrait · Narrow Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="academic-serif" type="button" role="menuitem">
+                    <span class="quick-style-title">Academic &amp; Editorial Serif</span>
+                    <span class="quick-style-sub">Times New Roman · 12 pt · 1.5 Spacing · Portrait · Normal Margins</span>
+                  </button>
+                  <button class="quick-style-item" data-quick-style="wide-table" type="button" role="menuitem">
+                    <span class="quick-style-title">Wide Table (Landscape)</span>
+                    <span class="quick-style-sub">Arial · 10 pt · 1.0 Spacing · Landscape · Narrow Margins</span>
+                  </button>
+                </div>
+              </div>
+              <select id="select-doc-font" class="select-ctrl select-font-ctrl" aria-label="Document font" title="Office Font">
+                <option value="arial" selected>Arial</option>
+                <option value="calibri">Calibri</option>
+                <option value="times">Times New Roman</option>
+                <option value="georgia">Georgia</option>
+                <option value="cambria">Cambria</option>
+                <option value="garamond">Garamond</option>
+                <option value="verdana">Verdana</option>
+                <option value="tahoma">Tahoma</option>
+                <option value="trebuchet">Trebuchet MS</option>
+                <option value="courier">Courier New</option>
+              </select>
+              <select id="select-font-size" class="select-ctrl select-size-ctrl" aria-label="Font size" title="Font Size">
+                <option value="10">10 pt</option>
+                <option value="11" selected>11 pt</option>
+                <option value="12">12 pt</option>
+                <option value="13">13 pt</option>
+                <option value="14">14 pt</option>
+                <option value="16">16 pt</option>
+                <option value="18">18 pt</option>
+                <option value="20">20 pt</option>
+                <option value="22">22 pt</option>
+                <option value="24">24 pt</option>
+              </select>
+              <div class="popover-anchor">
+                <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent">Page &amp; PDF ▾</button>
+                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
+                  <div class="popover-section-title">Sheet &amp; PDF</div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-page-size">Paper Format</label>
+                    <select id="select-page-size" class="select-ctrl" aria-label="Page format" title="Paper Format">
+                      <option value="a4" selected>A4 (210 × 297 mm)</option>
+                      <option value="letter">Letter (8.5 × 11 in)</option>
+                      <option value="legal">Legal (8.5 × 14 in)</option>
+                      <option value="a3">A3 (297 × 420 mm)</option>
+                      <option value="a5">A5 (148 × 210 mm)</option>
+                    </select>
+                  </div>
+                  <div class="popover-two-col">
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-orientation">Orientation</label>
+                      <select id="select-orientation" class="select-ctrl" aria-label="Page orientation" title="Page Orientation">
+                        <option value="portrait" selected>Portrait</option>
+                        <option value="landscape">Landscape</option>
+                      </select>
+                    </div>
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-pagination">PDF Mode</label>
+                      <select id="select-pagination" class="select-ctrl" aria-label="PDF pagination mode" title="PDF Pagination Mode">
+                        <option value="multi-page" selected>Multi-Page</option>
+                        <option value="single-page">Single-Page (No Breaks)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="popover-divider"></div>
+                  <div class="popover-section-title">Margins &amp; Spacing</div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-margin">Margins</label>
+                    <select id="select-margin" class="select-ctrl" aria-label="Page margin">
+                      <option value="none">None / Borderless (0 mm)</option>
+                      <option value="narrow">Narrow — 12.7 mm (0.5")</option>
+                      <option value="normal" selected>Normal — 25.4 mm (1.0")</option>
+                      <option value="wide">Wide — 25.4 / 50.8 mm (1" × 2")</option>
+                    </select>
+                    <p class="popover-hint">Tip: Keep Chrome Print Margins on «Default» to auto-apply selected margins.</p>
+                  </div>
+                  <div class="popover-row">
+                    <label class="popover-label" for="select-line-spacing">Line Spacing</label>
+                    <select id="select-line-spacing" class="select-ctrl" aria-label="Line spacing" title="Line Spacing">
+                      <option value="1.0">1.0</option>
+                      <option value="1.15" selected>1.15</option>
+                      <option value="1.35">1.35</option>
+                      <option value="1.45">1.45</option>
+                      <option value="1.5">1.5</option>
+                      <option value="1.6">1.6</option>
+                      <option value="2.0">2.0</option>
+                    </select>
+                  </div>
+                  <div class="popover-divider"></div>
+                  <div class="popover-section-title">Headers, Footers &amp; Accent</div>
+                  <label class="checkbox-row">
+                    <input id="chk-header-title" type="checkbox" />
+                    <span>Header: Document Title</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="chk-page-numbers" type="checkbox" />
+                    <span>Footer: Page Numbers</span>
+                  </label>
+                  <div class="popover-row">
+                    <span class="popover-label">Document Accent</span>
+                    <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
+                      <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Black / Slate (#1E293B)" style="background-color: #1E293B;"></button>
+                      <button class="accent-swatch" data-doc-accent="crimson" type="button" aria-pressed="false" title="Ruby (#C62828)" style="background-color: #C62828;"></button>
+                      <button class="accent-swatch" data-doc-accent="navy" type="button" aria-pressed="false" title="Indigo (#4F46E5)" style="background-color: #4F46E5;"></button>
+                      <button class="accent-swatch" data-doc-accent="emerald" type="button" aria-pressed="false" title="Emerald (#059669)" style="background-color: #059669;"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-sync-scroll" class="btn btn-sm btn-toggle-active" type="button" title="Synchronize editor and preview scrolling">Sync</button>
+            </div>
+          </div>
         </div>
-        <div class="faq-item">
-          <strong>2. Are Word (.docx) equations editable, and do wide tables stay readable?</strong>
-          <span>Yes. <strong>Download Word (.docx)</strong> packages an OOXML document offline using <code>fflate</code>, translating LaTeX math into native Word OMML equations (<code>&lt;m:oMath&gt;</code>) and assigning proportional DXA widths from your paper size, margins, and Portrait/Landscape choice.</span>
-        </div>
-        <div class="faq-item">
-          <strong>3. How do I export a PDF without clipped margins or browser URL headers?</strong>
-          <span><strong>Download PDF</strong> renders into an isolated <code>@page</code> print iframe without extension or browser URL footers. Choose Multi-Page or Single-Page Continuous layout, Portrait or Landscape, and A4, Letter, Legal, A3, or A5 paper.</span>
-        </div>
-        <div class="faq-item">
-          <strong>4. Can it repair and export Mermaid diagrams from AI chats?</strong>
-          <span>Yes. <strong>Paste AI</strong> automatically quotes unescaped parentheses and colons in Mermaid node labels and normalizes arrows. Hover any rendered diagram to copy or download a 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.</span>
-        </div>
-        <div class="faq-item">
-          <strong>5. Does my text or .md file ever leave my device?</strong>
-          <span>Never. All libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled locally. Zero servers, zero telemetry, and zero external CDNs are used.</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- 5. Specialized Converters & SEO Guides -->
-    <section id="seo-guides" class="card">
-      <h2>Specialized Converters &amp; Workflow Guides</h2>
-      <p>Explore dedicated local workflows and step-by-step guides:</p>
-      <div class="routes-grid">
-        <a class="route-card" href="./markdown-to-google-docs/">
-          <strong>Markdown to Google Docs</strong>
-          <span>1-click Rich Text + Retina PNG equations &amp; proportional tables.</span>
-        </a>
-        <a class="route-card" href="./markdown-to-word/">
-          <strong>Markdown to Word (.docx)</strong>
-          <span>Offline OOXML with editable OMML formulas &amp; DXA table widths.</span>
-        </a>
-        <a class="route-card" href="./markdown-to-pdf/">
-          <strong>Markdown to PDF</strong>
-          <span>Multi-Page &amp; Single-Page Continuous PDF with @page margins.</span>
-        </a>
-        <a class="route-card" href="./markdown-to-rich-text/">
-          <strong>Markdown to Rich Text</strong>
-          <span>Paste AI chats into Google Docs, Word, Gmail, or Notion cleanly.</span>
-        </a>
-        <a class="route-card" href="./mermaid-to-png/">
-          <strong>Mermaid to PNG (2x Retina)</strong>
-          <span>Auto-repair AI Mermaid syntax and export White or Transparent PNG.</span>
-        </a>
-        <a class="route-card" href="./mermaid-to-svg/">
-          <strong>Mermaid to SVG Vector</strong>
-          <span>Inspect with Pan &amp; Zoom and download crisp scalable SVG diagrams.</span>
-        </a>
-        <a class="route-card" href="./markdown-to-html/">
-          <strong>Markdown to Clean HTML</strong>
-          <span>Copy clean semantic HTML or download standalone styled .html.</span>
-        </a>
-      </div>
-      <div class="guides-strip">
-        <p><a href="./chatgpt-to-google-docs.html">ChatGPT, Claude, Gemini &amp; Perplexity to Google Docs</a> — formulas &amp; Mermaid as Retina PNG + Google Docs comparison.</p>
-        <p><a href="./deepseek-kimi-to-word.html">DeepSeek, Kimi &amp; Qwen to Word</a> — native OMML equations, proportional tables &amp; Landscape pages.</p>
-        <p><a href="./offline-markdown-to-pdf.html">Offline Markdown to PDF</a> — Multi-Page and Single-Page, zero upload.</p>
-      </div>
-    </section>
+        <div class="preview-body-shell">
+          <div id="preview-scroll" class="preview-scroll">
+            <div id="sheet-stage" class="sheet-stage">
+              <article id="doc-sheet" class="paper-sheet" data-doc-font="arial" data-quick-style="clean-sans" data-doc-accent="slate" data-page-size="a4" data-orientation="portrait" data-margin="normal">
+                <div id="preview-body" class="doc-body"></div>
+                <div id="page-break-guides" class="page-break-guides" aria-hidden="true"></div>
+              </article>
+            </div>
+          </div>
+        </div>
 
-    <footer>
-      Published by <strong>PageRow</strong> ·
-      <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a> ·
-      <a href="./support.html">Support</a> ·
-      <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a> ·
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="./uninstall.html">Feedback</a>
-    </footer>
+        <div class="pane-footer">
+          <button id="doc-settings-summary" class="doc-settings-summary-btn" type="button" title="Click to open Page &amp; PDF settings">A4 (210 × 297 mm) · Portrait · Multi-Page · Normal Margins · 11 pt · Arial</button>
+          <div class="zoom-control" role="group" aria-label="Preview zoom">
+            <button id="btn-zoom-out" class="zoom-btn" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="btn-zoom-auto" class="zoom-btn zoom-label" type="button" title="Reset to Auto-Fit width">Auto</button>
+            <button id="btn-zoom-in" class="zoom-btn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <div id="web-mermaid-zoom-modal" class="web-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mermaid Diagram Viewer">
-    <div class="web-zoom-modal-card">
-      <div class="web-zoom-modal-head">
-        <strong>Mermaid Diagram Viewer</strong>
-        <div class="nav">
-          <button id="web-mmd-out" class="btn btn-sm btn-utility" type="button">−</button>
-          <span id="web-mmd-pct" class="btn btn-sm btn-utility" style="cursor: default;">100%</span>
-          <button id="web-mmd-in" class="btn btn-sm btn-utility" type="button">+</button>
-          <button id="web-mmd-reset" class="btn btn-sm btn-utility" type="button">Reset</button>
-          <button id="web-mmd-bg" class="btn btn-sm btn-utility mermaid-bg-toggle" type="button">BG: White</button>
-          <button id="web-mmd-copy" class="btn btn-sm btn-key-action" type="button">Copy PNG</button>
-          <button id="web-mmd-png" class="btn btn-sm btn-key-action" type="button">PNG</button>
-          <button id="web-mmd-svg" class="btn btn-sm btn-key-action" type="button">SVG</button>
-          <button id="web-mmd-close" class="btn btn-sm btn-utility" type="button">✕</button>
+  <!-- Spacious Editorial Landing Page Below the Full-Width Studio -->
+  <div class="web-landing-wrap">
+    <div class="web-landing">
+      <!-- 1. Hero -->
+      <section id="overview" class="landing-card">
+        <div class="trust-row">
+          <span class="trust-pill">markdowntodocs.com</span>
+          <span class="trust-pill">100% Local in Browser</span>
+          <span class="trust-pill">Word OMML Equations</span>
+          <span class="trust-pill">Mermaid 2x PNG + SVG</span>
+          <span class="trust-pill">Proportional Tables + CSV</span>
+          <span class="trust-pill">Zero Cloud Uploads</span>
         </div>
+        <h1>Turn Markdown and AI responses into polished documents</h1>
+        <p class="hero-sub">
+          100% local in your browser — convert <strong>ChatGPT, Claude, Gemini, DeepSeek, Kimi &amp; Perplexity</strong> responses and local <code>.md</code> files into <strong>Google Docs</strong> Rich Text, native <strong>Word (<code>.docx</code>)</strong> with editable OMML equations, and symmetrical <strong>PDF</strong> files with zero server uploads.
+        </p>
+        <div class="landing-tldr">
+          Auto-strip citation tags &amp; dead <code>sandbox:/</code> links, convert TSV/Excel tables, auto-repair &amp; hover-export <strong>Mermaid diagrams</strong> (Copy PNG / PNG / SVG / Pan &amp; Zoom), copy tables to <strong>Sheets / Excel</strong> or <strong>CSV</strong>, merge multiple <code>.md</code> files, and print clean PDFs.
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-key-action" href="#top-studio">Try Online Editor</a>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Add to Chrome — Auto-Open .md &amp; 1-Click Paste AI</a>
+        </div>
+      </section>
+
+      <!-- 2. How It Works & Local .md Setup -->
+      <section id="how-it-works" class="landing-card">
+        <h2>How It Works &amp; Local .md Setup</h2>
+        <p>Move from AI chat or local Markdown files to Google Docs, Word, or PDF in three local steps:</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Paste AI or Load .md</h3>
+            <p>Click <strong>Paste AI</strong> to clean citation tokens, convert TSV tables, and repair Mermaid syntax — or drop any <code>.md</code> file into the editor.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Configure Typography &amp; Layout</h3>
+            <p>Select 10 office fonts, 10–24 pt size, paper format (A4, Letter, Legal, A3, A5), Portrait or Landscape, margins, headers, and Document Accent.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Export Locally in 1 Click</h3>
+            <p>Copy Rich Text with 3x Retina PNG formulas for Google Docs, download native <code>.docx</code> with OMML math, merge files, or print clean PDF.</p>
+          </div>
+        </div>
+
+        <div class="file-access-guide">
+          <div>
+            <h3>Open Local <code>.md</code> Files Automatically in Chrome on Double-Click</h3>
+            <p style="margin-bottom: 6px;">Enable local file access once so any <code>file:///.../README.md</code> opens formatted in Chrome with a <code>[Rendered | Raw]</code> toggle:</p>
+            <ol>
+              <li>Open <code>chrome://extensions</code> in Chrome.</li>
+              <li>Click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong>.</li>
+              <li>Turn on <strong>Allow access to file URLs</strong>.</li>
+              <li>Double-click or drag any <code>.md</code> / <code>.markdown</code> file into Chrome to render and export immediately.</li>
+            </ol>
+          </div>
+          <div class="chrome-mock" aria-label="Chrome extension Allow access to file URLs illustration">
+            <div class="chrome-mock-bar">
+              <span>chrome://extensions/?id=...</span>
+              <span>Details</span>
+            </div>
+            <div class="chrome-mock-row">
+              <div class="chrome-mock-label">
+                <strong>Allow access to file URLs</strong>
+                <span>Auto-render local <code>file:///*.md</code> files</span>
+              </div>
+              <span class="chrome-switch" aria-hidden="true"><span class="chrome-switch-knob"></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Comparison Table -->
+      <section id="comparison" class="landing-card">
+        <h2>Why 100% Local Beats Cloud Converters</h2>
+        <p>Why not just native Google Docs Markdown? Cloud converters upload private documents to remote servers, while native paste breaks equations, Mermaid diagrams, and table columns:</p>
+        <div class="landing-table-wrap">
+          <table class="landing-cmp">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Local Browser Studio (markdowntodocs.com)</th>
+                <th>Cloud Converters &amp; Native Paste</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Privacy &amp; Zero Uploads</td>
+                <td>100% client-side execution in browser memory — zero files or prompts sent over the network</td>
+                <td>Cloud tools upload documents to external servers; Drive import stores files remotely</td>
+              </tr>
+              <tr>
+                <td>Word Equations (OMML) &amp; LaTeX</td>
+                <td>Native editable <code>&lt;m:oMath&gt;</code> in <code>.docx</code> and crisp 2x/3x Retina PNG equations in Google Docs</td>
+                <td>Native paste leaves raw <code>\frac&#123;a&#125;&#123;b&#125;</code>; most tools flatten math into low-res images</td>
+              </tr>
+              <tr>
+                <td>Proportional Tables Without Word Splitting</td>
+                <td>Bounded 12%–40% widths, DXA table cells in Word, and <code>word-break: normal</code> keep words intact</td>
+                <td>Equal squished columns or broken words mid-character across narrow cells</td>
+              </tr>
+              <tr>
+                <td>Zero Google OAuth or Accounts</td>
+                <td>Writes directly via the browser <code>ClipboardItem</code> API — no Google Drive OAuth or login required</td>
+                <td>Requires Drive OAuth permissions, accounts, or file upload limits</td>
+              </tr>
+              <tr>
+                <td>Mermaid Diagrams &amp; AI Cleanup</td>
+                <td>Auto-repairs Mermaid labels, exports 2x PNG (White/Transparent) &amp; SVG, and strips AI artifacts</td>
+                <td>Leaves raw <code>```mermaid</code> code blocks and dead <code>sandbox:/</code> links</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. FAQ -->
+      <section id="faq" class="landing-card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <strong>1. How does Google Docs conversion work, and why not just native Google Docs Markdown?</strong>
+            <span>Native Docs leaves math equations and <code>```mermaid</code> blocks as raw text and keeps AI citation markers. Clicking <strong>Copy for Google Docs / Word</strong> writes clean Rich Text (<code>text/html</code> + <code>text/plain</code>) locally via <code>ClipboardItem</code> with 2x/3x Retina PNG formulas and proportional tables, with zero Google Drive OAuth.</span>
+          </div>
+          <div class="faq-item">
+            <strong>2. Are Word (.docx) equations editable, and do wide tables stay readable?</strong>
+            <span>Yes. <strong>Download Word (.docx)</strong> builds an OOXML archive locally with <code>fflate</code>, turning LaTeX math into native Word OMML equations (<code>&lt;m:oMath&gt;</code>) and setting proportional DXA column widths based on your paper size, margins, and Portrait/Landscape selection.</span>
+          </div>
+          <div class="faq-item">
+            <strong>3. How do I export a PDF without clipped pages or browser URL headers?</strong>
+            <span><strong>Download PDF</strong> prints from an isolated <code>@page</code> document iframe with zero browser URL footers. Pick Multi-Page or Single-Page Continuous layout, Portrait or Landscape orientation, and A4, Letter, Legal, A3, or A5 paper.</span>
+          </div>
+          <div class="faq-item">
+            <strong>4. Can it repair and export Mermaid diagrams from AI chats?</strong>
+            <span>Yes. <strong>Paste AI</strong> auto-quotes unescaped parentheses and colons inside Mermaid labels and normalizes arrows. Hover any diagram to copy or download 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.</span>
+          </div>
+          <div class="faq-item">
+            <strong>5. Does my Markdown or AI chat text ever leave my device?</strong>
+            <span>Never. All libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled locally with zero servers, zero telemetry, and zero external CDNs.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Specialized SEO Tools -->
+      <section id="seo-guides" class="landing-card">
+        <h2>Specialized Converters &amp; Workflow Guides</h2>
+        <p>Open focused workflows and technical guides for every export format:</p>
+        <div class="routes-grid">
+          <a class="route-card" href="./markdown-to-google-docs/">
+            <strong>Markdown to Google Docs</strong>
+            <span>1-click Rich Text + Retina PNG equations &amp; proportional tables.</span>
+          </a>
+          <a class="route-card" href="./markdown-to-word/">
+            <strong>Markdown to Word (.docx)</strong>
+            <span>Offline OOXML with editable OMML formulas &amp; DXA table widths.</span>
+          </a>
+          <a class="route-card" href="./markdown-to-pdf/">
+            <strong>Markdown to PDF</strong>
+            <span>Multi-Page &amp; Single-Page Continuous PDF with @page margins.</span>
+          </a>
+          <a class="route-card" href="./markdown-to-rich-text/">
+            <strong>Markdown to Rich Text</strong>
+            <span>Paste AI chats into Google Docs, Word, Gmail, or Notion cleanly.</span>
+          </a>
+          <a class="route-card" href="./mermaid-to-png/">
+            <strong>Mermaid to PNG (2x Retina)</strong>
+            <span>Auto-repair AI Mermaid syntax and export White or Transparent PNG.</span>
+          </a>
+          <a class="route-card" href="./mermaid-to-svg/">
+            <strong>Mermaid to SVG Vector</strong>
+            <span>Inspect with Pan &amp; Zoom and download crisp scalable SVG diagrams.</span>
+          </a>
+          <a class="route-card" href="./markdown-to-html/">
+            <strong>Markdown to Clean HTML</strong>
+            <span>Sanitized semantic HTML snippets &amp; standalone styled .html files.</span>
+          </a>
+        </div>
+        <div class="guides-strip">
+          <p><a href="./chatgpt-to-google-docs.html">ChatGPT, Claude, Gemini &amp; Perplexity to Google Docs</a> — formulas &amp; Mermaid as Retina PNG + Google Docs comparison.</p>
+          <p><a href="./deepseek-kimi-to-word.html">DeepSeek, Kimi &amp; Qwen to Word</a> — native OMML equations, proportional tables &amp; Landscape pages.</p>
+          <p><a href="./offline-markdown-to-pdf.html">Offline Markdown to PDF</a> — Multi-Page and Single-Page, zero upload.</p>
+        </div>
+      </section>
+
+      <footer class="web-footer">
+        Published by <strong>PageRow</strong> ·
+        <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a> ·
+        <a href="./privacy.html">Privacy Policy</a> ·
+        <a href="./uninstall.html">Feedback</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Studio Modals, Toasts & Isolated Print Frame -->
+  <div id="license-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="license-modal-title" class="modal-title">Free Forever vs PRO · Early Access</h2>
+        <button id="btn-close-license" class="btn btn-sm" type="button">✕</button>
       </div>
-      <div id="web-mmd-viewport" class="web-zoom-viewport">
-        <div id="web-mmd-canvas" class="web-zoom-canvas"></div>
+      <div class="plan-compare-grid">
+        <section class="plan-card plan-card-free" aria-label="Free Forever plan">
+          <div class="plan-card-head">
+            <h3 class="plan-card-title">Free Forever</h3>
+            <span class="plan-pill plan-pill-included">INCLUDED</span>
+          </div>
+          <ul class="plan-list">
+            <li>
+              <strong>Markdown Viewer &amp; Split Workspace</strong>
+              <span>Auto-open <code>.md</code>, sync scroll, clean AI paste for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot.</span>
+            </li>
+            <li>
+              <strong>Copy for Google Docs / Word</strong>
+              <span>Rich text HTML + 3x Retina PNG equations.</span>
+            </li>
+            <li>
+              <strong>Standard Multi-Page PDF &amp; Typography</strong>
+              <span>10 office fonts, 10–24 pt, 5 paper sizes, Word margins &amp; 1.0–2.0 spacing.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="plan-card plan-card-pro" aria-label="PRO Early Access plan">
+          <div class="plan-card-head">
+            <h3 class="plan-card-title">PRO · Early Access</h3>
+            <span class="plan-pill plan-pill-pro">UNLOCKED FREE NOW</span>
+          </div>
+          <ul class="plan-list">
+            <li>
+              <strong>Native Word (.docx) Export</strong>
+              <span>Offline OOXML with editable Word OMML equations, tables &amp; headers.</span>
+            </li>
+            <li>
+              <strong>Batch Multi-File .md Merge</strong>
+              <span>Combine multiple <code>.md</code>/<code>.txt</code> chapters with auto-headings &amp; page breaks.</span>
+            </li>
+            <li>
+              <strong>Advanced PDF &amp; Document Accent Colors</strong>
+              <span>Single-Page Continuous PDF, Header/Footer page numbers, Document Accent Colors &amp; Quick Styles.</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <p id="early-access-copy" class="form-msg">
+        Early Access: All PRO features above are unlocked free during launch. License activation will only be required after Early Access ends.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="license-key-input">LemonSqueezy License Key (Optional during Early Access)</label>
+        <input id="license-key-input" class="text-input" type="text" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" autocomplete="off" />
+      </div>
+      <p id="license-feedback" class="form-msg hidden"></p>
+      <div class="modal-footer">
+        <button id="btn-clear-license" class="btn" type="button">Remove Key</button>
+        <button id="btn-save-license" class="btn btn-primary" type="button">Activate Key</button>
       </div>
     </div>
   </div>
 
-  <div id="web-toast" class="web-toast hidden" role="status" aria-live="polite"></div>
-  <iframe id="web-print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
+  <div id="merge-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="merge-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="merge-modal-title" class="modal-title">Merge .md Files</h2>
+        <button id="btn-close-merge" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p class="modal-subtitle">
+        Combine multiple .md or .txt files into a single document with optional page breaks and headers.
+      </p>
+      <div class="pane-controls">
+        <button id="btn-merge-add-files" class="btn btn-sm btn-primary" type="button">+ Add .md Files</button>
+        <button id="btn-merge-add-current" class="btn btn-sm" type="button">+ Include Current Draft</button>
+        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demo Chapters</button>
+        <input id="merge-file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
+      </div>
+      <div id="merge-file-list" class="merge-list"></div>
+      <div class="field-group">
+        <label class="field-label" for="merge-doc-title">Document Title (H1)</label>
+        <input id="merge-doc-title" class="text-input" type="text" placeholder="Combined Project Specification" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="merge-header-text">Running Header (DOCX)</label>
+        <input id="merge-header-text" class="text-input" type="text" placeholder="Confidential · Engineering Brief" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="merge-footer-text">Running Footer (DOCX)</label>
+        <input id="merge-footer-text" class="text-input" type="text" placeholder="Generated locally in browser" />
+      </div>
+      <label class="checkbox-row">
+        <input id="merge-include-headings" type="checkbox" checked />
+        <span>Add filename as H2 section heading</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="merge-insert-divider" type="checkbox" checked />
+        <span>Insert horizontal divider between files</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="merge-page-break" type="checkbox" />
+        <span>Page break between files (PDF &amp; DOCX)</span>
+      </label>
+      <div class="modal-footer">
+        <button id="btn-apply-merge" class="btn btn-primary" type="button">Merge into Editor</button>
+      </div>
+    </div>
+  </div>
 
-  <script src="./assets/web-converter.js" defer></script>
+  <div id="local-setup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="local-setup-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="local-setup-title" class="modal-title">Local .md Auto-Open Setup</h2>
+        <button id="btn-close-local-setup" class="btn btn-sm" type="button" aria-label="Close setup modal">✕</button>
+      </div>
+      <p class="modal-subtitle">
+        Enable Chrome permission once so any local <code>file:///...md</code> document renders automatically when opened or double-clicked:
+      </p>
+      <ol class="local-setup-steps">
+        <li>
+          <strong>Step 1 — Open Chrome Extensions:</strong>
+          Copy <code>chrome://extensions</code> below, open it in a new tab, find this extension and click <strong>Details</strong>.
+        </li>
+        <li>
+          <strong>Step 2 — Enable File Access:</strong>
+          Turn on <strong>Allow access to file URLs</strong>.
+        </li>
+      </ol>
+      <div class="modal-footer">
+        <button id="btn-copy-extensions-url" class="btn btn-primary" type="button">Copy chrome://extensions</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mermaid-zoom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mermaid-zoom-title">
+    <div class="modal-card mermaid-zoom-card">
+      <div class="modal-header">
+        <h2 id="mermaid-zoom-title" class="modal-title">Mermaid Diagram Viewer</h2>
+        <div class="mermaid-zoom-controls">
+          <button id="btn-mmd-zoom-out" class="btn btn-sm" type="button" aria-label="Zoom out">−</button>
+          <span id="mmd-zoom-pct" class="btn btn-sm" style="min-width: 58px; cursor: default;">100%</span>
+          <button id="btn-mmd-zoom-in" class="btn btn-sm" type="button" aria-label="Zoom in">+</button>
+          <button id="btn-mmd-zoom-reset" class="btn btn-sm" type="button">Reset</button>
+          <button id="btn-mmd-zoom-copy" class="btn btn-sm" type="button">Copy PNG</button>
+          <button id="btn-mmd-zoom-png" class="btn btn-sm" type="button">PNG</button>
+          <button id="btn-mmd-zoom-svg" class="btn btn-sm" type="button">SVG</button>
+          <button id="btn-close-mermaid-zoom" class="btn btn-sm" type="button" aria-label="Close diagram viewer">✕</button>
+        </div>
+      </div>
+      <div id="mermaid-zoom-viewport" class="mermaid-zoom-viewport">
+        <div id="mermaid-zoom-canvas" class="mermaid-zoom-canvas"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <span id="toast-message"></span>
+    <button id="btn-toast-close" class="toast-close-btn" type="button" aria-label="Close notification">×</button>
+  </div>
+
+  <div id="early-access-toast" class="ea-toast-card hidden" role="status" aria-live="polite">
+    <span class="ea-toast-badge">PRO · EARLY ACCESS</span>
+    <span class="ea-toast-text">Unlocked free during Early Access — enjoy full Word (.docx) &amp; Batch Merge!</span>
+    <button id="btn-ea-toast-compare" class="btn btn-xs ea-toast-link" type="button">Free vs PRO</button>
+    <button id="btn-ea-toast-close" class="toast-close-btn" type="button" aria-label="Close notification">×</button>
+  </div>
+
+  <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
+
+  <script src="./assets/studio-web.js" defer></script>
 </body>
 </html>

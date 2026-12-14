@@ -86,18 +86,17 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Why 100% Local Beats Cloud Converters');
     expect(indexHtml).toContain('Turn Markdown and AI responses into polished documents');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
-    expect(indexHtml).toContain('AI Report &amp; Equations');
-    expect(indexHtml).toContain('Wide 10-Column Table');
-    expect(indexHtml).toContain('DeepSeek / Kimi Math');
+    expect(indexHtml).toContain('id="btn-sample"');
+    expect(indexHtml).toContain('id="btn-paste-ai"');
+    expect(indexHtml).toContain('id="mobile-pane-switcher"');
     expect(indexHtml).toContain('DeepSeek');
     expect(indexHtml).toContain('Kimi');
     expect(indexHtml).not.toMatch(/webutilitystudio|zoronext/i);
 
-    const headerMatch = indexHtml.match(/<header>[\s\S]*?<\/header>/);
+    const headerMatch = indexHtml.match(/<header[^>]*>[\s\S]*?<\/header>/);
     expect(headerMatch).not.toBeNull();
-    expect(headerMatch![0]).toContain(
-      'Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF'
-    );
+    expect(headerMatch![0]).toContain('Markdown Viewer, Editor &amp; Converter');
+    expect(headerMatch![0]).toContain('to Google Docs, Word &amp; PDF');
     expect(headerMatch![0]).not.toContain('PageRow');
     expect(headerMatch![0]).not.toContain('brand-studio-pill');
 

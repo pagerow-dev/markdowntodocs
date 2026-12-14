@@ -79,6 +79,12 @@ const el = <T extends HTMLElement>(id: string): T => {
   return node as T;
 };
 
+const optEl = <T extends HTMLElement>(id: string): T | null =>
+  document.getElementById(id) as T | null;
+
+const isWebHub =
+  typeof document !== 'undefined' && document.documentElement.hasAttribute('data-web-hub');
+
 const appBrandTitle = el<HTMLSpanElement>('app-brand-title');
 const workspaceEl = el<HTMLElement>('workspace');
 const textarea = el<HTMLTextAreaElement>('markdown-input');
@@ -95,7 +101,7 @@ const copyNoticeBar = el<HTMLDivElement>('copy-notice-bar');
 const copyNoticeText = el<HTMLSpanElement>('copy-notice-text');
 const copyLandscapeHint = el<HTMLSpanElement>('copy-landscape-hint');
 const quickGuideCard = el<HTMLElement>('quick-guide-card');
-const planBadgeLabel = el<HTMLSpanElement>('plan-badge-label');
+const planBadgeLabel = optEl<HTMLSpanElement>('plan-badge-label');
 const copyRichBtn = el<HTMLButtonElement>('btn-copy-rich');
 const syncScrollBtn = el<HTMLButtonElement>('btn-sync-scroll');
 const viewModeBtn = el<HTMLButtonElement>('btn-view-mode');
@@ -108,7 +114,7 @@ const printFrame = el<HTMLIFrameElement>('print-frame');
 const toastEl = el<HTMLDivElement>('toast');
 const toastMessageEl = el<HTMLSpanElement>('toast-message');
 const eaToastEl = el<HTMLDivElement>('early-access-toast');
-const fileAccessStatusBtn = el<HTMLButtonElement>('btn-file-access-status');
+const fileAccessStatusBtn = optEl<HTMLButtonElement>('btn-file-access-status');
 const localSetupModal = el<HTMLDivElement>('local-setup-modal');
 
 const btnFormatMenu = el<HTMLButtonElement>('btn-format-menu');
@@ -158,7 +164,7 @@ const mergeIncludeHeadings = el<HTMLInputElement>('merge-include-headings');
 const mergeInsertDivider = el<HTMLInputElement>('merge-insert-divider');
 const mergePageBreak = el<HTMLInputElement>('merge-page-break');
 
-const ratingWidget = el<HTMLElement>('rating-widget');
+const ratingWidget = optEl<HTMLElement>('rating-widget');
 
 let currentThemePref: ThemePreference = 'system';
 let currentDocFont: DocFont = 'arial';
@@ -280,6 +286,7 @@ function showEarlyAccessCard(durationMs = 6000): void {
 }
 
 function applyFileSchemeAccessState(allowed: boolean): void {
+  if (!fileAccessStatusBtn) return;
   fileAccessStatusBtn.textContent = allowed
     ? 'Local .md Auto-Open: Active'
     : 'Local .md Auto-Open: Setup';
@@ -288,6 +295,7 @@ function applyFileSchemeAccessState(allowed: boolean): void {
 }
 
 function refreshFileSchemeAccessStatus(): void {
+  if (!fileAccessStatusBtn) return;
   if (
     typeof chrome !== 'undefined' &&
     chrome.extension &&
@@ -310,6 +318,9 @@ function closeLocalSetupModal(): void {
 }
 
 function applyLocalizedTitle(): void {
+  if (isWebHub || appBrandTitle.hasAttribute('data-preserve-title')) {
+    return;
+  }
   const localizedName =
     typeof chrome !== 'undefined' && chrome.i18n?.getMessage
       ? chrome.i18n.getMessage('extName')
@@ -365,9 +376,19 @@ function applyThemePreference(pref: ThemePreference): void {
   currentThemePref = pref;
   const resolved = resolveEffectiveTheme(pref);
   document.documentElement.setAttribute('data-theme', resolved);
-  themeCycleIcon.innerHTML = THEME_ICONS[pref];
-  themeCycleLabel.textContent = THEME_LABELS[pref];
-  themeCycleBtn.setAttribute('title', `Theme: ${THEME_LABELS[pref]} (click to cycle Auto -> Light -> Dark)`);
+  themeCycleIcon.innerHTML = isWebHub ? THEME_ICONS[resolved] : THEME_ICONS[pref];
+  themeCycleLabel.textContent = isWebHub ? 'Light / Dark' : THEME_LABELS[pref];
+  themeCycleBtn.setAttribute(
+    'title',
+    isWebHub
+      ? `Theme: ${resolved === 'dark' ? 'Dark' : 'Light'} (click to toggle Light / Dark)`
+      : `Theme: ${THEME_LABELS[pref]} (click to cycle Auto -> Light -> Dark)`
+  );
+  try {
+    window.localStorage.setItem('markdowntodocs_web_theme_v1', resolved);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 function getNextThemePreference(pref: ThemePreference): ThemePreference {
@@ -1006,13 +1027,15 @@ function scheduleSaveDraft(): void {
 
 async function trackExportSuccess(): Promise<void> {
   const { shouldShowWidget } = await recordSuccessfulAction();
-  if (shouldShowWidget) {
+  if (shouldShowWidget && ratingWidget) {
     ratingWidget.classList.remove('hidden');
   }
 }
 
 async function refreshPlanBadge(): Promise<void> {
-  planBadgeLabel.textContent = await getPlanBadgeText();
+  if (planBadgeLabel) {
+    planBadgeLabel.textContent = await getPlanBadgeText();
+  }
 }
 
 function scheduleAutoRefreshClipboard(): void {
@@ -1331,7 +1354,19 @@ async function init(): Promise<void> {
   showDocTitleHeader = stored.showDocTitleHeader;
   showPageNumbers = stored.showPageNumbers;
 
-  applyThemePreference(stored.theme);
+  let initialThemePref = stored.theme;
+  if (isWebHub) {
+    try {
+      const hasStudioTheme = window.localStorage.getItem('md_studio_theme') !== null;
+      const webTheme = window.localStorage.getItem('markdowntodocs_web_theme_v1');
+      if (!hasStudioTheme && (webTheme === 'light' || webTheme === 'dark')) {
+        initialThemePref = webTheme;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+  applyThemePreference(initialThemePref);
   applyDocAccent(currentDocAccent);
   applyViewMode(currentViewMode);
   applyPreviewSettings();
@@ -1352,7 +1387,7 @@ async function init(): Promise<void> {
     });
   }
 
-  if (!stored.quickGuideDismissed) {
+  if (!isWebHub && !stored.quickGuideDismissed) {
     quickGuideCard.classList.remove('hidden');
   }
 
@@ -1627,13 +1662,19 @@ function closeAllToolbarPopovers(): void {
 
 // Populate & wire Share links inside More ▾ Popover
 function initSharePopoverLinks(): void {
+  const tg = optEl<HTMLAnchorElement>('share-telegram');
+  const wa = optEl<HTMLAnchorElement>('share-whatsapp');
+  const x = optEl<HTMLAnchorElement>('share-x');
+  const li = optEl<HTMLAnchorElement>('share-linkedin');
+  const rd = optEl<HTMLAnchorElement>('share-reddit');
+  if (!tg && !wa && !x && !li && !rd) return;
   const shareUrl = getShareUrl();
   const links = buildShareLinks(shareUrl);
-  el<HTMLAnchorElement>('share-telegram').href = links.telegram;
-  el<HTMLAnchorElement>('share-whatsapp').href = links.whatsapp;
-  el<HTMLAnchorElement>('share-x').href = links.x;
-  el<HTMLAnchorElement>('share-linkedin').href = links.linkedin;
-  el<HTMLAnchorElement>('share-reddit').href = links.reddit;
+  if (tg) tg.href = links.telegram;
+  if (wa) wa.href = links.whatsapp;
+  if (x) x.href = links.x;
+  if (li) li.href = links.linkedin;
+  if (rd) rd.href = links.reddit;
 }
 initSharePopoverLinks();
 
@@ -1646,12 +1687,20 @@ function toggleMorePopover(e: Event, forceOpen = false): void {
 }
 
 btnMoreMenu.addEventListener('click', (e) => toggleMorePopover(e));
-el<HTMLButtonElement>('btn-guide-share').addEventListener('click', (e) => toggleMorePopover(e, true));
-el<HTMLButtonElement>('btn-guide-tools').addEventListener('click', (e) => toggleMorePopover(e, true));
-moreMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+optEl<HTMLButtonElement>('btn-guide-share')?.addEventListener('click', (e) => toggleMorePopover(e, true));
+optEl<HTMLButtonElement>('btn-guide-tools')?.addEventListener('click', (e) => toggleMorePopover(e, true));
+moreMenuPopover.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement | null;
+  if (target?.closest('a[href^="#"]')) {
+    closeAllToolbarPopovers();
+    return;
+  }
+  e.stopPropagation();
+});
 
-el<HTMLButtonElement>('btn-copy-share-link').addEventListener('click', async () => {
-  const copyBtn = el<HTMLButtonElement>('btn-copy-share-link');
+optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async () => {
+  const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
+  if (!copyBtn) return;
   const shareUrl = getShareUrl();
   try {
     await navigator.clipboard.writeText(shareUrl);
@@ -1891,12 +1940,44 @@ el<HTMLButtonElement>('btn-save-md').addEventListener('click', () => {
   showToast(`Saved ${baseName}.md`);
 });
 
-// 1-button Cycling Theme Switch (Auto -> Light -> Dark)
+// 1-button Cycling Theme Switch (Auto -> Light -> Dark; Light <-> Dark on web hub)
 themeCycleBtn.addEventListener('click', () => {
-  const next = getNextThemePreference(currentThemePref);
+  const next: ThemePreference = isWebHub
+    ? resolveEffectiveTheme(currentThemePref) === 'dark'
+      ? 'light'
+      : 'dark'
+    : getNextThemePreference(currentThemePref);
   applyThemePreference(next);
   void setStorageValue('theme', next);
 });
+
+// Mobile Pane Switcher (< 1024px on web hub)
+const mobileEditorTab = optEl<HTMLButtonElement>('btn-mobile-editor');
+const mobilePreviewTab = optEl<HTMLButtonElement>('btn-mobile-preview');
+function setMobilePane(pane: 'editor' | 'preview'): void {
+  workspaceEl.setAttribute('data-mobile-pane', pane);
+  if (mobileEditorTab) {
+    const active = pane === 'editor';
+    mobileEditorTab.classList.toggle('is-active', active);
+    mobileEditorTab.setAttribute('aria-selected', String(active));
+  }
+  if (mobilePreviewTab) {
+    const active = pane === 'preview';
+    mobilePreviewTab.classList.toggle('is-active', active);
+    mobilePreviewTab.setAttribute('aria-selected', String(active));
+  }
+  if (pane === 'preview' && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      applySheetAutoFit();
+      renderPageBreakGuides();
+    });
+  }
+}
+if (mobileEditorTab && mobilePreviewTab) {
+  setMobilePane('editor');
+  mobileEditorTab.addEventListener('click', () => setMobilePane('editor'));
+  mobilePreviewTab.addEventListener('click', () => setMobilePane('preview'));
+}
 
 // Header Actions
 copyRichBtn.addEventListener('click', () => {
@@ -1991,9 +2072,13 @@ el<HTMLButtonElement>('btn-close-quick-guide').addEventListener('click', () => {
   void setStorageValue('quickGuideDismissed', true);
 });
 
-el<HTMLButtonElement>('btn-open-welcome').addEventListener('click', () => {
+optEl<HTMLButtonElement>('btn-open-welcome')?.addEventListener('click', () => {
   if (typeof chrome !== 'undefined' && chrome.tabs?.create && chrome.runtime?.getURL) {
     void chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+    return;
+  }
+  if (isWebHub) {
+    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
     return;
   }
   window.open('./welcome.html', '_blank');
@@ -2004,12 +2089,12 @@ el<HTMLButtonElement>('btn-dismiss-file-hint').addEventListener('click', () => {
   void setStorageValue('dismissedFileUrlHint', true);
 });
 
-el<HTMLButtonElement>('btn-local-setup').addEventListener('click', () => {
+optEl<HTMLButtonElement>('btn-local-setup')?.addEventListener('click', () => {
   closeAllToolbarPopovers();
   openLocalSetupModal();
 });
 
-fileAccessStatusBtn.addEventListener('click', () => {
+fileAccessStatusBtn?.addEventListener('click', () => {
   closeAllToolbarPopovers();
   openLocalSetupModal();
 });
@@ -2029,7 +2114,7 @@ el<HTMLButtonElement>('btn-copy-extensions-url').addEventListener('click', async
 });
 
 // License Modal
-el<HTMLButtonElement>('btn-plan-badge').addEventListener('click', () => {
+optEl<HTMLButtonElement>('btn-plan-badge')?.addEventListener('click', () => {
   closeAllToolbarPopovers();
   openLicenseModal();
 });
@@ -2145,8 +2230,8 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
 });
 
 // Rating widget
-el<HTMLButtonElement>('btn-dismiss-rating').addEventListener('click', async () => {
-  ratingWidget.classList.add('hidden');
+optEl<HTMLButtonElement>('btn-dismiss-rating')?.addEventListener('click', async () => {
+  ratingWidget?.classList.add('hidden');
   await dismissRatingWidget();
 });
 
@@ -2154,7 +2239,7 @@ document.querySelectorAll<HTMLButtonElement>('.star-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const stars = Number(btn.getAttribute('data-stars') || '5');
     const target = await submitRating(stars);
-    ratingWidget.classList.add('hidden');
+    ratingWidget?.classList.add('hidden');
     window.open(target.url, '_blank', 'noopener,noreferrer');
   });
 });

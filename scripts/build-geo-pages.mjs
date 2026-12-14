@@ -7,15 +7,21 @@ import { build as viteBuild } from 'vite';
 
 const ROOT = process.cwd();
 const DOCS = path.join(ROOT, 'docs');
+const DOCS_ASSETS = path.join(DOCS, 'assets');
 const BASE = 'https://markdowntodocs.com';
 const SUPPORT_EMAIL = 'support@markdowntodocs.com';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
 
-const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-const css = indexHtml.match(/<style>([\s\S]*?)<\/style>/)[1];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+fs.mkdirSync(DOCS_ASSETS, { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), path.join(DOCS_ASSETS, 'web-pages.css'));
+const legacyWebConverter = path.join(DOCS_ASSETS, 'web-converter.js');
+if (fs.existsSync(legacyWebConverter)) {
+  fs.unlinkSync(legacyWebConverter);
+}
 
 const ROOT_PAGES = [
   {
@@ -316,7 +322,7 @@ function renderPage(p, isNestedDir) {
   const canonicalPath = isNestedDir ? p.path : p.slug;
   const url = `${BASE}/${canonicalPath}`;
   const nav = `<nav class="nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-utility" href="${prefix}index.html#live-converter">Online Editor</a>
+        <a class="btn btn-sm btn-key-action" href="${prefix}index.html">← Back to Studio</a>
         <a class="btn btn-sm btn-utility" href="${prefix}index.html#how-it-works">How It Works</a>
         <a class="btn btn-sm btn-utility" href="${prefix}index.html#seo-guides">SEO Guides</a>
         <a class="btn btn-sm btn-utility" href="${prefix}support.html">Support</a>
@@ -350,32 +356,34 @@ function renderPage(p, isNestedDir) {
   <title>${esc(p.title)} | markdowntodocs.com</title>
   <meta name="description" content="${esc(p.desc)}" />
   <link rel="canonical" href="${url}" />
-  <style>${css}</style>
+  <link rel="stylesheet" href="${prefix}assets/web-pages.css" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
+  <div class="web-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="${prefix}index.html">
         <span class="mark" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <rect width="128" height="128" rx="28" fill="#C62828"/>
             <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
             <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <div class="brand-title-wrap">
-          <a class="brand-title" href="${prefix}index.html">${esc(PRODUCT_NAME)}</a>
-          <span class="brand-sub">markdowntodocs.com</span>
+          <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
+          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
         </div>
-      </div>
+      </a>
       ${nav}
     </header>
+  </div>
+  <div class="wrap">
     <section class="card">
       <h1>${p.h1}</h1>
       <div class="tldr"><strong>Short answer:</strong> ${esc(p.answer)}</div>
       <div class="nav">
-        <a class="btn btn-key-action" href="${prefix}index.html#live-converter">Try Live Online Editor →</a>
+        <a class="btn btn-key-action" href="${prefix}index.html">← Back to Studio</a>
         <a class="btn btn-primary" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
         <a class="btn btn-utility" href="${prefix}support.html">Support (${SUPPORT_EMAIL})</a>
       </div>
@@ -416,12 +424,17 @@ function renderPage(p, isNestedDir) {
   </div>
   <script>
     (function(){
-      var k='markdowntodocs_web_theme_v1',b=document.getElementById('theme-btn');
-      try{var s=localStorage.getItem(k);if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);}catch(e){}
+      var wk='markdowntodocs_web_theme_v1',sk='md_studio_theme',b=document.getElementById('theme-btn');
+      try{
+        var st=localStorage.getItem(sk),wt=localStorage.getItem(wk);
+        var s=st?JSON.parse(st):wt;
+        if(s!=='dark'&&s!=='light')s=wt;
+        if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);
+      }catch(e){}
       if(b)b.addEventListener('click',function(){
         var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
         document.documentElement.setAttribute('data-theme',n);
-        try{localStorage.setItem(k,n);}catch(e){}
+        try{localStorage.setItem(wk,n);localStorage.setItem(sk,JSON.stringify(n));}catch(e){}
       });
     })();
   </script>
@@ -502,20 +515,22 @@ fs.writeFileSync(
   'utf8'
 );
 
-// Bundle standalone 100% local live web converter into docs/assets/web-converter.js
+// Bundle full-width extension Studio into docs/assets/studio-web.js + studio-web.css
 await viteBuild({
   root: ROOT,
   publicDir: false,
   build: {
-    outDir: path.join(DOCS, 'assets'),
+    outDir: DOCS_ASSETS,
     emptyOutDir: false,
     minify: 'esbuild',
     sourcemap: false,
+    cssCodeSplit: false,
     lib: {
-      entry: path.join(ROOT, 'src', 'web-converter.ts'),
-      name: 'MarkdownToDocsWeb',
+      entry: path.join(ROOT, 'src', 'web-studio-entry.ts'),
+      name: 'MarkdownDocsStudioWeb',
       formats: ['iife'],
-      fileName: () => 'web-converter.js',
+      fileName: () => 'studio-web.js',
+      cssFileName: 'studio-web',
     },
     rollupOptions: {
       output: {
@@ -525,4 +540,4 @@ await viteBuild({
   },
 });
 
-console.log('GEO pages + 7 landing pages + CNAME + live web converter generated cleanly.');
+console.log('GEO pages + 7 landing pages + CNAME + full-width web Studio generated cleanly.');
