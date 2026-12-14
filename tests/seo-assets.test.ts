@@ -127,9 +127,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214m"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214m"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214m"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214n"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214n"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214n"');
+    expect(indexHtml).toContain('class="header-actions"');
+    expect(indexHtml).toContain('class="site-top-nav header-nav"');
+    expect(indexHtml).toContain('class="chrome-cta-short"');
     expect(indexHtml).toContain('id="pro-comparison"');
     expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
     expect(indexHtml).not.toContain('PRO · Early Access: Unlocked Free ↓');
@@ -204,9 +207,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('rgba(28, 28, 27, 0.25)');
     expect(landingCss).toContain('#3A4150');
     expect(landingCss).toContain('@media (min-width: 1120px)');
-    expect(landingCss).toContain('@media (min-width: 768px) and (max-width: 1024px)');
-    expect(landingCss).toContain('gap: 14px;');
-    expect(landingCss).toContain('font-size: 13px;');
+    expect(landingCss).toContain('.header-actions');
+    expect(landingCss).toContain('flex-shrink: 0;');
+    expect(landingCss).toContain('@media (max-width: 1140px)');
+    expect(landingCss).toContain('.header-nav {\n    display: none;\n  }');
+    expect(landingCss).toContain('@media (max-width: 640px)');
+    expect(landingCss).toContain('@media (max-width: 420px)');
     expect(landingCss).toContain('white-space: nowrap;');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
@@ -225,6 +231,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
 
     const webPagesCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'web-pages.css'), 'utf8');
     expect(webPagesCss).toContain('max-width: 1800px;');
+    expect(webPagesCss).toContain('.header-actions');
+    expect(webPagesCss).toContain('@media (max-width: 1140px)');
+    expect(webPagesCss).toContain('@media (max-width: 640px)');
+    expect(webPagesCss).toContain('@media (max-width: 420px)');
     expect(webPagesCss).toContain('#14161B');
     expect(webPagesCss).toContain('#232730');
     expect(webPagesCss).toContain('#323846');
@@ -299,7 +309,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214m');
+    expect(tablesPage).toContain('web-pages.css?v=20261214n');
+    expect(tablesPage).toContain('class="nav header-nav"');
+    expect(tablesPage).toContain('class="header-actions"');
+    expect(tablesPage).toContain('chrome-cta-short');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
@@ -331,7 +344,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(supportHtml.indexOf('id="faq"')).toBeLessThan(supportHtml.indexOf('id="contact-support"'));
     expect(supportHtml).not.toContain('./uninstall.html');
     expect(supportHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
+    expect(supportHtml).toContain('class="header-actions"');
     expect(privacyHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
+    expect(privacyHtml).toContain('class="header-actions"');
     expect(privacyHtml).toContain('class="site-footer"');
     expect(privacyHtml).toContain('optional locally stored PRO activation key');
     expect(privacyHtml).not.toContain('LemonSqueezy');

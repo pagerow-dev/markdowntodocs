@@ -18,7 +18,7 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
-const ASSET_VER = '20261214m';
+const ASSET_VER = '20261214n';
 
 const MINI_STUDIO_BADGE_HTML = `<span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>`;
 
@@ -663,18 +663,20 @@ function renderPage(p, isNestedDir) {
   const url = `${BASE}/${canonicalPath}`;
   const demoHref = `/?demo=${encodeURIComponent(p.demoKey || 'google-docs')}#live-studio`;
 
-  const nav = `<nav class="nav" aria-label="Primary navigation">
+  const nav = `<nav class="nav header-nav" aria-label="Primary navigation">
         <a class="nav-text-link nav-text-link-strong" href="/#live-studio"><span>←</span> ${MINI_STUDIO_BADGE_HTML}<span>Live Studio</span></a>
         <a class="nav-text-link" href="/#how-it-works">How It Works</a>
         <a class="nav-text-link" href="/#guides-converters">Guides</a>
         <a class="nav-text-link" href="${prefix}support.html">Support</a>
         <a class="nav-text-link" href="${prefix}privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
         <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">System</span>
         </button>
-        <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">${CHROME_ICON_SVG}<span>Get Chrome Extension</span></a>
-      </nav>`;
+        <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span><span class="chrome-cta-short" aria-hidden="true">Get Extension</span></a>
+      </div>`;
 
   const ld = {
     '@context': 'https://schema.org',
