@@ -127,9 +127,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214k"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214k"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214k"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214l"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214l"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214l"');
     expect(indexHtml).toContain('id="pro-comparison"');
     expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
     expect(indexHtml).not.toContain('PRO · Early Access: Unlocked Free ↓');
@@ -140,14 +140,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('id="btn-copy-share-link"');
     expect(indexHtml).toContain('id="share-telegram"');
     expect(indexHtml).toContain('id="share-reddit"');
-    expect(indexHtml).toContain('class="hero-wing hero-wing-left"');
-    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-1"');
-    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-2"');
-    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-3"');
+    expect(indexHtml).toContain('class="hero-wing hero-wing--left"');
     expect(indexHtml).toContain('class="web-hero-center"');
-    expect(indexHtml).toContain('class="hero-wing hero-wing-right"');
-    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-l1"');
-    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-r6"');
+    expect(indexHtml).toContain('class="hero-wing hero-wing--right"');
+    expect(indexHtml).toContain('class="hero-wing-pill wing-pill-l1"');
+    expect(indexHtml).toContain('class="hero-wing-pill wing-pill-r6"');
     expect(indexHtml).toContain(
       'Paste from ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, Qwen &amp; Kimi — or open local <code>.md</code> files.'
     );
@@ -198,12 +195,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('.btn-sample-load');
     expect(landingCss).toContain('.hero-wing-pill');
-    expect(landingCss).toContain('.hero-wing-tier');
+    expect(landingCss).toContain('min-height: 146px;');
+    expect(landingCss).toContain('rotate(-4.5deg)');
+    expect(landingCss).toContain('rotate(5deg)');
+    expect(landingCss).toContain('rotate(-5deg)');
+    expect(landingCss).toContain('rotate(0deg) translateY(-2px)');
     expect(landingCss).toContain('grid-template-columns: 1fr minmax(540px, 1.45fr) 1fr;');
     expect(landingCss).toContain('rgba(28, 28, 27, 0.25)');
     expect(landingCss).toContain('#3A4150');
-    expect(landingCss).toContain('rotate(-3deg)');
-    expect(landingCss).toContain('rotate(2.5deg)');
     expect(landingCss).toContain('@media (min-width: 1120px)');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
@@ -289,7 +288,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214k');
+    expect(tablesPage).toContain('web-pages.css?v=20261214l');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'

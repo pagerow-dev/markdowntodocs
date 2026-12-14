@@ -314,31 +314,32 @@
   border-color: #C62828;
 }
 
-.hero-wing {
+.hero-wing,
+.hero-wing--left,
+.hero-wing--right {
+  position: static;
+  min-height: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
   min-width: 0;
 }
 
-.hero-wing-left {
+.hero-wing--left {
   order: 2;
   margin-top: 4px;
 }
 
-.hero-wing-right {
+.hero-wing--right {
   order: 3;
-  margin-top: -4px;
-}
-
-.hero-wing-tier {
-  display: contents;
+  margin-top: -2px;
 }
 
 .hero-wing-pill {
+  position: static;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -353,7 +354,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   white-space: nowrap;
   transform: none;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.16s ease;
 }
 
 [data-theme='dark'] .hero-wing-pill {
@@ -373,7 +374,7 @@
     padding: 20px 24px 18px;
     display: grid;
     grid-template-columns: 1fr minmax(540px, 1.45fr) 1fr;
-    gap: 20px;
+    gap: 28px;
     align-items: center;
     text-align: center;
   }
@@ -381,6 +382,8 @@
   .web-hero-center {
     order: 0;
     gap: 0;
+    position: relative;
+    z-index: 2;
   }
 
   .web-hero h1 {
@@ -400,56 +403,43 @@
     margin-top: 0;
   }
 
-  .hero-wing {
+  .hero-wing,
+  .hero-wing--left,
+  .hero-wing--right {
     order: 0;
     margin-top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 11px;
+    position: relative;
+    min-height: 146px;
+    display: block;
     width: 100%;
   }
-
-  .hero-wing-tier {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .hero-wing-left .hero-wing-tier-1 { padding: 0 10px 0 0; }
-  .hero-wing-left .hero-wing-tier-2 { padding: 0 2px 0 16px; }
-  .hero-wing-left .hero-wing-tier-3 { padding: 0 14px 0 4px; }
-
-  .hero-wing-right .hero-wing-tier-1 { padding: 0 0 0 10px; }
-  .hero-wing-right .hero-wing-tier-2 { padding: 0 16px 0 2px; }
-  .hero-wing-right .hero-wing-tier-3 { padding: 0 4px 0 14px; }
 
   .hero-wing-pill {
+    position: absolute;
     padding: 6px 12px;
     font-size: 12.5px;
+    z-index: 1;
   }
 
-  .pill-rot-l1 { transform: rotate(-3deg); }
-  .pill-rot-l2 { transform: rotate(2.5deg); }
-  .pill-rot-l3 { transform: rotate(-2deg); }
-  .pill-rot-l4 { transform: rotate(3deg); }
-  .pill-rot-l5 { transform: rotate(-2.5deg); }
-  .pill-rot-l6 { transform: rotate(2deg); }
+  .wing-pill-l1 { top: 4px; left: 4%; transform: rotate(-4.5deg); }
+  .wing-pill-l2 { top: 12px; left: 54%; transform: rotate(4deg); }
+  .wing-pill-l3 { top: 53px; left: 26%; transform: rotate(-3.5deg); }
+  .wing-pill-l4 { top: 66px; left: 72%; transform: rotate(5deg); }
+  .wing-pill-l5 { top: 105px; left: 6%; transform: rotate(3.5deg); }
+  .wing-pill-l6 { top: 110px; left: 52%; transform: rotate(-5deg); }
 
-  .pill-rot-r1 { transform: rotate(2.5deg); }
-  .pill-rot-r2 { transform: rotate(-3deg); }
-  .pill-rot-r3 { transform: rotate(-2deg); }
-  .pill-rot-r4 { transform: rotate(3deg); }
-  .pill-rot-r5 { transform: rotate(-2.5deg); }
-  .pill-rot-r6 { transform: rotate(2deg); }
+  .wing-pill-r1 { top: 6px; right: 54%; transform: rotate(-4deg); }
+  .wing-pill-r2 { top: 10px; right: 4%; transform: rotate(4.5deg); }
+  .wing-pill-r3 { top: 54px; right: 28%; transform: rotate(3.5deg); }
+  .wing-pill-r4 { top: 64px; right: 72%; transform: rotate(-5deg); }
+  .wing-pill-r5 { top: 106px; right: 50%; transform: rotate(4deg); }
+  .wing-pill-r6 { top: 108px; right: 6%; transform: rotate(-4.5deg); }
 
   .hero-wing-pill:hover {
-    transform: translateY(-2px) rotate(0deg);
+    transform: rotate(0deg) translateY(-2px);
     border-color: #C62828;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    z-index: 3;
   }
 
   [data-theme='dark'] .hero-wing-pill:hover {
@@ -461,7 +451,7 @@
 
 @media (min-width: 1280px) {
   .web-hero {
-    grid-template-columns: minmax(210px, 1fr) minmax(700px, auto) minmax(210px, 1fr);
+    grid-template-columns: minmax(220px, 1fr) minmax(700px, auto) minmax(220px, 1fr);
   }
 
   .web-hero h1 {
