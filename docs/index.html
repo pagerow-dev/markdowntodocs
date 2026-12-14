@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214e" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214e" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214f" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261214f" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -305,7 +305,7 @@
               <line x1="16" y1="13" x2="8" y2="13"></line>
               <line x1="16" y1="17" x2="8" y2="17"></line>
             </svg>
-            <span>Download Word (.docx)</span>
+            <span>Download Word (.docx)</span><span class="pro-tag pro-badge">PRO</span>
           </button>
           <button id="btn-download-pdf" class="btn btn-export btn-key-action" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -326,7 +326,7 @@
               <polyline points="2 17 12 22 22 17"></polyline>
               <polyline points="2 12 12 17 22 12"></polyline>
             </svg>
-            <span>Merge .md Files</span><span class="pro-tag">PRO</span>
+            <span>Merge .md Files</span><span class="pro-tag pro-badge">PRO</span>
           </button>
           <span class="header-divider" aria-hidden="true"></span>
           <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Switch layout: Split / Preview Only / Editor Only">
@@ -401,7 +401,7 @@
               <strong>Word-Class Page Layout</strong>
             </div>
             <div>
-              Choose from 10 office fonts, 5 standard paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), <code>Portrait / Landscape</code>, and <code>Page &amp; PDF</code>.
+              Choose from 10 office fonts, 5 standard paper sizes (<strong>A4, Letter, Legal, A3, A5</strong>), <strong>Portrait / Landscape</strong>, and <strong>Page &amp; PDF</strong>.
             </div>
           </div>
           <div class="guide-step">
@@ -515,7 +515,7 @@
               <div class="preview-single-controls">
                 <div class="popover-anchor">
                   <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
-                    <span>Quick Styles ▾</span>
+                    <span>Quick Styles ▾</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span>
                   </button>
                   <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
                     <button class="popover-mobile-close" type="button" aria-label="Close Quick Styles">✕</button>
@@ -593,14 +593,14 @@
                       </select>
                       <div class="popover-seg-group" role="group" aria-label="PDF Mode">
                         <button class="popover-seg-btn is-active" data-pagination-mode="multi-page" type="button" aria-pressed="true">Multi-Page</button>
-                        <button class="popover-seg-btn" data-pagination-mode="single-page" type="button" aria-pressed="false"><span>Single-Page Continuous</span><span class="pro-tag pro-tag-mini">PRO</span></button>
+                        <button class="popover-seg-btn" data-pagination-mode="single-page" type="button" aria-pressed="false"><span>Single-Page Continuous</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span></button>
                       </div>
                     </div>
                     <div class="popover-row">
                       <span class="popover-label">Export Scale (PNG / Math)</span>
                       <div class="popover-seg-group" role="group" aria-label="Export Scale">
                         <button class="popover-seg-btn is-active" data-export-scale="2" type="button" aria-pressed="true">2x Retina</button>
-                        <button class="popover-seg-btn" data-export-scale="3" type="button" aria-pressed="false"><span>3x</span><span class="pro-tag pro-tag-mini">PRO</span></button>
+                        <button class="popover-seg-btn" data-export-scale="3" type="button" aria-pressed="false"><span>3x</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span></button>
                       </div>
                     </div>
                     <div class="popover-divider"></div>
@@ -630,7 +630,7 @@
                     <div class="popover-divider"></div>
                     <div class="popover-section-title popover-section-with-badge">
                       <span>Headers &amp; Footers</span>
-                      <span class="pro-tag pro-tag-mini">PRO</span>
+                      <span class="pro-tag pro-tag-mini pro-badge">PRO</span>
                     </div>
                     <label class="checkbox-row">
                       <input id="chk-header-title" type="checkbox" />
@@ -643,7 +643,7 @@
                     <div class="popover-row">
                       <div class="popover-section-with-badge">
                         <span class="popover-label">Document Accent</span>
-                        <span class="pro-tag pro-tag-mini">PRO</span>
+                        <span class="pro-tag pro-tag-mini pro-badge">PRO</span>
                       </div>
                       <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
                         <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Black / Slate (#1E293B)" style="background-color: #1E293B;"></button>
@@ -704,10 +704,9 @@
               <li><span class="feature-bullet-mark">✓</span><span>Zero Google Drive login required</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">
-                <span>Load in</span>
+              <button class="btn btn-sample-load" type="button" data-load-demo="google-docs">
                 <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
-                <span>Live Studio ↑</span>
+                <span>Load AI → Google Docs Sample ↑</span>
               </button>
             </div>
           </div>
@@ -754,10 +753,9 @@ $$T = \frac{N}{R_{parse}}$$
               <li><span class="feature-bullet-mark">✓</span><span>Export combined reports directly to Word <code>.docx</code> (with editable equations) or PDF</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">
-                <span>Load in</span>
+              <button class="btn btn-sample-load" type="button" data-load-demo="word">
                 <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
-                <span>Live Studio ↑</span>
+                <span>Load Word (.docx) + Math Sample ↑</span>
               </button>
             </div>
           </div>
@@ -807,12 +805,15 @@ $$T = \frac{N}{R_{parse}}$$
             <span class="feature-kicker">03 · Page &amp; PDF + Quick Styles Controls</span>
             <h3>Fonts, landscape tables &amp; continuous single-page PDF</h3>
             <ul class="feature-bullets">
-              <li><span class="feature-bullet-mark">✓</span><span>Office fonts (<code>Arial</code>, <code>Calibri</code>, <code>Times New Roman</code>, <code>Georgia</code>) &amp; <code>10–20 pt</code> sizes</span></li>
-              <li><span class="feature-bullet-mark">✓</span><span>Paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), Portrait / Landscape &amp; margins</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Office fonts (<strong>Arial, Calibri, Times New Roman, Georgia</strong>) &amp; <strong>10–20 pt</strong> sizes</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Paper sizes (<strong>A4, Letter, Legal, A3, A5</strong>), Portrait / Landscape &amp; margins</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Document accent colors &amp; <strong>Single-Page Continuous PDF</strong> with zero breaks or URL footers</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="pdf">Load PDF demo ↑</button>
+              <button class="btn btn-sample-load" type="button" data-load-demo="pdf">
+                <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+                <span>Load Long Single-Page PDF Report ↑</span>
+              </button>
             </div>
           </div>
 
@@ -868,10 +869,9 @@ $$T = \frac{N}{R_{parse}}$$
               <li><span class="feature-bullet-mark">✓</span><span>Built-in Pan &amp; Zoom modal for complex architecture graphs</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">
-                <span>Load in</span>
+              <button class="btn btn-sample-load" type="button" data-load-demo="mermaid">
                 <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
-                <span>Live Studio ↑</span>
+                <span>Load Mermaid Diagram Sample ↑</span>
               </button>
             </div>
           </div>
@@ -912,17 +912,10 @@ $$T = \frac{N}{R_{parse}}$$
               <li><span class="feature-bullet-mark">✓</span><span>Double-click any local <code>file:///*.md</code> file to view cleanly in Chrome</span></li>
             </ul>
             <div class="feature-actions">
-              <a class="btn btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
-                  <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
-                  <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
-                  <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
-                  <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
-                </svg>
-                <span>Add to Chrome — Auto-Open Local .md Files</span>
-              </a>
-              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="tables">Load Table Demo ↑</button>
+              <button class="btn btn-sample-load" type="button" data-load-demo="tables">
+                <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+                <span>Load Wide Benchmark Table Sample ↑</span>
+              </button>
             </div>
           </div>
 
@@ -1024,37 +1017,50 @@ $$T = \frac{N}{R_{parse}}$$
     <section id="pricing" class="landing-section">
       <div class="section-head">
         <h2>Free forever vs. PRO</h2>
-        <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits — PRO adds extra layout tools for large reports.</p>
+        <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits — PRO Early Access unlocks power export &amp; multi-chapter tools free during launch.</p>
       </div>
       <div class="plans-compare-grid">
         <article class="plan-tier-card plan-tier-free">
           <div class="plan-tier-head">
             <h3>Free forever</h3>
-            <span class="plan-tier-badge plan-tier-badge-free">$0 · No Limits</span>
+            <span class="plan-tier-badge plan-tier-badge-free">INCLUDED</span>
           </div>
           <p class="plan-tier-sub">Complete everyday Markdown &amp; AI studio — no sign-up required.</p>
           <ul class="plan-tier-list">
             <li><span class="plan-check-green">✓</span><span>Full <strong>Live Studio</strong> online &amp; inside Chrome</span></li>
             <li><span class="plan-check-green">✓</span><span>Auto-open local <code>.md</code> files (<code>file://</code>) on double-click</span></li>
-            <li><span class="plan-check-green">✓</span><span>AI cleanup (<code>Paste AI</code>) &amp; 1-click Google Docs Rich Text</span></li>
-            <li><span class="plan-check-green">✓</span><span>Word (<code>.docx</code>) export with editable equations &amp; Multi-Page PDF</span></li>
-            <li><span class="plan-check-green">✓</span><span>Proportional tables, Excel/CSV export &amp; Mermaid diagrams</span></li>
+            <li><span class="plan-check-green">✓</span><span>AI cleanup (<strong>Paste AI</strong>) &amp; 1-click Google Docs Rich Text</span></li>
+            <li><span class="plan-check-green">✓</span><span>Standard Multi-Page PDF, 10 office fonts &amp; 5 paper sizes</span></li>
+            <li><span class="plan-check-green">✓</span><span>Proportional tables, Mermaid diagrams &amp; Excel / UTF-8 CSV export</span></li>
           </ul>
+          <a class="btn btn-sample-load plan-tier-cta" href="#live-studio">
+            <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+            <span>Start Free in Live Studio ↑</span>
+          </a>
         </article>
 
         <article class="plan-tier-card plan-tier-pro">
           <div class="plan-tier-head">
-            <h3>PRO upgrade</h3>
-            <span class="plan-tier-badge plan-tier-badge-pro">Power Workflows</span>
+            <h3>PRO · Early Access</h3>
+            <span class="plan-tier-badge plan-tier-badge-pro pro-badge">UNLOCKED FREE NOW</span>
           </div>
-          <p class="plan-tier-sub">Built for multi-chapter reports, custom branding &amp; high-res publishing.</p>
+          <p class="plan-tier-sub">Built for multi-chapter reports, native Word equations, custom branding &amp; high-res publishing.</p>
           <ul class="plan-tier-list">
-            <li><span class="plan-check-ruby">✓</span><span><strong>Batch Merge <code>.md</code> Files</strong> with chapter ordering &amp; page breaks</span></li>
-            <li><span class="plan-check-ruby">✓</span><span><strong>Single-Page Continuous PDF</strong> with zero breaks across diagrams</span></li>
-            <li><span class="plan-check-ruby">✓</span><span><strong>Running Headers &amp; Footers</strong> with document title &amp; page numbers</span></li>
-            <li><span class="plan-check-ruby">✓</span><span><strong>3x Ultra-Retina</strong> export for complex equations &amp; Mermaid charts</span></li>
-            <li><span class="plan-check-ruby">✓</span><span><strong>Custom Document Accent</strong> color palettes</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Native Word (.docx) Export</strong> with editable OMML equations &amp; DXA tables</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Batch Multi-File .md Merge</strong> with chapter ordering &amp; page breaks</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Single-Page Continuous PDF &amp; Headers</strong> (document title &amp; page numbers)</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Document Accent Colors &amp; Quick Styles</strong> + 3x Ultra-Retina export</span></li>
           </ul>
+          <a class="btn btn-chrome plan-tier-cta" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
+              <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
+              <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
+              <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
+              <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
+            </svg>
+            <span>Get Chrome Extension — Try PRO Free</span>
+          </a>
         </article>
       </div>
     </section>
@@ -1450,6 +1456,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214e" defer></script>
+  <script src="./assets/studio-web.js?v=20261214f" defer></script>
 </body>
 </html>

@@ -452,22 +452,35 @@ export const SAMPLE_AI_DOC = `# Quarterly Product Brief
 > [!TIP]
 > Rendered ==100% locally== in your browser — ready for **Google Docs**, **Word (.docx)**, or **PDF** with zero file uploads.
 
-## Performance & Privacy
+## Executive Summary & Export Fidelity
 
-Every document is formatted directly inside your browser tab, turning notes, tables, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ into office-ready output with zero network requests.
+Every document is formatted directly inside your browser memory, turning AI chats, wide tables, Mermaid charts, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ into office-ready output with zero cloud uploads.
 
-## Export Format Comparison
+| Export Format | Output Fidelity | Equations & Diagrams | Privacy |
+|:---|:---|:---|---:|
+| **Google Docs / Word** | Clean Rich Text + Proportional Tables | 3x Retina PNG Math | 0 bytes uploaded |
+| **Word (.docx)** | Native OOXML + Word Margins | Editable OMML Equations | 0 bytes uploaded |
+| **Clean PDF** | Multi-Page or Single-Page Continuous | Vector Math & Charts | 0 bytes uploaded |
+| **Excel & Sheets** | 1-Click TSV Copy & UTF-8 BOM CSV | Preserves Accents & Cyrillic | 0 bytes uploaded |
 
-| Output | What You Get | Privacy |
-|:---|:---|---:|
-| **Google Docs / Word** | Formatted HTML + Sharp Math | 0 bytes uploaded |
-| **Word (.docx)** | Native File + Editable Math | 0 bytes uploaded |
-| **Clean PDF** | Symmetrical Pages + Zero URLs | 0 bytes uploaded |
+## Throughput & Latency Formula
 
-## Local Pipeline
+$$
+T_{\\text{total}} = \\frac{N_{\\text{tokens}}}{R_{\\text{parse}}} + \\sum_{k=1}^{M} t_{\\text{render},k}
+$$
+
+## Local Processing Pipeline
 
 \`\`\`mermaid
 flowchart LR
-  A[Markdown / AI Chat] --> B[Local Preview] --> C[Google Docs & Word]
+  A["Markdown / AI Chat"] --> B["Clean Citations & Repair"]
+  B --> C["Google Docs (3x PNG)"]
+  B --> D["Word .docx (OMML)"]
+  B --> E["Single-Page PDF"]
 \`\`\`
+
+## Ready-to-Ship Checklist
+
+- [x] Paste from ChatGPT, Claude, Mistral Le Chat, DeepSeek, or Gemini
+- [x] Export editable Word (.docx) equations or continuous Single-Page PDF
 `;

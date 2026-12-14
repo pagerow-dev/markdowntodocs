@@ -1463,6 +1463,8 @@ interface WebDemoTemplate {
   filename: string;
   label: string;
   orientation?: PageOrientation;
+  paginationMode?: PaginationMode;
+  toastMessage?: string;
   markdown: string;
 }
 
@@ -1566,21 +1568,64 @@ Hover over the table below and click **Copy for Sheets / Excel** or **CSV** (UTF
 | ap-northeast-1 | Edge Studio | 4.9 ms | 14.1 ms | 12,100/s | 99.4% | 390 MB | Healthy |`,
   },
   pdf: {
-    label: 'Markdown → Clean PDF',
-    filename: 'print-ready-brief.md',
+    label: 'Long Single-Page PDF Report',
+    filename: 'q4-architecture-single-page-report.md',
     orientation: 'portrait',
-    markdown: `# Clean Print-Ready Specification
+    paginationMode: 'single-page',
+    toastMessage:
+      'Loaded Long Report in Single-Page Continuous PDF mode (zero page breaks) — click Download PDF to test!',
+    markdown: `# Q4 2026 Platform Architecture & Performance Report
 
-Click **Download PDF** (or press **Cmd/Ctrl+P**) to export a crisp document via isolated \`@page\` framing with zero browser URL headers.
+> [!TIP]
+> **Single-Page Continuous PDF mode is active** — click **Download PDF** (or **Cmd/Ctrl+P**) to export this entire multi-section report as one continuous tall page with **zero page breaks** and zero browser URL headers.
 
-## Checklist
+## 1. Executive Summary
 
-- [x] Choose **A4**, **Letter**, **Legal**, **A3**, or **A5** in **Page & PDF ▾**
-- [x] Switch **Multi-Page** or **Single-Page (No Breaks)**
-- [x] Toggle **Header: Document Title** and **Footer: Page Numbers**
+During Q4 2026, our client-side rendering pipeline scaled to **18,600 requests/sec** peak throughput while keeping **100% of document parsing, KaTeX math, Mermaid diagrams, and OOXML packaging inside local browser memory**.
+
+- **Zero Server Latency:** Parsing and DOCX/PDF framing execute locally on the client CPU with 0 bytes uploaded.
+- **Diagram Integrity:** Continuous Single-Page PDF preserves tall architecture graphs and multi-row benchmark tables without awkward page splits.
+- **Deterministic Typography:** Isolated \`@page\` print framing ensures symmetrical margins and crisp vector headings across Chrome, Edge, and Safari.
+
+## 2. Local Processing Architecture
+
+\`\`\`mermaid
+flowchart LR
+  A["AI Chat / Local .md"] --> B["Citation & Syntax Cleaner"]
+  B --> C["GFM + KaTeX Parser"]
+  C --> D["Mermaid v12 Local SVG"]
+  D --> E["Single-Page Continuous PDF"]
+  D --> F["Native Word (.docx) OMML"]
+\`\`\`
+
+## 3. Throughput & Latency Model
+
+End-to-end local document assembly time $T_{\\text{doc}}$ combines linear Markdown tokenization $N_{\\text{tokens}} / R_{\\text{parse}}$ with bounded diagram rasterization overhead:
+
+$$
+T_{\\text{doc}} = \\frac{N_{\\text{tokens}}}{R_{\\text{parse}}} + \\sum_{k=1}^{M} \\left( t_{\\text{svg},k} + \\frac{W_k \\cdot H_k}{R_{\\text{canvas}}} \\right) \\le 120\\text{ ms}
+$$
+
+## 4. Regional Performance Benchmark
+
+| Region | Cluster Tier | P50 Latency | P95 Latency | Peak QPS | Cache Hit | Status |
+|:---|:---|---:|---:|---:|---:|:---|
+| EU-Central (Frankfurt) | Primary GDPR Pool | 3.8 ms | 11.2 ms | 14,200/s | 99.2% | Healthy |
+| EU-West (Paris) | Edge Worker Node | 4.3 ms | 12.6 ms | 11,850/s | 98.9% | Healthy |
+| US-East (Virginia) | High-Throughput Core | 4.1 ms | 12.9 ms | 18,600/s | 99.4% | Healthy |
+| US-West (Oregon) | Burst Compute Pool | 4.7 ms | 13.8 ms | 13,400/s | 99.0% | Healthy |
+| AP-Northeast (Tokyo) | Low-Latency Edge | 4.5 ms | 13.1 ms | 12,100/s | 99.3% | Healthy |
+| AP-Southeast (Singapore) | Regional Replica | 5.2 ms | 14.7 ms | 9,800/s | 98.7% | Healthy |
+
+## 5. Production Release Checklist
+
+- [x] Verify **Single-Page Continuous** PDF layout exports without cutting tables or Mermaid charts
+- [x] Confirm **0 bytes** uploaded to external servers (100% client-side execution)
+- [x] Validate proportional 7-column table wrapping without mid-word breaks
+- [ ] Run final QA sign-off on **Download PDF** in **Page & PDF ▾**
 
 > [!NOTE]
-> Margins and typography in the preview match the exported PDF 1:1.`,
+> Switch between **Multi-Page** and **Single-Page Continuous** anytime inside **Page & PDF ▾** above the preview.`,
   },
   'rich-text': {
     label: 'Markdown → Rich Text',
@@ -1627,6 +1672,10 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
     currentOrientation = tpl.orientation;
     void setStorageValue('orientation', currentOrientation);
   }
+  if (tpl.paginationMode && tpl.paginationMode !== currentPaginationMode) {
+    currentPaginationMode = tpl.paginationMode;
+    void setStorageValue('paginationMode', currentPaginationMode);
+  }
   applyPreviewSettings();
   renderPreview();
   scheduleSaveDraft();
@@ -1634,7 +1683,7 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
     document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setMobilePane('preview');
   }
-  showToast(`Loaded "${tpl.label}" in Live Studio`);
+  showToast(tpl.toastMessage || `Loaded "${tpl.label}" in Live Studio`, tpl.toastMessage ? 6500 : 4000);
 }
 
 document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
@@ -1897,6 +1946,48 @@ document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => 
   });
 });
 
+const TOOLBAR_POPOVERS: HTMLElement[] = [
+  formatMenuPopover,
+  outlineMenuPopover,
+  quickStylesPopover,
+  pageSetupPopover,
+  moreMenuPopover,
+];
+
+const popoverHomeMap = new Map<HTMLElement, { parent: Node; nextSibling: Node | null }>();
+for (const popover of TOOLBAR_POPOVERS) {
+  if (popover.parentNode) {
+    popoverHomeMap.set(popover, {
+      parent: popover.parentNode,
+      nextSibling: popover.nextSibling,
+    });
+  }
+}
+
+function isMobilePopoverViewport(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(max-width: 767px)').matches
+  );
+}
+
+function mountPopoverForViewport(popover: HTMLElement): void {
+  if (!isMobilePopoverViewport()) return;
+  if (popover.parentNode !== document.body) {
+    document.body.appendChild(popover);
+  }
+  popover.classList.add('is-mobile-sheet');
+}
+
+function restorePopoverHome(popover: HTMLElement): void {
+  popover.classList.remove('is-mobile-sheet');
+  const home = popoverHomeMap.get(popover);
+  if (home && popover.parentNode === document.body) {
+    home.parent.insertBefore(popover, home.nextSibling);
+  }
+}
+
 function syncMobilePopoverBackdrop(): void {
   if (!popoverMobileBackdrop) return;
   const anyOpen =
@@ -1909,17 +2000,23 @@ function syncMobilePopoverBackdrop(): void {
 }
 
 function closeAllToolbarPopovers(): void {
-  formatMenuPopover.classList.add('hidden');
+  for (const popover of TOOLBAR_POPOVERS) {
+    popover.classList.add('hidden');
+    restorePopoverHome(popover);
+  }
   btnFormatMenu.setAttribute('aria-expanded', 'false');
-  outlineMenuPopover.classList.add('hidden');
   btnOutlineMenu.setAttribute('aria-expanded', 'false');
-  quickStylesPopover.classList.add('hidden');
   btnQuickStyles.setAttribute('aria-expanded', 'false');
-  pageSetupPopover.classList.add('hidden');
   btnPageSetup.setAttribute('aria-expanded', 'false');
-  moreMenuPopover.classList.add('hidden');
   btnMoreMenu.setAttribute('aria-expanded', 'false');
   syncMobilePopoverBackdrop();
+}
+
+if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  const mobileMq = window.matchMedia('(max-width: 767px)');
+  mobileMq.addEventListener?.('change', () => {
+    closeAllToolbarPopovers();
+  });
 }
 
 popoverMobileBackdrop?.addEventListener('click', () => {
@@ -1955,6 +2052,9 @@ function toggleMorePopover(e: Event, forceOpen = false): void {
   e.stopPropagation();
   const willOpen = forceOpen ? true : moreMenuPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
+  if (willOpen) {
+    mountPopoverForViewport(moreMenuPopover);
+  }
   moreMenuPopover.classList.toggle('hidden', !willOpen);
   btnMoreMenu.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
@@ -1995,6 +2095,7 @@ btnOutlineMenu.addEventListener('click', (e) => {
   closeAllToolbarPopovers();
   if (willOpen) {
     renderOutline(textarea.value);
+    mountPopoverForViewport(outlineMenuPopover);
   }
   outlineMenuPopover.classList.toggle('hidden', !willOpen);
   btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
@@ -2007,6 +2108,9 @@ btnFormatMenu.addEventListener('click', (e) => {
   e.stopPropagation();
   const willOpen = formatMenuPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
+  if (willOpen) {
+    mountPopoverForViewport(formatMenuPopover);
+  }
   formatMenuPopover.classList.toggle('hidden', !willOpen);
   btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
@@ -2018,6 +2122,9 @@ btnQuickStyles.addEventListener('click', (e) => {
   e.stopPropagation();
   const willOpen = quickStylesPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
+  if (willOpen) {
+    mountPopoverForViewport(quickStylesPopover);
+  }
   quickStylesPopover.classList.toggle('hidden', !willOpen);
   btnQuickStyles.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
@@ -2056,6 +2163,9 @@ function togglePageSetupPopover(e: Event): void {
   e.stopPropagation();
   const willOpen = pageSetupPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
+  if (willOpen) {
+    mountPopoverForViewport(pageSetupPopover);
+  }
   pageSetupPopover.classList.toggle('hidden', !willOpen);
   btnPageSetup.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();

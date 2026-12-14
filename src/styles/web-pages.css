@@ -1275,16 +1275,17 @@ table.cmp tr:last-child td {
 @media (max-width: 980px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
   }
 
   .footer-brand-col {
     grid-column: 1 / -1;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
-}
 
-@media (max-width: 580px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .site-footer-inner {
+    padding: 32px 18px 24px;
   }
 }
 
