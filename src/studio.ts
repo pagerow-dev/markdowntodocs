@@ -1430,10 +1430,12 @@ async function init(): Promise<void> {
     const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
     const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
     const isSampleFile = !stored.draftFilename || stored.draftFilename === 'sample-ai-brief.md';
-    const restoredMarkdown =
-      isSampleFile && stored.draftMarkdown.includes(legacyBrand)
-        ? stored.draftMarkdown.replace(legacyBrand, updatedBrand)
-        : stored.draftMarkdown;
+    let restoredMarkdown = stored.draftMarkdown;
+    if (isSampleFile && restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0')) {
+      restoredMarkdown = SAMPLE_AI_DOC;
+    } else if (isSampleFile && restoredMarkdown.includes(legacyBrand)) {
+      restoredMarkdown = restoredMarkdown.replace(legacyBrand, updatedBrand);
+    }
     textarea.value = restoredMarkdown;
     currentFilename = stored.draftFilename || 'sample-ai-brief.md';
     draftIsMerged = false;

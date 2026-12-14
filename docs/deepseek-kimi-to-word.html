@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://markdowntodocs.com/deepseek-kimi-to-word.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=20261214b" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert a DeepSeek answer to Word with formulas?","acceptedAnswer":{"@type":"Answer","text":"Paste it into Live Studio at markdowntodocs.com and download the .docx. Formulas become native Word equations (OMML), not flat bitmaps."}},{"@type":"Question","name":"Does Kimi, Mistral or Qwen output work the same way?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bracket math and GFM tables are parsed identically into OOXML."}},{"@type":"Question","name":"How do I keep a wide table readable in Word?","acceptedAnswer":{"@type":"Answer","text":"Select Landscape before downloading. Proportional DXA column widths adapt automatically to the wider printable area."}},{"@type":"Question","name":"Can I merge several answers into one Word file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use Merge .md Files right in Live Studio to join multiple documents with page breaks and a shared header or footer."}},{"@type":"Question","name":"Is the conversion done on a server?","acceptedAnswer":{"@type":"Answer","text":"No. The DOCX package is assembled locally with bundled fflate."}}]},{"@type":"HowTo","name":"DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape","step":[{"@type":"HowToStep","position":1,"name":"Paste the answer","text":"Bracket notation \\[...\\] and \\(...\\) is recognised alongside dollar notation."},{"@type":"HowToStep","position":2,"name":"Check the preview","text":"Equations and proportional tables render live with synchronized scrolling."},{"@type":"HowToStep","position":3,"name":"Pick orientation","text":"Choose Landscape for wide tables or Portrait for text-heavy notes in Page & PDF ▾."},{"@type":"HowToStep","position":4,"name":"Download .docx","text":"The OOXML package is generated in the browser. Equations are editable in Word."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live Studio","item":"https://markdowntodocs.com/"},{"@type":"ListItem","position":2,"name":"Guides & Converters","item":"https://markdowntodocs.com/#guides-converters"},{"@type":"ListItem","position":3,"name":"DeepSeek, Kimi & Qwen to Word","item":"https://markdowntodocs.com/deepseek-kimi-to-word.html"}]},{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}]}</script>
 </head>
 <body>
@@ -175,16 +175,18 @@ E \le \sum_{k=1}^{M} \alpha_k \cdot \sqrt{\Delta_k}
           <p class="footer-brand-desc">
             100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
           </p>
-          <a class="btn-cws-badge" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="footer-chrome-wrap">
+            <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
             <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
             <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
             <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
             <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
           </svg>
-            <span>Available on Chrome Web Store</span>
-          </a>
+              <span>Get Chrome Extension</span>
+            </a>
+          </div>
           <div class="footer-contacts">
             <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
             <div class="footer-contact-links">

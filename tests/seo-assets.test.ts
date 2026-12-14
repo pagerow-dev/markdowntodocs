@@ -99,15 +99,24 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
     expect(indexHtml).toContain('id="btn-footer-theme-cycle"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214b"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214b"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214b"');
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('class="logo-flow-showcase"');
     expect(indexHtml).toContain('class="feature-row"');
     expect(indexHtml).toContain('id="local-setup"');
     expect(indexHtml).toContain('class="site-footer"');
-    expect(indexHtml).toContain('Available on Chrome Web Store');
+    expect(indexHtml).toContain('0 KB Uploaded · 100% Client-Side');
     expect(indexHtml).toContain('© 2026 PageRow');
     expect(indexHtml).toContain('#EA4335');
     expect(indexHtml).toContain('System');
+
+    const landingCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'landing.css'), 'utf8');
+    expect(landingCss).toContain('.nav-text-link');
+    expect(landingCss).toContain('.feature-row');
+    expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
+    expect(landingCss).toContain('.site-footer');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
@@ -146,8 +155,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('nav-text-link');
     expect(tablesPage).toContain('data-theme-toggle="true"');
     expect(tablesPage).toContain('class="site-footer"');
-    expect(tablesPage).toContain('Available on Chrome Web Store');
     expect(tablesPage).toContain('© 2026 PageRow');
+    expect(tablesPage).toContain('web-pages.css?v=20261214b');
     expect(tablesPage).toContain('#EA4335');
     expect(tablesPage).toContain('<details class="faq-item"');
     expect(tablesPage).not.toContain('Direct technical answer:');

@@ -18,6 +18,7 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
+const ASSET_VER = '20261214b';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -92,10 +93,12 @@ function renderSiteFooter(prefix) {
           <p class="footer-brand-desc">
             100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
           </p>
-          <a class="btn-cws-badge" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">
-            ${CHROME_ICON_SVG}
-            <span>Available on Chrome Web Store</span>
-          </a>
+          <div class="footer-chrome-wrap">
+            <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">
+              ${CHROME_ICON_SVG}
+              <span>Get Chrome Extension</span>
+            </a>
+          </div>
           <div class="footer-contacts">
             <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
             <div class="footer-contact-links">
@@ -160,6 +163,7 @@ function renderSiteFooter(prefix) {
 
 fs.mkdirSync(DOCS_ASSETS, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), path.join(DOCS_ASSETS, 'web-pages.css'));
+fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), path.join(DOCS_ASSETS, 'landing.css'));
 const legacyWebConverter = path.join(DOCS_ASSETS, 'web-converter.js');
 if (fs.existsSync(legacyWebConverter)) {
   fs.unlinkSync(legacyWebConverter);
@@ -705,7 +709,7 @@ function renderPage(p, isNestedDir) {
   <link rel="canonical" href="${url}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="${prefix}assets/web-pages.css" />
+  <link rel="stylesheet" href="${prefix}assets/web-pages.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>

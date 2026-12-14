@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://markdowntodocs.com/chatgpt-to-google-docs.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=20261214b" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I copy ChatGPT or Mistral output to Google Docs with formulas?","acceptedAnswer":{"@type":"Answer","text":"Paste the answer into Live Studio at markdowntodocs.com and press Copy for Google Docs / Word. Each equation is rendered locally and pasted as a 3x Retina PNG, so it stays sharp when zoomed."}},{"@type":"Question","name":"Does it work for Claude, Gemini, DeepSeek, Mistral Le Chat and DeepL Write?","acceptedAnswer":{"@type":"Answer","text":"Yes. The cleaner strips citation markers and normalizes markdown syntax from ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen and Copilot."}},{"@type":"Question","name":"Why do tables break when I paste straight from a chat?","acceptedAnswer":{"@type":"Answer","text":"Chats copy raw pipe characters or tab-separated snippets. Live Studio converts GFM and TSV tables into proportional HTML tables with explicit colgroup widths and word-break: normal."}},{"@type":"Question","name":"Can I paste markdown into Google Docs without symbols like # and **?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rich Text copy turns Markdown into formatted headings, bold text and lists, so no markup symbols remain."}},{"@type":"Question","name":"Does the text leave my computer?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, cleanup, equation rendering and copying all run inside the browser with zero network requests."}}]},{"@type":"HowTo","name":"ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas","step":[{"@type":"HowToStep","position":1,"name":"Open Live Studio","text":"Paste the AI answer (or open a .md file) in the split-screen editor."},{"@type":"HowToStep","position":2,"name":"Auto-clean artifacts","text":"Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally."},{"@type":"HowToStep","position":3,"name":"Copy for Google Docs / Word","text":"One click writes text/html and text/plain to the clipboard through the ClipboardItem API."},{"@type":"HowToStep","position":4,"name":"Paste in Docs","text":"Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live Studio","item":"https://markdowntodocs.com/"},{"@type":"ListItem","position":2,"name":"Guides & Converters","item":"https://markdowntodocs.com/#guides-converters"},{"@type":"ListItem","position":3,"name":"ChatGPT & AI Chats to Google Docs","item":"https://markdowntodocs.com/chatgpt-to-google-docs.html"}]},{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}]}</script>
 </head>
 <body>
@@ -174,16 +174,18 @@ $$\alpha = \frac{1}{\sqrt{1 - v^2/c^2}}$$
           <p class="footer-brand-desc">
             100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
           </p>
-          <a class="btn-cws-badge" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="footer-chrome-wrap">
+            <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
             <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
             <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
             <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
             <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
           </svg>
-            <span>Available on Chrome Web Store</span>
-          </a>
+              <span>Get Chrome Extension</span>
+            </a>
+          </div>
           <div class="footer-contacts">
             <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
             <div class="footer-contact-links">

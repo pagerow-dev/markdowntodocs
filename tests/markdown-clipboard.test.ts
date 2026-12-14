@@ -14,7 +14,12 @@ import { OFFICE_FONTS, resolveEffectiveTheme, type DocFont } from '../src/storag
 
 describe('Markdown Engine & Rich Text Clipboard', () => {
   it('renders GFM tables with alignment, checklists, ==highlight==, callouts, clean code, heading IDs & KaTeX MathML', () => {
-    const md = `${SAMPLE_AI_DOC}\n\n> [!WARNING]\n> Watch out for edge cases.\n`;
+    const md =
+      `${SAMPLE_AI_DOC}\n\n` +
+      '- [x] Check\n\n' +
+      '```ts\nconst x = 1;\n```\n\n' +
+      '![Icon](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)\n\n' +
+      '> [!WARNING]\n> Watch out for edge cases.\n';
     const html = renderMarkdownToHtml(md);
     expect(html).toContain('<h1 id="md-h-0">');
     expect(html).toContain('<table>');
@@ -28,14 +33,14 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     expect(html).toContain('<math');
 
     const outline = extractHeadings(md);
-    expect(outline.length).toBeGreaterThanOrEqual(5);
+    expect(outline.length).toBeGreaterThanOrEqual(4);
     expect(outline[0]).toEqual({
       id: 'md-h-0',
       level: 1,
-      text: 'Quarterly Product & Architecture Brief',
+      text: 'Quarterly Product Brief',
     });
 
-    expect(SAMPLE_AI_DOC).toContain('data:image/svg+xml;base64,');
+    expect(SAMPLE_AI_DOC).not.toContain('data:image/svg+xml;base64,');
     expect(html).toContain('<img src="data:image/svg+xml;base64,');
     expect(html).toContain('<div class="mermaid-block"');
   });
@@ -74,7 +79,7 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     const structure = computeDocStructure(SAMPLE_AI_DOC);
     expect(structure.headings).toBeGreaterThanOrEqual(4);
     expect(structure.tables).toBe(1);
-    expect(structure.equations).toBeGreaterThanOrEqual(2);
+    expect(structure.equations).toBeGreaterThanOrEqual(1);
   });
 
   it('eliminates KaTeX duplication (no NN or O(N)O(N)) and applies Word/Docs font, pt size & line spacing', () => {

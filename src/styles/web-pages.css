@@ -4,7 +4,7 @@
   --toolbar: #F5F3EE;
   --control: #FFFFFF;
   --hover: #EFECE6;
-  --border: #E8E6E0;
+  --border: #E4E1D8;
   --border-strong: #DFDDD7;
   --text: #1C1C1B;
   --muted: #4A4945;
@@ -113,8 +113,10 @@ body {
   flex-wrap: wrap;
 }
 
-/* Clean Borderless Header Navigation Links */
-.nav-text-link {
+/* Clean Borderless Header Navigation Links (prevent purple :visited underline) */
+.nav-text-link,
+.nav-text-link:link,
+.nav-text-link:visited {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -132,19 +134,25 @@ body {
 
 .nav-text-link:hover {
   color: #1C1C1B;
+  text-decoration: none;
 }
 
-.nav-text-link-strong {
+.nav-text-link-strong,
+.nav-text-link-strong:link,
+.nav-text-link-strong:visited {
   font-weight: 600;
   color: var(--text);
 }
 
-[data-theme='dark'] .nav-text-link {
+[data-theme='dark'] .nav-text-link,
+[data-theme='dark'] .nav-text-link:link,
+[data-theme='dark'] .nav-text-link:visited {
   color: #CBD5E1;
 }
 
 [data-theme='dark'] .nav-text-link:hover,
-[data-theme='dark'] .nav-text-link-strong {
+[data-theme='dark'] .nav-text-link-strong,
+[data-theme='dark'] .nav-text-link-strong:visited {
   color: #FFFFFF;
 }
 
@@ -216,21 +224,27 @@ body {
 }
 
 /* Unified Dark-Graphite Chrome Extension CTA */
-.btn-chrome {
+.btn-chrome,
+.btn-chrome:link,
+.btn-chrome:visited {
   background: #1C1C1B;
   color: #FFFFFF;
   border: 1px solid #1C1C1B;
   font-weight: 600;
   border-radius: 8px;
+  text-decoration: none;
 }
 
 .btn-chrome:hover {
   background: #323230;
   border-color: #323230;
   color: #FFFFFF;
+  text-decoration: none;
 }
 
-[data-theme='dark'] .btn-chrome {
+[data-theme='dark'] .btn-chrome,
+[data-theme='dark'] .btn-chrome:link,
+[data-theme='dark'] .btn-chrome:visited {
   background: #2B313E;
   border-color: #5B667A;
   color: #FFFFFF;
@@ -924,7 +938,9 @@ table.cmp tr:last-child td {
   gap: 32px 24px;
 }
 
-.footer-brand-link {
+.footer-brand-link,
+.footer-brand-link:link,
+.footer-brand-link:visited {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -947,24 +963,8 @@ table.cmp tr:last-child td {
   color: var(--muted);
 }
 
-.btn-cws-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
+.footer-chrome-wrap {
   margin-bottom: 14px;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
-}
-
-.btn-cws-badge:hover {
-  border-color: var(--text);
 }
 
 .footer-contacts {
@@ -974,7 +974,9 @@ table.cmp tr:last-child td {
   font-size: 13px;
 }
 
-.footer-contacts a {
+.footer-contacts a,
+.footer-contacts a:link,
+.footer-contacts a:visited {
   color: var(--text);
   font-weight: 500;
   text-decoration: none;
@@ -1009,6 +1011,8 @@ table.cmp tr:last-child td {
 }
 
 .footer-col a,
+.footer-col a:link,
+.footer-col a:visited,
 .footer-col span {
   font-size: 13.5px;
   font-weight: 400;

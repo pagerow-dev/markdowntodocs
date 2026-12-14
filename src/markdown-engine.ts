@@ -447,59 +447,27 @@ export function countMarkdownArtifacts(rawMarkdown: string, cleanedMarkdown: str
   };
 }
 
-export const SAMPLE_AI_DOC = `# Quarterly Product & Architecture Brief
+export const SAMPLE_AI_DOC = `# Quarterly Product Brief
 
 > [!TIP]
-> Everything below is rendered ==100% locally== inside your browser—ready for **Google Docs**, **Word (.docx)**, or **PDF**.
+> Rendered ==100% locally== in your browser — ready for **Google Docs**, **Word (.docx)**, or **PDF** with zero cloud uploads.
 
-## Executive Summary
+## Performance & Privacy
 
-**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/)) transforms raw AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen & Copilot) and local \`.md\` files into clean, structured documents without sending a single byte to external servers.
-
-### Key Capabilities Checklist
-
-- [x] Paste into **Google Docs** & **Word** via native \`ClipboardItem\` Rich Text (\`text/html\`)
-- [x] Symmetrical **PDF Export** with standard \`@page\` margins and zero browser URL headers
-- [x] Local **Word (.docx)** export with native OMML equations, tables, and page sizing
-- [ ] Enable *Allow access to file URLs* in Chrome for double-click \`.md\` viewing
+Client-side Markdown parsing, math typesetting, and OOXML packaging scale linearly in $T = O(N)$ time inside browser memory with zero network requests.
 
 ## Export Format Comparison
 
-| Export Method | Target Apps | Alignment & Equations | Network Calls |
-|:---|:---|:---:|---:|
-| **Copy for Google Docs / Word** | Google Docs, Word, Gmail | 3x Retina PNG + Clean HTML | 0 |
-| **Download Word (.docx)** | Word, LibreOffice Writer | Native Word OMML | 0 |
-| **Download PDF** | Print, Acrobat, Preview | \`break-inside: avoid\` | 0 |
-| **Merge .md Files** | Multi-chapter \`.md\` bundles | Custom Headers & Breaks | 0 |
+| Output | Engine | Network |
+|:---|:---|---:|
+| **Google Docs / Word** | Clean HTML + 3x PNG Math | 0 bytes |
+| **Word (.docx)** | Offline OOXML + Native OMML | 0 bytes |
+| **Clean PDF** | Isolated \`@page\` Print Frame | 0 bytes |
 
-## Latency & Throughput Model
-
-For a document of $N$ tokens, client-side parsing complexity remains linear $O(N)$, while rendered throughput $T$ satisfies:
-
-$$T = \\frac{N}{t_{\\text{parse}} + t_{\\text{sanitize}}} \\approx 1.4 \\times 10^5 \\text{ tokens/s}$$
-
-## Architecture Pipeline
-
-![100% Local Media & SVG Export](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCAzNjAgOTYiPjxyZWN0IHdpZHRoPSIzNjAiIGhlaWdodD0iOTYiIHJ4PSIxMCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNCIgeT0iMTYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEwIiBmaWxsPSIjQzYyODI4Ii8+PHRleHQgeD0iNDYiIHk9IjU3IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TTwvdGV4dD48dGV4dCB4PSI5NCIgeT0iNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj4xMDAlIExvY2FsIE1lZGlhICZhbXA7IFNWRyBFeHBvcnQ8L3RleHQ+PHRleHQgeD0iOTQiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjNDc1NTY5Ij5SYXN0ZXJpemVkIHRvIDJ4IFBORyBmb3IgR29vZ2xlIERvY3MgJmFtcDsgV29yZDwvdGV4dD48Y2lyY2xlIGN4PSIxMDAiIGN5PSI3NiIgcj0iNC41IiBmaWxsPSIjMjJDNTVFIi8+PHRleHQgeD0iMTExIiB5PSI4MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE1ODAzRCI+WmVybyBDbG91ZCBVcGxvYWRzPC90ZXh0Pjwvc3ZnPg==)
+## Local Pipeline
 
 \`\`\`mermaid
 flowchart LR
-  A[Markdown / AI Chat] --> B[Local Parser & Sanitizer]
-  B --> C[Google Docs 2x PNG]
-  B --> D[Word DOCX & OMML]
-  B --> E[Clean PDF Export]
-\`\`\`
-
-## Sample Implementation
-
-\`\`\`typescript
-export async function exportCleanDocument(markdown: string): Promise<void> {
-  const html = renderMarkdownToHtml(markdown);
-  const item = new ClipboardItem({
-    'text/html': new Blob([html], { type: 'text/html' }),
-    'text/plain': new Blob([markdown], { type: 'text/plain' }),
-  });
-  await navigator.clipboard.write([item]);
-}
+  A[Markdown / AI Chat] --> B[Local Parser] --> C[Google Docs & Word]
 \`\`\`
 `;
