@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214i" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214i" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214j" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261214j" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,13 +150,36 @@
     </header>
   </div>
 
-  <!-- Airy Editorial Hero (2 columns >= 1180px, centered 1 column < 1180px) -->
+  <!-- Compact Panoramic Variant 1 Hero (3 zones >= 1024px, centered stack < 1024px) -->
   <div class="web-hero-wrap">
     <section class="web-hero" aria-label="Product overview">
-      <div class="web-hero-left">
-        <h1>Turn AI chats &amp; Markdown into clean Google Docs, Word, and&nbsp;PDF</h1>
+      <div class="hero-wing hero-wing-left" aria-label="Supported AI platforms left wing">
+        <span class="hero-wing-pill pill-rot-l1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>
+          <span>ChatGPT</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-l2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
+          <span>Claude</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-l3">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" aria-hidden="true"><path d="M4 13c2.5-5 8-7 13-4 2 1.2 3 3 3 4.5-2.5 4.5-8 6.5-13 3.5-1.5-.9-2.4-2.3-3-4z"/><circle cx="15" cy="11.5" r="1.2" fill="#4D6BFE"/></svg>
+          <span>DeepSeek</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-l4">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#FA520F"/><rect x="17" y="4" width="4" height="4" fill="#FA520F"/><rect x="3" y="9" width="8" height="4" fill="#FF8205"/><rect x="13" y="9" width="8" height="4" fill="#FF8205"/><rect x="3" y="14" width="18" height="4" fill="#C62828"/></svg>
+          <span>Mistral</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-l5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M6 8l12 8M18 8L6 16"/></svg>
+          <span>Perplexity</span>
+        </span>
+      </div>
+
+      <div class="web-hero-center">
+        <h1>Turn AI chats &amp; Markdown into clean Google Docs, Word, and PDF</h1>
         <p class="web-hero-sub">
-          Paste from ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Kimi, DeepL Write &amp; Perplexity — or open local <code>.md</code> files locally.
+          Paste from ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, Qwen &amp; Kimi — or open local <code>.md</code> files.
         </p>
 
         <div class="web-hero-cta">
@@ -168,104 +191,33 @@
           <div class="web-hero-meta-row">
             <span class="web-hero-note">100% Local in Browser · Zero File Uploads</span>
             <a class="hero-pro-badge-link" href="#pro-comparison">
-              <span class="pro-dot" aria-hidden="true"></span>
               <span>PRO · Early Access: Unlocked Free ↓</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="web-hero-right">
-        <div class="logo-flow-showcase" aria-label="Top 14 supported AI platforms and office export formats">
-          <div class="ai-cascade-rows">
-            <!-- Row 1 (shifted left) -->
-            <div class="ai-cascade-row ai-cascade-row-1">
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>
-                <span>ChatGPT</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
-                <span>Claude</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#FA520F"/><rect x="17" y="4" width="4" height="4" fill="#FA520F"/><rect x="3" y="9" width="8" height="4" fill="#FF8205"/><rect x="13" y="9" width="8" height="4" fill="#FF8205"/><rect x="3" y="14" width="18" height="4" fill="#C62828"/></svg>
-                <span>Mistral Le Chat</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" aria-hidden="true"><path d="M4 13c2.5-5 8-7 13-4 2 1.2 3 3 3 4.5-2.5 4.5-8 6.5-13 3.5-1.5-.9-2.4-2.3-3-4z"/><circle cx="15" cy="11.5" r="1.2" fill="#4D6BFE"/></svg>
-                <span>DeepSeek</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 2c.9 5.1 4.9 9.1 10 10-5.1.9-9.1 4.9-10 10-.9-5.1-4.9-9.1-10-10 5.1-.9 9.1-4.9 10-10z"/></svg>
-                <span>Gemini</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M6 8l12 8M18 8L6 16"/></svg>
-                <span>Perplexity</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="2.5" fill="#6366F1"/></svg>
-                <span>Qwen</span>
-              </span>
-            </div>
-
-            <!-- Row 2 (shifted diagonally right) -->
-            <div class="ai-cascade-row ai-cascade-row-2">
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M16 4l-8 8 8 8"/></svg>
-                <span>Kimi</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F2B46" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M8.5 10.5l7 3M15.5 10.5l-7 3" stroke="#006494"/></svg>
-                <span>DeepL Write</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0078D4" d="M5 7a5 5 0 0 1 8-4 5 5 0 0 1 6 7l-2 7H7L5 7z"/><path fill="#50E6FF" d="M9 12h6v6H9z"/></svg>
-                <span>Microsoft Copilot</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7 17L17 7"/></svg>
-                <span>Grok</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-                <span>Cursor</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-                <span>NotebookLM</span>
-              </span>
-              <span class="logo-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10.5" r="1" fill="#0EA5E9"/><circle cx="14.5" cy="10.5" r="1" fill="#0EA5E9"/><path d="M9 14.5c1.5 1.2 4.5 1.2 6 0" stroke-linecap="round"/></svg>
-                <span>Doubao</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="ai-output-bar" aria-label="Export formats">
-            <span class="logo-flow-arrow" aria-hidden="true">→</span>
-            <span class="ai-output-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#A1C2FA" d="M14 2v5h5"/><path fill="#FFFFFF" d="M8 11h8v1.6H8zm0 3.2h8v1.6H8zm0 3.2h5.5V19H8z"/></svg>
-              <span>Google Docs</span>
-            </span>
-            <span class="ai-output-sep" aria-hidden="true">·</span>
-            <span class="ai-output-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2B579A"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M7.5 8.5L9.5 16l2.5-5.5L14.5 16l2-7.5"/></svg>
-              <span>Word (.docx)</span>
-            </span>
-            <span class="ai-output-sep" aria-hidden="true">·</span>
-            <span class="ai-output-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#C62828"/><path fill="#FFFFFF" d="M7 9h3.4a2.2 2.2 0 0 1 0 4.4H8.8V16H7V9zm1.8 1.5v1.4h1.5a.7.7 0 0 0 0-1.4H8.8zM13.5 9h3.8v1.5h-2v1.2h1.7v1.4h-1.7V16h-1.8V9z"/></svg>
-              <span>PDF</span>
-            </span>
-            <span class="ai-output-sep" aria-hidden="true">·</span>
-            <span class="ai-output-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#1D6F42"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" d="M8.5 8.5l7 7m0-7l-7 7"/></svg>
-              <span>Excel &amp; Sheets</span>
-            </span>
-          </div>
-        </div>
+      <div class="hero-wing hero-wing-right" aria-label="Supported AI platforms right wing">
+        <span class="hero-wing-pill pill-rot-r1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 2c.9 5.1 4.9 9.1 10 10-5.1.9-9.1 4.9-10 10-.9-5.1-4.9-9.1-10-10 5.1-.9 9.1-4.9 10-10z"/></svg>
+          <span>Gemini</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-r2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="2.5" fill="#6366F1"/></svg>
+          <span>Qwen</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-r3">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M16 4l-8 8 8 8"/></svg>
+          <span>Kimi</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-r4">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0078D4" d="M5 7a5 5 0 0 1 8-4 5 5 0 0 1 6 7l-2 7H7L5 7z"/><path fill="#50E6FF" d="M9 12h6v6H9z"/></svg>
+          <span>Copilot</span>
+        </span>
+        <span class="hero-wing-pill pill-rot-r5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Cursor</span>
+        </span>
       </div>
     </section>
   </div>
@@ -1454,6 +1406,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214i" defer></script>
+  <script src="./assets/studio-web.js?v=20261214j" defer></script>
 </body>
 </html>

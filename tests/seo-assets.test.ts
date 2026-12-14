@@ -112,7 +112,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Guides &amp; converters');
     expect(indexHtml).toContain('Allow access to file URLs');
     expect(indexHtml).toContain('Why 100% local beats cloud converters');
-    expect(indexHtml).toContain('Turn AI chats &amp; Markdown into clean Google Docs, Word, and&nbsp;PDF');
+    expect(indexHtml).toContain('Turn AI chats &amp; Markdown into clean Google Docs, Word, and PDF');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
     expect(indexHtml).toContain('id="btn-sample"');
     expect(indexHtml).toContain('id="btn-paste-ai"');
@@ -126,9 +126,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214i"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214i"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214i"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214j"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214j"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214j"');
     expect(indexHtml).toContain('id="pro-comparison"');
     expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
     expect(indexHtml).toContain('PRO · Early Access: Unlocked Free ↓');
@@ -137,25 +137,28 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('id="btn-copy-share-link"');
     expect(indexHtml).toContain('id="share-telegram"');
     expect(indexHtml).toContain('id="share-reddit"');
-    expect(indexHtml).toContain('class="web-hero-left"');
-    expect(indexHtml).toContain('class="web-hero-right"');
+    expect(indexHtml).toContain('class="hero-wing hero-wing-left"');
+    expect(indexHtml).toContain('class="web-hero-center"');
+    expect(indexHtml).toContain('class="hero-wing hero-wing-right"');
+    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-l1"');
+    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-r5"');
+    expect(indexHtml).toContain(
+      'Paste from ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, Qwen &amp; Kimi — or open local <code>.md</code> files.'
+    );
     expect(indexHtml).toContain('class="nav-text-link"');
-    expect(indexHtml).toContain('class="logo-flow-showcase"');
-    expect(indexHtml).toContain('class="ai-cascade-rows"');
-    expect(indexHtml).toContain('class="ai-output-bar"');
-    expect(indexHtml).toContain('Mistral Le Chat');
-    expect(indexHtml).toContain('DeepL Write');
-    expect(indexHtml).toContain('Microsoft Copilot');
-    expect(indexHtml).toContain('Grok');
+    expect(indexHtml).toContain('Mistral');
+    expect(indexHtml).toContain('Perplexity');
+    expect(indexHtml).toContain('Copilot');
+    expect(indexHtml).toContain('Gemini');
+    expect(indexHtml).toContain('Qwen');
+    expect(indexHtml).toContain('Kimi');
     expect(indexHtml).toContain('Cursor');
-    expect(indexHtml).toContain('NotebookLM');
-    expect(indexHtml).toContain('Doubao');
     expect(indexHtml).not.toContain('Aleph Alpha');
     expect(indexHtml).not.toContain('Ernie Bot');
     expect(indexHtml).not.toContain('ChatGLM');
     expect(indexHtml).not.toContain('HuggingChat');
     expect(indexHtml).not.toContain('Meta AI');
-    expect(indexHtml).not.toContain('ai-cascade-row-3');
+    expect(indexHtml).not.toContain('ai-cascade-row');
     expect(indexHtml).not.toContain('guides-strip');
     expect(indexHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(indexHtml).toContain(
@@ -186,9 +189,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('.nav-text-link');
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('.btn-sample-load');
-    expect(landingCss).toContain('grid-template-columns: 1.15fr 1fr;');
-    expect(landingCss).toContain('@media (min-width: 1180px)');
+    expect(landingCss).toContain('.hero-wing-pill');
+    expect(landingCss).toContain('clamp(23px, 2.25vw, 33px)');
+    expect(landingCss).toContain('rotate(-3deg)');
+    expect(landingCss).toContain('rotate(2.5deg)');
+    expect(landingCss).toContain('@media (min-width: 1024px)');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
+    const proBadgeHoverMatch = landingCss.match(/\.hero-pro-badge-link:hover\s*\{[^}]*\}/)?.[0] || '';
+    expect(proBadgeHoverMatch).not.toContain('#C62828');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(landingCss).not.toContain('@media (max-width: 580px)');
     expect(landingCss).toContain('.site-footer');
@@ -268,7 +276,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214i');
+    expect(tablesPage).toContain('web-pages.css?v=20261214j');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
@@ -309,14 +317,23 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(privacyHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
 
     const welcomeHtml = fs.readFileSync(path.join(ROOT, 'welcome.html'), 'utf8');
-    expect(welcomeHtml).toContain('Open Live Studio →');
-    expect(welcomeHtml).toContain('Support &amp; Help Center ↗');
+    expect(welcomeHtml).toContain('Live Studio →');
+    expect(welcomeHtml).toContain('m-studio-badge');
+    expect(welcomeHtml).toContain('Allow access to file URLs');
+    expect(welcomeHtml).toContain('What Is Included');
+    expect(welcomeHtml).toContain('Web Studio &amp; Guides:');
     expect(welcomeHtml).toContain('https://markdowntodocs.com/');
+    expect(welcomeHtml).toContain('support@markdowntodocs.com');
+    expect(welcomeHtml).not.toContain('Web Converter &amp; Workflows');
+    expect(welcomeHtml).not.toContain('Support &amp; Guides');
     expect(welcomeHtml).not.toContain('Open Markdown Workspace');
-    expect(welcomeHtml).not.toContain('Support &amp; Documentation');
     expect(welcomeHtml).not.toContain('/index.html');
+    const welcomeHeaderMatch = welcomeHtml.match(/<div class="brand-row">[\s\S]*?<\/div>\s*<button/)?.[0] || '';
+    expect(welcomeHeaderMatch).not.toContain('<a');
 
     const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
+    const studioBrandGroup = studioHtml.match(/<div class="brand-group">[\s\S]*?<div class="actions-group">/)?.[0] || '';
+    expect(studioBrandGroup).not.toContain('<a');
     expect(studioHtml).toContain('Online Live Studio ↗');
     expect(studioHtml).toContain('Guides &amp; Converters ↗');
     expect(studioHtml).toContain('Support &amp; Help Center ↗');

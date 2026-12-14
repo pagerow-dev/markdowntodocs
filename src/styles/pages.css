@@ -73,6 +73,49 @@
   border-color: var(--accent-hover);
 }
 
+.btn-welcome-studio {
+  gap: 8px;
+}
+
+.m-studio-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.m-studio-badge svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary .m-studio-badge {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+
+.welcome-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.welcome-footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.welcome-footer a:hover {
+  color: var(--text-primary);
+}
+
 .card {
   background-color: var(--bg-surface);
   border: 1.5px solid var(--border-color);

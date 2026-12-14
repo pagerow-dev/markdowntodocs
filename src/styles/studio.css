@@ -44,6 +44,8 @@ body {
   flex: 1 1 250px;
   min-width: 210px;
   max-width: 380px;
+  cursor: default;
+  user-select: none;
 }
 
 .brand-icon {
@@ -81,17 +83,11 @@ body {
   font-weight: 500;
   line-height: 1.2;
   color: #6E6D68;
-  text-decoration: none;
   white-space: nowrap;
 }
 
 [data-theme='dark'] .brand-domain {
   color: var(--text-muted);
-}
-
-.brand-domain:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
 }
 
 .actions-group {
