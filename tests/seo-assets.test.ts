@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { PNG } from 'pngjs';
 import { CWS_54_LOCALES, validateAllLocales } from '../scripts/validate-locales.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -125,9 +126,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214g"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214g"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214g"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214h"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214h"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214h"');
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('class="logo-flow-showcase"');
     expect(indexHtml).toContain('class="ai-cascade-rows"');
@@ -136,8 +137,20 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('DeepL Write');
     expect(indexHtml).toContain('Microsoft Copilot');
     expect(indexHtml).toContain('Grok');
+    expect(indexHtml).toContain('Cursor');
     expect(indexHtml).toContain('NotebookLM');
-    expect(indexHtml).toContain('Aleph Alpha');
+    expect(indexHtml).toContain('Doubao');
+    expect(indexHtml).not.toContain('Aleph Alpha');
+    expect(indexHtml).not.toContain('Ernie Bot');
+    expect(indexHtml).not.toContain('ChatGLM');
+    expect(indexHtml).not.toContain('HuggingChat');
+    expect(indexHtml).not.toContain('Meta AI');
+    expect(indexHtml).not.toContain('ai-cascade-row-3');
+    expect(indexHtml).not.toContain('guides-strip');
+    expect(indexHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
+    expect(indexHtml).toContain(
+      '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
+    );
     expect(indexHtml).toContain('class="m-studio-badge"');
     expect(indexHtml).not.toContain('studio-live-dot');
     expect(indexHtml).toContain('data-export-scale="3"');
@@ -154,7 +167,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('System');
     expect(indexHtml).not.toContain('./uninstall.html');
 
-    const forbiddenPinkRegex = /#(FFF1F2|FFE4E6|FECDD3|FDA4AF|FCA5A5|F87171|FEF2F2|FECACA|FFEBEE|FFCDD2|FEE2E2|FFF5F5)\b|rgba\(\s*198\s*,\s*40\s*,\s*40/i;
+    const forbiddenPinkRegex = /#(FFF1F2|FFE4E6|FECDD3|FDA4AF|FCA5A5|F87171|FEF2F2|FECACA|FFEBEE|FFCDD2|FEE2E2|FFF5F5)\b|background(?:-color)?\s*:\s*rgba\(\s*198\s*,\s*40\s*,\s*40/i;
 
     const tokensCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'tokens.css'), 'utf8');
     expect(tokensCss).not.toMatch(forbiddenPinkRegex);
@@ -191,6 +204,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
     expect(studioCss).toContain('background-color: #FFFFFF');
     expect(studioCss).toContain('border: 1px solid #C62828');
+    expect(studioCss).toContain('border: 1px solid rgba(198, 40, 40, 0.45)');
+    expect(studioCss).toContain('border: 1px solid rgba(198, 40, 40, 0.55)');
+    expect(studioCss).toContain("[data-theme='dark'] .btn-key-paste svg {\n  color: #C62828;\n}");
     expect(studioCss).toContain('background-color: #C62828');
     expect(studioCss).toContain('#F3F1EC');
     expect(studioCss).toContain('#252932');
@@ -239,7 +255,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214g');
+    expect(tablesPage).toContain('web-pages.css?v=20261214h');
+    expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
+    expect(tablesPage).toContain(
+      '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
+    );
     expect(tablesPage.match(/Try This Workflow in/g)?.length).toBe(1);
     const tablesHero = tablesPage.match(/<section class="page-hero">[\s\S]*?<\/section>/)?.[0] || '';
     expect(tablesHero).not.toContain('btn ');
@@ -266,12 +286,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(supportHtml.indexOf('id="local-md"')).toBeLessThan(supportHtml.indexOf('id="faq"'));
     expect(supportHtml.indexOf('id="faq"')).toBeLessThan(supportHtml.indexOf('id="contact-support"'));
     expect(supportHtml).not.toContain('./uninstall.html');
+    expect(supportHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(privacyHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
     expect(privacyHtml).toContain('class="site-footer"');
     expect(privacyHtml).toContain('optional locally stored PRO activation key');
     expect(privacyHtml).not.toContain('LemonSqueezy');
     expect(privacyHtml).toContain('>markdowntodocs.com</a>');
     expect(privacyHtml).not.toContain('./uninstall.html');
+    expect(privacyHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
 
     const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
     expect(studioHtml).toContain('Online Live Studio ↗');
@@ -286,6 +308,23 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(uninstallHtml).toContain('class="site-footer"');
     expect(uninstallHtml).not.toContain('./uninstall.html');
+    expect(uninstallHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
+
+    const appleIcon = PNG.sync.read(fs.readFileSync(path.join(ROOT, 'docs', 'apple-touch-icon.png')));
+    expect(appleIcon.width).toBe(180);
+    expect(appleIcon.height).toBe(180);
+    for (const [x, y] of [
+      [0, 0],
+      [179, 0],
+      [0, 179],
+      [179, 179],
+    ]) {
+      const idx = (y * appleIcon.width + x) * 4;
+      expect(appleIcon.data[idx]).toBe(198);
+      expect(appleIcon.data[idx + 1]).toBe(40);
+      expect(appleIcon.data[idx + 2]).toBe(40);
+      expect(appleIcon.data[idx + 3]).toBe(255);
+    }
     expect(bgTs).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(supportHtml + privacyHtml + uninstallHtml + bgTs).not.toContain('5cNPYt1mq9QMNvqy5');
 

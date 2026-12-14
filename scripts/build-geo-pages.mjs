@@ -18,7 +18,7 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const CWS_URL = 'https://chromewebstore.google.com';
 const TODAY = '2026-12-14';
-const ASSET_VER = '20261214g';
+const ASSET_VER = '20261214h';
 
 const MINI_STUDIO_BADGE_HTML = `<span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>`;
 
@@ -84,7 +84,7 @@ function renderSiteFooter(prefix) {
     <div class="site-footer-inner">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <a class="footer-brand-link" href="${prefix}index.html">
+          <a class="footer-brand-link" href="/">
             <svg width="34" height="34" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect width="128" height="128" rx="26" fill="#C62828"/>
               <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
@@ -93,7 +93,7 @@ function renderSiteFooter(prefix) {
             <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
           </a>
           <p class="footer-brand-desc">
-            100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
+            100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
           </p>
           <div class="footer-chrome-wrap">
             <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">
@@ -120,16 +120,16 @@ function renderSiteFooter(prefix) {
             <li><a href="${prefix}mermaid-to-png/">Mermaid to 2x PNG</a></li>
             <li><a href="${prefix}mermaid-to-svg/">Mermaid to Vector SVG</a></li>
             <li><a href="${prefix}markdown-tables-to-excel/">Tables to Excel &amp; Sheets</a></li>
-            <li><a href="${prefix}index.html#live-studio">Batch Merge .md Files</a></li>
+            <li><a href="/#live-studio">Batch Merge .md Files</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Product &amp; Guides</h4>
           <ul>
-            <li><a href="${prefix}index.html#live-studio">Live Studio</a></li>
-            <li><a href="${prefix}index.html#how-it-works">How It Works</a></li>
-            <li><a href="${prefix}index.html#local-setup">Local .md Auto-Open Setup</a></li>
+            <li><a href="/#live-studio">Live Studio</a></li>
+            <li><a href="/#how-it-works">How It Works</a></li>
+            <li><a href="/#local-setup">Local .md Auto-Open Setup</a></li>
             <li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
           </ul>
         </div>
@@ -165,9 +165,15 @@ if (fs.existsSync(legacyWebConverter)) {
   fs.unlinkSync(legacyWebConverter);
 }
 
-// Render docs/apple-touch-icon.png (180x180) from docs/favicon.svg
-const faviconSvg = fs.readFileSync(path.join(DOCS, 'favicon.svg'), 'utf8');
-const appleIconPng = new Resvg(faviconSvg, {
+// Render docs/apple-touch-icon.png (180x180 full-bleed opaque #C62828 square for iOS)
+const appleTouchSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <rect x="0" y="0" width="180" height="180" fill="#C62828"/>
+  <g transform="translate(19.65 22.28) scale(1.05)">
+    <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+    <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+  </g>
+</svg>`;
+const appleIconPng = new Resvg(appleTouchSvg, {
   fitTo: { mode: 'width', value: 180 },
 })
   .render()
@@ -655,12 +661,12 @@ function renderPage(p, isNestedDir) {
   const prefix = isNestedDir ? '../' : './';
   const canonicalPath = isNestedDir ? p.path : p.slug;
   const url = `${BASE}/${canonicalPath}`;
-  const demoHref = `${prefix}index.html?demo=${encodeURIComponent(p.demoKey || 'google-docs')}#live-studio`;
+  const demoHref = `/?demo=${encodeURIComponent(p.demoKey || 'google-docs')}#live-studio`;
 
   const nav = `<nav class="nav" aria-label="Primary navigation">
-        <a class="nav-text-link nav-text-link-strong" href="${prefix}index.html#live-studio"><span>←</span> ${MINI_STUDIO_BADGE_HTML}<span>Live Studio</span></a>
-        <a class="nav-text-link" href="${prefix}index.html#how-it-works">How It Works</a>
-        <a class="nav-text-link" href="${prefix}index.html#guides-converters">Guides</a>
+        <a class="nav-text-link nav-text-link-strong" href="/#live-studio"><span>←</span> ${MINI_STUDIO_BADGE_HTML}<span>Live Studio</span></a>
+        <a class="nav-text-link" href="/#how-it-works">How It Works</a>
+        <a class="nav-text-link" href="/#guides-converters">Guides</a>
         <a class="nav-text-link" href="${prefix}support.html">Support</a>
         <a class="nav-text-link" href="${prefix}privacy.html">Privacy</a>
         <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
@@ -711,7 +717,7 @@ function renderPage(p, isNestedDir) {
 <body>
   <div class="web-header-wrap">
     <header class="site-header">
-      <a class="brand" href="${prefix}index.html" title="Markdown Viewer, Editor &amp; Converter — Live Studio">
+      <a class="brand" href="/" title="Markdown Viewer, Editor &amp; Converter — Live Studio">
         <span class="mark" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <rect width="128" height="128" rx="26" fill="#C62828"/>

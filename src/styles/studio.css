@@ -145,8 +145,16 @@ body {
   border-color: #A61D1D;
 }
 
-/* Tier 2: Unified Clean White Key CTAs (Paste AI, Download Word, Download PDF, Merge .md Files) */
-.btn-key-paste,
+/* Tier 2: Unified Clean Key CTAs (Paste AI, Download Word, Download PDF, Merge .md Files) */
+.btn-key-paste {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(198, 40, 40, 0.45);
+  box-shadow: none;
+  font-weight: 600;
+  color: #1C1C1B;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
 .btn-key-action {
   background-color: #FFFFFF;
   border: 1px solid #D5D2C8;
@@ -161,7 +169,12 @@ body {
   flex-shrink: 0;
 }
 
-.btn-key-paste:hover:not(:disabled),
+.btn-key-paste:hover:not(:disabled) {
+  background-color: #FAF9F6;
+  color: #1C1C1B;
+  border-color: #C62828;
+}
+
 .btn-key-action:hover:not(:disabled) {
   background-color: #FFFFFF;
   color: #1C1C1B;
@@ -180,7 +193,14 @@ body {
   background-color: var(--border-strong);
 }
 
-[data-theme='dark'] .btn-key-paste,
+[data-theme='dark'] .btn-key-paste {
+  border: 1px solid rgba(198, 40, 40, 0.55);
+  background-color: #232730 !important;
+  color: #F3F4F6;
+  font-weight: 600;
+  box-shadow: none;
+}
+
 [data-theme='dark'] .btn-key-action,
 [data-theme='dark'] .btn-export,
 [data-theme='dark'] .btn-export.btn-key-action {
@@ -192,11 +212,16 @@ body {
 }
 
 [data-theme='dark'] .btn-key-paste svg {
-  color: #E5E7EB;
+  color: #C62828;
 }
 
 [data-theme='dark'] .btn-key-paste:hover:not(:disabled),
-[data-theme='dark'] .btn-key-paste:focus-visible,
+[data-theme='dark'] .btn-key-paste:focus-visible {
+  background-color: #2A2F3A !important;
+  border-color: #C62828;
+  color: #FFFFFF !important;
+}
+
 [data-theme='dark'] .btn-key-action:hover:not(:disabled),
 [data-theme='dark'] .btn-key-action:focus-visible,
 [data-theme='dark'] .btn-export:hover:not(:disabled),
