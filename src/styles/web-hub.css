@@ -44,6 +44,8 @@ body.web-hub-page {
 }
 
 [data-theme='dark'] .studio-frame-inner {
+  background-color: #14161B;
+  border-color: #323846;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 
@@ -69,12 +71,26 @@ body.web-hub-page {
   gap: 8px;
 }
 
-.studio-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #16A34A;
-  display: inline-block;
+.m-studio-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.m-studio-badge svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary .m-studio-badge {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
 .web-hub-page .actions-group {

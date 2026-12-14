@@ -203,6 +203,7 @@ let draftTimer: number | undefined;
 let autoCopyTimer: number | undefined;
 let mermaidPreviewGen = 0;
 let currentSheetScale = 1;
+let currentExportScale: 2 | 3 = 2;
 
 const ZOOM_STEPS = [50, 65, 75, 85, 90, 100, 110, 125, 140, 150, 175, 200];
 
@@ -667,6 +668,7 @@ function applyPreviewSettings(): void {
   selectPageSize.value = currentPageSize;
   selectOrientation.value = currentOrientation;
   selectPagination.value = currentPaginationMode;
+  syncPaginationButtons();
   selectMargin.value = currentPageMargin;
   selectLineSpacing.value = currentLineSpacing;
   chkHeaderTitle.checked = showDocTitleHeader;
@@ -867,16 +869,16 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       copyPngBtn.type = 'button';
       copyPngBtn.className = 'preview-float-btn hover-export-btn';
       copyPngBtn.textContent = 'Copy PNG';
-      copyPngBtn.title = 'Copy 2x Retina PNG diagram to clipboard';
+      copyPngBtn.title = 'Copy Retina PNG diagram to clipboard';
       copyPngBtn.addEventListener('click', async () => {
         try {
-          const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, bgMode);
+          const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, currentExportScale, bgMode);
           if (!png) {
             showToast('Failed to rasterize diagram');
             return;
           }
           await copyPngBytesToClipboard(png.pngBytes);
-          showToast(`Copied 2x PNG diagram (${bgMode})`);
+          showToast(`Copied ${currentExportScale}x PNG diagram (${bgMode})`);
         } catch {
           showToast('Image clipboard unavailable in this browser context');
         }
@@ -886,15 +888,15 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       pngBtn.type = 'button';
       pngBtn.className = 'preview-float-btn hover-export-btn';
       pngBtn.textContent = 'PNG';
-      pngBtn.title = 'Download 2x Retina PNG';
+      pngBtn.title = 'Download Retina PNG';
       pngBtn.addEventListener('click', async () => {
-        const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, 2, bgMode);
+        const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, currentExportScale, bgMode);
         if (!png) {
           showToast('Failed to rasterize diagram');
           return;
         }
         downloadDataUrl(png.dataUrl, `${baseSlug}-diagram-${idx + 1}.png`);
-        showToast(`Downloaded 2x PNG diagram (${bgMode})`);
+        showToast(`Downloaded ${currentExportScale}x PNG diagram (${bgMode})`);
       });
 
       const svgBtn = document.createElement('button');
@@ -1811,10 +1813,48 @@ selectOrientation.addEventListener('change', () => {
   applyPreviewSettings();
   void setStorageValue('orientation', currentOrientation);
 });
+function syncPaginationButtons(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-pagination-mode]').forEach((btn) => {
+    const active = btn.getAttribute('data-pagination-mode') === currentPaginationMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function syncExportScaleButtons(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-export-scale]').forEach((btn) => {
+    const active = Number(btn.getAttribute('data-export-scale')) === currentExportScale;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 selectPagination.addEventListener('change', () => {
   currentPaginationMode = selectPagination.value as PaginationMode;
   applyPreviewSettings();
   void setStorageValue('paginationMode', currentPaginationMode);
+});
+document.querySelectorAll<HTMLButtonElement>('[data-pagination-mode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mode = btn.getAttribute('data-pagination-mode') as PaginationMode | null;
+    if (!mode) return;
+    currentPaginationMode = mode;
+    selectPagination.value = mode;
+    applyPreviewSettings();
+    void setStorageValue('paginationMode', currentPaginationMode);
+  });
+});
+document.querySelectorAll<HTMLButtonElement>('[data-export-scale]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const val = Number(btn.getAttribute('data-export-scale'));
+    currentExportScale = val === 3 ? 3 : 2;
+    syncExportScaleButtons();
+    showToast(
+      currentExportScale === 3
+        ? 'Export scale set to 3x Ultra-Retina (PRO)'
+        : 'Export scale set to 2x Retina'
+    );
+  });
 });
 selectMargin.addEventListener('change', () => {
   currentPageMargin = selectMargin.value as PageMargin;
@@ -2059,20 +2099,20 @@ el<HTMLButtonElement>('btn-mmd-zoom-reset').addEventListener('click', () => {
 el<HTMLButtonElement>('btn-mmd-zoom-copy').addEventListener('click', async () => {
   if (!mmdActiveSvg) return;
   try {
-    const png = await rasterizeSvgToRetinaPng(mmdActiveSvg, mmdActiveName, 2, 'white');
+    const png = await rasterizeSvgToRetinaPng(mmdActiveSvg, mmdActiveName, currentExportScale, 'white');
     if (!png) return;
     await copyPngBytesToClipboard(png.pngBytes);
-    showToast('Copied 2x PNG diagram');
+    showToast(`Copied ${currentExportScale}x PNG diagram`);
   } catch {
     showToast('Image clipboard unavailable');
   }
 });
 el<HTMLButtonElement>('btn-mmd-zoom-png').addEventListener('click', async () => {
   if (!mmdActiveSvg) return;
-  const png = await rasterizeSvgToRetinaPng(mmdActiveSvg, mmdActiveName, 2, 'white');
+  const png = await rasterizeSvgToRetinaPng(mmdActiveSvg, mmdActiveName, currentExportScale, 'white');
   if (png) {
     downloadDataUrl(png.dataUrl, `${mmdActiveName}.png`);
-    showToast('Downloaded 2x PNG diagram');
+    showToast(`Downloaded ${currentExportScale}x PNG diagram`);
   }
 });
 el<HTMLButtonElement>('btn-mmd-zoom-svg').addEventListener('click', () => {

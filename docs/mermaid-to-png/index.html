@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://markdowntodocs.com/mermaid-to-png/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../assets/web-pages.css?v=20261214d" />
+  <link rel="stylesheet" href="../assets/web-pages.css?v=20261214e" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Mermaid auto-repair work?","acceptedAnswer":{"@type":"Answer","text":"It quotes node labels containing unescaped parentheses or colons, normalizes Unicode arrows, and balances subgraph blocks."}},{"@type":"Question","name":"Are diagrams sent to a Mermaid server?","acceptedAnswer":{"@type":"Answer","text":"Never. Mermaid v12 renders SVG locally and Canvas rasterizes it inside your browser."}}]},{"@type":"HowTo","name":"Mermaid to PNG Converter (2x Retina, White or Transparent)","step":[{"@type":"HowToStep","position":1,"name":"Paste ```mermaid code","text":"Paste AI output directly; Paste AI auto-quotes tricky labels in [...], (...), and {...}."},{"@type":"HowToStep","position":2,"name":"Hover the diagram","text":"A compact toolbar appears with Copy PNG, PNG, SVG, Zoom, and White/Transparent toggle."},{"@type":"HowToStep","position":3,"name":"Copy or Download PNG","text":"Exports crisp 2x Retina PNG locally via HTML5 Canvas."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live Studio","item":"https://markdowntodocs.com/"},{"@type":"ListItem","position":2,"name":"Guides & Converters","item":"https://markdowntodocs.com/#guides-converters"},{"@type":"ListItem","position":3,"name":"Mermaid to PNG (2x)","item":"https://markdowntodocs.com/mermaid-to-png/"}]},{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}]}</script>
 </head>
 <body>
@@ -28,7 +28,7 @@
         </div>
       </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a class="nav-text-link nav-text-link-strong" href="../index.html#live-studio">← Live Studio</a>
+        <a class="nav-text-link nav-text-link-strong" href="../index.html#live-studio"><span>←</span> <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span><span>Live Studio</span></a>
         <a class="nav-text-link" href="../index.html#how-it-works">How It Works</a>
         <a class="nav-text-link" href="../index.html#guides-converters">Guides</a>
         <a class="nav-text-link" href="../support.html">Support</a>
@@ -49,7 +49,7 @@
   </div>
   <div class="wrap">
     <section class="page-hero">
-      <h1>Mermaid to 2x Retina PNG (White or Transparent)</h1>
+      <h1>Mermaid to 2x Retina PNG (white or transparent)</h1>
       <p style="margin-bottom: 0;">Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Unquoted parentheses and syntax quirks from AI chats are auto-repaired locally.</p>
     </section>
 
@@ -65,14 +65,14 @@
             <div class="mock-mermaid-wrap">
               <div class="mock-float-bar">Copy PNG · PNG · SVG</div>
               <svg viewBox="0 0 260 66" width="100%" height="58" role="img" aria-label="Mermaid diagram in ruby and slate palette">
-                <rect x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
-                <text x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
-                <path d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
-                <polygon points="92,28 99,32 92,36" fill="#64748B"/>
-                <rect x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
-                <text x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
-                <path d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
-                <polygon points="186,28 193,32 186,36" fill="#64748B"/>
+                <rect class="mock-mmd-node-ruby" x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
+                <text class="mock-mmd-text" x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
+                <path class="mock-mmd-arrow" d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
+                <polygon class="mock-mmd-arrowhead" points="92,28 99,32 92,36" fill="#64748B"/>
+                <rect class="mock-mmd-node-mid" x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+                <text class="mock-mmd-text" x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
+                <path class="mock-mmd-arrow" d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
+                <polygon class="mock-mmd-arrowhead" points="186,28 193,32 186,36" fill="#64748B"/>
                 <rect x="194" y="16" width="62" height="32" rx="7" fill="#C62828"/>
                 <text x="225" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" font-family="sans-serif">Export</text>
               </svg>
@@ -80,8 +80,7 @@
           </div>
       </div>
       <div class="nav">
-        <a class="btn btn-primary" href="../index.html?demo=mermaid#live-studio">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-key-action" href="../index.html#live-studio">← Live Studio</a>
+        <a class="btn btn-primary" href="../index.html?demo=mermaid#live-studio"><span>Try This Workflow in</span> <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span><span>Live Studio →</span></a>
       </div>
     </section>
 
@@ -106,7 +105,7 @@
     </section>
 
     <section class="section-block">
-      <h2>Frequently Asked Questions</h2>
+      <h2>Frequently asked questions</h2>
       <div class="faq-accordion">
         <details class="faq-item" open><summary>How does Mermaid auto-repair work?</summary><div class="faq-body">It quotes node labels containing unescaped parentheses or colons, normalizes Unicode arrows, and balances subgraph blocks.</div></details>
         <details class="faq-item"><summary>Are diagrams sent to a Mermaid server?</summary><div class="faq-body">Never. Mermaid v12 renders SVG locally and Canvas rasterizes it inside your browser.</div></details>
@@ -114,7 +113,7 @@
     </section>
 
     <section class="section-block">
-      <h2>Guides &amp; Converters</h2>
+      <h2>Guides &amp; converters</h2>
       <div class="tools-grid">
         <a class="tool-card" href="../markdown-to-google-docs/">
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>

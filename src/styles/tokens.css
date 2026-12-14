@@ -41,42 +41,42 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  /* Two-Tone High-Contrast Dark Mode: Menu (#252A34 / #333A48) vs Text Pages (#1A1E26) */
-  --bg-app: #14171E;
-  --bg-header: #252A34;
-  --bg-surface: #1A1E26;
-  --bg-toolbar: #252A34;
-  --sheet-bg: #1A1E26;
-  --sheet-text: #F1F5F9;
-  --sheet-border: #363E4D;
-  --paper-heading: #F8FAFC;
-  --paper-muted: #CBD5E1;
-  --paper-subtle: #222732;
-  --paper-code-bg: #252A34;
-  --paper-border: #384152;
-  --paper-link: #FF6B6B;
-  --bg-elevated: #333A48;
-  --bg-control: #333A48;
-  --bg-subtle: #252A34;
-  --bg-hover: #3E4758;
-  --border-color: #363E4D;
-  --border-toolbar: #384152;
-  --border-strong: #4B5568;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  /* Pure Graphite & Ruby (#C62828) Dark Mode: Canvas (#14161B), Cards (#1C1F26), Elevated (#232730 / #262B36) */
+  --bg-app: #14161B;
+  --bg-header: #1C1F26;
+  --bg-surface: #1C1F26;
+  --bg-toolbar: #232730;
+  --sheet-bg: #1C1F26;
+  --sheet-text: #F3F4F6;
+  --sheet-border: #323846;
+  --paper-heading: #F3F4F6;
+  --paper-muted: #D1D5DB;
+  --paper-subtle: #232730;
+  --paper-code-bg: #232730;
+  --paper-border: #323846;
+  --paper-link: #E5E7EB;
+  --bg-elevated: #262B36;
+  --bg-control: #262B36;
+  --bg-subtle: #232730;
+  --bg-hover: #303746;
+  --border-color: #323846;
+  --border-toolbar: #323846;
+  --border-strong: #383F4E;
+  --text-primary: #F3F4F6;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
   --accent: #C62828;
-  --accent-hover: #A61C1C;
+  --accent-hover: #A61D1D;
   --accent-fg: #FFFFFF;
-  --accent-soft: #3D1F23;
-  --accent-border: #7F2B30;
-  --copied-bg: #3E4758;
-  --copied-border: #64748B;
-  --badge-bg: #1D222C;
-  --badge-border: #384152;
-  --badge-text: #CBD5E1;
-  --danger: #F87171;
-  --danger-soft: #3B1C22;
+  --accent-soft: #262B36;
+  --accent-border: #383F4E;
+  --copied-bg: #303746;
+  --copied-border: #4B5568;
+  --badge-bg: #262B36;
+  --badge-border: #383F4E;
+  --badge-text: #E5E7EB;
+  --danger: #C62828;
+  --danger-soft: #262B36;
 }
 
 *,

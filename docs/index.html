@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214d" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214d" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214e" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261214e" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -124,7 +124,10 @@
       </a>
 
       <nav class="site-top-nav" aria-label="Primary navigation">
-        <a class="nav-text-link" href="#live-studio">Live Studio</a>
+        <a class="nav-text-link" href="#live-studio">
+          <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+          <span>Live Studio</span>
+        </a>
         <a class="nav-text-link" href="#how-it-works">How It Works</a>
         <a class="nav-text-link" href="#guides-converters">Guides</a>
         <a class="nav-text-link" href="./support.html">Support</a>
@@ -150,63 +153,136 @@
   <!-- Airy Editorial Hero with Soft Warm Radial Gradient -->
   <div class="web-hero-wrap">
     <section class="web-hero" aria-label="Product overview">
-      <h1>Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF</h1>
+      <h1>Turn AI chats &amp; Markdown into clean Google Docs, Word, and&nbsp;PDF</h1>
       <p class="web-hero-sub">
-        Paste from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral, DeepL Write &amp; Perplexity — or open local <code>.md</code> files locally.
+        Paste from ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Kimi, DeepL Write &amp; Perplexity — or open local <code>.md</code> files locally.
       </p>
 
-      <div class="logo-flow-showcase" aria-label="Supported AI inputs and office export formats">
-        <div class="logo-flow-group">
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>
-            <span>ChatGPT</span>
-          </span>
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
-            <span>Claude</span>
-          </span>
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 2c.9 5.1 4.9 9.1 10 10-5.1.9-9.1 4.9-10 10-.9-5.1-4.9-9.1-10-10 5.1-.9 9.1-4.9 10-10z"/></svg>
-            <span>Gemini</span>
-          </span>
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" aria-hidden="true"><path d="M4 13c2.5-5 8-7 13-4 2 1.2 3 3 3 4.5-2.5 4.5-8 6.5-13 3.5-1.5-.9-2.4-2.3-3-4z"/><circle cx="15" cy="11.5" r="1.2" fill="#4D6BFE"/></svg>
-            <span>DeepSeek</span>
-          </span>
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#FA520F"/><rect x="17" y="4" width="4" height="4" fill="#FA520F"/><rect x="3" y="9" width="8" height="4" fill="#FF8205"/><rect x="13" y="9" width="8" height="4" fill="#FF8205"/><rect x="3" y="14" width="18" height="4" fill="#FFB800"/></svg>
-            <span>Mistral</span>
-          </span>
-          <span class="logo-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M6 8l12 8M18 8L6 16"/></svg>
-            <span>Perplexity</span>
-          </span>
+      <div class="logo-flow-showcase" aria-label="Top 20 supported AI platforms and office export formats">
+        <div class="ai-cascade-rows">
+          <!-- Row 1 (shifted left) -->
+          <div class="ai-cascade-row ai-cascade-row-1">
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>
+              <span>ChatGPT</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
+              <span>Claude</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#FA520F"/><rect x="17" y="4" width="4" height="4" fill="#FA520F"/><rect x="3" y="9" width="8" height="4" fill="#FF8205"/><rect x="13" y="9" width="8" height="4" fill="#FF8205"/><rect x="3" y="14" width="18" height="4" fill="#C62828"/></svg>
+              <span>Mistral Le Chat</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" aria-hidden="true"><path d="M4 13c2.5-5 8-7 13-4 2 1.2 3 3 3 4.5-2.5 4.5-8 6.5-13 3.5-1.5-.9-2.4-2.3-3-4z"/><circle cx="15" cy="11.5" r="1.2" fill="#4D6BFE"/></svg>
+              <span>DeepSeek</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 2c.9 5.1 4.9 9.1 10 10-5.1.9-9.1 4.9-10 10-.9-5.1-4.9-9.1-10-10 5.1-.9 9.1-4.9 10-10z"/></svg>
+              <span>Gemini</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M6 8l12 8M18 8L6 16"/></svg>
+              <span>Perplexity</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="2.5" fill="#6366F1"/></svg>
+              <span>Qwen</span>
+            </span>
+          </div>
+
+          <!-- Row 2 (shifted diagonally right) -->
+          <div class="ai-cascade-row ai-cascade-row-2">
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M16 4l-8 8 8 8"/></svg>
+              <span>Kimi</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F2B46" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M8.5 10.5l7 3M15.5 10.5l-7 3" stroke="#006494"/></svg>
+              <span>DeepL Write</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0078D4" d="M5 7a5 5 0 0 1 8-4 5 5 0 0 1 6 7l-2 7H7L5 7z"/><path fill="#50E6FF" d="M9 12h6v6H9z"/></svg>
+              <span>Microsoft Copilot</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7 17L17 7"/></svg>
+              <span>Grok</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0668E1" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 14c0-4 3-6 5-3l3 4 3-4c2-3 5-1 5 3 0 3-2 4.5-4.5 4.5-2 0-3.5-2-3.5-2s-1.5 2-3.5 2C6 18.5 4 17 4 14z"/></svg>
+              <span>Meta AI</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10.5" r="1" fill="#0EA5E9"/><circle cx="14.5" cy="10.5" r="1" fill="#0EA5E9"/><path d="M9 14.5c1.5 1.2 4.5 1.2 6 0" stroke-linecap="round"/></svg>
+              <span>Doubao</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              <span>Cursor</span>
+            </span>
+          </div>
+
+          <!-- Row 3 (shifted diagonally left) -->
+          <div class="ai-cascade-row ai-cascade-row-3">
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+              <span>NotebookLM</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4a8 8 0 0 1 8 8c0 4.4-3.6 8-8 8H5a1 1 0 0 1-1-1v-7a8 8 0 0 1 8-8z"/><circle cx="12" cy="12" r="2.2" fill="#8B5CF6"/></svg>
+              <span>Poe</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10.5" r="1" fill="#64748B"/><circle cx="14.5" cy="10.5" r="1" fill="#64748B"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0" stroke-linecap="round"/></svg>
+              <span>HuggingChat</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="10" r="2.2"/><circle cx="15" cy="10" r="2.2"/><path d="M7 16c1.5-2 8.5-2 10 0"/></svg>
+              <span>Ernie Bot</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 20l3-3 3 3"/></svg>
+              <span>ChatGLM</span>
+            </span>
+            <span class="logo-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L5 20h14L12 4z"/><path d="M8.5 14h7"/></svg>
+              <span>Aleph Alpha</span>
+            </span>
+          </div>
         </div>
 
-        <span class="logo-flow-arrow" aria-hidden="true">→</span>
-
-        <div class="logo-flow-group">
-          <span class="logo-badge logo-badge-office">
+        <div class="ai-output-bar" aria-label="Export formats">
+          <span class="logo-flow-arrow" aria-hidden="true">→</span>
+          <span class="ai-output-item">
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#A1C2FA" d="M14 2v5h5"/><path fill="#FFFFFF" d="M8 11h8v1.6H8zm0 3.2h8v1.6H8zm0 3.2h5.5V19H8z"/></svg>
             <span>Google Docs</span>
           </span>
-          <span class="logo-badge logo-badge-office">
+          <span class="ai-output-sep" aria-hidden="true">·</span>
+          <span class="ai-output-item">
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2B579A"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M7.5 8.5L9.5 16l2.5-5.5L14.5 16l2-7.5"/></svg>
             <span>Word (.docx)</span>
           </span>
-          <span class="logo-badge logo-badge-office">
+          <span class="ai-output-sep" aria-hidden="true">·</span>
+          <span class="ai-output-item">
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#C62828"/><path fill="#FFFFFF" d="M7 9h3.4a2.2 2.2 0 0 1 0 4.4H8.8V16H7V9zm1.8 1.5v1.4h1.5a.7.7 0 0 0 0-1.4H8.8zM13.5 9h3.8v1.5h-2v1.2h1.7v1.4h-1.7V16h-1.8V9z"/></svg>
             <span>PDF</span>
           </span>
-          <span class="logo-badge logo-badge-office">
+          <span class="ai-output-sep" aria-hidden="true">·</span>
+          <span class="ai-output-item">
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#1D6F42"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" d="M8.5 8.5l7 7m0-7l-7 7"/></svg>
-            <span>Excel</span>
+            <span>Excel &amp; Sheets</span>
           </span>
         </div>
       </div>
 
       <div class="web-hero-cta">
-        <a class="btn btn-primary btn-hero-studio" href="#live-studio">Start Editing in Live Studio ↓</a>
+        <a class="btn btn-primary btn-hero-studio" href="#live-studio">
+          <span>Start Editing in</span>
+          <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+          <span>Live Studio ↓</span>
+        </a>
         <span class="web-hero-note">100% Local in Browser · Zero File Uploads</span>
       </div>
     </section>
@@ -217,7 +293,7 @@
     <div class="studio-frame-inner">
       <div class="studio-action-bar">
         <span class="studio-action-title">
-          <span class="studio-live-dot" aria-hidden="true"></span>
+          <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
           <span>Live Studio</span>
         </span>
         <div class="actions-group">
@@ -250,7 +326,7 @@
               <polyline points="2 17 12 22 22 17"></polyline>
               <polyline points="2 12 12 17 22 12"></polyline>
             </svg>
-            <span>Merge .md Files</span>
+            <span>Merge .md Files</span><span class="pro-tag">PRO</span>
           </button>
           <span class="header-divider" aria-hidden="true"></span>
           <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Switch layout: Split / Preview Only / Editor Only">
@@ -490,17 +566,17 @@
                   <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
                     <button class="popover-mobile-close" type="button" aria-label="Close Page &amp; PDF Settings">✕</button>
                     <div class="popover-section-title">Sheet &amp; PDF</div>
-                    <div class="popover-row">
-                      <label class="popover-label" for="select-page-size">Paper Format</label>
-                      <select id="select-page-size" class="select-ctrl" aria-label="Page format" title="Paper Format">
-                        <option value="a4" selected>A4 (210 × 297 mm)</option>
-                        <option value="letter">Letter (8.5 × 11 in)</option>
-                        <option value="legal">Legal (8.5 × 14 in)</option>
-                        <option value="a3">A3 (297 × 420 mm)</option>
-                        <option value="a5">A5 (148 × 210 mm)</option>
-                      </select>
-                    </div>
                     <div class="popover-two-col">
+                      <div class="popover-row">
+                        <label class="popover-label" for="select-page-size">Paper Format</label>
+                        <select id="select-page-size" class="select-ctrl" aria-label="Page format" title="Paper Format">
+                          <option value="a4" selected>A4 (210 × 297 mm)</option>
+                          <option value="letter">Letter (8.5 × 11 in)</option>
+                          <option value="legal">Legal (8.5 × 14 in)</option>
+                          <option value="a3">A3 (297 × 420 mm)</option>
+                          <option value="a5">A5 (148 × 210 mm)</option>
+                        </select>
+                      </div>
                       <div class="popover-row">
                         <label class="popover-label" for="select-orientation">Orientation</label>
                         <select id="select-orientation" class="select-ctrl" aria-label="Page orientation" title="Page Orientation">
@@ -508,12 +584,23 @@
                           <option value="landscape">Landscape</option>
                         </select>
                       </div>
-                      <div class="popover-row">
-                        <label class="popover-label" for="select-pagination">PDF Mode</label>
-                        <select id="select-pagination" class="select-ctrl" aria-label="PDF pagination mode" title="PDF Pagination Mode">
-                          <option value="multi-page" selected>Multi-Page</option>
-                          <option value="single-page">Single-Page (No Breaks)</option>
-                        </select>
+                    </div>
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-pagination">PDF Mode</label>
+                      <select id="select-pagination" class="select-ctrl sr-only" aria-label="PDF pagination mode" title="PDF Pagination Mode">
+                        <option value="multi-page" selected>Multi-Page</option>
+                        <option value="single-page">Single-Page Continuous</option>
+                      </select>
+                      <div class="popover-seg-group" role="group" aria-label="PDF Mode">
+                        <button class="popover-seg-btn is-active" data-pagination-mode="multi-page" type="button" aria-pressed="true">Multi-Page</button>
+                        <button class="popover-seg-btn" data-pagination-mode="single-page" type="button" aria-pressed="false"><span>Single-Page Continuous</span><span class="pro-tag pro-tag-mini">PRO</span></button>
+                      </div>
+                    </div>
+                    <div class="popover-row">
+                      <span class="popover-label">Export Scale (PNG / Math)</span>
+                      <div class="popover-seg-group" role="group" aria-label="Export Scale">
+                        <button class="popover-seg-btn is-active" data-export-scale="2" type="button" aria-pressed="true">2x Retina</button>
+                        <button class="popover-seg-btn" data-export-scale="3" type="button" aria-pressed="false"><span>3x</span><span class="pro-tag pro-tag-mini">PRO</span></button>
                       </div>
                     </div>
                     <div class="popover-divider"></div>
@@ -541,7 +628,10 @@
                       </select>
                     </div>
                     <div class="popover-divider"></div>
-                    <div class="popover-section-title">Headers, Footers &amp; Accent</div>
+                    <div class="popover-section-title popover-section-with-badge">
+                      <span>Headers &amp; Footers</span>
+                      <span class="pro-tag pro-tag-mini">PRO</span>
+                    </div>
                     <label class="checkbox-row">
                       <input id="chk-header-title" type="checkbox" />
                       <span>Header: Document Title</span>
@@ -551,7 +641,10 @@
                       <span>Footer: Page Numbers</span>
                     </label>
                     <div class="popover-row">
-                      <span class="popover-label">Document Accent</span>
+                      <div class="popover-section-with-badge">
+                        <span class="popover-label">Document Accent</span>
+                        <span class="pro-tag pro-tag-mini">PRO</span>
+                      </div>
                       <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
                         <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Black / Slate (#1E293B)" style="background-color: #1E293B;"></button>
                         <button class="accent-swatch" data-doc-accent="crimson" type="button" aria-pressed="false" title="Ruby (#C62828)" style="background-color: #C62828;"></button>
@@ -595,7 +688,7 @@
     <!-- 1. Alternating 2-Column Visual Showcase -->
     <section id="how-it-works" class="landing-section">
       <div class="section-head">
-        <h2>Everything You Need — From AI Chats to Print-Ready Documents</h2>
+        <h2>Everything you need — from AI chats to print-ready documents</h2>
         <p>Every conversion runs locally right inside your browser tab with zero server uploads or Google Drive logins. Click any example button to try it live.</p>
       </div>
 
@@ -604,14 +697,18 @@
         <article class="feature-row">
           <div class="feature-copy">
             <span class="feature-kicker">01 · AI Chats to Google Docs</span>
-            <h3>Clean AI Clutter, Equations &amp; Balanced Tables</h3>
+            <h3>Clean AI clutter, equations &amp; balanced tables</h3>
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Strips ChatGPT, Claude, Gemini, DeepSeek &amp; Mistral citation tags</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Pastes formulas cleanly without raw <code>#</code> or <code>**</code> syntax</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Zero Google Drive login required</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">
+                <span>Load in</span>
+                <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+                <span>Live Studio ↑</span>
+              </button>
             </div>
           </div>
 
@@ -650,14 +747,18 @@ $$T = \frac{N}{R_{parse}}$$
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
             <span class="feature-kicker">02 · Merge .md Files &amp; Editable Word (.docx)</span>
-            <h3>Combine Multiple Chapters into One Polished Document</h3>
+            <h3>Combine multiple chapters into one polished document</h3>
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Reorder <code>.md</code> files and AI answers with one click (<code>↑↓</code>)</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Separate chapters with Page Breaks or Horizontal Lines</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Export combined reports directly to Word <code>.docx</code> (with editable equations) or PDF</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">Load in Live Studio ↑</button>
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">
+                <span>Load in</span>
+                <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+                <span>Live Studio ↑</span>
+              </button>
             </div>
           </div>
 
@@ -704,14 +805,14 @@ $$T = \frac{N}{R_{parse}}$$
         <article class="feature-row">
           <div class="feature-copy">
             <span class="feature-kicker">03 · Page &amp; PDF + Quick Styles Controls</span>
-            <h3>Fonts, Landscape Tables &amp; Continuous Single-Page PDF</h3>
+            <h3>Fonts, landscape tables &amp; continuous single-page PDF</h3>
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Office fonts (<code>Arial</code>, <code>Calibri</code>, <code>Times New Roman</code>, <code>Georgia</code>) &amp; <code>10–20 pt</code> sizes</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Paper sizes (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, <code>A3</code>, <code>A5</code>), Portrait / Landscape &amp; margins</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Document accent colors &amp; <strong>Single-Page Continuous PDF</strong> with zero breaks or URL footers</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="pdf">Load PDF Demo ↑</button>
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="pdf">Load PDF demo ↑</button>
             </div>
           </div>
 
@@ -725,12 +826,12 @@ $$T = \frac{N}{R_{parse}}$$
                 <div class="mock-setting-box">
                   <strong>Typography</strong>
                   <span class="mock-setting-val">Arial · Calibri · Times · Georgia</span>
-                  <span style="font-size:10px;color:#6E6D68;">Size: 10–20 pt · Line 1.15–2.0</span>
+                  <span class="mock-subtext">Size: 10–20 pt · Line 1.15–2.0</span>
                 </div>
                 <div class="mock-setting-box">
                   <strong>Paper &amp; Orientation</strong>
                   <span class="mock-setting-val">A4 / Letter / Legal</span>
-                  <span style="font-size:10px;color:#6E6D68;">Portrait · Landscape (Wide Tables)</span>
+                  <span class="mock-subtext">Portrait · Landscape (Wide Tables)</span>
                 </div>
                 <div class="mock-setting-box">
                   <strong>Margins &amp; Accent</strong>
@@ -740,12 +841,12 @@ $$T = \frac{N}{R_{parse}}$$
                     <span class="mock-swatch-dot" style="background:#2563EB;" title="Cobalt"></span>
                     <span class="mock-swatch-dot" style="background:#059669;" title="Emerald"></span>
                   </div>
-                  <span style="font-size:10px;color:#6E6D68;">Normal · Narrow · Wide · None</span>
+                  <span class="mock-subtext">Normal · Narrow · Wide · None</span>
                 </div>
                 <div class="mock-setting-box">
                   <strong>PDF Pagination Mode</strong>
                   <span class="mock-toggle-pill">Single-Page Continuous</span>
-                  <span style="font-size:10px;color:#6E6D68;">1 continuous tall page · 0 cuts</span>
+                  <span class="mock-subtext">1 continuous tall page · 0 cuts</span>
                 </div>
               </div>
             </div>
@@ -760,14 +861,18 @@ $$T = \frac{N}{R_{parse}}$$
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
             <span class="feature-kicker">04 · Auto-Repaired Mermaid Diagrams</span>
-            <h3>Fix Broken AI Chart Syntax &amp; Export High-DPI Assets</h3>
+            <h3>Fix broken AI chart syntax &amp; export high-DPI assets</h3>
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Auto-repairs unquoted brackets, colons &amp; arrows from AI chats</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Export 2x PNG (White or Transparent background) &amp; scalable SVG</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Built-in Pan &amp; Zoom modal for complex architecture graphs</span></li>
             </ul>
             <div class="feature-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">
+                <span>Load in</span>
+                <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
+                <span>Live Studio ↑</span>
+              </button>
             </div>
           </div>
 
@@ -776,14 +881,14 @@ $$T = \frac{N}{R_{parse}}$$
               <div class="mock-mermaid-wrap">
                 <div class="mock-float-bar">Copy PNG · PNG · SVG · White / Transparent</div>
                 <svg viewBox="0 0 260 66" width="100%" height="58" role="img" aria-label="Mermaid flowchart rendered in ruby and slate">
-                  <rect x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
-                  <text x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
-                  <path d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
-                  <polygon points="92,28 99,32 92,36" fill="#64748B"/>
-                  <rect x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
-                  <text x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
-                  <path d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
-                  <polygon points="186,28 193,32 186,36" fill="#64748B"/>
+                  <rect class="mock-mmd-node-ruby" x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
+                  <text class="mock-mmd-text" x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
+                  <path class="mock-mmd-arrow" d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
+                  <polygon class="mock-mmd-arrowhead" points="92,28 99,32 92,36" fill="#64748B"/>
+                  <rect class="mock-mmd-node-mid" x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+                  <text class="mock-mmd-text" x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
+                  <path class="mock-mmd-arrow" d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
+                  <polygon class="mock-mmd-arrowhead" points="186,28 193,32 186,36" fill="#64748B"/>
                   <rect x="194" y="16" width="62" height="32" rx="7" fill="#C62828"/>
                   <text x="225" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" font-family="sans-serif">2x PNG</text>
                 </svg>
@@ -800,7 +905,7 @@ $$T = \frac{N}{R_{parse}}$$
         <article id="local-setup" class="feature-row">
           <div class="feature-copy">
             <span class="feature-kicker">05 · Instant Local .md Viewer &amp; Tables to Excel</span>
-            <h3>Auto-Open Local <code>.md</code> Files &amp; Copy Tables to Excel / Sheets</h3>
+            <h3>Auto-open local <code>.md</code> files &amp; copy tables to Excel / Sheets</h3>
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Hover any table to copy directly into Excel / Sheets or download UTF-8 CSV</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Open <code>chrome://extensions</code> → <strong>Details</strong> → enable <strong>Allow access to file URLs</strong></span></li>
@@ -872,7 +977,7 @@ $$T = \frac{N}{R_{parse}}$$
     <!-- 3. Comparison Table -->
     <section id="comparison" class="landing-section">
       <div class="section-head">
-        <h2>Why 100% Local Beats Cloud Converters</h2>
+        <h2>Why 100% local beats cloud converters</h2>
         <p>Why not just native Google Docs Markdown? Cloud services upload your private files to third-party servers, and native Docs paste leaves formulas, Mermaid charts, and wide tables broken.</p>
       </div>
       <div class="surface-card landing-table-wrap">
@@ -918,13 +1023,13 @@ $$T = \frac{N}{R_{parse}}$$
     <!-- 4. Honest Free Forever vs. PRO Comparison -->
     <section id="pricing" class="landing-section">
       <div class="section-head">
-        <h2>Free Forever vs. PRO</h2>
+        <h2>Free forever vs. PRO</h2>
         <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits — PRO adds extra layout tools for large reports.</p>
       </div>
       <div class="plans-compare-grid">
         <article class="plan-tier-card plan-tier-free">
           <div class="plan-tier-head">
-            <h3>Free Forever</h3>
+            <h3>Free forever</h3>
             <span class="plan-tier-badge plan-tier-badge-free">$0 · No Limits</span>
           </div>
           <p class="plan-tier-sub">Complete everyday Markdown &amp; AI studio — no sign-up required.</p>
@@ -939,7 +1044,7 @@ $$T = \frac{N}{R_{parse}}$$
 
         <article class="plan-tier-card plan-tier-pro">
           <div class="plan-tier-head">
-            <h3>PRO Upgrade</h3>
+            <h3>PRO upgrade</h3>
             <span class="plan-tier-badge plan-tier-badge-pro">Power Workflows</span>
           </div>
           <p class="plan-tier-sub">Built for multi-chapter reports, custom branding &amp; high-res publishing.</p>
@@ -957,7 +1062,7 @@ $$T = \frac{N}{R_{parse}}$$
     <!-- 4. Interactive FAQ Accordion (Clean Inline Text) -->
     <section id="faq" class="landing-section">
       <div class="section-head" style="margin-left: auto; margin-right: auto; text-align: center;">
-        <h2>Frequently Asked Questions</h2>
+        <h2>Frequently asked questions</h2>
         <p>Answers on Google Docs pasting, Word equations, continuous PDFs, merging files, and local privacy.</p>
       </div>
       <div class="faq-accordion">
@@ -1003,7 +1108,7 @@ $$T = \frac{N}{R_{parse}}$$
     <!-- 5. Guides & Converters (8 Cards with 36x36 Icons) -->
     <section id="guides-converters" class="landing-section">
       <div class="section-head">
-        <h2>Guides &amp; Converters</h2>
+        <h2>Guides &amp; converters</h2>
         <p>Open any focused workflow page with visual UI previews and step-by-step instructions.</p>
       </div>
       <div class="tools-grid">
@@ -1177,13 +1282,13 @@ $$T = \frac{N}{R_{parse}}$$
   <div id="license-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
     <div class="modal-card modal-card-wide">
       <div class="modal-header">
-        <h2 id="license-modal-title" class="modal-title">Free Forever vs PRO · Early Access</h2>
+        <h2 id="license-modal-title" class="modal-title">Free forever vs. PRO · Early Access</h2>
         <button id="btn-close-license" class="btn btn-sm" type="button">✕</button>
       </div>
       <div class="plan-compare-grid">
         <section class="plan-card plan-card-free" aria-label="Free Forever plan">
           <div class="plan-card-head">
-            <h3 class="plan-card-title">Free Forever</h3>
+            <h3 class="plan-card-title">Free forever</h3>
             <span class="plan-pill plan-pill-included">INCLUDED</span>
           </div>
           <ul class="plan-list">
@@ -1241,7 +1346,7 @@ $$T = \frac{N}{R_{parse}}$$
   <div id="merge-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="merge-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="merge-modal-title" class="modal-title">Merge .md Files</h2>
+        <h2 id="merge-modal-title" class="modal-title">Merge .md files</h2>
         <button id="btn-close-merge" class="btn btn-sm" type="button">✕</button>
       </div>
       <p class="modal-subtitle">
@@ -1287,7 +1392,7 @@ $$T = \frac{N}{R_{parse}}$$
   <div id="local-setup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="local-setup-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="local-setup-title" class="modal-title">Local .md Auto-Open Setup</h2>
+        <h2 id="local-setup-title" class="modal-title">Local .md auto-open setup</h2>
         <button id="btn-close-local-setup" class="btn btn-sm" type="button" aria-label="Close setup modal">✕</button>
       </div>
       <p class="modal-subtitle">
@@ -1312,7 +1417,7 @@ $$T = \frac{N}{R_{parse}}$$
   <div id="mermaid-zoom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mermaid-zoom-title">
     <div class="modal-card mermaid-zoom-card">
       <div class="modal-header">
-        <h2 id="mermaid-zoom-title" class="modal-title">Mermaid Diagram Viewer</h2>
+        <h2 id="mermaid-zoom-title" class="modal-title">Mermaid diagram viewer</h2>
         <div class="mermaid-zoom-controls">
           <button id="btn-mmd-zoom-out" class="btn btn-sm" type="button" aria-label="Zoom out">−</button>
           <span id="mmd-zoom-pct" class="btn btn-sm" style="min-width: 58px; cursor: default;">100%</span>
@@ -1345,6 +1450,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214d" defer></script>
+  <script src="./assets/studio-web.js?v=20261214e" defer></script>
 </body>
 </html>
