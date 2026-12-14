@@ -56,6 +56,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       'llms.txt',
       'robots.txt',
       'sitemap.xml',
+      'CNAME',
       'cws-submission-checklist.md',
       'markdown-to-google-docs/index.html',
       'markdown-to-word/index.html',
@@ -69,13 +70,20 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       expect(fs.existsSync(path.join(ROOT, 'docs', f))).toBe(true);
     }
 
+    const cname = fs.readFileSync(path.join(ROOT, 'docs', 'CNAME'), 'utf8').trim();
+    expect(cname).toBe('markdowntodocs.com');
+
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('"@type": "SoftwareApplication"');
     expect(indexHtml).toContain('"@type": "FAQPage"');
     expect(indexHtml).toContain('PageRow');
     expect(indexHtml).toContain('support@markdowntodocs.com');
     expect(indexHtml).toContain('https://markdowntodocs.com/');
-    expect(indexHtml).toContain('Get Chrome Extension — Auto-Open .md &amp; 1-Click Paste AI');
+    expect(indexHtml).toContain('Get Chrome Extension');
+    expect(indexHtml).toContain('Add to Chrome — Auto-Open .md &amp; 1-Click Paste AI');
+    expect(indexHtml).toContain('How It Works &amp; Local .md Setup');
+    expect(indexHtml).toContain('Allow access to file URLs');
+    expect(indexHtml).toContain('Why 100% Local Beats Cloud Converters');
     expect(indexHtml).toContain('Turn Markdown and AI responses into polished documents');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
     expect(indexHtml).toContain('AI Report &amp; Equations');
@@ -83,7 +91,15 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('DeepSeek / Kimi Math');
     expect(indexHtml).toContain('DeepSeek');
     expect(indexHtml).toContain('Kimi');
-    expect(indexHtml).not.toMatch(/webutilitystudio/i);
+    expect(indexHtml).not.toMatch(/webutilitystudio|zoronext/i);
+
+    const headerMatch = indexHtml.match(/<header>[\s\S]*?<\/header>/);
+    expect(headerMatch).not.toBeNull();
+    expect(headerMatch![0]).toContain(
+      'Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF'
+    );
+    expect(headerMatch![0]).not.toContain('PageRow');
+    expect(headerMatch![0]).not.toContain('brand-studio-pill');
 
     const chatgptGuide = fs.readFileSync(
       path.join(ROOT, 'docs', 'chatgpt-to-google-docs.html'),

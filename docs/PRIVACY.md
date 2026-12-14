@@ -1,6 +1,6 @@
-# Privacy Policy — PageRow (markdowntodocs.com)
+# Privacy Policy — Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-**Effective Date:** December 13, 2026  
+**Effective Date:** December 14, 2026  
 **Publisher:** PageRow ([https://markdowntodocs.com/](https://markdowntodocs.com/))  
 **Support:** `support@markdowntodocs.com`
 

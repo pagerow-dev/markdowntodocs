@@ -247,11 +247,12 @@ function initWebConverter(): void {
       wrap.querySelector('.table-hover-toolbar')?.remove();
 
       const bar = document.createElement('div');
-      bar.className = 'table-hover-toolbar';
+      bar.className = 'preview-float-toolbar table-hover-toolbar';
+      bar.setAttribute('aria-label', 'Table export');
 
       const cpBtn = document.createElement('button');
       cpBtn.type = 'button';
-      cpBtn.className = 'hover-export-btn';
+      cpBtn.className = 'preview-float-btn hover-export-btn';
       cpBtn.textContent = 'Copy for Sheets / Excel';
       cpBtn.addEventListener('click', async () => {
         const tsv = matrixToTsv(extractTableMatrix(table));
@@ -279,15 +280,15 @@ function initWebConverter(): void {
 
       const csvBtn = document.createElement('button');
       csvBtn.type = 'button';
-      csvBtn.className = 'hover-export-btn';
+      csvBtn.className = 'preview-float-btn hover-export-btn';
       csvBtn.textContent = 'CSV';
       csvBtn.addEventListener('click', () => {
-        downloadTableAsCsv(table, `pagerow-table-${idx + 1}.csv`);
+        downloadTableAsCsv(table, `markdowntodocs-table-${idx + 1}.csv`);
         showWebToast('Downloaded CSV table');
       });
 
       bar.append(cpBtn, csvBtn);
-      wrap.appendChild(bar);
+      wrap.prepend(bar);
     });
   };
 
@@ -315,7 +316,7 @@ function initWebConverter(): void {
 
         blockEl.querySelector('.mermaid-hover-toolbar')?.remove();
         const bar = document.createElement('div');
-        bar.className = 'mermaid-hover-toolbar';
+        bar.className = 'preview-float-toolbar mermaid-hover-toolbar';
         if (result.repaired) {
           const badge = document.createElement('span');
           badge.className = 'mermaid-repaired-badge';
@@ -327,7 +328,7 @@ function initWebConverter(): void {
 
         const copyPngBtn = document.createElement('button');
         copyPngBtn.type = 'button';
-        copyPngBtn.className = 'hover-export-btn';
+        copyPngBtn.className = 'preview-float-btn hover-export-btn';
         copyPngBtn.textContent = 'Copy PNG';
         copyPngBtn.addEventListener('click', async () => {
           try {
@@ -342,34 +343,34 @@ function initWebConverter(): void {
 
         const pngBtn = document.createElement('button');
         pngBtn.type = 'button';
-        pngBtn.className = 'hover-export-btn';
+        pngBtn.className = 'preview-float-btn hover-export-btn';
         pngBtn.textContent = 'PNG';
         pngBtn.addEventListener('click', async () => {
           const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${i + 1}`, 2, bgMode);
           if (png) {
-            downloadDataUrl(png.dataUrl, `pagerow-diagram-${i + 1}.png`);
+            downloadDataUrl(png.dataUrl, `markdowntodocs-diagram-${i + 1}.png`);
             showWebToast(`Downloaded 2x PNG diagram (${bgMode})`);
           }
         });
 
         const svgBtn = document.createElement('button');
         svgBtn.type = 'button';
-        svgBtn.className = 'hover-export-btn';
+        svgBtn.className = 'preview-float-btn hover-export-btn';
         svgBtn.textContent = 'SVG';
         svgBtn.addEventListener('click', () => {
-          downloadSvgMarkup(svgMarkup, `pagerow-diagram-${i + 1}.svg`);
+          downloadSvgMarkup(svgMarkup, `markdowntodocs-diagram-${i + 1}.svg`);
           showWebToast('Downloaded SVG diagram');
         });
 
         const zoomBtn = document.createElement('button');
         zoomBtn.type = 'button';
-        zoomBtn.className = 'hover-export-btn';
+        zoomBtn.className = 'preview-float-btn hover-export-btn';
         zoomBtn.textContent = 'Zoom';
         zoomBtn.addEventListener('click', () => openWebZoomModal(svgMarkup));
 
         const bgBtn = document.createElement('button');
         bgBtn.type = 'button';
-        bgBtn.className = 'hover-export-btn mermaid-bg-toggle';
+        bgBtn.className = 'preview-float-btn hover-export-btn mermaid-bg-toggle';
         bgBtn.textContent = 'White';
         bgBtn.addEventListener('click', () => {
           bgMode = bgMode === 'white' ? 'transparent' : 'white';
@@ -520,7 +521,7 @@ function initWebConverter(): void {
 
   docxBtn?.addEventListener('click', async () => {
     await downloadDocxWithMedia(editor.value, {
-      filename: 'pagerow-document.md',
+      filename: 'markdowntodocs-document.md',
       docFont: currentFont,
       fontSizePt: 11,
       pageSize: currentPageSize,
@@ -599,7 +600,7 @@ function initWebConverter(): void {
     const renderedHtml = await buildRenderedWithMermaid(editor.value);
     const htmlDoc = buildStandaloneHtmlDocument({
       renderedHtml,
-      title: 'PageRow Document',
+      title: 'Markdown Document',
       docFont: currentFont,
       fontSizePt: 11,
       lineSpacing: '1.15',
@@ -609,7 +610,7 @@ function initWebConverter(): void {
     });
     const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    downloadDataUrl(url, 'pagerow-document.html');
+    downloadDataUrl(url, 'markdowntodocs-document.html');
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     showWebToast('Downloaded standalone .html');
   });
@@ -651,10 +652,10 @@ function initWebConverter(): void {
   document.getElementById('web-mmd-png')?.addEventListener('click', async () => {
     if (!mmdSvg) return;
     const png = await rasterizeSvgToRetinaPng(mmdSvg, 'Mermaid Diagram', 2, mmdBg);
-    if (png) downloadDataUrl(png.dataUrl, 'pagerow-diagram.png');
+    if (png) downloadDataUrl(png.dataUrl, 'markdowntodocs-diagram.png');
   });
   document.getElementById('web-mmd-svg')?.addEventListener('click', () => {
-    if (mmdSvg) downloadSvgMarkup(mmdSvg, 'pagerow-diagram.svg');
+    if (mmdSvg) downloadSvgMarkup(mmdSvg, 'markdowntodocs-diagram.svg');
   });
 
   let webDrag = false;

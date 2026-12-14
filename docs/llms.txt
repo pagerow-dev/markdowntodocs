@@ -1,6 +1,6 @@
-# PageRow — Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
+# Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-> PageRow (https://markdowntodocs.com/) — 100% local Chrome Manifest V3 extension & web converter. Support: support@markdowntodocs.com. Convert Markdown and AI answers to Google Docs, Word DOCX, HTML, CSV, and PDF without uploading text.
+> https://markdowntodocs.com/ — 100% local Chrome Manifest V3 extension & web converter published by PageRow. Support: support@markdowntodocs.com. Convert Markdown and AI answers to Google Docs, Word DOCX, HTML, CSV, and PDF without uploading text.
 
 ## Capabilities
 - Auto-renders local .md and .markdown files in Chrome (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
