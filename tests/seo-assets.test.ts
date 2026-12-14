@@ -104,7 +104,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('btn-sample-load');
     expect(indexHtml).not.toContain('<code>Arial</code>');
     expect(indexHtml).not.toContain('<code>A4</code>');
-    expect(indexHtml).toContain('Start Editing in');
+    expect(indexHtml).toContain('class="btn btn-hero-studio"');
+    expect(indexHtml).not.toContain('btn-primary btn-hero-studio');
     expect(indexHtml).toContain('Live Studio ↓');
     expect(indexHtml).toContain('btn-chrome');
     expect(indexHtml).toContain('<details class="faq-item"');
@@ -126,28 +127,35 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214j"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214j"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214j"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214k"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214k"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214k"');
     expect(indexHtml).toContain('id="pro-comparison"');
     expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
-    expect(indexHtml).toContain('PRO · Early Access: Unlocked Free ↓');
+    expect(indexHtml).not.toContain('PRO · Early Access: Unlocked Free ↓');
+    expect(indexHtml).not.toContain('ai-output-bar');
+    expect(indexHtml).toContain('100% Local in Browser · Zero File Uploads');
     expect(indexHtml).toContain('Share Live Studio');
     expect(indexHtml).toContain('Copy Website Link');
     expect(indexHtml).toContain('id="btn-copy-share-link"');
     expect(indexHtml).toContain('id="share-telegram"');
     expect(indexHtml).toContain('id="share-reddit"');
     expect(indexHtml).toContain('class="hero-wing hero-wing-left"');
+    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-1"');
+    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-2"');
+    expect(indexHtml).toContain('class="hero-wing-tier hero-wing-tier-3"');
     expect(indexHtml).toContain('class="web-hero-center"');
     expect(indexHtml).toContain('class="hero-wing hero-wing-right"');
     expect(indexHtml).toContain('class="hero-wing-pill pill-rot-l1"');
-    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-r5"');
+    expect(indexHtml).toContain('class="hero-wing-pill pill-rot-r6"');
     expect(indexHtml).toContain(
       'Paste from ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, Qwen &amp; Kimi — or open local <code>.md</code> files.'
     );
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('Perplexity');
+    expect(indexHtml).toContain('NotebookLM');
+    expect(indexHtml).toContain('DeepL Write');
     expect(indexHtml).toContain('Copilot');
     expect(indexHtml).toContain('Gemini');
     expect(indexHtml).toContain('Qwen');
@@ -190,13 +198,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('.btn-sample-load');
     expect(landingCss).toContain('.hero-wing-pill');
-    expect(landingCss).toContain('clamp(23px, 2.25vw, 33px)');
+    expect(landingCss).toContain('.hero-wing-tier');
+    expect(landingCss).toContain('grid-template-columns: 1fr minmax(540px, 1.45fr) 1fr;');
+    expect(landingCss).toContain('rgba(28, 28, 27, 0.25)');
+    expect(landingCss).toContain('#3A4150');
     expect(landingCss).toContain('rotate(-3deg)');
     expect(landingCss).toContain('rotate(2.5deg)');
-    expect(landingCss).toContain('@media (min-width: 1024px)');
+    expect(landingCss).toContain('@media (min-width: 1120px)');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
-    const proBadgeHoverMatch = landingCss.match(/\.hero-pro-badge-link:hover\s*\{[^}]*\}/)?.[0] || '';
-    expect(proBadgeHoverMatch).not.toContain('#C62828');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(landingCss).not.toContain('@media (max-width: 580px)');
     expect(landingCss).toContain('.site-footer');
@@ -223,6 +232,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(webPagesCss).not.toMatch(forbiddenPinkRegex);
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
+    expect(studioCss).toContain('background: #C62828 !important;');
     expect(studioCss).toContain('background-color: #FFFFFF');
     expect(studioCss).toContain('border: 1px solid #C62828');
     expect(studioCss).toContain('border: 1px solid rgba(198, 40, 40, 0.45)');
@@ -234,6 +244,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioCss).not.toMatch(forbiddenPinkRegex);
     expect(studioCss).not.toContain('backdrop-filter: blur(2px)');
     expect(studioCss).toContain('z-index: 10000 !important');
+
+    const webHubCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-hub.css'), 'utf8');
+    expect(webHubCss).toContain('scroll-margin-top: 12px;');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
@@ -276,7 +289,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214j');
+    expect(tablesPage).toContain('web-pages.css?v=20261214k');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'

@@ -2262,15 +2262,16 @@ body {
   pointer-events: none;
 }
 
-.ea-toast-badge {
+.ea-toast-badge,
+[data-theme='dark'] .ea-toast-badge {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 3px 7px;
   border-radius: 5px;
-  background-color: #FFFFFF;
-  border: 1px solid #C62828;
-  color: #C62828;
+  background: #C62828 !important;
+  border: 1px solid #C62828 !important;
+  color: #FFFFFF !important;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -2547,12 +2548,6 @@ body {
   border-left-color: #C62828;
   color: #F3F4F6;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-[data-theme='dark'] .ea-toast-badge {
-  background-color: #C62828;
-  border: 1px solid #C62828;
-  color: #FFFFFF;
 }
 
 [data-theme='dark'] .pro-features-list,

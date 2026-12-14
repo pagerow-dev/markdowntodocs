@@ -19,7 +19,7 @@ body.web-hub-page {
 
 /* Full-Width Elevated Live Studio Frame (#live-studio wraps action bar + both panes) */
 .web-hub-page .web-studio-frame {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 12px;
   width: 100%;
   max-width: 1800px;
   margin: 0 auto;
@@ -32,7 +32,7 @@ body.web-hub-page {
 }
 
 .studio-frame-inner {
-  height: calc(100vh - 32px);
+  height: calc(100vh - 24px);
   min-height: 680px;
   border-radius: 16px;
   border: 1px solid var(--border-strong);
