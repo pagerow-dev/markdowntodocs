@@ -127,9 +127,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214l"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214l"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214l"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214m"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214m"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214m"');
     expect(indexHtml).toContain('id="pro-comparison"');
     expect(indexHtml).toContain('PRO · Early Access — Unlocked Free');
     expect(indexHtml).not.toContain('PRO · Early Access: Unlocked Free ↓');
@@ -204,6 +204,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('rgba(28, 28, 27, 0.25)');
     expect(landingCss).toContain('#3A4150');
     expect(landingCss).toContain('@media (min-width: 1120px)');
+    expect(landingCss).toContain('@media (min-width: 768px) and (max-width: 1024px)');
+    expect(landingCss).toContain('gap: 14px;');
+    expect(landingCss).toContain('font-size: 13px;');
+    expect(landingCss).toContain('white-space: nowrap;');
     expect(landingCss).toContain('grid-template-columns: 1fr 1.15fr;');
     expect(landingCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(landingCss).not.toContain('@media (max-width: 580px)');
@@ -232,6 +236,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
     expect(studioCss).toContain('background: #C62828 !important;');
+    expect(studioCss).toContain('.select-size-ctrl {\n  width: 74px;\n  min-width: 74px;\n}');
+    expect(studioCss).toContain("[data-theme='dark'] .mermaid-block,\n[data-theme='dark'] .mermaid-block.mermaid-ready,\n[data-theme='dark'] .mermaid-card {\n  background-color: #1A1D24;");
+    expect(studioCss).toContain('#252A34');
+    expect(studioCss).toContain('#3A4150');
+    expect(studioCss).toContain('#F3F4F6');
+    const darkMermaidReadyMatch = studioCss.match(/\[data-theme='dark'\]\s*\.mermaid-block,\s*\[data-theme='dark'\]\s*\.mermaid-block\.mermaid-ready[^}]*\}/)?.[0] || '';
+    expect(darkMermaidReadyMatch).not.toContain('#FFFFFF');
     expect(studioCss).toContain('background-color: #FFFFFF');
     expect(studioCss).toContain('border: 1px solid #C62828');
     expect(studioCss).toContain('border: 1px solid rgba(198, 40, 40, 0.45)');
@@ -288,7 +299,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214l');
+    expect(tablesPage).toContain('web-pages.css?v=20261214m');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
       '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'

@@ -1,9 +1,11 @@
 import {
   computeDocStats,
+  computeSmartPageBreakPositions,
   countMarkdownArtifacts,
   extractHeadings,
   renderMarkdownToHtml,
   SAMPLE_AI_DOC,
+  type BlockSpan,
 } from './markdown-engine';
 import { cleanAiArtifacts, htmlTableToMarkdown, isExportedHtmlPayload } from './ai-cleaner';
 import { copyRichTextToClipboard } from './clipboard-html';
@@ -512,16 +514,36 @@ function renderPageBreakGuides(): void {
   const contentHeight = previewBody.scrollHeight;
   if (contentHeight <= pageHeightPx + 40) return;
 
-  let page = 2;
-  for (let y = pageHeightPx; y < contentHeight - 30 && page <= 30; y += pageHeightPx, page++) {
+  const sheetRect = docSheet.getBoundingClientRect();
+  const bodyRect = previewBody.getBoundingClientRect();
+  const scale = docSheet.offsetWidth > 0 && sheetRect.width > 0 ? sheetRect.width / docSheet.offsetWidth : 1;
+  const padTop = Number.parseFloat(window.getComputedStyle(docSheet).paddingTop) || 0;
+
+  const spans: BlockSpan[] = [];
+  const indivisible = previewBody.querySelectorAll<HTMLElement>(
+    '.mermaid-block, .mermaid-card, table, blockquote, pre, .katex-display'
+  );
+  indivisible.forEach((node) => {
+    const rect = node.getBoundingClientRect();
+    if (rect.height <= 0) return;
+    const top = (rect.top - bodyRect.top) / scale;
+    const bottom = (rect.bottom - bodyRect.top) / scale;
+    if (bottom > top) {
+      spans.push({ top, bottom });
+    }
+  });
+
+  const positions = computeSmartPageBreakPositions(contentHeight, pageHeightPx, spans);
+  positions.forEach((y, idx) => {
+    const page = idx + 2;
     const line = document.createElement('div');
     line.className = 'page-break-line';
-    line.style.top = `${Math.round(y)}px`;
+    line.style.top = `${Math.round(padTop + y)}px`;
     const badge = document.createElement('span');
     badge.textContent = `Page Break · Page ${page}`;
     line.appendChild(badge);
     pageBreakGuides.appendChild(line);
-  }
+  });
 }
 
 /** Scales the sheet inside .sheet-stage so centered layout matches scaled pixel dimensions without coordinate drift. */

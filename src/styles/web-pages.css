@@ -259,7 +259,76 @@ body {
   border: 1px solid #1C1C1B;
   font-weight: 600;
   border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .site-header {
+    flex-wrap: nowrap;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .brand-line-1 {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .brand-line-2 {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .nav {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .nav-text-link,
+  .nav-text-link:link,
+  .nav-text-link:visited {
+    font-size: 13px;
+    padding: 4px 0;
+  }
+
+  .btn-theme-pill {
+    font-size: 12.5px;
+    padding: 0 8px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .btn-chrome,
+  .btn-chrome:link,
+  .btn-chrome:visited {
+    font-size: 12.5px;
+    padding: 0 10px;
+    height: 30px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .nav {
+    gap: 10px;
+  }
+
+  .nav-text-link,
+  .nav-text-link:link,
+  .nav-text-link:visited {
+    font-size: 12.5px;
+  }
+
+  .brand-line-1 {
+    font-size: 12px;
+  }
+
+  .brand-line-2 {
+    display: none;
+  }
 }
 
 .btn-chrome:hover {

@@ -673,8 +673,8 @@ body {
 }
 
 .select-size-ctrl {
-  width: 64px;
-  min-width: 54px;
+  width: 74px;
+  min-width: 74px;
 }
 
 .popover-anchor {
@@ -1790,18 +1790,29 @@ body {
   border-radius: 6px;
 }
 
-.mermaid-block {
+.mermaid-block,
+.mermaid-card {
   position: relative;
-  margin: 1.1em 0;
-  padding: 42px 12px 12px;
+  margin: 0.9em 0;
+  padding: 18px 12px 12px;
   border: 1px solid var(--paper-border);
   border-radius: 8px;
   background-color: var(--paper-subtle);
   text-align: center;
   overflow-x: auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
-.mermaid-block svg {
+.doc-body table,
+.doc-body blockquote,
+.doc-body pre {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.mermaid-block svg,
+.mermaid-card svg {
   max-width: 100%;
   height: auto;
   display: inline-block;
@@ -1818,9 +1829,94 @@ body {
   display: none;
 }
 
-[data-theme='dark'] .mermaid-block.mermaid-ready {
-  background-color: #FFFFFF;
-  border-color: #384152;
+[data-theme='dark'] .mermaid-block,
+[data-theme='dark'] .mermaid-block.mermaid-ready,
+[data-theme='dark'] .mermaid-card {
+  background-color: #1A1D24;
+  border: 1px solid #323846;
+}
+
+[data-theme='dark'] .mermaid-block svg,
+[data-theme='dark'] .mermaid-card svg,
+[data-theme='dark'] .mermaid-zoom-canvas svg {
+  background-color: transparent !important;
+}
+
+[data-theme='dark'] .mermaid-block svg .node rect,
+[data-theme='dark'] .mermaid-block svg .node circle,
+[data-theme='dark'] .mermaid-block svg .node ellipse,
+[data-theme='dark'] .mermaid-block svg .node polygon,
+[data-theme='dark'] .mermaid-block svg .node path,
+[data-theme='dark'] .mermaid-block svg .basic.label-container,
+[data-theme='dark'] .mermaid-block svg .actor,
+[data-theme='dark'] .mermaid-card svg .node rect,
+[data-theme='dark'] .mermaid-card svg .node circle,
+[data-theme='dark'] .mermaid-card svg .node ellipse,
+[data-theme='dark'] .mermaid-card svg .node polygon,
+[data-theme='dark'] .mermaid-card svg .node path,
+[data-theme='dark'] .mermaid-card svg .basic.label-container,
+[data-theme='dark'] .mermaid-card svg .actor,
+[data-theme='dark'] .mermaid-zoom-canvas svg .node rect,
+[data-theme='dark'] .mermaid-zoom-canvas svg .node circle,
+[data-theme='dark'] .mermaid-zoom-canvas svg .node polygon,
+[data-theme='dark'] .mermaid-zoom-canvas svg .basic.label-container {
+  fill: #252A34 !important;
+  stroke: #3A4150 !important;
+}
+
+[data-theme='dark'] .mermaid-block svg .cluster rect,
+[data-theme='dark'] .mermaid-card svg .cluster rect,
+[data-theme='dark'] .mermaid-zoom-canvas svg .cluster rect {
+  fill: #1F242D !important;
+  stroke: #3A4150 !important;
+}
+
+[data-theme='dark'] .mermaid-block svg text,
+[data-theme='dark'] .mermaid-block svg tspan,
+[data-theme='dark'] .mermaid-block svg .nodeLabel,
+[data-theme='dark'] .mermaid-block svg .edgeLabel,
+[data-theme='dark'] .mermaid-block svg .cluster-label text,
+[data-theme='dark'] .mermaid-card svg text,
+[data-theme='dark'] .mermaid-card svg tspan,
+[data-theme='dark'] .mermaid-card svg .nodeLabel,
+[data-theme='dark'] .mermaid-card svg .edgeLabel,
+[data-theme='dark'] .mermaid-zoom-canvas svg text,
+[data-theme='dark'] .mermaid-zoom-canvas svg tspan,
+[data-theme='dark'] .mermaid-zoom-canvas svg .nodeLabel,
+[data-theme='dark'] .mermaid-zoom-canvas svg .edgeLabel {
+  fill: #F3F4F6 !important;
+  color: #F3F4F6 !important;
+}
+
+[data-theme='dark'] .mermaid-block svg .edgeLabel rect,
+[data-theme='dark'] .mermaid-block svg .labelBkg,
+[data-theme='dark'] .mermaid-card svg .edgeLabel rect,
+[data-theme='dark'] .mermaid-card svg .labelBkg,
+[data-theme='dark'] .mermaid-zoom-canvas svg .edgeLabel rect,
+[data-theme='dark'] .mermaid-zoom-canvas svg .labelBkg {
+  fill: #1A1D24 !important;
+  background-color: #1A1D24 !important;
+}
+
+[data-theme='dark'] .mermaid-block svg .flowchart-link,
+[data-theme='dark'] .mermaid-block svg .edgePath .path,
+[data-theme='dark'] .mermaid-block svg .messageLine0,
+[data-theme='dark'] .mermaid-block svg .messageLine1,
+[data-theme='dark'] .mermaid-card svg .flowchart-link,
+[data-theme='dark'] .mermaid-card svg .edgePath .path,
+[data-theme='dark'] .mermaid-zoom-canvas svg .flowchart-link,
+[data-theme='dark'] .mermaid-zoom-canvas svg .edgePath .path {
+  stroke: #C62828 !important;
+}
+
+[data-theme='dark'] .mermaid-block svg marker path,
+[data-theme='dark'] .mermaid-block svg .arrowheadPath,
+[data-theme='dark'] .mermaid-card svg marker path,
+[data-theme='dark'] .mermaid-card svg .arrowheadPath,
+[data-theme='dark'] .mermaid-zoom-canvas svg marker path,
+[data-theme='dark'] .mermaid-zoom-canvas svg .arrowheadPath {
+  fill: #C62828 !important;
+  stroke: #C62828 !important;
 }
 
 .mermaid-block.mermaid-error .mermaid-status {
@@ -2643,8 +2739,11 @@ body {
     margin: 0.8em 0 !important;
   }
 
-  .doc-body .mermaid-block {
+  .doc-body .mermaid-block,
+  .doc-body .mermaid-card {
     padding: 8px !important;
+    background-color: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
   }
 
   .doc-body pre {

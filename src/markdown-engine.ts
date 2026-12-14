@@ -447,21 +447,70 @@ export function countMarkdownArtifacts(rawMarkdown: string, cleanedMarkdown: str
   };
 }
 
+export interface BlockSpan {
+  top: number;
+  bottom: number;
+}
+
+/**
+ * Computes visual page-break Y offsets while avoiding slicing through indivisible blocks
+ * (Mermaid diagrams, tables, callouts/blockquotes, code blocks, and display equations).
+ */
+export function computeSmartPageBreakPositions(
+  contentHeight: number,
+  pageHeightPx: number,
+  blocks: BlockSpan[] = []
+): number[] {
+  if (contentHeight <= pageHeightPx + 40) return [];
+
+  const sortedBlocks = [...blocks]
+    .filter((b) => Number.isFinite(b.top) && Number.isFinite(b.bottom) && b.bottom > b.top)
+    .sort((a, b) => a.top - b.top);
+
+  const breaks: number[] = [];
+  let cursorY = 0;
+
+  while (cursorY + pageHeightPx < contentHeight - 30 && breaks.length < 29) {
+    let breakY = cursorY + pageHeightPx;
+    const minProgress = cursorY + Math.min(48, pageHeightPx * 0.15);
+
+    const crossing = sortedBlocks.find(
+      (b) =>
+        b.top < breakY &&
+        b.bottom > breakY &&
+        b.top > minProgress &&
+        b.bottom - b.top <= pageHeightPx * 0.9
+    );
+
+    if (crossing) {
+      breakY = Math.max(minProgress, crossing.top - 8);
+    }
+
+    const rounded = Math.round(breakY);
+    if (breaks.length > 0 && rounded <= breaks[breaks.length - 1] + 24) {
+      break;
+    }
+    breaks.push(rounded);
+    cursorY = breakY;
+  }
+
+  return breaks;
+}
+
 export const SAMPLE_AI_DOC = `# Quarterly Product Brief
 
 > [!TIP]
-> Rendered ==100% locally== in your browser — ready for **Google Docs**, **Word (.docx)**, or **PDF** with zero file uploads.
+> Formatted ==100% locally== in your browser for **Google Docs**, **Word (.docx)**, and **PDF** with zero uploads.
 
 ## Executive Summary & Export Fidelity
 
-Format AI chats, tables, Mermaid charts, and formulas like $\\text{Margin} = \\frac{\\text{Revenue} - \\text{Cost}}{\\text{Revenue}}$ directly in browser memory.
+Convert AI chats, wide tables, Mermaid diagrams, and formulas like $\\text{Margin} = \\frac{\\text{Rev} - \\text{Cost}}{\\text{Rev}}$ directly in local memory.
 
-| Export Format | Output Fidelity | Equations & Diagrams |
-|:---|:---|:---|
-| **Google Docs / Word** | Clean Rich Text + Proportional Tables | 3x Retina PNG Math |
-| **Word (.docx)** | Native OOXML + Word Margins | Editable OMML Equations |
-| **Clean PDF** | Multi-Page or Continuous Single-Page | Vector Math & Charts |
-| **Excel & Sheets** | 1-Click TSV Copy & UTF-8 BOM CSV | Preserves Accents & Cyrillic |
+| Format | Output Fidelity | Privacy |
+|:---|:---|---:|
+| **Google Docs / Word** | Rich Text + 3x PNG Math | 0 bytes sent |
+| **Word (.docx)** | Native OOXML + Editable OMML | 0 bytes sent |
+| **PDF & Excel / Sheets** | Continuous PDF & UTF-8 BOM CSV | 0 bytes sent |
 
 ## Throughput & Latency Formula
 
@@ -474,12 +523,12 @@ $$
 \`\`\`mermaid
 flowchart LR
   A["AI Chat / .md"] --> B["Clean & Repair"]
-  B --> C["Google Docs / Word (.docx)"]
+  B --> C["Google Docs / Word"]
   B --> D["Clean PDF / Excel"]
 \`\`\`
 
 ## Ready-to-Ship Checklist
 
-- [x] Paste from ChatGPT, Claude, Mistral Le Chat, DeepSeek, or Gemini
-- [x] Export editable Word (.docx) math or continuous Single-Page PDF
+- [x] Paste cleanly from ChatGPT, Claude, Mistral, DeepSeek, or Gemini
+- [x] Export editable Word (.docx) equations or continuous Single-Page PDF
 `;

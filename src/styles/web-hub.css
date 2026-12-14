@@ -119,15 +119,17 @@ body.web-hub-page {
   display: none;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .web-hub-page .brand-line-1,
   .web-hub-page .brand-line-2 {
     white-space: normal;
   }
+}
 
+@media (max-width: 1023px) {
   .site-top-header {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 10px 14px;
+    gap: 12px;
   }
 
   .web-hero {

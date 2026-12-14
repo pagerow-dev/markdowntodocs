@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   computeDocStats,
   computeDocStructure,
+  computeSmartPageBreakPositions,
   countMarkdownArtifacts,
   extractHeadings,
   formatMarkdown,
@@ -288,5 +289,15 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     expect(richHtml).toContain(pngStub);
     expect(richHtml).toContain('alt="Mermaid Diagram 1"');
     expect(richHtml).not.toContain('mermaid-block');
+  });
+
+  it('computes smart visual page-break positions without slicing through indivisible blocks', () => {
+    expect(computeSmartPageBreakPositions(920, 930, [{ top: 500, bottom: 720 }])).toEqual([]);
+
+    const breaks = computeSmartPageBreakPositions(1520, 930, [
+      { top: 180, bottom: 380 },
+      { top: 860, bottom: 1040 },
+    ]);
+    expect(breaks).toEqual([852]);
   });
 });
