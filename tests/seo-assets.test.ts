@@ -98,6 +98,16 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('id="btn-sample"');
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
+    expect(indexHtml).toContain('id="btn-footer-theme-cycle"');
+    expect(indexHtml).toContain('class="nav-text-link"');
+    expect(indexHtml).toContain('class="logo-flow-showcase"');
+    expect(indexHtml).toContain('class="feature-row"');
+    expect(indexHtml).toContain('id="local-setup"');
+    expect(indexHtml).toContain('class="site-footer"');
+    expect(indexHtml).toContain('Available on Chrome Web Store');
+    expect(indexHtml).toContain('© 2026 PageRow');
+    expect(indexHtml).toContain('#EA4335');
+    expect(indexHtml).toContain('System');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
@@ -119,6 +129,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(headerMatch![0]).toContain('Markdown Viewer, Editor &amp; Converter');
     expect(headerMatch![0]).toContain('to Google Docs, Word &amp; PDF');
     expect(headerMatch![0]).toContain('btn-chrome');
+    expect(headerMatch![0]).toContain('nav-text-link');
+    expect(headerMatch![0]).toContain('#EA4335');
     expect(headerMatch![0]).not.toContain('PageRow');
     expect(headerMatch![0]).not.toContain('brand-studio-pill');
 
@@ -131,6 +143,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('"@type":"HowTo"');
     expect(tablesPage).toContain('← Live Studio');
     expect(tablesPage).toContain('btn-chrome');
+    expect(tablesPage).toContain('nav-text-link');
+    expect(tablesPage).toContain('data-theme-toggle="true"');
+    expect(tablesPage).toContain('class="site-footer"');
+    expect(tablesPage).toContain('Available on Chrome Web Store');
+    expect(tablesPage).toContain('© 2026 PageRow');
+    expect(tablesPage).toContain('#EA4335');
     expect(tablesPage).toContain('<details class="faq-item"');
     expect(tablesPage).not.toContain('Direct technical answer:');
     expect(tablesPage).not.toContain('Visual Before → After Demonstration');
@@ -140,8 +158,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const uninstallHtml = fs.readFileSync(path.join(ROOT, 'docs', 'uninstall.html'), 'utf8');
     const bgTs = fs.readFileSync(path.join(ROOT, 'src', 'background.ts'), 'utf8');
     expect(supportHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
+    expect(supportHtml).toContain('class="site-footer"');
+    expect(supportHtml).toContain('data-theme-toggle="true"');
     expect(privacyHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
+    expect(privacyHtml).toContain('class="site-footer"');
     expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
+    expect(uninstallHtml).toContain('class="site-footer"');
     expect(bgTs).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(supportHtml + privacyHtml + uninstallHtml + bgTs).not.toContain('5cNPYt1mq9QMNvqy5');
 

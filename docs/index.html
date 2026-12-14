@@ -123,20 +123,22 @@
       </a>
 
       <nav class="site-top-nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-utility" href="#live-studio">Live Studio</a>
-        <a class="btn btn-sm btn-utility" href="#how-it-works">How It Works</a>
-        <a class="btn btn-sm btn-utility" href="#guides-converters">Guides &amp; Converters</a>
-        <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
-        <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
-        <button id="btn-theme-cycle" class="btn btn-sm btn-theme-cycle btn-utility" type="button" title="Toggle Light / Dark theme">
-          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
-          <span id="theme-cycle-label">Light / Dark</span>
+        <a class="nav-text-link" href="#live-studio">Live Studio</a>
+        <a class="nav-text-link" href="#how-it-works">How It Works</a>
+        <a class="nav-text-link" href="#guides-converters">Guides</a>
+        <a class="nav-text-link" href="./support.html">Support</a>
+        <a class="nav-text-link" href="./privacy.html">Privacy</a>
+        <button id="btn-theme-cycle" class="btn-theme-pill btn-theme-cycle" type="button" title="Theme: System (click to cycle System -> Light -> Dark)">
+          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+          <span id="theme-cycle-label">System</span>
         </button>
         <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
-            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
-            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
+            <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
+            <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
+            <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
+            <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
           </svg>
           <span>Get Chrome Extension</span>
         </a>
@@ -144,28 +146,70 @@
     </header>
   </div>
 
-  <!-- Airy Editorial Hero directly on #FAF9F6 -->
-  <section class="web-hero" aria-label="Product overview">
-    <h1>Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF</h1>
-    <p class="web-hero-sub">
-      Paste responses from ChatGPT, Claude, Gemini, DeepSeek, Mistral &amp; DeepL or open local <code>.md</code> files. Keep proportional tables, math equations, and Mermaid diagrams intact — 100% locally in your browser.
-    </p>
-    <div class="platform-chips" aria-label="Supported platforms">
-      <span class="platform-chip">ChatGPT</span>
-      <span class="platform-chip">Claude</span>
-      <span class="platform-chip">Gemini</span>
-      <span class="platform-chip">DeepSeek</span>
-      <span class="platform-chip">Kimi</span>
-      <span class="platform-chip">Mistral Le Chat</span>
-      <span class="platform-chip">DeepL Write</span>
-      <span class="platform-chip">Perplexity</span>
-      <span class="platform-chip platform-chip-accent">100% Local · Zero Uploads</span>
-    </div>
-    <div class="web-hero-cta">
-      <a class="btn btn-primary btn-hero-studio" href="#live-studio">Start Editing in Live Studio ↓</a>
-      <span class="web-hero-note">Works in browser · Chrome extension adds local .md auto-open</span>
-    </div>
-  </section>
+  <!-- Airy Editorial Hero with Soft Warm Radial Gradient -->
+  <div class="web-hero-wrap">
+    <section class="web-hero" aria-label="Product overview">
+      <h1>Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF</h1>
+      <p class="web-hero-sub">
+        Paste responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Mistral Le Chat, DeepL Write &amp; Perplexity or open local <code>.md</code> files. Keep proportional tables, math equations, and Mermaid diagrams intact — 100% locally in your browser.
+      </p>
+
+      <div class="logo-flow-showcase" aria-label="Supported AI inputs and office export formats">
+        <div class="logo-flow-group">
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>
+            <span>ChatGPT</span>
+          </span>
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
+            <span>Claude</span>
+          </span>
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 2c.9 5.1 4.9 9.1 10 10-5.1.9-9.1 4.9-10 10-.9-5.1-4.9-9.1-10-10 5.1-.9 9.1-4.9 10-10z"/></svg>
+            <span>Gemini</span>
+          </span>
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" aria-hidden="true"><path d="M4 13c2.5-5 8-7 13-4 2 1.2 3 3 3 4.5-2.5 4.5-8 6.5-13 3.5-1.5-.9-2.4-2.3-3-4z"/><circle cx="15" cy="11.5" r="1.2" fill="#4D6BFE"/></svg>
+            <span>DeepSeek</span>
+          </span>
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#FA520F"/><rect x="17" y="4" width="4" height="4" fill="#FA520F"/><rect x="3" y="9" width="8" height="4" fill="#FF8205"/><rect x="13" y="9" width="8" height="4" fill="#FF8205"/><rect x="3" y="14" width="18" height="4" fill="#FFB800"/></svg>
+            <span>Mistral</span>
+          </span>
+          <span class="logo-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M6 8l12 8M18 8L6 16"/></svg>
+            <span>Perplexity</span>
+          </span>
+        </div>
+
+        <span class="logo-flow-arrow" aria-hidden="true">→</span>
+
+        <div class="logo-flow-group">
+          <span class="logo-badge logo-badge-office">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#A1C2FA" d="M14 2v5h5"/><path fill="#FFFFFF" d="M8 11h8v1.6H8zm0 3.2h8v1.6H8zm0 3.2h5.5V19H8z"/></svg>
+            <span>Google Docs</span>
+          </span>
+          <span class="logo-badge logo-badge-office">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2B579A"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M7.5 8.5L9.5 16l2.5-5.5L14.5 16l2-7.5"/></svg>
+            <span>Word (.docx)</span>
+          </span>
+          <span class="logo-badge logo-badge-office">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#C62828"/><path fill="#FFFFFF" d="M7 9h3.4a2.2 2.2 0 0 1 0 4.4H8.8V16H7V9zm1.8 1.5v1.4h1.5a.7.7 0 0 0 0-1.4H8.8zM13.5 9h3.8v1.5h-2v1.2h1.7v1.4h-1.7V16h-1.8V9z"/></svg>
+            <span>PDF</span>
+          </span>
+          <span class="logo-badge logo-badge-office">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#1D6F42"/><path stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" d="M8.5 8.5l7 7m0-7l-7 7"/></svg>
+            <span>Excel</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="web-hero-cta">
+        <a class="btn btn-primary btn-hero-studio" href="#live-studio">Start Editing in Live Studio ↓</a>
+        <span class="web-hero-note">100% Local in Browser · Zero File Uploads · Free Forever Core</span>
+      </div>
+    </section>
+  </div>
 
   <!-- Full-Width Adaptive Live Studio (id="live-studio" includes top action bar + both panes) -->
   <section id="live-studio" class="studio-shell web-studio-frame" aria-label="Live Studio Workspace">
@@ -542,225 +586,204 @@
 
   <!-- Airy Editorial Landing Sections Below Live Studio -->
   <div class="web-landing">
-    <!-- 1. Real Visual UI Output Previews -->
-    <section id="visual-demos" class="landing-section">
+    <!-- 1. Alternating 2-Column Visual Showcase -->
+    <section id="how-it-works" class="landing-section">
       <div class="section-head">
-        <h2>See Every Export Format in Action</h2>
-        <p>Every conversion runs locally inside your browser tab. Click any card below to load that exact sample directly into Live Studio.</p>
+        <h2>Designed for Every Workflow — From AI Chats to Print-Ready Documents</h2>
+        <p>Every transformation executes locally inside browser memory with zero external uploads or OAuth prompts. Click any card CTA to test that sample live.</p>
       </div>
 
-      <div class="ui-demos-grid">
-        <!-- Card 1: AI Chat -> Google Docs -->
-        <article class="ui-preview-card">
-          <div class="ui-preview-head">
-            <h3>AI Chat → Google Docs</h3>
-            <span class="ui-preview-tag">3x Retina PNG + Rich Text</span>
+      <div class="feature-rows">
+        <!-- Row 1: Text Left, Visual Right -->
+        <article class="feature-row">
+          <div class="feature-copy">
+            <span class="feature-kicker">01 · AI Chats to Google Docs</span>
+            <h3>Clean AI Artifacts, Equations &amp; Tables Before Pasting</h3>
+            <p>
+              Strip ChatGPT <code>sandbox:/</code> chips, Claude &amp; Gemini citations, Mistral Le Chat &amp; DeepSeek tokens in 1 click. Copy clean light-mode HTML directly via <code>ClipboardItem</code> with 2x/3x Retina PNG formulas and proportional columns.
+            </p>
+            <div class="feature-meta-badges">
+              <span class="ui-preview-tag">3x Retina PNG Math</span>
+              <span class="ui-preview-tag">Zero Google Drive OAuth</span>
+            </div>
+            <div class="feature-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
+            </div>
           </div>
-          <div class="ui-preview-split">
-            <div class="ui-src-pane">
-              <span class="ui-pane-kicker">Raw AI Input</span>
-              <pre>## Latency :chatgpt-content-reference{index="1"}
+
+          <div class="feature-visual">
+            <div class="ui-preview-split">
+              <div class="ui-src-pane">
+                <span class="ui-pane-kicker">Raw AI Input</span>
+                <pre>## Latency :chatgpt-content-reference{index="1"}
 [Spec](sandbox:/mnt/data/spec.pdf)
 $$T = \frac{N}{R_{parse}}$$
 | Cluster | P95 | QPS |
 |---|---|---|
 | EU-Central | 11ms | 14.2k |</pre>
-            </div>
-            <div class="ui-mock-sheet" aria-label="Google Docs rendered preview mockup">
-              <div class="mock-chrome-top">
-                <span>Google Docs · Untitled</span>
-                <span class="mock-pill mock-pill-ruby">Zero OAuth</span>
               </div>
-              <p class="mock-h2">Latency Summary</p>
-              <div class="mock-math-box"><em>T</em> = <em>N</em> / <em>R</em><sub>parse</sub></div>
-              <table class="mock-table">
-                <thead><tr><th>Cluster</th><th>P95</th><th>QPS</th></tr></thead>
-                <tbody><tr><td>EU-Central</td><td>11 ms</td><td>14.2k</td></tr></tbody>
-              </table>
+              <div class="ui-mock-sheet" aria-label="Google Docs rendered preview mockup">
+                <div class="mock-chrome-top">
+                  <span>Google Docs · Untitled</span>
+                  <span class="mock-pill mock-pill-ruby">3x Retina PNG</span>
+                </div>
+                <p class="mock-h2">Latency Summary</p>
+                <div class="mock-math-box"><em>T</em> = <em>N</em> / <em>R</em><sub>parse</sub></div>
+                <table class="mock-table">
+                  <thead><tr><th>Cluster</th><th>P95</th><th>QPS</th></tr></thead>
+                  <tbody><tr><td>EU-Central</td><td>11 ms</td><td>14.2k</td></tr></tbody>
+                </table>
+              </div>
             </div>
-          </div>
-          <div class="ui-preview-foot">
-            <span class="ui-preview-note">Strips ChatGPT, Claude, Gemini, Mistral &amp; DeepL artifacts</span>
-            <button class="btn btn-sm btn-key-action" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
           </div>
         </article>
 
-        <!-- Card 2: Markdown -> Native Word (.docx) -->
-        <article class="ui-preview-card">
-          <div class="ui-preview-head">
-            <h3>Markdown → Native Word (<code>.docx</code>)</h3>
-            <span class="ui-preview-tag">Editable OMML + DXA</span>
-          </div>
-          <div class="ui-preview-split">
-            <div class="ui-src-pane">
-              <span class="ui-pane-kicker">Markdown + LaTeX</span>
-              <pre>\[
-E \le \sum_{k=1}^{M} \alpha_k \sqrt{\Delta_k}
-\]
-| Metric | Width |
-|---|---|
-| Error | 12%–40% DXA |</pre>
+        <!-- Row 2: Visual Left, Text Right -->
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <span class="feature-kicker">02 · Native Word (.docx) with Editable Math</span>
+            <h3>Offline OOXML Archive with Cambria Math &amp; Fixed Tables</h3>
+            <p>
+              Generate genuine Microsoft Word <code>.docx</code> files using offline <code>fflate</code> OOXML assembly. LaTeX math converts into native editable Word OMML equations (<code>&lt;m:oMath&gt;</code> &amp; <code>&lt;m:oMathPara&gt;</code>), while table columns receive explicit DXA twip widths matched to your paper size and margins.
+            </p>
+            <div class="feature-meta-badges">
+              <span class="ui-preview-tag">Native OMML Equations</span>
+              <span class="ui-preview-tag">Fixed DXA Table Widths</span>
             </div>
+            <div class="feature-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="word">Load in Live Studio ↑</button>
+            </div>
+          </div>
+
+          <div class="feature-visual">
             <div class="ui-mock-sheet" aria-label="Word docx preview mockup">
               <div class="mock-chrome-top">
-                <span>Word · Report.docx</span>
+                <span>Microsoft Word · Technical_Report.docx</span>
                 <span class="mock-pill">Native .docx (Zero Cloud)</span>
               </div>
-              <div style="font-size: 10px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 3px;">Header: Technical Brief · Page 1</div>
-              <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub></div>
+              <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Running Header: Architecture Brief · Page 1 of 2</div>
+              <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Cambria Math OMML)</span></div>
               <table class="mock-table">
-                <thead><tr><th>Metric</th><th>Column Width</th></tr></thead>
-                <tbody><tr><td>Error Bound</td><td>Fixed DXA Twips</td></tr></tbody>
+                <thead><tr><th>Element</th><th>OOXML Tag</th><th>DXA Width</th></tr></thead>
+                <tbody>
+                  <tr><td>Inline &amp; Display Math</td><td>&lt;m:oMathPara&gt;</td><td>Editable Native</td></tr>
+                  <tr><td>Proportional Columns</td><td>&lt;w:tblGrid&gt;</td><td>12%–40% Twips</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
-          <div class="ui-preview-foot">
-            <span class="ui-preview-note">Editable Cambria Math equations in Word, Pages &amp; LibreOffice</span>
-            <button class="btn btn-sm btn-key-action" type="button" data-load-demo="word">Load in Live Studio ↑</button>
-          </div>
         </article>
 
-        <!-- Card 3: Mermaid Code -> 2x Retina PNG & SVG -->
-        <article class="ui-preview-card">
-          <div class="ui-preview-head">
-            <h3>Mermaid → 2x Retina PNG &amp; SVG</h3>
-            <span class="ui-preview-tag">Auto-Repair + Hover Export</span>
-          </div>
-          <div class="ui-preview-split">
-            <div class="ui-src-pane">
-              <span class="ui-pane-kicker">AI Mermaid Code</span>
-              <pre>flowchart LR
-  A[Step (v2)] → B(Parse (UTF-8))
-  B --> C{Export?}</pre>
+        <!-- Row 3: Text Left, Visual Right -->
+        <article class="feature-row">
+          <div class="feature-copy">
+            <span class="feature-kicker">03 · Auto-Repaired Mermaid Diagrams</span>
+            <h3>Fix Broken AI Flowchart Syntax &amp; Export High-DPI Assets</h3>
+            <p>
+              <strong>Paste AI</strong> automatically quotes unescaped parentheses and colons inside node labels and fixes Unicode arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.
+            </p>
+            <div class="feature-meta-badges">
+              <span class="ui-preview-tag">Auto-Repair Brackets</span>
+              <span class="ui-preview-tag">White / Transparent 2x PNG + SVG</span>
             </div>
+            <div class="feature-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
+            </div>
+          </div>
+
+          <div class="feature-visual">
             <div class="ui-mock-sheet" aria-label="Rendered Mermaid vector diagram mockup">
               <div class="mock-mermaid-wrap">
-                <div class="mock-float-bar">Copy PNG · PNG · SVG</div>
-                <svg viewBox="0 0 230 56" width="100%" height="48" role="img" aria-label="Mermaid flowchart rendered in ruby and slate">
-                  <rect x="4" y="14" width="60" height="28" rx="6" fill="#FFFFFF" stroke="#C62828" stroke-width="1.6"/>
-                  <text x="34" y="32" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
-                  <path d="M64 28 H84" stroke="#64748B" stroke-width="1.6"/>
-                  <polygon points="82,24 89,28 82,32" fill="#64748B"/>
-                  <rect x="90" y="14" width="58" height="28" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
-                  <text x="119" y="32" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1C1C1B" font-family="sans-serif">Parse</text>
-                  <path d="M148 28 H168" stroke="#64748B" stroke-width="1.6"/>
-                  <polygon points="166,24 173,28 166,32" fill="#64748B"/>
-                  <rect x="174" y="14" width="52" height="28" rx="6" fill="#C62828"/>
-                  <text x="200" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" font-family="sans-serif">2x PNG</text>
+                <div class="mock-float-bar">Copy PNG · PNG · SVG · White / Transparent</div>
+                <svg viewBox="0 0 260 66" width="100%" height="58" role="img" aria-label="Mermaid flowchart rendered in ruby and slate">
+                  <rect x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
+                  <text x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
+                  <path d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
+                  <polygon points="92,28 99,32 92,36" fill="#64748B"/>
+                  <rect x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+                  <text x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
+                  <path d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
+                  <polygon points="186,28 193,32 186,36" fill="#64748B"/>
+                  <rect x="194" y="16" width="62" height="32" rx="7" fill="#C62828"/>
+                  <text x="225" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" font-family="sans-serif">2x PNG</text>
                 </svg>
               </div>
             </div>
           </div>
-          <div class="ui-preview-foot">
-            <span class="ui-preview-note">White or Transparent 2x PNG + Pan &amp; Zoom viewer</span>
-            <button class="btn btn-sm btn-key-action" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
-          </div>
         </article>
 
-        <!-- Card 4: Markdown Tables -> Excel / Sheets & CSV -->
-        <article class="ui-preview-card">
-          <div class="ui-preview-head">
-            <h3>Markdown Tables → Excel &amp; Sheets</h3>
-            <span class="ui-preview-tag">Copy Cells + UTF-8 BOM CSV</span>
-          </div>
-          <div class="ui-preview-split">
-            <div class="ui-src-pane">
-              <span class="ui-pane-kicker">Pipe or TSV Table</span>
-              <pre>| Region | P95 | Status |
-|---|---|---|
-| EU-Central | 11ms | Healthy |
-| US-East | 13ms | Healthy |</pre>
+        <!-- Row 4: Visual Left, Text Right (Local .md Auto-Open + Excel/Sheets) -->
+        <article id="local-setup" class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <span class="feature-kicker">04 · Instant Local .md Viewer &amp; Tables to Excel</span>
+            <h3>Auto-Open Local <code>.md</code> Files &amp; Copy Tables to Excel / Sheets</h3>
+            <p>
+              Hover any table in <strong>Live Studio</strong> to copy clean cells into Microsoft Excel / Google Sheets or download UTF-8 BOM CSV. Install the Chrome extension and enable file access once so any local <code>file:///...md</code> opens cleanly formatted on double-click:
+            </p>
+            <ol class="feature-steps-list">
+              <li>Open <code>chrome://extensions</code> and click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong>.</li>
+              <li>Turn on <strong>Allow access to file URLs</strong>.</li>
+            </ol>
+            <div class="feature-meta-badges">
+              <span class="ui-preview-tag">1-Click Copy for Excel / Sheets</span>
+              <span class="ui-preview-tag">UTF-8 BOM CSV</span>
             </div>
+            <div class="feature-actions">
+              <a class="btn btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
+                  <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
+                  <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
+                  <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
+                  <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
+                </svg>
+                <span>Add to Chrome — Auto-Open Local .md Files</span>
+              </a>
+              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="tables">Load Table Demo ↑</button>
+            </div>
+          </div>
+
+          <div class="feature-visual">
+            <div class="chrome-ext-card" aria-label="Chrome extensions Allow access to file URLs UI card">
+              <div class="chrome-ext-bar">
+                <span>chrome://extensions/?id=markdown-viewer</span>
+                <span>Details</span>
+              </div>
+              <div class="chrome-ext-head">
+                <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="128" height="128" rx="26" fill="#C62828"/>
+                  <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+                  <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+                </svg>
+                <div>
+                  <strong>Markdown Viewer, Editor &amp; Converter</strong>
+                  <span>100% Local · Manifest V3</span>
+                </div>
+              </div>
+              <div class="chrome-ext-toggle-row">
+                <div>
+                  <strong>Allow access to file URLs</strong>
+                  <span>Render local <code>file:///*.md</code> files automatically</span>
+                </div>
+                <span class="chrome-switch" aria-hidden="true"><span class="chrome-switch-knob"></span></span>
+              </div>
+            </div>
+
             <div class="ui-mock-sheet" aria-label="Excel and Google Sheets table mockup">
               <div class="mock-chrome-top">
-                <span>Sheets / Excel Grid</span>
-                <span class="mock-pill">UTF-8 BOM CSV</span>
+                <span>Excel &amp; Google Sheets Grid</span>
+                <span class="mock-pill">1-Click Copy for Excel / Sheets</span>
               </div>
               <table class="mock-excel-grid">
                 <thead><tr><th class="mock-excel-rowhead"></th><th>A</th><th>B</th><th>C</th></tr></thead>
                 <tbody>
                   <tr><td class="mock-excel-rowhead">1</td><td class="mock-excel-active"><strong>Region</strong></td><td><strong>P95</strong></td><td><strong>Status</strong></td></tr>
                   <tr><td class="mock-excel-rowhead">2</td><td>EU-Central</td><td>11 ms</td><td>Healthy</td></tr>
-                  <tr><td class="mock-excel-rowhead">3</td><td>US-East</td><td>13 ms</td><td>Healthy</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
-          <div class="ui-preview-foot">
-            <span class="ui-preview-note">Hover any table to Copy for Sheets / Excel or export CSV</span>
-            <button class="btn btn-sm btn-key-action" type="button" data-load-demo="tables">Load in Live Studio ↑</button>
-          </div>
         </article>
-      </div>
-    </section>
-
-    <!-- 2. Open 3-Step Workflow + Chrome Extension Auto-Open Banner -->
-    <section id="how-it-works" class="landing-section">
-      <div class="section-head">
-        <h2>From Raw Markdown to Finished Document in Three Steps</h2>
-        <p>Use Live Studio right in any browser tab, or install the Chrome extension to double-click local <code>.md</code> files directly from your computer.</p>
-      </div>
-
-      <div class="open-steps-grid">
-        <div class="open-step">
-          <span class="open-step-num">STEP 01</span>
-          <h3>Paste AI or Open <code>.md</code></h3>
-          <p>Click <strong>Paste AI</strong> to strip citation tokens, convert TSV tables, and repair Mermaid syntax — or drop local <code>.md</code> files into the editor.</p>
-        </div>
-        <div class="open-step">
-          <span class="open-step-num">STEP 02</span>
-          <h3>Customize Typography &amp; Paper</h3>
-          <p>Pick from 10 office fonts, 10–24 pt sizes, A4/Letter/Legal/A3/A5 sheets, Portrait or Landscape, margins, and Document Accent colors.</p>
-        </div>
-        <div class="open-step">
-          <span class="open-step-num">STEP 03</span>
-          <h3>Export Locally in 1 Click</h3>
-          <p>Copy Rich Text for Google Docs, download native <code>.docx</code> with editable OMML math, merge multiple chapters, or print clean PDF.</p>
-        </div>
-      </div>
-
-      <div class="surface-card ext-banner">
-        <div>
-          <h3>Auto-Open Local <code>.md</code> Files on Double-Click in Chrome</h3>
-          <p>Enable file URL permission once in Chrome so any local <code>file:///.../README.md</code> opens cleanly formatted with a <code>[Rendered | Raw]</code> toggle:</p>
-          <ol>
-            <li>Open <code>chrome://extensions</code> and click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong>.</li>
-            <li>Turn on <strong>Allow access to file URLs</strong>.</li>
-          </ol>
-          <a class="btn btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
-              <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
-              <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>Add to Chrome — Auto-Open Local .md Files</span>
-          </a>
-        </div>
-
-        <div class="chrome-ext-card" aria-label="Chrome extensions Allow access to file URLs UI card">
-          <div class="chrome-ext-bar">
-            <span>chrome://extensions/?id=markdown-viewer</span>
-            <span>Details</span>
-          </div>
-          <div class="chrome-ext-head">
-            <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="128" height="128" rx="26" fill="#C62828"/>
-              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
-              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
-            </svg>
-            <div>
-              <strong>Markdown Viewer, Editor &amp; Converter</strong>
-              <span>100% Local · Manifest V3</span>
-            </div>
-          </div>
-          <div class="chrome-ext-toggle-row">
-            <div>
-              <strong>Allow access to file URLs</strong>
-              <span>Render local <code>file:///*.md</code> files automatically</span>
-            </div>
-            <span class="chrome-switch" aria-hidden="true"><span class="chrome-switch-knob"></span></span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -943,16 +966,94 @@ E \le \sum_{k=1}^{M} \alpha_k \sqrt{\Delta_k}
         <a href="./offline-markdown-to-pdf.html">Offline Markdown to PDF →</a>
       </div>
     </section>
-
-    <footer class="web-footer">
-      Published by <strong>PageRow</strong> ·
-      <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a> ·
-      <a href="./support.html">Support</a> ·
-      <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a> ·
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="./uninstall.html">Feedback</a>
-    </footer>
   </div>
+
+  <!-- Rich Multi-Column Product Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand-link" href="./index.html">
+            <svg width="34" height="34" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="128" height="128" rx="26" fill="#C62828"/>
+              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
+          </a>
+          <p class="footer-brand-desc">
+            100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
+          </p>
+          <a class="btn-cws-badge" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
+              <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
+              <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
+              <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
+              <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
+            </svg>
+            <span>Available on Chrome Web Store</span>
+          </a>
+          <div class="footer-contacts">
+            <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
+            <div class="footer-contact-links">
+              <a href="./support.html">Support Center</a>
+              <a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Converters</h4>
+          <ul>
+            <li><a href="./markdown-to-google-docs/">Markdown to Google Docs</a></li>
+            <li><a href="./markdown-to-word/">Markdown to Word (.docx)</a></li>
+            <li><a href="./markdown-to-pdf/">Markdown to PDF</a></li>
+            <li><a href="./markdown-to-rich-text/">Markdown to Rich Text</a></li>
+            <li><a href="./markdown-to-html/">Markdown to Clean HTML</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Diagrams &amp; Tables</h4>
+          <ul>
+            <li><a href="./mermaid-to-png/">Mermaid to 2x PNG</a></li>
+            <li><a href="./mermaid-to-svg/">Mermaid to Vector SVG</a></li>
+            <li><a href="./markdown-tables-to-excel/">Tables to Excel &amp; Sheets</a></li>
+            <li><a href="#live-studio">Batch Merge .md Files</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product &amp; Guides</h4>
+          <ul>
+            <li><a href="#live-studio">Live Studio</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#local-setup">Local .md Auto-Open Setup</a></li>
+            <li><a href="./support.html">Support &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./uninstall.html">Uninstall Feedback</a></li>
+            <li><span>Published by PageRow</span></li>
+            <li><a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 PageRow · markdowntodocs.com · 100% Client-Side Processing</span>
+        <button id="btn-footer-theme-cycle" class="btn-theme-pill" type="button" title="Theme: System (click to cycle System -> Light -> Dark)">
+          <span id="footer-theme-icon" class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+          <span id="footer-theme-label">System</span>
+        </button>
+      </div>
+    </div>
+  </footer>
 
   <!-- Studio Modals, Toasts & Isolated Print Frame -->
   <div id="license-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">

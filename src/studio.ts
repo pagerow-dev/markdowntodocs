@@ -345,6 +345,12 @@ const THEME_LABELS: Record<ThemePreference, string> = {
   dark: 'Dark',
 };
 
+const WEB_THEME_LABELS: Record<ThemePreference, string> = {
+  system: 'System',
+  light: 'Light',
+  dark: 'Dark',
+};
+
 function formatActionSummary(
   action: 'paste' | 'copy',
   rawMd: string,
@@ -376,16 +382,23 @@ function applyThemePreference(pref: ThemePreference): void {
   currentThemePref = pref;
   const resolved = resolveEffectiveTheme(pref);
   document.documentElement.setAttribute('data-theme', resolved);
-  themeCycleIcon.innerHTML = isWebHub ? THEME_ICONS[resolved] : THEME_ICONS[pref];
-  themeCycleLabel.textContent = isWebHub ? 'Light / Dark' : THEME_LABELS[pref];
-  themeCycleBtn.setAttribute(
-    'title',
-    isWebHub
-      ? `Theme: ${resolved === 'dark' ? 'Dark' : 'Light'} (click to toggle Light / Dark)`
-      : `Theme: ${THEME_LABELS[pref]} (click to cycle Auto -> Light -> Dark)`
-  );
+  const label = isWebHub ? WEB_THEME_LABELS[pref] : THEME_LABELS[pref];
+  const titleText = isWebHub
+    ? `Theme: ${label} (click to cycle System -> Light -> Dark)`
+    : `Theme: ${THEME_LABELS[pref]} (click to cycle Auto -> Light -> Dark)`;
+  themeCycleIcon.innerHTML = THEME_ICONS[pref];
+  themeCycleLabel.textContent = label;
+  themeCycleBtn.setAttribute('title', titleText);
+
+  const footerThemeBtn = optEl<HTMLButtonElement>('btn-footer-theme-cycle');
+  const footerThemeIcon = optEl<HTMLElement>('footer-theme-icon');
+  const footerThemeLabel = optEl<HTMLElement>('footer-theme-label');
+  if (footerThemeIcon) footerThemeIcon.innerHTML = THEME_ICONS[pref];
+  if (footerThemeLabel) footerThemeLabel.textContent = label;
+  if (footerThemeBtn) footerThemeBtn.setAttribute('title', titleText);
+
   try {
-    window.localStorage.setItem('markdowntodocs_web_theme_v1', resolved);
+    window.localStorage.setItem('markdowntodocs_web_theme_v1', pref);
   } catch {
     // Ignore storage errors
   }
@@ -1354,13 +1367,16 @@ async function init(): Promise<void> {
   showDocTitleHeader = stored.showDocTitleHeader;
   showPageNumbers = stored.showPageNumbers;
 
-  let initialThemePref = stored.theme;
+  let initialThemePref: ThemePreference = stored.theme;
   if (isWebHub) {
     try {
       const hasStudioTheme = window.localStorage.getItem('md_studio_theme') !== null;
       const webTheme = window.localStorage.getItem('markdowntodocs_web_theme_v1');
-      if (!hasStudioTheme && (webTheme === 'light' || webTheme === 'dark')) {
-        initialThemePref = webTheme;
+      if (!hasStudioTheme) {
+        initialThemePref =
+          webTheme === 'system' || webTheme === 'light' || webTheme === 'dark'
+            ? webTheme
+            : 'system';
       }
     } catch {
       // Ignore storage access errors
@@ -2131,16 +2147,15 @@ el<HTMLButtonElement>('btn-save-md').addEventListener('click', () => {
   showToast(`Saved ${baseName}.md`);
 });
 
-// 1-button Cycling Theme Switch (Auto -> Light -> Dark; Light <-> Dark on web hub)
-themeCycleBtn.addEventListener('click', () => {
-  const next: ThemePreference = isWebHub
-    ? resolveEffectiveTheme(currentThemePref) === 'dark'
-      ? 'light'
-      : 'dark'
-    : getNextThemePreference(currentThemePref);
+// 1-button Cycling Theme Switch (System -> Light -> Dark on web hub; Auto -> Light -> Dark in extension)
+function cycleThemePreference(): void {
+  const next = getNextThemePreference(currentThemePref);
   applyThemePreference(next);
   void setStorageValue('theme', next);
-});
+}
+
+themeCycleBtn.addEventListener('click', cycleThemePreference);
+optEl<HTMLButtonElement>('btn-footer-theme-cycle')?.addEventListener('click', cycleThemePreference);
 
 // Mobile Pane Switcher (< 1024px on web hub)
 const mobileEditorTab = optEl<HTMLButtonElement>('btn-mobile-editor');

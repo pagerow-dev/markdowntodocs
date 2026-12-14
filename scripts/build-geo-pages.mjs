@@ -21,11 +21,142 @@ const TODAY = '2026-12-14';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const CHROME_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
-            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
-            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+const CHROME_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
+            <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
+            <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
+            <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
+            <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
           </svg>`;
+
+const SYSTEM_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`;
+
+const THREE_STATE_THEME_SCRIPT = `(function(){
+      var wk='markdowntodocs_web_theme_v1',sk='md_studio_theme';
+      var icons={
+        system:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>',
+        light:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>',
+        dark:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      };
+      var labels={system:'System',light:'Light',dark:'Dark'};
+      var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+      function valid(v){return v==='system'||v==='light'||v==='dark';}
+      function readPref(){
+        try{
+          var st=localStorage.getItem(sk);
+          if(st){var p=JSON.parse(st);if(valid(p))return p;}
+          var wt=localStorage.getItem(wk);
+          if(valid(wt))return wt;
+        }catch(e){}
+        return 'system';
+      }
+      function resolve(p){return p==='system'?(mq&&mq.matches?'dark':'light'):p;}
+      function apply(p){
+        var eff=resolve(p);
+        document.documentElement.setAttribute('data-theme',eff);
+        document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+          var ic=btn.querySelector('[data-theme-icon]');
+          var lb=btn.querySelector('[data-theme-label]');
+          if(ic)ic.innerHTML=icons[p];
+          if(lb)lb.textContent=labels[p];
+          btn.setAttribute('title','Theme: '+labels[p]+' (click to cycle System -> Light -> Dark)');
+        });
+      }
+      var cur=readPref();
+      apply(cur);
+      if(mq&&mq.addEventListener){
+        mq.addEventListener('change',function(){if(cur==='system')apply('system');});
+      }
+      document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          cur=cur==='system'?'light':(cur==='light'?'dark':'system');
+          apply(cur);
+          try{localStorage.setItem(wk,cur);localStorage.setItem(sk,JSON.stringify(cur));}catch(e){}
+        });
+      });
+    })();`;
+
+function renderSiteFooter(prefix) {
+  return `<footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand-link" href="${prefix}index.html">
+            <svg width="34" height="34" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="128" height="128" rx="26" fill="#C62828"/>
+              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
+          </a>
+          <p class="footer-brand-desc">
+            100% local Markdown viewer, AI response cleaner, and document exporter for Chrome and the web. Zero server uploads.
+          </p>
+          <a class="btn-cws-badge" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">
+            ${CHROME_ICON_SVG}
+            <span>Available on Chrome Web Store</span>
+          </a>
+          <div class="footer-contacts">
+            <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
+            <div class="footer-contact-links">
+              <a href="${prefix}support.html">Support Center</a>
+              <a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Converters</h4>
+          <ul>
+            <li><a href="${prefix}markdown-to-google-docs/">Markdown to Google Docs</a></li>
+            <li><a href="${prefix}markdown-to-word/">Markdown to Word (.docx)</a></li>
+            <li><a href="${prefix}markdown-to-pdf/">Markdown to PDF</a></li>
+            <li><a href="${prefix}markdown-to-rich-text/">Markdown to Rich Text</a></li>
+            <li><a href="${prefix}markdown-to-html/">Markdown to Clean HTML</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Diagrams &amp; Tables</h4>
+          <ul>
+            <li><a href="${prefix}mermaid-to-png/">Mermaid to 2x PNG</a></li>
+            <li><a href="${prefix}mermaid-to-svg/">Mermaid to Vector SVG</a></li>
+            <li><a href="${prefix}markdown-tables-to-excel/">Tables to Excel &amp; Sheets</a></li>
+            <li><a href="${prefix}index.html#live-studio">Batch Merge .md Files</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product &amp; Guides</h4>
+          <ul>
+            <li><a href="${prefix}index.html#live-studio">Live Studio</a></li>
+            <li><a href="${prefix}index.html#how-it-works">How It Works</a></li>
+            <li><a href="${prefix}index.html#local-setup">Local .md Auto-Open Setup</a></li>
+            <li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="${prefix}privacy.html">Privacy Policy</a></li>
+            <li><a href="${prefix}uninstall.html">Uninstall Feedback</a></li>
+            <li><span>Published by PageRow</span></li>
+            <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 PageRow · markdowntodocs.com · 100% Client-Side Processing</span>
+        <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+          <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
+          <span data-theme-label="true">System</span>
+        </button>
+      </div>
+    </div>
+  </footer>`;
+}
 
 fs.mkdirSync(DOCS_ASSETS, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), path.join(DOCS_ASSETS, 'web-pages.css'));
@@ -527,12 +658,15 @@ function renderPage(p, isNestedDir) {
   const demoHref = `${prefix}index.html?demo=${encodeURIComponent(p.demoKey || 'google-docs')}#live-studio`;
 
   const nav = `<nav class="nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-key-action" href="${prefix}index.html#live-studio">← Live Studio</a>
-        <a class="btn btn-sm btn-utility" href="${prefix}index.html#how-it-works">How It Works</a>
-        <a class="btn btn-sm btn-utility" href="${prefix}index.html#guides-converters">Guides &amp; Converters</a>
-        <a class="btn btn-sm btn-utility" href="${prefix}support.html">Support</a>
-        <a class="btn btn-sm btn-utility" href="${prefix}privacy.html">Privacy</a>
-        <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
+        <a class="nav-text-link nav-text-link-strong" href="${prefix}index.html#live-studio">← Live Studio</a>
+        <a class="nav-text-link" href="${prefix}index.html#how-it-works">How It Works</a>
+        <a class="nav-text-link" href="${prefix}index.html#guides-converters">Guides</a>
+        <a class="nav-text-link" href="${prefix}support.html">Support</a>
+        <a class="nav-text-link" href="${prefix}privacy.html">Privacy</a>
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+          <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
+          <span data-theme-label="true">System</span>
+        </button>
         <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">${CHROME_ICON_SVG}<span>Get Chrome Extension</span></a>
       </nav>`;
 
@@ -682,29 +816,10 @@ function renderPage(p, isNestedDir) {
       </div>
     </section>
 
-    <footer>
-      Published by <strong>PageRow</strong> ·
-      <a href="${BASE}/">${BASE}/</a> ·
-      <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> ·
-      <a href="${prefix}privacy.html">Privacy Policy</a> ·
-      <a href="${prefix}support.html">Support</a>
-    </footer>
   </div>
+  ${renderSiteFooter(prefix)}
   <script>
-    (function(){
-      var wk='markdowntodocs_web_theme_v1',sk='md_studio_theme',b=document.getElementById('theme-btn');
-      try{
-        var st=localStorage.getItem(sk),wt=localStorage.getItem(wk);
-        var s=st?JSON.parse(st):wt;
-        if(s!=='dark'&&s!=='light')s=wt;
-        if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);
-      }catch(e){}
-      if(b)b.addEventListener('click',function(){
-        var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-        document.documentElement.setAttribute('data-theme',n);
-        try{localStorage.setItem(wk,n);localStorage.setItem(sk,JSON.stringify(n));}catch(e){}
-      });
-    })();
+    ${THREE_STATE_THEME_SCRIPT}
   </script>
 </body>
 </html>
