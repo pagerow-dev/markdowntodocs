@@ -210,9 +210,9 @@ body {
 [data-theme='dark'] .btn-key-action .pro-badge,
 [data-theme='dark'] .btn-export .pro-tag,
 [data-theme='dark'] .btn-export .pro-badge {
-  background-color: rgba(198, 40, 40, 0.22);
-  border: 1px solid rgba(198, 40, 40, 0.55);
-  color: #FCA5A5;
+  background-color: #C62828;
+  border: 1px solid #C62828;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -334,17 +334,17 @@ body {
   letter-spacing: 0.04em;
   padding: 2px 5px;
   border-radius: 5px;
-  background-color: #FFF1F2;
+  background-color: #FFFFFF;
   color: #C62828;
-  border: 1px solid rgba(198, 40, 40, 0.35);
+  border: 1px solid #C62828;
   flex-shrink: 0;
 }
 
 [data-theme='dark'] .pro-tag,
 [data-theme='dark'] .pro-badge {
-  background-color: rgba(198, 40, 40, 0.22);
-  color: #FCA5A5;
-  border: 1px solid rgba(198, 40, 40, 0.55);
+  background-color: #C62828;
+  color: #FFFFFF;
+  border: 1px solid #C62828;
   font-weight: 700;
 }
 
@@ -395,7 +395,7 @@ body {
   border-color: #C62828;
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  box-shadow: inset 0 0 0 1px rgba(198, 40, 40, 0.25);
+  box-shadow: none;
 }
 
 [data-theme='dark'] .popover-seg-btn.is-active {
@@ -1907,15 +1907,15 @@ body {
 }
 
 .plan-pill-included {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
+  color: #1C1C1B;
 }
 
 .plan-pill-pro {
-  background-color: #FFF1F2;
+  background-color: #FFFFFF;
   color: #C62828;
-  border: 1px solid rgba(198, 40, 40, 0.35);
+  border: 1px solid #C62828;
 }
 
 .plan-list {
@@ -2245,8 +2245,8 @@ body {
   letter-spacing: 0.04em;
   padding: 3px 7px;
   border-radius: 5px;
-  background-color: #FFF1F2;
-  border: 1px solid rgba(198, 40, 40, 0.35);
+  background-color: #FFFFFF;
+  border: 1px solid #C62828;
   color: #C62828;
   white-space: nowrap;
   flex-shrink: 0;
@@ -2290,13 +2290,13 @@ body {
 }
 
 .file-access-setup {
-  background-color: #FFF5F5;
-  border: 1px solid rgba(198, 40, 40, 0.32);
-  color: #B71C1C;
+  background-color: #FFFFFF;
+  border: 1px solid #C62828;
+  color: #C62828;
 }
 
 .file-access-setup:hover {
-  background-color: #FEE2E2;
+  background-color: #F3F1EC;
 }
 
 .file-access-active {
@@ -2310,9 +2310,9 @@ body {
 }
 
 [data-theme='dark'] .file-access-setup {
-  background-color: #262B36;
-  border-color: #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 [data-theme='dark'] .file-access-active {
@@ -2494,15 +2494,15 @@ body {
 }
 
 [data-theme='dark'] .plan-pill-included {
-  background-color: #262B36;
-  border: 1px solid #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border: 1px solid #363C4A;
+  color: #F3F4F6;
 }
 
 [data-theme='dark'] .plan-pill-pro {
-  background-color: rgba(198, 40, 40, 0.22);
-  border: 1px solid rgba(198, 40, 40, 0.55);
-  color: #FCA5A5;
+  background-color: #C62828;
+  border: 1px solid #C62828;
+  color: #FFFFFF;
 }
 
 [data-theme='dark'] .plan-list li {
@@ -2527,9 +2527,9 @@ body {
 }
 
 [data-theme='dark'] .ea-toast-badge {
-  background-color: rgba(198, 40, 40, 0.22);
-  border: 1px solid rgba(198, 40, 40, 0.55);
-  color: #FCA5A5;
+  background-color: #C62828;
+  border: 1px solid #C62828;
+  color: #FFFFFF;
 }
 
 [data-theme='dark'] .pro-features-list,

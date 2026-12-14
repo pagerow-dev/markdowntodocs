@@ -87,7 +87,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Get Chrome Extension');
     expect(indexHtml).toContain('Get Chrome Extension — Try PRO Free');
     expect(indexHtml).toContain('UNLOCKED FREE NOW');
-    expect(indexHtml).toContain('Start Free in Live Studio ↑');
+    expect(indexHtml).toContain('INCLUDED · $0');
+    expect(indexHtml).toContain('Mermaid Charts &amp; Excel/CSV Export');
+    expect(indexHtml).toContain('Document Accent Colors &amp; Quick Styles');
+    expect(indexHtml).toContain('License Key (Optional during Early Access)');
+    expect(indexHtml).not.toContain('LemonSqueezy');
+    expect(indexHtml).toContain('Start Free in');
+    expect(indexHtml).toContain('Live Studio ↑');
     expect(indexHtml).not.toContain('Add to Chrome — Auto-Open Local .md Files');
     expect(indexHtml).toContain('Load AI → Google Docs Sample ↑');
     expect(indexHtml).toContain('Load Word (.docx) + Math Sample ↑');
@@ -119,9 +125,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214f"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214f"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214f"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214g"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214g"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214g"');
     expect(indexHtml).toContain('class="nav-text-link"');
     expect(indexHtml).toContain('class="logo-flow-showcase"');
     expect(indexHtml).toContain('class="ai-cascade-rows"');
@@ -148,6 +154,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('System');
     expect(indexHtml).not.toContain('./uninstall.html');
 
+    const forbiddenPinkRegex = /#(FFF1F2|FFE4E6|FECDD3|FDA4AF|FCA5A5|F87171|FEF2F2|FECACA|FFEBEE|FFCDD2|FEE2E2|FFF5F5)\b|rgba\(\s*198\s*,\s*40\s*,\s*40/i;
+
+    const tokensCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'tokens.css'), 'utf8');
+    expect(tokensCss).not.toMatch(forbiddenPinkRegex);
+
     const landingCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'landing.css'), 'utf8');
     expect(landingCss).toContain('.nav-text-link');
     expect(landingCss).toContain('.feature-row');
@@ -162,22 +173,28 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('#323846');
     expect(landingCss).toContain('#262B36');
     expect(landingCss).toContain('#383F4E');
-    expect(landingCss).toContain('#FFF1F2');
-    expect(landingCss).not.toContain('#F87171');
+    expect(landingCss).toContain('#F3F1EC');
+    expect(landingCss).toContain('#252932');
+    expect(landingCss).not.toMatch(forbiddenPinkRegex);
     expect(landingCss).not.toContain('32px 32px');
 
     const webPagesCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'web-pages.css'), 'utf8');
     expect(webPagesCss).toContain('#14161B');
     expect(webPagesCss).toContain('#232730');
     expect(webPagesCss).toContain('#323846');
+    expect(webPagesCss).toContain('#F3F1EC');
+    expect(webPagesCss).toContain('#252932');
     expect(webPagesCss).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');
     expect(webPagesCss).not.toContain('@media (max-width: 580px)');
-    expect(webPagesCss).not.toContain('#FCA5A5');
-    expect(webPagesCss).not.toContain('#F87171');
+    expect(webPagesCss).not.toMatch(forbiddenPinkRegex);
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
-    expect(studioCss).toContain('#FFF1F2');
-    expect(studioCss).toContain('rgba(198, 40, 40, 0.22)');
+    expect(studioCss).toContain('background-color: #FFFFFF');
+    expect(studioCss).toContain('border: 1px solid #C62828');
+    expect(studioCss).toContain('background-color: #C62828');
+    expect(studioCss).toContain('#F3F1EC');
+    expect(studioCss).toContain('#252932');
+    expect(studioCss).not.toMatch(forbiddenPinkRegex);
     expect(studioCss).not.toContain('backdrop-filter: blur(2px)');
     expect(studioCss).toContain('z-index: 10000 !important');
     expect(indexHtml).toContain('Mistral');
@@ -222,7 +239,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214f');
+    expect(tablesPage).toContain('web-pages.css?v=20261214g');
     expect(tablesPage.match(/Try This Workflow in/g)?.length).toBe(1);
     const tablesHero = tablesPage.match(/<section class="page-hero">[\s\S]*?<\/section>/)?.[0] || '';
     expect(tablesHero).not.toContain('btn ');
@@ -261,6 +278,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioHtml).toContain('Guides &amp; Converters ↗');
     expect(studioHtml).toContain('Support &amp; Help Center ↗');
     expect(studioHtml).toContain('pro-badge');
+    expect(studioHtml).toContain('INCLUDED · $0');
+    expect(studioHtml).toContain('Mermaid Charts &amp; Excel/CSV Export');
+    expect(studioHtml).toContain('Document Accent Colors &amp; Quick Styles');
+    expect(studioHtml).toContain('License Key (Optional during Early Access)');
+    expect(studioHtml).not.toContain('LemonSqueezy');
     expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(uninstallHtml).toContain('class="site-footer"');
     expect(uninstallHtml).not.toContain('./uninstall.html');

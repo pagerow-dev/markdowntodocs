@@ -194,16 +194,16 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
-/* Clean Warm-Paper Hero (no background grid, soft subtle upper glow) */
+/* Clean Warm-Paper Hero (no background grid, no pink radial haze) */
 .web-hero-wrap {
   width: 100%;
   background-color: var(--bg-app, #FAF9F6);
-  background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(198, 40, 40, 0.045), transparent);
+  background-image: none;
 }
 
 [data-theme='dark'] .web-hero-wrap {
   background-color: #14161B;
-  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(198, 40, 40, 0.09), transparent);
+  background-image: none;
 }
 
 .web-hero {
@@ -506,15 +506,15 @@
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
-  background-color: var(--bg-toolbar, #FAF9F6);
-  border: 1px solid #E4E1D8;
-  color: var(--text-secondary, #4A4945);
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
+  color: #1C1C1B;
 }
 
 [data-theme='dark'] .ui-preview-tag {
-  background-color: #262B36;
-  border-color: #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 .ui-preview-split {
@@ -596,28 +596,23 @@
   color: #D1D5DB;
 }
 
-.mock-pill {
+.mock-pill,
+.mock-pill-ruby {
   padding: 2px 6px;
   border-radius: 5px;
-  background-color: #F5F3EE;
-  border: 1px solid #E2DFD7;
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
   color: #1C1C1B;
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.mock-pill-ruby {
-  background-color: #FEF2F2;
-  border-color: #FECACA;
-  color: #C62828;
-}
-
 [data-theme='dark'] .mock-pill,
 [data-theme='dark'] .mock-pill-ruby {
-  background-color: #262B36;
-  border-color: #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 .mock-h2 {
@@ -1233,17 +1228,17 @@
   align-self: flex-start;
   padding: 2px 7px;
   border-radius: 999px;
-  background-color: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #C62828;
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
+  color: #1C1C1B;
   font-size: 10px;
   font-weight: 700;
 }
 
 [data-theme='dark'] .mock-toggle-pill {
-  background-color: #262B36;
-  border-color: #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 /* Generous Free Forever vs PRO 2-Column Plan Cards */
@@ -1278,17 +1273,17 @@
 }
 
 .plan-tier-free {
-  border-color: rgba(22, 163, 74, 0.4);
-  box-shadow: 0 8px 26px rgba(22, 163, 74, 0.06);
+  border-color: #DCD9D0;
+  box-shadow: 0 4px 20px rgba(28, 28, 27, 0.04);
 }
 
 [data-theme='dark'] .plan-tier-free {
-  border-color: #383F4E;
+  border-color: #363C4A;
   box-shadow: none;
 }
 
 .plan-tier-pro {
-  border: 1.5px solid rgba(198, 40, 40, 0.55);
+  border: 1.5px solid #C62828;
 }
 
 [data-theme='dark'] .plan-tier-pro {
@@ -1319,26 +1314,29 @@
 }
 
 .plan-tier-badge-free {
-  background-color: #DCFCE7;
-  color: #166534;
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
+  color: #1C1C1B;
 }
 
 .plan-tier-badge-pro {
-  background-color: #FFF1F2;
-  border: 1px solid rgba(198, 40, 40, 0.35);
+  background-color: #FFFFFF;
+  border: 1px solid #C62828;
   color: #C62828;
+  font-weight: 700;
 }
 
 [data-theme='dark'] .plan-tier-badge-free {
-  background-color: #262B36;
-  border: 1px solid #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border: 1px solid #363C4A;
+  color: #F3F4F6;
 }
 
 [data-theme='dark'] .plan-tier-badge-pro {
-  background-color: rgba(198, 40, 40, 0.22);
-  border: 1px solid rgba(198, 40, 40, 0.55);
-  color: #FCA5A5;
+  background-color: #C62828;
+  border: 1px solid #C62828;
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 .plan-tier-sub {
@@ -1375,7 +1373,7 @@
 }
 
 .plan-check-green {
-  color: #16A34A;
+  color: #1C1C1B;
   font-weight: 800;
   flex-shrink: 0;
 }

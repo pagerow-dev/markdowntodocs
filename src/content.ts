@@ -190,10 +190,10 @@ function buildViewerStyles(theme: ThemeMode): string {
       padding-bottom: 6px;
       border-bottom: 1.5px solid ${border};
     }
-    .container a { color: ${isDark ? '#FDA4AF' : accent}; }
+    .container a { color: ${isDark ? '#E5E7EB' : accent}; }
     .container mark {
-      background-color: ${isDark ? '#FACC15' : '#FEF08A'};
-      color: #111827 !important;
+      background-color: ${isDark ? '#363C4A' : '#F3F1EC'};
+      color: ${isDark ? '#F3F4F6' : '#1C1C1B'} !important;
       padding: 1px 4px;
       border-radius: 3px;
     }

@@ -36,7 +36,7 @@ export const DOC_ACCENTS: Record<DocAccent, DocAccentMeta> = {
     id: 'crimson',
     label: 'Ruby',
     hex: '#C62828',
-    darkHex: '#FCA5A5',
+    darkHex: '#C62828',
     docxHex: 'C62828',
   },
   navy: {

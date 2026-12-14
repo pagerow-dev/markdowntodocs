@@ -369,14 +369,15 @@ body {
 .support-anchor-accent,
 .support-anchor-accent:link,
 .support-anchor-accent:visited {
-  border-color: rgba(198, 40, 40, 0.35);
+  background-color: #FFFFFF;
+  border-color: #C62828;
   color: #C62828;
 }
 
 [data-theme='dark'] .support-anchor-accent,
 [data-theme='dark'] .support-anchor-accent:link,
 [data-theme='dark'] .support-anchor-accent:visited {
-  background-color: #262B36;
+  background-color: #252932;
   border-color: #C62828;
   color: #F3F4F6;
 }
@@ -537,28 +538,23 @@ code {
   color: #D1D5DB;
 }
 
-.mock-pill {
+.mock-pill,
+.mock-pill-ruby {
   padding: 2px 7px;
   border-radius: 5px;
-  background-color: #F5F3EE;
-  border: 1px solid #E2DFD7;
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
   color: #1C1C1B;
   font-size: 10.5px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.mock-pill-ruby {
-  background-color: #FEF2F2;
-  border-color: #FECACA;
-  color: #C62828;
-}
-
 [data-theme='dark'] .mock-pill,
 [data-theme='dark'] .mock-pill-ruby {
-  background-color: #262B36;
-  border-color: #383F4E;
-  color: #E5E7EB;
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 .mock-h2 {

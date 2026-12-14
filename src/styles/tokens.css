@@ -26,15 +26,15 @@
   --accent: #C62828;
   --accent-hover: #A61D1D;
   --accent-fg: #FFFFFF;
-  --accent-soft: #FFEBEE;
-  --accent-border: #FFCDD2;
+  --accent-soft: #F3F1EC;
+  --accent-border: #DCD9D0;
   --copied-bg: #1E293B;
   --copied-border: #334155;
   --badge-bg: #F2F0EB;
   --badge-border: #E2DFD7;
   --badge-text: #1C1C1B;
-  --danger: #DC2626;
-  --danger-soft: #FEF2F2;
+  --danger: #C62828;
+  --danger-soft: #F3F1EC;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
 }

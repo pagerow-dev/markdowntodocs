@@ -155,7 +155,7 @@ export async function renderMermaidToSvg(
             primaryBorderColor: '#94A3B8',
             primaryTextColor: '#0F172A',
             lineColor: '#C62828',
-            secondaryColor: '#FEF2F2',
+            secondaryColor: '#F3F1EC',
             tertiaryColor: '#FFFFFF',
             fontFamily: 'Inter, system-ui, sans-serif',
           },

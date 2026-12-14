@@ -75,7 +75,7 @@ export async function saveLicenseKey(rawKey: string): Promise<{ ok: boolean; err
   if (!validateLicenseKeyFormat(normalized)) {
     return {
       ok: false,
-      error: 'Enter a valid LemonSqueezy license key (e.g. XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX).',
+      error: 'Enter a valid license key (e.g. XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX).',
     };
   }
   const state: LicenseState = {
