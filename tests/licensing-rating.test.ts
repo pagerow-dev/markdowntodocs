@@ -69,6 +69,7 @@ describe('Licensing & Rating Flow', () => {
 
   it('triggers rating widget on 3rd successful export and routes 1-3 vs 4-5 stars correctly', async () => {
     expect(RATING_TRIGGER_THRESHOLD).toBe(3);
+    expect(FEEDBACK_FORM_URL).toBe('https://forms.gle/zqfSjAYLtBGDnu7j8');
 
     const r1 = await recordSuccessfulAction();
     expect(r1.shouldShowWidget).toBe(false);

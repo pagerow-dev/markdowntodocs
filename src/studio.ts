@@ -1392,11 +1392,17 @@ async function init(): Promise<void> {
   }
 
   const params = new URLSearchParams(window.location.search);
+  const demoKey = params.get('demo') || '';
   const looksMerged =
     stored.draftIsMerged ||
     (stored.draftFilename || '').toLowerCase().startsWith('merged-');
 
-  if (params.get('source') === 'viewer' && stored.viewerHandoff) {
+  if (isWebHub && demoKey && demoKey in WEB_DEMO_TEMPLATES) {
+    loadWebDemoTemplate(demoKey, false);
+    window.setTimeout(() => {
+      document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  } else if (params.get('source') === 'viewer' && stored.viewerHandoff) {
     textarea.value = stored.viewerHandoff.markdown;
     currentFilename = stored.viewerHandoff.filename || 'document.md';
     draftIsMerged = false;
@@ -1431,6 +1437,191 @@ async function init(): Promise<void> {
 
   renderPreview();
 }
+
+interface WebDemoTemplate {
+  filename: string;
+  label: string;
+  orientation?: PageOrientation;
+  markdown: string;
+}
+
+const WEB_DEMO_TEMPLATES: Record<string, WebDemoTemplate> = {
+  'google-docs': {
+    label: 'AI Chat → Google Docs',
+    filename: 'ai-brief-for-docs.md',
+    orientation: 'portrait',
+    markdown: `# Quarterly Engineering Summary
+
+Prepared locally from ChatGPT, Claude, Gemini, DeepSeek & Mistral Le Chat outputs — zero cloud uploads.
+
+- [x] Paste formatted Rich Text directly into **Google Docs** without \`#\` or \`**\`
+- [x] Equations render as sharp **3x Retina PNG** images
+
+## Revenue & Throughput Comparison
+
+| Region | Active Nodes | P95 Latency | Throughput | Notes |
+|---|---|---|---|---|
+| EU-Central (Frankfurt) | 24 | 11 ms | 14,200 req/s | GDPR local cluster |
+| US-East (Virginia) | 32 | 13 ms | 18,600 req/s | Primary burst pool |
+| AP-Tokyo | 16 | 14 ms | 11,900 req/s | Edge cache enabled |
+
+## Latency Formula
+
+$$
+T_{total} = \\frac{N_{tokens}}{R_{parse}} + \\sum_{k=1}^{M} t_{render,k}
+$$`,
+  },
+  word: {
+    label: 'Markdown → Word (.docx)',
+    filename: 'technical-report.md',
+    orientation: 'portrait',
+    markdown: `# Numerical Analysis & Native Word OMML Export
+
+Click **Download Word (.docx)** to export editable Word equations (\`Cambria Math\`) and proportional DXA tables offline.
+
+## Inline & Display Equations
+
+Given step size \\(\\Delta t > 0\\) and stability factor \\(\\lambda = 0.85\\), the error bound satisfies:
+
+\\[
+E(N) \\le C \\cdot \\frac{\\sqrt{\\Delta t}}{1 - \\lambda} + \\int_{0}^{T} \\alpha(s)\\, ds
+\\]
+
+## Export Fidelity Matrix
+
+| Markdown Feature | Word (.docx) Output | Editable in Word |
+|---|---|---|
+| \`$$...$$\` & \`\\[...\\]\` | Native \`<m:oMathPara>\` equation | Yes |
+| \`$...$\` & \`\\(...\\)\` | Inline \`<m:oMath>\` equation | Yes |
+| GFM Tables | Fixed DXA widths (12%–40%) | Yes |`,
+  },
+  mermaid: {
+    label: 'Mermaid → 2x PNG & SVG',
+    filename: 'architecture-diagram.md',
+    orientation: 'portrait',
+    markdown: `# Architecture Diagram (2x Retina PNG & SVG)
+
+Hover over the diagram below to **Copy PNG**, download **PNG** (White or Transparent), download **SVG**, or inspect with **Zoom**.
+
+\`\`\`mermaid
+flowchart LR
+  A["AI Chat (ChatGPT / Mistral / Claude)"] --> B["Clean Citations & Auto-Repair"]
+  B --> C["Google Docs (Retina PNG)"]
+  B --> D["Word .docx (Native OMML)"]
+  B --> E["Clean PDF / SVG"]
+\`\`\``,
+  },
+  'mermaid-svg': {
+    label: 'Mermaid → Vector SVG',
+    filename: 'sequence-diagram.md',
+    orientation: 'portrait',
+    markdown: `# Sequence Flow & Vector SVG Export
+
+Hover the diagram to download a normalized scalable **SVG** or open the interactive **Pan & Zoom** modal.
+
+\`\`\`mermaid
+sequenceDiagram
+  participant User as Browser Tab
+  participant Studio as Live Studio (Local)
+  participant Clip as Clipboard / File
+  User->>Studio: Paste AI or Open .md
+  Studio->>Studio: Sanitize + Render KaTeX & Mermaid
+  Studio->>Clip: Export Rich Text / DOCX / SVG / PDF
+\`\`\``,
+  },
+  tables: {
+    label: 'Tables → Excel / CSV',
+    filename: 'benchmark-metrics.md',
+    orientation: 'landscape',
+    markdown: `# Global Benchmark Table (Excel, Sheets & CSV)
+
+Hover over the table below and click **Copy for Sheets / Excel** or **CSV** (UTF-8 BOM), or copy the full document to Google Docs in **Landscape**.
+
+| Region | Service Tier | Median (P50) | Tail (P99) | Throughput | Cache Hit | Memory Footprint | Status |
+|---|---|---|---|---|---|---|---|
+| eu-central-1 | Core Parser | 3.8 ms | 11.2 ms | 14,200/s | 99.2% | 412 MB | Healthy |
+| eu-west-3 | OMML Builder | 4.5 ms | 13.4 ms | 11,850/s | 98.8% | 380 MB | Healthy |
+| us-east-1 | PNG Rasterizer | 5.1 ms | 14.9 ms | 16,400/s | 99.1% | 468 MB | Healthy |
+| ap-northeast-1 | Edge Studio | 4.9 ms | 14.1 ms | 12,100/s | 99.4% | 390 MB | Healthy |`,
+  },
+  pdf: {
+    label: 'Markdown → Clean PDF',
+    filename: 'print-ready-brief.md',
+    orientation: 'portrait',
+    markdown: `# Clean Print-Ready Specification
+
+Click **Download PDF** (or press **Cmd/Ctrl+P**) to export a crisp document via isolated \`@page\` framing with zero browser URL headers.
+
+## Checklist
+
+- [x] Choose **A4**, **Letter**, **Legal**, **A3**, or **A5** in **Page & PDF ▾**
+- [x] Switch **Multi-Page** or **Single-Page (No Breaks)**
+- [x] Toggle **Header: Document Title** and **Footer: Page Numbers**
+
+> [!NOTE]
+> Margins and typography in the preview match the exported PDF 1:1.`,
+  },
+  'rich-text': {
+    label: 'Markdown → Rich Text',
+    filename: 'gmail-notion-update.md',
+    orientation: 'portrait',
+    markdown: `# Weekly Product Update
+
+Copy with **Copy for Google Docs / Word** and paste directly into **Gmail**, **Notion**, **Confluence**, or **Slack** with clean formatting and zero dark chat backgrounds.
+
+## Highlights
+
+1. **Zero Server Uploads:** Every conversion runs inside browser memory.
+2. **Clean Lists & Quotes:** Nested bullets and blockquotes stay intact.
+3. **Inline Formatting:** Bold, *italics*, \`inline code\`, and links preserve native styles.`,
+  },
+  html: {
+    label: 'Markdown → Clean HTML',
+    filename: 'semantic-article.md',
+    orientation: 'portrait',
+    markdown: `# Clean Semantic HTML Article
+
+Preview sanitized HTML headings, proportional tables, and code blocks ready for documentation sites or blogs.
+
+## Release Checklist
+
+| Step | Owner | Verification |
+|---|---|---|
+| Sanitize HTML | DOMPurify | Zero unsafe scripts |
+| Proportional Tables | Layout Engine | \`word-break: normal\` |
+| Vector Diagrams | Mermaid v12 | Inline normalized SVG |`,
+  },
+};
+
+function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
+  const tpl = WEB_DEMO_TEMPLATES[demoKey];
+  if (!tpl) return;
+  textarea.value = tpl.markdown;
+  currentFilename = tpl.filename;
+  draftIsMerged = false;
+  activeHeaderText = '';
+  activeFooterText = '';
+  activeDocTitle = '';
+  if (tpl.orientation && tpl.orientation !== currentOrientation) {
+    currentOrientation = tpl.orientation;
+    void setStorageValue('orientation', currentOrientation);
+  }
+  applyPreviewSettings();
+  renderPreview();
+  scheduleSaveDraft();
+  if (scrollToStudio) {
+    document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobilePane('preview');
+  }
+  showToast(`Loaded "${tpl.label}" in Live Studio`);
+}
+
+document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const key = btn.getAttribute('data-load-demo') || '';
+    loadWebDemoTemplate(key, true);
+  });
+});
 
 // Editor & Formatting bar listeners
 textarea.addEventListener('input', () => {

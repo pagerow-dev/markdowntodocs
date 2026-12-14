@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
-  <meta name="description" content="Convert Markdown and AI responses (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity) into Google Docs, Word (.docx) with native OMML equations, and PDF — 100% locally in your browser with zero uploads." />
+  <meta name="description" content="Convert Markdown and AI chats (ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat, DeepL Write, Perplexity, Qwen &amp; Copilot) into Google Docs, Word (.docx) with native OMML equations, clean HTML, Excel/CSV tables, and PDF — 100% locally and GDPR-friendly with zero uploads." />
   <link rel="canonical" href="https://markdowntodocs.com/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/studio-web.css" />
   <script type="application/ld+json">
   {
@@ -17,7 +19,7 @@
         "url": "https://markdowntodocs.com/",
         "operatingSystem": "Web, Chrome, Windows, macOS, Linux, ChromeOS",
         "applicationCategory": "ProductivityApplication",
-        "description": "100% local browser Markdown viewer, editor, and converter that transforms ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, and .md files into Google Docs, Word (.docx) with native OMML equations, and clean PDF with zero uploads.",
+        "description": "100% local GDPR-friendly Markdown viewer, editor, and converter for ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot, and local .md files. Exports Google Docs Rich Text (with Retina PNG equations), native Word (.docx) with OMML math, clean PDF, HTML, SVG/PNG Mermaid diagrams, and Excel/CSV tables.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -59,18 +61,26 @@
           },
           {
             "@type": "Question",
-            "name": "Does it render and fix Mermaid diagrams from ChatGPT, Claude, or DeepSeek?",
+            "name": "Does it render and repair Mermaid diagrams from ChatGPT, Claude, Mistral, or DeepSeek?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Paste AI automatically repairs common Mermaid syntax errors such as unquoted parentheses inside node labels, Unicode arrows, and unclosed subgraphs. Hover any diagram to copy or download 2x Retina PNG (White or Transparent background), download SVG, or inspect in Pan & Zoom."
+              "text": "Yes. Paste AI automatically repairs common Mermaid syntax errors such as unquoted parentheses inside node labels, Unicode arrows, and unclosed subgraphs. Hover any diagram to copy or download 2x Retina PNG (White or Transparent background), download vector SVG, or inspect in Pan & Zoom."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my Markdown or AI chat text ever uploaded to a server?",
+            "name": "Can I copy Markdown tables directly to Excel or Google Sheets, or paste Rich Text into Gmail and Notion?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Parsing (marked), sanitization (DOMPurify), math (KaTeX), Mermaid v12 rendering, and DOCX/ZIP assembly (fflate) all run 100% locally in your browser with zero external servers, zero telemetry, and zero cloud uploads."
+              "text": "Yes. Hover any rendered table in Live Studio to copy it for Google Sheets / Excel or download UTF-8 BOM CSV. Copy for Google Docs / Word also pastes cleanly into Gmail, Notion, Confluence, and Slack without dark chat bubble backgrounds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Markdown or AI chat text ever uploaded to a server (GDPR)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Parsing (marked), sanitization (DOMPurify), math (KaTeX), Mermaid v12 rendering, and DOCX/ZIP assembly (fflate) all run 100% locally in your browser with zero external servers, zero telemetry, and zero cloud uploads — completely GDPR-friendly."
             }
           }
         ]
@@ -97,19 +107,19 @@
 <body class="web-hub-page">
   <div class="web-header-wrap">
     <header class="studio-header">
-      <div class="brand-group">
+      <a class="brand-group brand-home-link" href="./index.html" title="Markdown Viewer, Editor &amp; Converter — Live Studio Home">
         <span class="brand-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-            <rect width="128" height="128" rx="28" fill="#C62828"/>
-            <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
-            <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
+            <rect width="128" height="128" rx="26" fill="#C62828"/>
+            <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+            <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <div id="app-brand-title" class="brand-title-wrap" data-preserve-title="true">
           <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
           <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
         </div>
-      </div>
+      </a>
 
       <div class="actions-group">
         <button id="btn-copy-rich" class="btn btn-primary" type="button">Copy for Google Docs / Word</button>
@@ -153,11 +163,11 @@
           <span id="theme-cycle-label">Light / Dark</span>
         </button>
         <div class="popover-anchor">
-          <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, How It Works, SEO Guides, Support &amp; Privacy">
+          <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, How It Works, Guides &amp; Converters, Support &amp; Privacy">
             <span>More ▾</span>
           </button>
           <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options and Navigation">
-            <div class="popover-section-title">Studio &amp; Guides</div>
+            <div class="popover-section-title">Live Studio &amp; Guides</div>
             <div class="more-menu-actions web-more-nav">
               <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
                 <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -167,8 +177,8 @@
                 </svg>
                 <span>Quick Guide</span>
               </button>
-              <a class="btn btn-sm more-action-btn" href="#how-it-works">How It Works</a>
-              <a class="btn btn-sm more-action-btn" href="#seo-guides">SEO Guides</a>
+              <a class="btn btn-sm more-action-btn" href="#visual-demos">How It Works</a>
+              <a class="btn btn-sm more-action-btn" href="#guides-converters">Guides &amp; Converters</a>
               <a class="btn btn-sm more-action-btn" href="./support.html">Support</a>
               <a class="btn btn-sm more-action-btn" href="./privacy.html">Privacy</a>
             </div>
@@ -179,7 +189,24 @@
     </header>
   </div>
 
-  <div id="top-studio" class="studio-shell">
+  <!-- Compact 3-Second Value Proposition Hero Above Live Studio -->
+  <div class="web-hero-wrap">
+    <section class="web-hero" aria-label="Product overview">
+      <div class="web-hero-copy">
+        <h1>Convert Markdown &amp; AI Chats into Clean Google Docs, Word &amp; PDF — 100% Locally</h1>
+        <p>
+          Works seamlessly with <strong>ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen &amp; Copilot</strong> — plus local <code>.md</code> files. Keep proportional tables, LaTeX math, and Mermaid diagrams intact with zero server uploads (GDPR-friendly).
+        </p>
+      </div>
+      <div class="web-hero-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Add to Chrome — Auto-Open .md Files</a>
+        <a class="btn btn-key-action" href="#live-studio">Jump to Live Studio ↓</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Full-Width Adaptive Live Studio -->
+  <div id="live-studio" class="studio-shell">
     <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
       <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
       <div class="banner-actions">
@@ -213,7 +240,7 @@
             <strong>Clean AI &amp; Markdown Input</strong>
           </div>
           <div>
-            Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links) or drop local <code>.md</code> files.
+            Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links) or drop local <code>.md</code> files.
           </div>
         </div>
         <div class="guide-step">
@@ -237,8 +264,8 @@
       </div>
     </section>
 
-    <div id="mobile-pane-switcher" class="mobile-pane-switcher" role="tablist" aria-label="Mobile Studio View Switcher">
-      <button id="btn-mobile-editor" class="mobile-pane-tab is-active" type="button" role="tab" aria-selected="true">✎ Write / Paste AI</button>
+    <div id="mobile-pane-switcher" class="mobile-pane-switcher" role="tablist" aria-label="Live Studio Mobile View">
+      <button id="btn-mobile-editor" class="mobile-pane-tab is-active" type="button" role="tab" aria-selected="true">✎ Markdown Input</button>
       <button id="btn-mobile-preview" class="mobile-pane-tab" type="button" role="tab" aria-selected="false">📄 Document Preview</button>
     </div>
 
@@ -303,7 +330,7 @@
             id="markdown-input"
             class="markdown-input"
             spellcheck="false"
-            placeholder="Click 'Paste AI' or paste Markdown from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot — or drag and drop .md / .txt files here..."
+            placeholder="Click 'Paste AI' or paste Markdown from ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen, or Copilot — or drag and drop .md / .txt files here..."
           ></textarea>
           <div id="drop-overlay" class="drop-overlay hidden">Drop .md / .txt files to load or merge</div>
         </div>
@@ -482,46 +509,165 @@
     </main>
   </div>
 
-  <!-- Spacious Editorial Landing Page Below the Full-Width Studio -->
+  <!-- Product Landing Page & Visual Demos Below Live Studio -->
   <div class="web-landing-wrap">
     <div class="web-landing">
-      <!-- 1. Hero -->
-      <section id="overview" class="landing-card">
+      <!-- 1. Visual Before -> After Workflow Demos (Zero External Video Dependencies) -->
+      <section id="visual-demos" class="landing-card">
         <div class="trust-row">
-          <span class="trust-pill">markdowntodocs.com</span>
-          <span class="trust-pill">100% Local in Browser</span>
-          <span class="trust-pill">Word OMML Equations</span>
-          <span class="trust-pill">Mermaid 2x PNG + SVG</span>
-          <span class="trust-pill">Proportional Tables + CSV</span>
-          <span class="trust-pill">Zero Cloud Uploads</span>
+          <span class="trust-pill">100% Local &amp; GDPR-Friendly</span>
+          <span class="trust-pill">Zero External Video/CDN Dependencies</span>
+          <span class="trust-pill">Click Any Demo to Load in Live Studio</span>
         </div>
-        <h1>Turn Markdown and AI responses into polished documents</h1>
-        <p class="hero-sub">
-          100% local in your browser — convert <strong>ChatGPT, Claude, Gemini, DeepSeek, Kimi &amp; Perplexity</strong> responses and local <code>.md</code> files into <strong>Google Docs</strong> Rich Text, native <strong>Word (<code>.docx</code>)</strong> with editable OMML equations, and symmetrical <strong>PDF</strong> files with zero server uploads.
-        </p>
-        <div class="landing-tldr">
-          Auto-strip citation tags &amp; dead <code>sandbox:/</code> links, convert TSV/Excel tables, auto-repair &amp; hover-export <strong>Mermaid diagrams</strong> (Copy PNG / PNG / SVG / Pan &amp; Zoom), copy tables to <strong>Sheets / Excel</strong> or <strong>CSV</strong>, merge multiple <code>.md</code> files, and print clean PDFs.
+        <h2>How It Works — Interactive Before → After Workflows</h2>
+        <p>Preview what happens inside your browser tab when converting AI outputs and Markdown. Click <strong>Load in Live Studio</strong> on any card to test that workflow right above:</p>
+
+        <div class="demos-grid">
+          <!-- Demo 1: AI Chat -> Google Docs -->
+          <article class="demo-card">
+            <div class="demo-card-head">
+              <h3>AI Chat → Google Docs</h3>
+              <span class="demo-badge">3x Retina PNG + Clean Rich Text</span>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-pane demo-pane-raw">
+                <span class="demo-pane-label">Raw AI Copy</span>
+                <pre>Report :chatgpt-content-reference{index="1"}
+[Spec](sandbox:/mnt/data/spec.pdf)
+$$E = mc^2$$ | KPI | Value |</pre>
+              </div>
+              <div class="demo-flow-arrow" aria-hidden="true">→</div>
+              <div class="demo-pane demo-pane-out">
+                <span class="demo-pane-label">Google Docs Paste</span>
+                <span class="demo-out-pill">✓ Citations stripped</span>
+                <span class="demo-out-pill">✓ Formula → 3x Retina PNG</span>
+                <span class="demo-out-pill">✓ Proportional &lt;colgroup&gt; table</span>
+              </div>
+            </div>
+            <div class="demo-card-foot">
+              <span class="demo-card-note">ChatGPT, Claude, Gemini, Mistral &amp; DeepL Write</span>
+              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="google-docs">Load in Live Studio ↑</button>
+            </div>
+          </article>
+
+          <!-- Demo 2: Markdown -> Native Word (.docx) -->
+          <article class="demo-card">
+            <div class="demo-card-head">
+              <h3>Markdown → Native Word (<code>.docx</code>)</h3>
+              <span class="demo-badge">Editable OMML + DXA Columns</span>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-pane demo-pane-raw">
+                <span class="demo-pane-label">Markdown + LaTeX</span>
+                <pre>\[
+T = \frac{N}{t_{parse}}
+\]
+| Col A | Detailed Col B |</pre>
+              </div>
+              <div class="demo-flow-arrow" aria-hidden="true">→</div>
+              <div class="demo-pane demo-pane-out">
+                <span class="demo-pane-label">Offline OOXML Package</span>
+                <span class="demo-out-pill">✓ &lt;m:oMathPara&gt; Cambria Math</span>
+                <span class="demo-out-pill">✓ Fixed DXA twips (12%–40%)</span>
+                <span class="demo-out-pill">✓ A4 / Letter + Portrait/Landscape</span>
+              </div>
+            </div>
+            <div class="demo-card-foot">
+              <span class="demo-card-note">Editable in Microsoft Word, Pages &amp; LibreOffice</span>
+              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="word">Load in Live Studio ↑</button>
+            </div>
+          </article>
+
+          <!-- Demo 3: Mermaid Code -> 2x Retina PNG & SVG -->
+          <article class="demo-card">
+            <div class="demo-card-head">
+              <h3>Mermaid Code → 2x Retina PNG &amp; SVG</h3>
+              <span class="demo-badge">Auto-Repair + White/Transparent</span>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-pane demo-pane-raw">
+                <span class="demo-pane-label">Broken AI Mermaid</span>
+                <pre>flowchart
+  A[Step (v2)] → B(Parse (UTF-8))
+  subgraph Build
+    B --> C[Export]</pre>
+              </div>
+              <div class="demo-flow-arrow" aria-hidden="true">→</div>
+              <div class="demo-pane demo-pane-out">
+                <span class="demo-pane-label">Repaired Diagram</span>
+                <svg viewBox="0 0 210 56" width="100%" height="46" role="img" aria-label="Repaired Mermaid flowchart preview">
+                  <rect x="4" y="14" width="54" height="28" rx="6" fill="#FAF9F6" stroke="#C62828" stroke-width="1.5"/>
+                  <text x="31" y="32" text-anchor="middle" font-size="9" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
+                  <path d="M58 28 H76" stroke="#C62828" stroke-width="1.5" marker-end="url(#arr)"/>
+                  <rect x="78" y="14" width="58" height="28" rx="6" fill="#FAF9F6" stroke="#475569" stroke-width="1.5"/>
+                  <text x="107" y="32" text-anchor="middle" font-size="9" fill="#1C1C1B" font-family="sans-serif">Parse</text>
+                  <path d="M136 28 H154" stroke="#475569" stroke-width="1.5"/>
+                  <rect x="156" y="14" width="50" height="28" rx="6" fill="#C62828"/>
+                  <text x="181" y="32" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="sans-serif">2x PNG</text>
+                </svg>
+                <span class="demo-out-pill">Copy PNG · PNG · SVG · Zoom</span>
+              </div>
+            </div>
+            <div class="demo-card-foot">
+              <span class="demo-card-note">Zero mermaid.ink uploads — rendered locally</span>
+              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="mermaid">Load in Live Studio ↑</button>
+            </div>
+          </article>
+
+          <!-- Demo 4: Markdown Tables -> Excel / Sheets & Rich Text / HTML -->
+          <article class="demo-card">
+            <div class="demo-card-head">
+              <h3>Markdown Tables → Excel / Sheets &amp; Rich Text</h3>
+              <span class="demo-badge">1-Click Sheets + UTF-8 CSV</span>
+            </div>
+            <div class="demo-stage">
+              <div class="demo-pane demo-pane-raw">
+                <span class="demo-pane-label">GFM Pipe Table</span>
+                <pre>| Region | P95 | QPS |
+|---|---|---|
+| EU-Central | 11ms | 14.2k |
+| US-East | 13ms | 18.6k |</pre>
+              </div>
+              <div class="demo-flow-arrow" aria-hidden="true">→</div>
+              <div class="demo-pane demo-pane-out">
+                <span class="demo-pane-label">Excel / Sheets &amp; Docs</span>
+                <table class="demo-mini-table">
+                  <thead><tr><th>Region</th><th>P95</th><th>QPS</th></tr></thead>
+                  <tbody>
+                    <tr><td>EU-Central</td><td>11ms</td><td>14.2k</td></tr>
+                    <tr><td>US-East</td><td>13ms</td><td>18.6k</td></tr>
+                  </tbody>
+                </table>
+                <span class="demo-out-pill">Hover: Copy for Sheets / Excel · CSV</span>
+              </div>
+            </div>
+            <div class="demo-card-foot">
+              <span class="demo-card-note">Clean paste into Excel, Sheets, Gmail &amp; Notion</span>
+              <button class="btn btn-sm btn-key-action" type="button" data-load-demo="tables">Load in Live Studio ↑</button>
+            </div>
+          </article>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-key-action" href="#top-studio">Try Online Editor</a>
-          <a class="btn btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Add to Chrome — Auto-Open .md &amp; 1-Click Paste AI</a>
+
+        <div class="walkthrough-note">
+          <span>Want a guided troubleshooting checklist or support walkthrough for Chrome?</span>
+          <a class="btn btn-sm btn-utility" href="./support.html#walkthrough">Open Visual Guide &amp; Support →</a>
         </div>
       </section>
 
       <!-- 2. How It Works & Local .md Setup -->
       <section id="how-it-works" class="landing-card">
-        <h2>How It Works &amp; Local .md Setup</h2>
-        <p>Move from AI chat or local Markdown files to Google Docs, Word, or PDF in three local steps:</p>
+        <h2>How It Works &amp; Local <code>.md</code> Setup</h2>
+        <p>Turn AI responses or local Markdown files into office-ready documents in three steps:</p>
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">1</span>
-            <h3>Paste AI or Load .md</h3>
-            <p>Click <strong>Paste AI</strong> to clean citation tokens, convert TSV tables, and repair Mermaid syntax — or drop any <code>.md</code> file into the editor.</p>
+            <h3>Paste AI or Open <code>.md</code></h3>
+            <p>Click <strong>Paste AI</strong> to strip citation tags, convert TSV/Excel tables, and auto-repair Mermaid syntax — or drop local <code>.md</code> files into the editor.</p>
           </div>
           <div class="step-card">
             <span class="step-num">2</span>
-            <h3>Configure Typography &amp; Layout</h3>
-            <p>Select 10 office fonts, 10–24 pt size, paper format (A4, Letter, Legal, A3, A5), Portrait or Landscape, margins, headers, and Document Accent.</p>
+            <h3>Tune Typography &amp; Layout</h3>
+            <p>Pick 10 office fonts, 10–24 pt size, paper format (A4, Letter, Legal, A3, A5), Portrait or Landscape, margins, headers, and Document Accent.</p>
           </div>
           <div class="step-card">
             <span class="step-num">3</span>
@@ -533,12 +679,12 @@
         <div class="file-access-guide">
           <div>
             <h3>Open Local <code>.md</code> Files Automatically in Chrome on Double-Click</h3>
-            <p style="margin-bottom: 6px;">Enable local file access once so any <code>file:///.../README.md</code> opens formatted in Chrome with a <code>[Rendered | Raw]</code> toggle:</p>
+            <p style="margin-bottom: 6px;">Enable local file access once so any <code>file:///.../README.md</code> renders automatically with a <code>[Rendered | Raw]</code> toggle:</p>
             <ol>
               <li>Open <code>chrome://extensions</code> in Chrome.</li>
               <li>Click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong>.</li>
               <li>Turn on <strong>Allow access to file URLs</strong>.</li>
-              <li>Double-click or drag any <code>.md</code> / <code>.markdown</code> file into Chrome to render and export immediately.</li>
+              <li>Double-click or drag any <code>.md</code> or <code>.markdown</code> file into Chrome to view and export immediately.</li>
             </ol>
           </div>
           <div class="chrome-mock" aria-label="Chrome extension Allow access to file URLs illustration">
@@ -566,7 +712,7 @@
             <thead>
               <tr>
                 <th>Capability</th>
-                <th>Local Browser Studio (markdowntodocs.com)</th>
+                <th>markdowntodocs.com (100% Local · GDPR)</th>
                 <th>Cloud Converters &amp; Native Paste</th>
               </tr>
             </thead>
@@ -574,12 +720,12 @@
               <tr>
                 <td>Privacy &amp; Zero Uploads</td>
                 <td>100% client-side execution in browser memory — zero files or prompts sent over the network</td>
-                <td>Cloud tools upload documents to external servers; Drive import stores files remotely</td>
+                <td>Cloud tools upload documents to external servers; Drive import stores drafts remotely</td>
               </tr>
               <tr>
                 <td>Word Equations (OMML) &amp; LaTeX</td>
                 <td>Native editable <code>&lt;m:oMath&gt;</code> in <code>.docx</code> and crisp 2x/3x Retina PNG equations in Google Docs</td>
-                <td>Native paste leaves raw <code>\frac&#123;a&#125;&#123;b&#125;</code>; most tools flatten math into low-res images</td>
+                <td>Native paste leaves raw <code>\frac&#123;a&#125;&#123;b&#125;</code>; most converters flatten math into blurry bitmaps</td>
               </tr>
               <tr>
                 <td>Proportional Tables Without Word Splitting</td>
@@ -593,7 +739,7 @@
               </tr>
               <tr>
                 <td>Mermaid Diagrams &amp; AI Cleanup</td>
-                <td>Auto-repairs Mermaid labels, exports 2x PNG (White/Transparent) &amp; SVG, and strips AI artifacts</td>
+                <td>Auto-repairs Mermaid labels, exports 2x PNG (White/Transparent) &amp; SVG, strips AI chat artifacts</td>
                 <td>Leaves raw <code>```mermaid</code> code blocks and dead <code>sandbox:/</code> links</td>
               </tr>
             </tbody>
@@ -601,7 +747,7 @@
         </div>
       </section>
 
-      <!-- 4. FAQ -->
+      <!-- 4. FAQ (6 Items matching FAQPage JSON-LD) -->
       <section id="faq" class="landing-card">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
@@ -622,44 +768,52 @@
             <span>Yes. <strong>Paste AI</strong> auto-quotes unescaped parentheses and colons inside Mermaid labels and normalizes arrows. Hover any diagram to copy or download 2x Retina PNG (White or Transparent), download vector SVG, or inspect in Pan &amp; Zoom.</span>
           </div>
           <div class="faq-item">
-            <strong>5. Does my Markdown or AI chat text ever leave my device?</strong>
-            <span>Never. All libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled locally with zero servers, zero telemetry, and zero external CDNs.</span>
+            <strong>5. Can I copy Markdown tables to Excel/Google Sheets or paste Rich Text into Gmail &amp; Notion?</strong>
+            <span>Yes. Hover any table in <strong>Live Studio</strong> to copy it for <strong>Google Sheets / Excel</strong> or download <strong>CSV</strong> (UTF-8 BOM). <strong>Copy for Google Docs / Word</strong> also pastes cleanly into Gmail, Notion, Confluence, and Slack.</span>
+          </div>
+          <div class="faq-item">
+            <strong>6. Does my Markdown or AI chat text (ChatGPT, Claude, Mistral, DeepL Write) ever leave my device?</strong>
+            <span>Never. All libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled locally with zero servers, zero telemetry, and zero external CDNs — 100% GDPR-friendly.</span>
           </div>
         </div>
       </section>
 
-      <!-- 5. Specialized SEO Tools -->
-      <section id="seo-guides" class="landing-card">
-        <h2>Specialized Converters &amp; Workflow Guides</h2>
-        <p>Open focused workflows and technical guides for every export format:</p>
+      <!-- 5. Guides & Converters (All 8 Thematic Pages + 3 AI Guides) -->
+      <section id="guides-converters" class="landing-card">
+        <h2>Guides &amp; Converters</h2>
+        <p>Explore all 8 specialized local converters with Before → After visual demos and step-by-step instructions:</p>
         <div class="routes-grid">
           <a class="route-card" href="./markdown-to-google-docs/">
             <strong>Markdown to Google Docs</strong>
-            <span>1-click Rich Text + Retina PNG equations &amp; proportional tables.</span>
+            <span>ChatGPT, Claude, Gemini, DeepSeek &amp; Mistral → Rich Text + Retina PNG equations.</span>
           </a>
           <a class="route-card" href="./markdown-to-word/">
             <strong>Markdown to Word (.docx)</strong>
-            <span>Offline OOXML with editable OMML formulas &amp; DXA table widths.</span>
+            <span>Offline OOXML with editable OMML formulas &amp; proportional DXA table widths.</span>
           </a>
           <a class="route-card" href="./markdown-to-pdf/">
             <strong>Markdown to PDF</strong>
-            <span>Multi-Page &amp; Single-Page Continuous PDF with @page margins.</span>
-          </a>
-          <a class="route-card" href="./markdown-to-rich-text/">
-            <strong>Markdown to Rich Text</strong>
-            <span>Paste AI chats into Google Docs, Word, Gmail, or Notion cleanly.</span>
+            <span>Multi-Page &amp; Single-Page Continuous PDF with @page margins and zero URL headers.</span>
           </a>
           <a class="route-card" href="./mermaid-to-png/">
             <strong>Mermaid to PNG (2x Retina)</strong>
-            <span>Auto-repair AI Mermaid syntax and export White or Transparent PNG.</span>
+            <span>Auto-repair AI Mermaid syntax and export White or Transparent 2x PNG.</span>
           </a>
           <a class="route-card" href="./mermaid-to-svg/">
             <strong>Mermaid to SVG Vector</strong>
-            <span>Inspect with Pan &amp; Zoom and download crisp scalable SVG diagrams.</span>
+            <span>Inspect complex charts in Pan &amp; Zoom and download crisp scalable SVG.</span>
+          </a>
+          <a class="route-card" href="./markdown-to-rich-text/">
+            <strong>Markdown to Rich Text</strong>
+            <span>Clean paste for Gmail, Notion, Confluence &amp; Slack with zero dark backgrounds.</span>
           </a>
           <a class="route-card" href="./markdown-to-html/">
             <strong>Markdown to Clean HTML</strong>
-            <span>Sanitized semantic HTML snippets &amp; standalone styled .html files.</span>
+            <span>Sanitized semantic HTML snippets &amp; self-contained standalone .html files.</span>
+          </a>
+          <a class="route-card" href="./markdown-tables-to-excel/">
+            <strong>Markdown Tables to Excel &amp; Sheets</strong>
+            <span>1-click Copy for Excel / Google Sheets &amp; UTF-8 BOM CSV export.</span>
           </a>
         </div>
         <div class="guides-strip">
@@ -696,7 +850,7 @@
           <ul class="plan-list">
             <li>
               <strong>Markdown Viewer &amp; Split Workspace</strong>
-              <span>Auto-open <code>.md</code>, sync scroll, clean AI paste for ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen &amp; Copilot.</span>
+              <span>Auto-open <code>.md</code>, sync scroll, clean AI paste for ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen &amp; Copilot.</span>
             </li>
             <li>
               <strong>Copy for Google Docs / Word</strong>

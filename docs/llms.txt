@@ -1,32 +1,34 @@
 # Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-> https://markdowntodocs.com/ — 100% local Chrome Manifest V3 extension & web converter published by PageRow. Support: support@markdowntodocs.com. Convert Markdown and AI answers to Google Docs, Word DOCX, HTML, CSV, and PDF without uploading text.
+> https://markdowntodocs.com/ — 100% local GDPR-friendly Live Studio & Chrome Manifest V3 extension published by PageRow. Supports ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot, and local .md files. Zero server uploads. Support: support@markdowntodocs.com.
 
-## Capabilities
-- Auto-renders local .md and .markdown files in Chrome (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
-- Split-screen editor with live preview, Outline heading jump dropdown, - Auto + zoom, Mermaid diagrams (with Paste AI auto-repair, Pan & Zoom modal, and hover Copy PNG / PNG / SVG with White or Transparent background), and synchronized scrolling.
-- Copy for Google Docs / Word: Rich Text through the ClipboardItem API; proportional tables (12%-40% bounded column widths, overflow-wrap: break-word; word-break: normal) and Retina PNG equations.
-- Word .docx export generated offline with native OMML equations (m:oMath / m:oMathPara), proportional fixed-layout DXA table widths, and embedded PNG diagrams.
-- Table hover-export directly to Sheets/Excel clipboard (Copy for Sheets / Excel) and UTF-8 BOM CSV, plus Copy Clean HTML and Download Standalone .html.
-- PDF printing: Multi-Page and Single-Page Continuous, Portrait and Landscape, margin control, 5 standard paper sizes (A4, Letter, Legal, A3, A5) with automatic US Letter / A4 detection.
-- Batch merge of several .md files with page breaks and custom header / footer.
-- Automatic cleanup of artifacts from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen and Copilot.
-- Publisher: PageRow (https://markdowntodocs.com/) · Support: support@markdowntodocs.com · 54 CWS locales · Manifest V3 · Zero external servers or telemetry.
+## Core Capabilities & Local Privacy Guarantees
+- Live Studio (https://markdowntodocs.com/) & Chrome Manifest V3 extension running 100% locally in browser memory — GDPR-friendly with zero server uploads, zero Google Drive OAuth, and zero telemetry.
+- Supported AI assistants (global & European): ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, and Copilot — strips citation markers, reference tokens, and broken sandbox:/ links while auto-converting TSV tables.
+- Auto-renders local .md and .markdown files in Chrome on double-click (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
+- Markdown to Google Docs: Rich Text via ClipboardItem API with proportional tables (12%–40% bounded column widths, overflow-wrap: break-word; word-break: normal) and crisp 2x/3x Retina PNG equations.
+- Markdown to Word (.docx): Offline OOXML assembly via fflate with native editable Word OMML equations (<m:oMath> and <m:oMathPara> in Cambria Math) and fixed-layout proportional DXA column widths.
+- Markdown to PDF: Isolated @page print iframe with zero chrome-extension:// or browser URL headers; Multi-Page and Single-Page Continuous modes; Portrait & Landscape; A4, Letter, Legal, A3, A5.
+- Mermaid to PNG (2x) & SVG: Local Mermaid v12 rendering with automatic AI syntax repair, Pan & Zoom inspector (0.3x–4x), 2x Retina PNG (White or Transparent background), and normalized vector SVG export.
+- Markdown Tables to Excel & Google Sheets + Rich Text / Clean HTML: Hover any table for 1-click Copy for Sheets / Excel or UTF-8 BOM CSV export; paste clean light-mode Rich Text into Gmail, Notion, Confluence, and Slack; DOMPurify-sanitized HTML.
+- Batch multi-file .md merge with optional page breaks, running headers/footers, Document Accent colors, Quick Styles, Outline jump menu, and synchronized scrolling.
+- Publisher: PageRow (https://markdowntodocs.com/) · Support: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8 · Uninstall Form: https://forms.gle/gJb8syKJEdGC7fV6A.
 
-## Pages
-- [Home](https://markdowntodocs.com/)
+## 8 Specialized Converters & Guides
+- [Live Studio (Home)](https://markdowntodocs.com/)
 - [Markdown to Google Docs](https://markdowntodocs.com/markdown-to-google-docs/)
 - [Markdown to Word (.docx)](https://markdowntodocs.com/markdown-to-word/)
 - [Markdown to PDF](https://markdowntodocs.com/markdown-to-pdf/)
-- [Markdown to HTML](https://markdowntodocs.com/markdown-to-html/)
-- [Markdown to Rich Text](https://markdowntodocs.com/markdown-to-rich-text/)
-- [Mermaid to PNG](https://markdowntodocs.com/mermaid-to-png/)
+- [Mermaid to PNG (2x)](https://markdowntodocs.com/mermaid-to-png/)
 - [Mermaid to SVG](https://markdowntodocs.com/mermaid-to-svg/)
-- [ChatGPT to Google Docs](https://markdowntodocs.com/chatgpt-to-google-docs.html)
-- [DeepSeek & Kimi to Word](https://markdowntodocs.com/deepseek-kimi-to-word.html)
+- [Markdown to Rich Text](https://markdowntodocs.com/markdown-to-rich-text/)
+- [Markdown to Clean HTML](https://markdowntodocs.com/markdown-to-html/)
+- [Markdown Tables to Excel & Sheets](https://markdowntodocs.com/markdown-tables-to-excel/)
+- [ChatGPT & AI Chats to Google Docs](https://markdowntodocs.com/chatgpt-to-google-docs.html)
+- [DeepSeek, Kimi & Qwen to Word](https://markdowntodocs.com/deepseek-kimi-to-word.html)
 - [Offline Markdown to PDF](https://markdowntodocs.com/offline-markdown-to-pdf.html)
 - [Support](https://markdowntodocs.com/support.html)
 - [Privacy Policy](https://markdowntodocs.com/privacy.html)
 
-## Full documentation
+## Full Technical Documentation
 - https://markdowntodocs.com/llms-full.txt

@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uninstalled — Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
   <link rel="canonical" href="https://markdowntodocs.com/uninstall.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/web-pages.css" />
 </head>
 <body>
   <div class="web-header-wrap">
     <header class="site-header">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./index.html" title="Markdown Viewer, Editor &amp; Converter — Live Studio">
         <span class="mark" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-            <rect width="128" height="128" rx="28" fill="#C62828"/>
-            <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
-            <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
+            <rect width="128" height="128" rx="26" fill="#C62828"/>
+            <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+            <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <div class="brand-title-wrap">
@@ -24,9 +26,9 @@
         </div>
       </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-key-action" href="./index.html">← Back to Studio</a>
+        <a class="btn btn-sm btn-key-action" href="./index.html#live-studio">← Live Studio</a>
         <a class="btn btn-sm btn-utility" href="./index.html#how-it-works">How It Works</a>
-        <a class="btn btn-sm btn-utility" href="./index.html#seo-guides">SEO Guides</a>
+        <a class="btn btn-sm btn-utility" href="./index.html#guides-converters">Guides &amp; Converters</a>
         <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
@@ -40,16 +42,27 @@
       <h1>Extension uninstalled</h1>
       <p>
         Thank you for trying <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong>.
-        Because everything runs 100% locally, no account data was stored on any server.
+        Because everything runs 100% locally, no account data was stored on any server. You can continue using the free online
+        <a href="./index.html#live-studio">Live Studio</a> anytime, or tell us why you uninstalled in 15 seconds:
       </p>
-      <p>
-        If you ran into an issue, contact <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>,
-        share 30-second feedback, or keep using the free online converter at <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a>:
-      </p>
-      <div class="nav">
-        <a class="btn btn-primary" href="https://forms.gle/5cNPYt1mq9QMNvqy5" target="_blank" rel="noopener noreferrer">Share Feedback</a>
-        <a class="btn btn-key-action" href="./index.html">← Back to Studio</a>
-        <a class="btn btn-utility" href="./support.html">Support</a>
+
+      <div class="feedback-card" id="uninstall-card">
+        <strong style="font-size: 14px;">1. What prompted you to uninstall?</strong>
+        <div class="topic-chips" role="group" aria-label="Uninstall reason">
+          <button class="topic-chip is-selected" type="button" data-reason="Local .md files did not open">Local .md files didn't open</button>
+          <button class="topic-chip" type="button" data-reason="Google Docs paste issue">Google Docs paste issue</button>
+          <button class="topic-chip" type="button" data-reason="Word (.docx) or PDF issue">Word (.docx) / PDF issue</button>
+          <button class="topic-chip" type="button" data-reason="Missing a feature">Missing a feature</button>
+          <button class="topic-chip" type="button" data-reason="Only needed it once">Only needed it once</button>
+          <button class="topic-chip" type="button" data-reason="Using another tool">Using another tool</button>
+        </div>
+        <label for="uninstall-note" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">2. Anything we should improve? (optional):</label>
+        <textarea id="uninstall-note" class="feedback-textarea" placeholder="Quick details help us fix bugs faster..."></textarea>
+        <div class="nav">
+          <a id="uninstall-form-btn" class="btn btn-primary" href="https://forms.gle/gJb8syKJEdGC7fV6A" target="_blank" rel="noopener noreferrer">Submit Uninstall Feedback →</a>
+          <a id="uninstall-mailto-btn" class="btn btn-key-action" href="mailto:support@markdowntodocs.com?subject=Uninstall%20Feedback">Email support@markdowntodocs.com</a>
+          <a class="btn btn-utility" href="./index.html#live-studio">← Live Studio</a>
+        </div>
       </div>
     </div>
 
@@ -75,6 +88,26 @@
         document.documentElement.setAttribute('data-theme',n);
         try{localStorage.setItem(wk,n);localStorage.setItem(sk,JSON.stringify(n));}catch(e){}
       });
+
+      var reason="Local .md files did not open";
+      var noteEl=document.getElementById('uninstall-note');
+      var mailBtn=document.getElementById('uninstall-mailto-btn');
+      function updateMailto(){
+        if(!mailBtn)return;
+        var subj=encodeURIComponent('Uninstall Feedback: '+reason);
+        var body=encodeURIComponent('Reason: '+reason+'\n\nNotes:\n'+(noteEl?noteEl.value:''));
+        mailBtn.setAttribute('href','mailto:support@markdowntodocs.com?subject='+subj+'&body='+body);
+      }
+      document.querySelectorAll('#uninstall-card .topic-chip').forEach(function(chip){
+        chip.addEventListener('click',function(){
+          document.querySelectorAll('#uninstall-card .topic-chip').forEach(function(c){c.classList.remove('is-selected');});
+          chip.classList.add('is-selected');
+          reason=chip.getAttribute('data-reason')||'Feedback';
+          updateMailto();
+        });
+      });
+      if(noteEl)noteEl.addEventListener('input',updateMailto);
+      updateMailto();
     })();
   </script>
 </body>

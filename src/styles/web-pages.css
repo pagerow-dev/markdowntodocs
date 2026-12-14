@@ -276,6 +276,151 @@ a {
   color: var(--muted);
 }
 
+/* Visual Before -> After Workflow Card on SEO Pages */
+.seo-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin: 14px 0 16px;
+}
+
+.seo-demo-pane {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.seo-demo-pane-out {
+  border-color: rgba(198, 40, 40, 0.4);
+}
+
+.seo-demo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--subtle-text);
+  margin-bottom: 8px;
+}
+
+.seo-demo-pane pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.seo-demo-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.seo-demo-list li {
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.seo-demo-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: var(--toolbar);
+  border: 1px solid var(--border-strong);
+  color: #C62828;
+  font-weight: 800;
+  animation: seoArrowPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes seoArrowPulse {
+  0%, 100% { transform: translateX(-2px); opacity: 0.7; }
+  50% { transform: translateX(3px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seo-demo-arrow {
+    animation: none;
+  }
+}
+
+/* Interactive Support & Uninstall Feedback Card */
+.feedback-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 14px;
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.topic-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--control);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topic-chip:hover {
+  border-color: #C62828;
+}
+
+.topic-chip.is-selected {
+  background-color: #C62828;
+  border-color: #C62828;
+  color: #FFFFFF;
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 86px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 767px) {
+  .seo-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-demo-arrow {
+    margin: 0 auto;
+    transform: rotate(90deg);
+    animation: none;
+  }
+}
+
 table.cmp {
   width: 100%;
   border-collapse: collapse;

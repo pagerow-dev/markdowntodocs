@@ -21,7 +21,8 @@
    - Homepage URL: `https://markdowntodocs.com/`
    - Support URL: `https://markdowntodocs.com/support.html`
    - Support Email: `support@markdowntodocs.com`
-   - Feedback URL: `https://forms.gle/5cNPYt1mq9QMNvqy5`
+   - Support Form URL: `https://forms.gle/zqfSjAYLtBGDnu7j8`
+   - Uninstall Feedback URL: `https://forms.gle/gJb8syKJEdGC7fV6A`
    - Permission Justification (`storage` only): Persist user theme, preview typography settings, local draft text, dismissed `file://` banner state, and optional local license key. Zero external servers.
 5. **Single Purpose Statement**
    - View, edit, merge, and convert Markdown files and AI text locally into Rich Text (Google Docs/Word), DOCX, HTML, and PDF inside Chrome.

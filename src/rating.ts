@@ -1,6 +1,6 @@
 import { getStorageValues, setStorageValues } from './storage';
 
-export const FEEDBACK_FORM_URL = 'https://forms.gle/5cNPYt1mq9QMNvqy5';
+export const FEEDBACK_FORM_URL = 'https://forms.gle/zqfSjAYLtBGDnu7j8';
 export const RATING_TRIGGER_THRESHOLD = 3;
 export const FALLBACK_CWS_URL = 'https://chromewebstore.google.com/';
 

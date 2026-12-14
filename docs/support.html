@@ -6,6 +6,8 @@
   <title>Support — Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
   <meta name="description" content="Get support for Markdown Viewer, Editor & Converter to Google Docs, Word & PDF (markdowntodocs.com), published by PageRow: local .md file setup, Google Docs Rich Text paste, Word .docx OMML equations, Mermaid diagrams, and PDF printing." />
   <link rel="canonical" href="https://markdowntodocs.com/support.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/web-pages.css" />
   <script type="application/ld+json">
   {
@@ -20,12 +22,12 @@
 <body>
   <div class="web-header-wrap">
     <header class="site-header">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./index.html" title="Markdown Viewer, Editor &amp; Converter — Live Studio">
         <span class="mark" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-            <rect width="128" height="128" rx="28" fill="#C62828"/>
-            <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
-            <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
+            <rect width="128" height="128" rx="26" fill="#C62828"/>
+            <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+            <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <div class="brand-title-wrap">
@@ -34,9 +36,9 @@
         </div>
       </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a class="btn btn-sm btn-key-action" href="./index.html">← Back to Studio</a>
+        <a class="btn btn-sm btn-key-action" href="./index.html#live-studio">← Live Studio</a>
         <a class="btn btn-sm btn-utility" href="./index.html#how-it-works">How It Works</a>
-        <a class="btn btn-sm btn-utility" href="./index.html#seo-guides">SEO Guides</a>
+        <a class="btn btn-sm btn-utility" href="./index.html#guides-converters">Guides &amp; Converters</a>
         <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
@@ -50,22 +52,37 @@
       <h1>Support — markdowntodocs.com</h1>
       <p>
         Need help with <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> (published by <strong>PageRow</strong>)?
-        Contact our support team directly at <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
-        or submit quick feedback using our form.
+        Choose a topic below to open our Support Form or send a pre-filled email to
+        <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>.
       </p>
-      <div class="nav">
-        <a class="btn btn-primary" href="mailto:support@markdowntodocs.com">Email support@markdowntodocs.com</a>
-        <a class="btn btn-key-action" href="./index.html">← Back to Studio</a>
-        <a class="btn btn-utility" href="https://forms.gle/5cNPYt1mq9QMNvqy5" target="_blank" rel="noopener noreferrer">Submit Feedback Form</a>
+
+      <div class="feedback-card" id="support-card">
+        <strong style="font-size: 14px;">1. Pick a topic in 1 click:</strong>
+        <div class="topic-chips" role="group" aria-label="Support topic">
+          <button class="topic-chip is-selected" type="button" data-topic="Local .md Auto-Open">Local .md Auto-Open</button>
+          <button class="topic-chip" type="button" data-topic="Google Docs Paste">Google Docs Paste</button>
+          <button class="topic-chip" type="button" data-topic="Word (.docx) & OMML">Word (.docx) &amp; OMML</button>
+          <button class="topic-chip" type="button" data-topic="Mermaid Diagrams">Mermaid Diagrams</button>
+          <button class="topic-chip" type="button" data-topic="Tables to Excel / CSV">Tables to Excel / CSV</button>
+          <button class="topic-chip" type="button" data-topic="Bug / Feature Request">Bug / Feature Request</button>
+        </div>
+        <label for="support-note" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">2. Describe your question or environment (optional):</label>
+        <textarea id="support-note" class="feedback-textarea" placeholder="Chrome version, OS, or example Markdown snippet..."></textarea>
+        <div class="nav">
+          <a id="support-form-btn" class="btn btn-primary" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Open Support Form →</a>
+          <a id="support-mailto-btn" class="btn btn-key-action" href="mailto:support@markdowntodocs.com?subject=Support%3A%20Local%20.md%20Auto-Open">Email support@markdowntodocs.com</a>
+          <a class="btn btn-utility" href="./index.html#live-studio">← Live Studio</a>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>Common Questions &amp; Troubleshooting</h2>
+    <div id="walkthrough" class="card">
+      <h2>Common Questions &amp; Visual Walkthrough</h2>
       <ul>
         <li><strong>Local <code>.md</code> files show raw text:</strong> Open <code>chrome://extensions</code> → <strong>Details</strong> on the extension → enable <strong>Allow access to file URLs</strong>.</li>
-        <li><strong>Wide tables in Google Docs:</strong> Select <strong>Landscape</strong> before clicking <strong>Copy for Google Docs / Word</strong>, then set <em>File → Page setup → Landscape</em> in Google Docs before pasting.</li>
-        <li><strong>Mermaid diagram syntax from AI chats:</strong> Use <strong>Paste AI</strong> to auto-quote node labels with parentheses or special characters, or hover any diagram to export 2x PNG (White / Transparent) or SVG.</li>
+        <li><strong>Wide tables in Google Docs:</strong> Select <strong>Landscape</strong> in <strong>Page &amp; PDF ▾</strong> before clicking <strong>Copy for Google Docs / Word</strong>, then set <em>File → Page setup → Landscape</em> in Google Docs before pasting.</li>
+        <li><strong>Mermaid diagram syntax from AI chats:</strong> Click <strong>Paste AI</strong> to auto-quote node labels with parentheses or special characters, or hover any diagram to export 2x PNG (White / Transparent) or SVG.</li>
+        <li><strong>Excel / Google Sheets tables:</strong> Hover any rendered table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> or <strong>CSV</strong> (UTF-8 BOM).</li>
       </ul>
       <p style="margin-bottom: 0;">
         Publisher: <strong>PageRow</strong> · Canonical URL: <a href="https://markdowntodocs.com/support.html">https://markdowntodocs.com/support.html</a> · Support Email: <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
@@ -94,6 +111,26 @@
         document.documentElement.setAttribute('data-theme',n);
         try{localStorage.setItem(wk,n);localStorage.setItem(sk,JSON.stringify(n));}catch(e){}
       });
+
+      var selectedTopic='Local .md Auto-Open';
+      var noteEl=document.getElementById('support-note');
+      var mailBtn=document.getElementById('support-mailto-btn');
+      function updateMailto(){
+        if(!mailBtn)return;
+        var subj=encodeURIComponent('Support ('+selectedTopic+') — markdowntodocs.com');
+        var body=encodeURIComponent('Topic: '+selectedTopic+'\n\nDetails:\n'+(noteEl?noteEl.value:''));
+        mailBtn.setAttribute('href','mailto:support@markdowntodocs.com?subject='+subj+'&body='+body);
+      }
+      document.querySelectorAll('#support-card .topic-chip').forEach(function(chip){
+        chip.addEventListener('click',function(){
+          document.querySelectorAll('#support-card .topic-chip').forEach(function(c){c.classList.remove('is-selected');});
+          chip.classList.add('is-selected');
+          selectedTopic=chip.getAttribute('data-topic')||'Support';
+          updateMailto();
+        });
+      });
+      if(noteEl)noteEl.addEventListener('input',updateMailto);
+      updateMailto();
     })();
   </script>
 </body>

@@ -19,4 +19,4 @@ This Chrome Manifest V3 extension and web converter process all data strictly in
 - Home: https://markdowntodocs.com/
 - Support: https://markdowntodocs.com/support.html
 - Email: support@markdowntodocs.com
-- Feedback Form: https://forms.gle/5cNPYt1mq9QMNvqy5
+- Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8

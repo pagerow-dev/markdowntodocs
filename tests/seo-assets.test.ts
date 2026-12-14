@@ -54,15 +54,19 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       'support.html',
       'uninstall.html',
       'llms.txt',
+      'llms-full.txt',
       'robots.txt',
       'sitemap.xml',
       'CNAME',
+      'favicon.svg',
+      'apple-touch-icon.png',
       'cws-submission-checklist.md',
       'markdown-to-google-docs/index.html',
       'markdown-to-word/index.html',
       'markdown-to-pdf/index.html',
       'markdown-to-html/index.html',
       'markdown-to-rich-text/index.html',
+      'markdown-tables-to-excel/index.html',
       'mermaid-to-png/index.html',
       'mermaid-to-svg/index.html',
     ];
@@ -79,19 +83,25 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('PageRow');
     expect(indexHtml).toContain('support@markdowntodocs.com');
     expect(indexHtml).toContain('https://markdowntodocs.com/');
+    expect(indexHtml).toContain('href="/favicon.svg"');
     expect(indexHtml).toContain('Get Chrome Extension');
-    expect(indexHtml).toContain('Add to Chrome — Auto-Open .md &amp; 1-Click Paste AI');
-    expect(indexHtml).toContain('How It Works &amp; Local .md Setup');
+    expect(indexHtml).toContain('Add to Chrome — Auto-Open .md Files');
+    expect(indexHtml).toContain('Jump to Live Studio');
+    expect(indexHtml).toContain('Live Studio');
+    expect(indexHtml).toContain('Guides &amp; Converters');
     expect(indexHtml).toContain('Allow access to file URLs');
     expect(indexHtml).toContain('Why 100% Local Beats Cloud Converters');
-    expect(indexHtml).toContain('Turn Markdown and AI responses into polished documents');
+    expect(indexHtml).toContain('Convert Markdown &amp; AI Chats into Clean Google Docs, Word &amp; PDF — 100% Locally');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
     expect(indexHtml).toContain('id="btn-sample"');
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
+    expect(indexHtml).toContain('Mistral');
+    expect(indexHtml).toContain('DeepL Write');
     expect(indexHtml).toContain('DeepSeek');
     expect(indexHtml).toContain('Kimi');
-    expect(indexHtml).not.toMatch(/webutilitystudio|zoronext/i);
+    expect(indexHtml).toContain('./markdown-tables-to-excel/');
+    expect(indexHtml).not.toMatch(/webutilitystudio|zoronext|5cNPYt1mq9QMNvqy5/i);
 
     const headerMatch = indexHtml.match(/<header[^>]*>[\s\S]*?<\/header>/);
     expect(headerMatch).not.toBeNull();
@@ -100,17 +110,37 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(headerMatch![0]).not.toContain('PageRow');
     expect(headerMatch![0]).not.toContain('brand-studio-pill');
 
+    const tablesPage = fs.readFileSync(
+      path.join(ROOT, 'docs', 'markdown-tables-to-excel', 'index.html'),
+      'utf8'
+    );
+    expect(tablesPage).toContain('"@type":"BreadcrumbList"');
+    expect(tablesPage).toContain('"@type":"FAQPage"');
+    expect(tablesPage).toContain('"@type":"HowTo"');
+    expect(tablesPage).toContain('← Live Studio');
+
+    const supportHtml = fs.readFileSync(path.join(ROOT, 'docs', 'support.html'), 'utf8');
+    const privacyHtml = fs.readFileSync(path.join(ROOT, 'docs', 'privacy.html'), 'utf8');
+    const uninstallHtml = fs.readFileSync(path.join(ROOT, 'docs', 'uninstall.html'), 'utf8');
+    const bgTs = fs.readFileSync(path.join(ROOT, 'src', 'background.ts'), 'utf8');
+    expect(supportHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
+    expect(privacyHtml).toContain('https://forms.gle/zqfSjAYLtBGDnu7j8');
+    expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
+    expect(bgTs).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
+    expect(supportHtml + privacyHtml + uninstallHtml + bgTs).not.toContain('5cNPYt1mq9QMNvqy5');
+
     const chatgptGuide = fs.readFileSync(
       path.join(ROOT, 'docs', 'chatgpt-to-google-docs.html'),
       'utf8'
     );
     expect(chatgptGuide).toContain('https://markdowntodocs.com/chatgpt-to-google-docs.html');
     expect(chatgptGuide).toContain('Why not just native Google Docs Markdown?');
-    expect(chatgptGuide).not.toMatch(/webutilitystudio/i);
+    expect(chatgptGuide).not.toMatch(/webutilitystudio|zoronext|5cNPYt1mq9QMNvqy5/i);
 
     const sitemap = fs.readFileSync(path.join(ROOT, 'docs', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('https://markdowntodocs.com/');
     expect(sitemap).toContain('https://markdowntodocs.com/markdown-to-google-docs/');
+    expect(sitemap).toContain('https://markdowntodocs.com/markdown-tables-to-excel/');
     expect(sitemap).toContain('https://markdowntodocs.com/mermaid-to-svg/');
     expect(sitemap).toContain('https://markdowntodocs.com/support.html');
   });

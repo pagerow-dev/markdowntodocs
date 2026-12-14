@@ -1,28 +1,36 @@
 # Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-> https://markdowntodocs.com/ — 100% local Chrome Manifest V3 extension & web converter published by PageRow. Support: support@markdowntodocs.com. Convert Markdown and AI answers to Google Docs, Word DOCX, HTML, CSV, and PDF without uploading text.
+> https://markdowntodocs.com/ — 100% local GDPR-friendly Live Studio & Chrome Manifest V3 extension published by PageRow. Supports ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot, and local .md files. Zero server uploads. Support: support@markdowntodocs.com.
 
-## Capabilities
-- Auto-renders local .md and .markdown files in Chrome (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
-- Split-screen editor with live preview, Outline heading jump dropdown, - Auto + zoom, Mermaid diagrams (with Paste AI auto-repair, Pan & Zoom modal, and hover Copy PNG / PNG / SVG with White or Transparent background), and synchronized scrolling.
-- Copy for Google Docs / Word: Rich Text through the ClipboardItem API; proportional tables (12%-40% bounded column widths, overflow-wrap: break-word; word-break: normal) and Retina PNG equations.
-- Word .docx export generated offline with native OMML equations (m:oMath / m:oMathPara), proportional fixed-layout DXA table widths, and embedded PNG diagrams.
-- Table hover-export directly to Sheets/Excel clipboard (Copy for Sheets / Excel) and UTF-8 BOM CSV, plus Copy Clean HTML and Download Standalone .html.
-- PDF printing: Multi-Page and Single-Page Continuous, Portrait and Landscape, margin control, 5 standard paper sizes (A4, Letter, Legal, A3, A5) with automatic US Letter / A4 detection.
-- Batch merge of several .md files with page breaks and custom header / footer.
-- Automatic cleanup of artifacts from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen and Copilot.
-- Publisher: PageRow (https://markdowntodocs.com/) · Support: support@markdowntodocs.com · 54 CWS locales · Manifest V3 · Zero external servers or telemetry.
+## Core Capabilities & Architecture
+- Live Studio (https://markdowntodocs.com/) & Chrome Manifest V3 extension running 100% locally in browser memory — GDPR-friendly with zero server uploads, zero Google Drive OAuth, and zero telemetry.
+- Supported AI assistants (global & European): ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, and Copilot — strips citation markers, reference tokens, and broken sandbox:/ links while auto-converting TSV tables.
+- Auto-renders local .md and .markdown files in Chrome on double-click (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
+- Markdown to Google Docs: Rich Text via ClipboardItem API with proportional tables (12%–40% bounded column widths, overflow-wrap: break-word; word-break: normal) and crisp 2x/3x Retina PNG equations.
+- Markdown to Word (.docx): Offline OOXML assembly via fflate with native editable Word OMML equations (<m:oMath> and <m:oMathPara> in Cambria Math) and fixed-layout proportional DXA column widths.
+- Markdown to PDF: Isolated @page print iframe with zero chrome-extension:// or browser URL headers; Multi-Page and Single-Page Continuous modes; Portrait & Landscape; A4, Letter, Legal, A3, A5.
+- Mermaid to PNG (2x) & SVG: Local Mermaid v12 rendering with automatic AI syntax repair, Pan & Zoom inspector (0.3x–4x), 2x Retina PNG (White or Transparent background), and normalized vector SVG export.
+- Markdown Tables to Excel & Google Sheets + Rich Text / Clean HTML: Hover any table for 1-click Copy for Sheets / Excel or UTF-8 BOM CSV export; paste clean light-mode Rich Text into Gmail, Notion, Confluence, and Slack; DOMPurify-sanitized HTML.
+- Batch multi-file .md merge with optional page breaks, running headers/footers, Document Accent colors, Quick Styles, Outline jump menu, and synchronized scrolling.
+- Publisher: PageRow (https://markdowntodocs.com/) · Support: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8 · Uninstall Form: https://forms.gle/gJb8syKJEdGC7fV6A.
 
-## Privacy model
-All parsing (marked), sanitising (DOMPurify), math (KaTeX), diagrams (Mermaid) and DOCX packaging (fflate) are bundled locally. Zero network requests with user text.
+## Privacy & GDPR Model
+All Markdown parsing (marked), HTML sanitization (DOMPurify), math typesetting (KaTeX), diagram rendering (Mermaid v12), and OOXML/XLSX ZIP assembly (fflate) are bundled locally inside the browser. Zero network requests carry user text, documents, or file paths.
 
-## Markdown to Google Docs Converter — 100% Local Rich Text, Tables & Formulas
-Convert Markdown into clean Rich Text (`text/html` + `text/plain`) locally via the ClipboardItem API. Tables keep proportional column widths (12%–40%) with zero mid-word breaks, and equations paste as crisp Retina PNGs.
+## Supported AI Models & Notation
+- ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot
+- Math delimiters: $...$, $$...$$, \(...\), \[...\]
+- Tables: GFM pipe tables and pasted Gemini/Excel TSV tables
+- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, pie
+
+## Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral
+URL: https://markdowntodocs.com/markdown-to-google-docs/
+Direct answer: Live Studio converts Markdown and AI responses from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into clean Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep bounded column widths (12%–40%) with `word-break: normal`, and equations paste as 3x Retina PNGs — with zero Google Drive OAuth.
 
 Steps:
-1. Paste Markdown or AI output: Click Paste AI in the studio to strip citations and auto-repair Mermaid syntax.
+1. Paste Markdown or AI output: Click Paste AI in Live Studio to strip citations, convert TSV tables, and auto-repair Mermaid syntax.
 2. Pick typography & orientation: Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.
-3. Copy for Google Docs / Word: Writes table-layout: fixed HTML tables and Retina PNG formulas directly to your clipboard.
+3. Copy for Google Docs / Word: Writes table-layout: fixed HTML tables and 3x Retina PNG formulas directly to your clipboard.
 4. Paste into docs.new: Press Cmd+V or Ctrl+V in Google Docs. In Landscape mode, set File → Page setup → Landscape first.
 
 FAQ:
@@ -33,7 +41,8 @@ Q: How do I paste wide tables cleanly?
 A: Switch to Landscape, click Copy for Google Docs / Word, and set File → Page setup → Landscape in Google Docs before pasting.
 
 ## Markdown to Word (.docx) Converter — Native OMML Equations & Fixed Tables
-Build genuine OOXML `.docx` archives locally in your browser using `fflate`. Every formula converts to native Word OMML (`Cambria Math`), and every table receives exact proportional DXA column widths.
+URL: https://markdowntodocs.com/markdown-to-word/
+Direct answer: Live Studio builds genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` formula converts to native editable Word OMML (`<m:oMath>` / `<m:oMathPara>`), and every table receives exact proportional DXA column widths (12%–40%).
 
 Steps:
 1. Load or paste Markdown: Supports GFM tables, callouts, checklists, images, Mermaid PNGs, and LaTeX.
@@ -42,58 +51,30 @@ Steps:
 
 FAQ:
 Q: Are Word equations editable?
-A: Yes. The converter emits native Word OMML XML rather than flat text or bitmaps.
+A: Yes. Live Studio emits native Word OMML XML rather than flat text or bitmaps.
 
 Q: Are table words broken mid-word?
 A: No. Proportional DXA column widths (12%–40%) and normal word-breaking prevent mid-word splits.
 
-## Markdown to PDF Offline — Multi-Page & Single-Page Continuous
-Print through an isolated CSS Paged Media frame with exact `@page` sizes and zero browser URL footers. Tables repeat headers cleanly across pages without splitting words mid-word.
+## Markdown to PDF Offline — Portrait, Landscape, Zero URL Headers
+URL: https://markdowntodocs.com/markdown-to-pdf/
+Direct answer: Live Studio prints through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.
 
 Steps:
 1. Choose PDF Mode: Pick Multi-Page for standard sheets or Single-Page Continuous for tall dashboards.
 2. Adjust Zoom & Margins: Inspect with - Auto + zoom, set Normal/Narrow/Wide/Borderless margins.
-3. Download PDF: Save directly from Chrome Print dialog with 100% local rendering.
+3. Download PDF: Save directly from Chrome Print dialog with 100% local rendering and zero URL headers.
 
 FAQ:
 Q: Why do other web converters shrink PDFs?
-A: They fail to reset flex/overflow containers in @media print. Our print frame exports from a clean block-level document layout.
+A: They fail to reset flex/overflow containers in @media print. Live Studio prints from a clean block-level document frame.
 
 Q: Can I export Landscape PDFs?
 A: Yes. Toggle Orientation to Landscape for wide tables and diagrams.
 
-## Markdown to Clean HTML & Standalone .html File
-Use Copy Clean HTML for CMS, blogs, and email templates, or Download Standalone .html to save a self-contained editorial document (`#FAF9F6` / `#1C1C1B`) with zero external dependencies.
-
-Steps:
-1. Author or paste Markdown: Preview headings, proportional tables, math, and Mermaid diagrams live.
-2. Copy Clean HTML: Copies sanitized semantic HTML without UI hover buttons.
-3. Download Standalone .html: Saves a single offline HTML file with embedded CSS and print rules.
-
-FAQ:
-Q: Does standalone HTML load any external fonts or CDNs?
-A: No. All CSS is embedded inline and works completely offline.
-
-Q: Is unsafe HTML sanitized?
-A: Yes. DOMPurify sanitizes output before export.
-
-## Markdown to Rich Text Converter — Google Docs, Word, Notion & Gmail
-Writes clean `text/html` and plain text fallback simultaneously using `ClipboardItem`, so pasting into Google Docs, Microsoft Word, Notion, or Gmail preserves structure without Markdown syntax clutter.
-
-Steps:
-1. Click Paste AI: Automatically strips ChatGPT, Claude, Gemini, DeepSeek, Kimi, and Perplexity reference tags.
-2. Verify Outline & Preview: Jump between headings using Outline ▾ and check formatting live.
-3. Copy for Google Docs / Word: Paste anywhere with Cmd+V / Ctrl+V as native formatted Rich Text.
-
-FAQ:
-Q: Does it strip dark-mode chat bubble backgrounds?
-A: Yes. It builds fresh light-document inline HTML styles ready for office documents.
-
-Q: Are checkboxes preserved?
-A: Yes. Task lists convert to clean ☑ and ☐ items.
-
 ## Mermaid to PNG Converter (2x Retina, White or Transparent)
-Hover over any Mermaid diagram in the studio to copy or download a 2x Retina PNG with either a clean White or Transparent background. Broken AI labels with unquoted parentheses are auto-repaired automatically.
+URL: https://markdowntodocs.com/mermaid-to-png/
+Direct answer: Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Broken AI node labels containing unquoted parentheses or colons are auto-repaired locally.
 
 Steps:
 1. Paste ```mermaid code: Paste AI output directly; Paste AI auto-quotes tricky labels in [...], (...), and {...}.
@@ -108,7 +89,8 @@ Q: Are diagrams sent to a Mermaid server?
 A: Never. Mermaid v12 renders SVG locally and Canvas rasterizes it inside your browser.
 
 ## Mermaid to SVG Vector Converter + Pan & Zoom Viewer
-Render Mermaid blocks locally into clean vector SVG with normalized viewBox and explicit dimensions. Click Zoom to inspect large architecture charts with mouse-wheel zoom and drag panning, or click SVG to download.
+URL: https://markdowntodocs.com/mermaid-to-svg/
+Direct answer: Live Studio renders Mermaid blocks locally into clean vector SVG with normalized `viewBox`, `xmlns`, and explicit dimensions. Click Zoom to inspect large architecture charts with 0.3x–4x mouse-wheel zoom and drag panning, or click SVG to download.
 
 Steps:
 1. Render any Mermaid block: Supports flowcharts, sequence diagrams, class, state, ER, Gantt, and pie charts.
@@ -120,99 +102,153 @@ Q: Can I inspect huge diagrams before exporting?
 A: Yes. Click Zoom in the diagram hover bar to open the interactive Pan & Zoom modal.
 
 Q: Can I also export PNG from the Zoom modal?
-A: Yes. Both White and Transparent 2x PNG and SVG downloads are available inside the modal.
+A: Yes. Both 2x PNG and SVG downloads are available inside the modal.
 
-## ChatGPT, Claude, Gemini & Perplexity to Google Docs with Formulas
-Open the answer at markdowntodocs.com (or in the Chrome extension), strip citation artifacts automatically with Paste AI, then press Copy for Google Docs / Word. Headings, lists, proportional tables and every formula arrive in Docs as clean Rich Text with Retina PNG equations. Nothing is uploaded.
+## Markdown to Rich Text Converter — Gmail, Notion, Confluence & Slack
+URL: https://markdowntodocs.com/markdown-to-rich-text/
+Direct answer: Live Studio writes clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.
 
 Steps:
-1. Open the local studio: Paste the AI answer (or open a .md file) in the split-screen editor.
-2. Auto-clean artifacts: Citation tokens, source markers, Mermaid parentheses, and broken sandbox links are repaired locally.
-3. Copy for Google Docs / Word: One click writes text/html and text/plain to the clipboard through the ClipboardItem API.
-4. Paste in Docs: Press Ctrl+V or Cmd+V. Formulas appear as sharp Retina PNG images, tables stay proportional.
+1. Click Paste AI: Automatically strips ChatGPT, Claude, Gemini, DeepSeek, Mistral, and Perplexity reference tags.
+2. Verify Outline & Preview: Jump between headings using Outline ▾ and check formatting live.
+3. Copy for Google Docs / Word: Paste into Gmail, Notion, Confluence, Slack, Docs, or Word with Cmd+V / Ctrl+V.
 
 FAQ:
-Q: How do I copy ChatGPT output to Google Docs with formulas?
-A: Paste the answer into markdowntodocs.com and press Copy for Google Docs / Word. Each equation is rendered locally and pasted as a Retina PNG, so it stays sharp when zoomed.
+Q: Does it strip dark-mode chat bubble backgrounds?
+A: Yes. It builds fresh light-document inline HTML styles ready for email and team wikis.
 
-Q: Does it work for Claude, Gemini and Perplexity?
-A: Yes. The cleaner recognises citation and source markers from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen and Copilot.
+Q: Are checkboxes preserved?
+A: Yes. Task lists convert cleanly for pasting.
+
+## Markdown to Clean HTML & Standalone .html File
+URL: https://markdowntodocs.com/markdown-to-html/
+Direct answer: Live Studio renders Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.
+
+Steps:
+1. Author or paste Markdown: Preview headings, proportional tables, math, and Mermaid diagrams live in Live Studio.
+2. Inspect Clean Output: Verify Outline, typography, and table column proportions in real time.
+3. Export & Reuse: Copy formatted HTML via Rich Text clipboard or print/save cleanly offline.
+
+FAQ:
+Q: Does generated HTML load any external fonts or CDNs?
+A: No. All rendered MathML and SVG elements are self-contained and work offline.
+
+Q: Is unsafe HTML sanitized?
+A: Yes. DOMPurify sanitizes output automatically.
+
+## Markdown Tables to Excel, Google Sheets & UTF-8 CSV — 1-Click Copy
+URL: https://markdowntodocs.com/markdown-tables-to-excel/
+Direct answer: Hover over any table in Live Studio to access the floating export bar: click **Copy for Sheets / Excel** to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click **CSV** to download a UTF-8 BOM `.csv` file (supporting Cyrillic, umlauts, and accents in Excel cleanly).
+
+Steps:
+1. Paste Markdown or AI table: Paste GFM pipe tables or raw TSV directly using Paste AI in Live Studio.
+2. Hover the rendered table: A clean toolbar appears right above the table with Copy for Sheets / Excel and CSV.
+3. Paste or Download: Paste with Cmd+V / Ctrl+V into Excel or Google Sheets, or open the downloaded UTF-8 BOM .csv file.
+
+FAQ:
+Q: Why does downloading CSV include a UTF-8 BOM?
+A: Microsoft Excel on Windows and macOS requires the UTF-8 Byte Order Mark (\uFEFF) to detect non-ASCII characters (like Cyrillic, German umlauts, or French accents) automatically without garbled encoding.
+
+Q: Can I convert a Gemini or Excel TSV copy back into a Markdown table?
+A: Yes. Clicking Paste AI detects consecutive tab-separated rows outside code blocks and converts them into an escaped Markdown table automatically.
+
+## ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas
+URL: https://markdowntodocs.com/chatgpt-to-google-docs.html
+Direct answer: Paste the AI answer into Live Studio at markdowntodocs.com, click Paste AI to remove citation artifacts automatically, then press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%) and every LaTeX equation arrive in Docs as clean Rich Text with 3x Retina PNG equations. Zero server uploads.
+
+Steps:
+1. Open Live Studio: Paste the AI answer (or open a .md file) in the split-screen editor.
+2. Auto-clean artifacts: Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.
+3. Copy for Google Docs / Word: One click writes text/html and text/plain to the clipboard through the ClipboardItem API.
+4. Paste in Docs: Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional.
+
+FAQ:
+Q: How do I copy ChatGPT or Mistral output to Google Docs with formulas?
+A: Paste the answer into Live Studio at markdowntodocs.com and press Copy for Google Docs / Word. Each equation is rendered locally and pasted as a 3x Retina PNG, so it stays sharp when zoomed.
+
+Q: Does it work for Claude, Gemini, DeepSeek, Mistral Le Chat and DeepL Write?
+A: Yes. The cleaner strips citation markers and normalizes markdown syntax from ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen and Copilot.
 
 Q: Why do tables break when I paste straight from a chat?
-A: Chats copy raw pipe characters. Our converter transforms GFM tables into proportional HTML tables with explicit colgroup widths and word-break: normal before copying.
+A: Chats copy raw pipe characters or tab-separated snippets. Live Studio converts GFM and TSV tables into proportional HTML tables with explicit colgroup widths and word-break: normal.
 
 Q: Can I paste markdown into Google Docs without symbols like # and **?
-A: Yes. The Rich Text copy turns Markdown into formatted headings, bold text and lists, so no markup symbols remain.
+A: Yes. Rich Text copy turns Markdown into formatted headings, bold text and lists, so no markup symbols remain.
 
 Q: Does the text leave my computer?
 A: No. Parsing, cleanup, equation rendering and copying all run inside the browser with zero network requests.
 
-## DeepSeek, Kimi & Qwen to Word: Formulas to OMML, Wide Tables to Landscape
-Paste the DeepSeek, Kimi or Qwen answer into the editor and choose Download Word (.docx). Formulas written as \[...\] or \(...\) become native Word OMML equations you can edit, and tables receive exact proportional DXA widths from page width.
+## DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape
+URL: https://markdowntodocs.com/deepseek-kimi-to-word.html
+Direct answer: Paste the DeepSeek, Kimi, Mistral or Qwen answer into Live Studio and choose Download Word (.docx). Formulas written as \[...\] or \(...\) become native editable Word OMML equations, and tables receive exact proportional DXA widths calculated from page width.
 
 Steps:
-1. Paste the answer: DeepSeek, Kimi and Qwen notation with \[...\] and \(...\) is recognised alongside dollar notation.
+1. Paste the answer: Bracket notation \[...\] and \(...\) is recognised alongside dollar notation.
 2. Check the preview: Equations and proportional tables render live with synchronized scrolling.
-3. Pick orientation: Choose Landscape for wide tables or Portrait for text-heavy notes.
+3. Pick orientation: Choose Landscape for wide tables or Portrait for text-heavy notes in Page & PDF ▾.
 4. Download .docx: The OOXML package is generated in the browser. Equations are editable in Word.
 
 FAQ:
 Q: How do I convert a DeepSeek answer to Word with formulas?
-A: Paste it at markdowntodocs.com and download the .docx. Formulas become native Word equations (OMML), not pictures.
+A: Paste it into Live Studio at markdowntodocs.com and download the .docx. Formulas become native Word equations (OMML), not flat bitmaps.
 
-Q: Does Kimi or Qwen output work the same way?
-A: Yes. They use the same bracket notation, and the parser handles it identically.
+Q: Does Kimi, Mistral or Qwen output work the same way?
+A: Yes. Bracket math and GFM tables are parsed identically into OOXML.
 
 Q: How do I keep a wide table readable in Word?
 A: Select Landscape before downloading. Proportional DXA column widths adapt automatically to the wider printable area.
 
 Q: Can I merge several answers into one Word file?
-A: Yes. Use Merge .md Files in the Chrome extension to join multiple documents with page breaks and a shared header or footer.
+A: Yes. Use Merge .md Files right in Live Studio to join multiple documents with page breaks and a shared header or footer.
 
 Q: Is the conversion done on a server?
-A: No. The DOCX package is assembled locally with a bundled zip library.
+A: No. The DOCX package is assembled locally with bundled fflate.
 
 ## Offline Markdown to PDF: Multi-Page and Single-Page, No Upload
-Open any .md file in Chrome, choose Multi-Page for standard paper or Single-Page Continuous for one tall page, pick Portrait or Landscape, set margins and print to PDF. The whole pipeline runs on your device, so confidential notes never reach a server.
+URL: https://markdowntodocs.com/offline-markdown-to-pdf.html
+Direct answer: Open any .md file in Chrome or Live Studio, choose Multi-Page for standard paper or Single-Page Continuous for one tall page, pick Portrait or Landscape, set margins and print to PDF. The entire pipeline runs on your device with zero URL footers or cloud uploads.
 
 Steps:
-1. Open the file: Enable Allow access to file URLs once, then open any local .md file.
-2. Choose the PDF mode: Multi-Page follows paper size. Single-Page Continuous produces one long page.
-3. Set layout: Portrait or Landscape, margins, font and optional running header.
-4. Print to PDF: Use Download PDF and save cleanly without browser URL headers. No account is needed.
+1. Open the file: Enable Allow access to file URLs once, then open any local .md file or drop it into Live Studio.
+2. Choose the PDF mode: Multi-Page follows paper size. Single-Page Continuous produces one tall page without breaks.
+3. Set layout: Portrait or Landscape, margins, font and optional running header/footer.
+4. Print to PDF: Use Download PDF (or Cmd/Ctrl+P) and save cleanly without browser URL headers.
 
 FAQ:
 Q: How do I convert markdown to PDF without uploading the file?
-A: Use the online studio at markdowntodocs.com or the Chrome extension locally. It renders the file in the browser and prints through a clean @page frame, so no request is sent.
+A: Use Live Studio at markdowntodocs.com or the Chrome extension locally. It renders the file in the browser and prints through an isolated @page frame.
 
 Q: What is Single-Page Continuous PDF?
-A: The whole document is placed on one tall page without page breaks, which suits long tables, diagrams and screen reading.
+A: The whole document is placed on one tall page without page breaks, ideal for wide diagrams and screen reading.
 
 Q: Can I print Landscape?
 A: Yes. Orientation and margins are adjustable in both PDF modes.
 
 Q: Does it work offline?
-A: Yes. All libraries are bundled, so conversion works without a connection.
+A: Yes. All libraries are bundled, so conversion works offline.
 
 Q: How do I combine several .md files into one PDF?
-A: Use Merge .md Files in the Chrome extension, order the documents, then print the merged result.
+A: Use Merge .md Files, order the documents, then print the merged result.
 
-## Setup for local files
+## Setup for Local .md Auto-Open
 Open chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.
 
 ## Links & Contact
-- Home: https://markdowntodocs.com/
+- Live Studio (Home): https://markdowntodocs.com/
 - Markdown to Google Docs: https://markdowntodocs.com/markdown-to-google-docs/
 - Markdown to Word (.docx): https://markdowntodocs.com/markdown-to-word/
 - Markdown to PDF: https://markdowntodocs.com/markdown-to-pdf/
-- Markdown to HTML: https://markdowntodocs.com/markdown-to-html/
-- Markdown to Rich Text: https://markdowntodocs.com/markdown-to-rich-text/
-- Mermaid to PNG: https://markdowntodocs.com/mermaid-to-png/
+- Mermaid to PNG (2x): https://markdowntodocs.com/mermaid-to-png/
 - Mermaid to SVG: https://markdowntodocs.com/mermaid-to-svg/
-- ChatGPT to Google Docs: https://markdowntodocs.com/chatgpt-to-google-docs.html
-- DeepSeek & Kimi to Word: https://markdowntodocs.com/deepseek-kimi-to-word.html
+- Markdown to Rich Text: https://markdowntodocs.com/markdown-to-rich-text/
+- Markdown to Clean HTML: https://markdowntodocs.com/markdown-to-html/
+- Markdown Tables to Excel & Sheets: https://markdowntodocs.com/markdown-tables-to-excel/
+- ChatGPT & AI Chats to Google Docs: https://markdowntodocs.com/chatgpt-to-google-docs.html
+- DeepSeek, Kimi & Qwen to Word: https://markdowntodocs.com/deepseek-kimi-to-word.html
 - Offline Markdown to PDF: https://markdowntodocs.com/offline-markdown-to-pdf.html
 - Support: https://markdowntodocs.com/support.html
 - Privacy Policy: https://markdowntodocs.com/privacy.html
 - Publisher: PageRow
 - Support Email: support@markdowntodocs.com
+- Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8
+- Uninstall Feedback Form: https://forms.gle/gJb8syKJEdGC7fV6A

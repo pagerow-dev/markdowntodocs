@@ -1,4 +1,4 @@
-const UNINSTALL_URL = 'https://markdowntodocs.com/uninstall.html';
+const UNINSTALL_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 
 function configureUninstallUrl(): void {
   if (typeof chrome !== 'undefined' && chrome.runtime?.setUninstallURL) {
