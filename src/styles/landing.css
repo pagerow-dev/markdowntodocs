@@ -48,7 +48,7 @@
   flex-direction: column;
   gap: 1px;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .web-hub-page .brand-line-1 {
@@ -58,8 +58,8 @@
   line-height: 1.2;
   color: var(--text-primary, #1C1C1B);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .web-hub-page .brand-line-2 {
@@ -69,8 +69,8 @@
   line-height: 1.2;
   color: var(--text-muted, #6E6D68);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .site-top-nav,
@@ -171,39 +171,96 @@
   text-decoration: none;
 }
 
-@media (max-width: 1140px) {
+@media (min-width: 1140px) {
   .site-top-header {
-    padding: 10px 16px;
-    gap: 12px;
-  }
-
-  .header-nav {
-    display: none;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) and (max-width: 1139px) {
   .site-top-header {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 10px 18px;
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: 12px;
   }
 
-  .web-hub-page .brand-line-1 {
-    font-size: 12.5px;
+  .web-hub-page .brand-group {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
+  .web-hub-page .brand-line-1,
   .web-hub-page .brand-line-2 {
-    font-size: 11px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 
   .header-actions {
-    gap: 6px;
+    order: 2;
+    flex-shrink: 0;
+  }
+
+  .header-nav {
+    order: 3;
+    flex: 0 0 100%;
+    margin-left: 0;
+    border-top: 1px solid var(--border-subtle, #E4E1D8);
+    padding-top: 8px;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-top-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0;
+    column-gap: 10px;
+  }
+
+  .web-hub-page .brand-group {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .web-hub-page .brand-line-1 {
+    font-size: 13.5px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .web-hub-page .brand-line-2 {
+    font-size: 12px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .header-actions {
+    display: contents;
   }
 
   .site-top-header .btn-theme-pill {
-    padding: 8px;
-    width: 34px;
-    height: 34px;
+    order: 2;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     justify-content: center;
   }
 
@@ -211,32 +268,31 @@
     display: none;
   }
 
+  .header-nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin-left: 0;
+    border-top: 1px solid var(--border-subtle, #E4E1D8);
+    padding-top: 8px;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .site-top-header .nav-text-link {
+    font-size: 12.5px;
+    padding: 3px 0;
+  }
+
   .site-top-header .btn-chrome {
-    padding: 8px 12px;
+    order: 4;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
     height: 34px;
+    padding: 0 12px;
     font-size: 12.5px;
-  }
-}
-
-@media (max-width: 420px) {
-  .site-top-header .brand-icon,
-  .site-top-header .brand-icon svg {
-    width: 32px;
-    height: 32px;
-  }
-
-  .site-top-header .btn-chrome {
-    padding: 8px 10px;
-    font-size: 12.5px;
-    gap: 5px;
-  }
-
-  .chrome-cta-full {
-    display: none;
-  }
-
-  .chrome-cta-short {
-    display: inline;
   }
 }
 

@@ -18,6 +18,7 @@
   --bg-subtle: #F2F0EB;
   --bg-hover: #E8E5DE;
   --border-color: #E6E4DF;
+  --border-subtle: #E4E1D8;
   --border-toolbar: #E6E4DF;
   --border-strong: #D5D2C8;
   --text-primary: #1C1C1B;
@@ -60,6 +61,7 @@
   --bg-subtle: #232730;
   --bg-hover: #303746;
   --border-color: #323846;
+  --border-subtle: #323846;
   --border-toolbar: #323846;
   --border-strong: #383F4E;
   --text-primary: #F3F4F6;
