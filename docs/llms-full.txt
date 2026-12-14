@@ -25,7 +25,7 @@ All Markdown parsing (marked), HTML sanitization (DOMPurify), math typesetting (
 
 ## Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral
 URL: https://markdowntodocs.com/markdown-to-google-docs/
-Direct answer: Live Studio converts Markdown and AI responses from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into clean Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep bounded column widths (12%–40%) with `word-break: normal`, and equations paste as 3x Retina PNGs — with zero Google Drive OAuth.
+Summary: Convert Markdown and AI outputs from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep proportional widths (12%–40%) without mid-word breaks, and equations paste as 3x Retina PNGs with zero Google Drive OAuth.
 
 Steps:
 1. Paste Markdown or AI output: Click Paste AI in Live Studio to strip citations, convert TSV tables, and auto-repair Mermaid syntax.
@@ -42,7 +42,7 @@ A: Switch to Landscape, click Copy for Google Docs / Word, and set File → Page
 
 ## Markdown to Word (.docx) Converter — Native OMML Equations & Fixed Tables
 URL: https://markdowntodocs.com/markdown-to-word/
-Direct answer: Live Studio builds genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` formula converts to native editable Word OMML (`<m:oMath>` / `<m:oMathPara>`), and every table receives exact proportional DXA column widths (12%–40%).
+Summary: Build genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` equation turns into native editable Word OMML (`Cambria Math`), and every table receives exact proportional DXA column widths.
 
 Steps:
 1. Load or paste Markdown: Supports GFM tables, callouts, checklists, images, Mermaid PNGs, and LaTeX.
@@ -58,7 +58,7 @@ A: No. Proportional DXA column widths (12%–40%) and normal word-breaking preve
 
 ## Markdown to PDF Offline — Portrait, Landscape, Zero URL Headers
 URL: https://markdowntodocs.com/markdown-to-pdf/
-Direct answer: Live Studio prints through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.
+Summary: Print through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.
 
 Steps:
 1. Choose PDF Mode: Pick Multi-Page for standard sheets or Single-Page Continuous for tall dashboards.
@@ -74,7 +74,7 @@ A: Yes. Toggle Orientation to Landscape for wide tables and diagrams.
 
 ## Mermaid to PNG Converter (2x Retina, White or Transparent)
 URL: https://markdowntodocs.com/mermaid-to-png/
-Direct answer: Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Broken AI node labels containing unquoted parentheses or colons are auto-repaired locally.
+Summary: Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Unquoted parentheses and syntax quirks from AI chats are auto-repaired locally.
 
 Steps:
 1. Paste ```mermaid code: Paste AI output directly; Paste AI auto-quotes tricky labels in [...], (...), and {...}.
@@ -90,7 +90,7 @@ A: Never. Mermaid v12 renders SVG locally and Canvas rasterizes it inside your b
 
 ## Mermaid to SVG Vector Converter + Pan & Zoom Viewer
 URL: https://markdowntodocs.com/mermaid-to-svg/
-Direct answer: Live Studio renders Mermaid blocks locally into clean vector SVG with normalized `viewBox`, `xmlns`, and explicit dimensions. Click Zoom to inspect large architecture charts with 0.3x–4x mouse-wheel zoom and drag panning, or click SVG to download.
+Summary: Render Mermaid blocks locally into clean vector SVG with normalized `viewBox`, `xmlns`, and explicit dimensions. Click Zoom to inspect large architecture charts with 0.3x–4x mouse-wheel zoom and drag panning, or click SVG to download.
 
 Steps:
 1. Render any Mermaid block: Supports flowcharts, sequence diagrams, class, state, ER, Gantt, and pie charts.
@@ -106,7 +106,7 @@ A: Yes. Both 2x PNG and SVG downloads are available inside the modal.
 
 ## Markdown to Rich Text Converter — Gmail, Notion, Confluence & Slack
 URL: https://markdowntodocs.com/markdown-to-rich-text/
-Direct answer: Live Studio writes clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.
+Summary: Write clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.
 
 Steps:
 1. Click Paste AI: Automatically strips ChatGPT, Claude, Gemini, DeepSeek, Mistral, and Perplexity reference tags.
@@ -122,7 +122,7 @@ A: Yes. Task lists convert cleanly for pasting.
 
 ## Markdown to Clean HTML & Standalone .html File
 URL: https://markdowntodocs.com/markdown-to-html/
-Direct answer: Live Studio renders Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.
+Summary: Render Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.
 
 Steps:
 1. Author or paste Markdown: Preview headings, proportional tables, math, and Mermaid diagrams live in Live Studio.
@@ -138,7 +138,7 @@ A: Yes. DOMPurify sanitizes output automatically.
 
 ## Markdown Tables to Excel, Google Sheets & UTF-8 CSV — 1-Click Copy
 URL: https://markdowntodocs.com/markdown-tables-to-excel/
-Direct answer: Hover over any table in Live Studio to access the floating export bar: click **Copy for Sheets / Excel** to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click **CSV** to download a UTF-8 BOM `.csv` file (supporting Cyrillic, umlauts, and accents in Excel cleanly).
+Summary: Hover over any table in Live Studio to access the floating export bar: click Copy for Sheets / Excel to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click CSV to download a UTF-8 BOM `.csv` file.
 
 Steps:
 1. Paste Markdown or AI table: Paste GFM pipe tables or raw TSV directly using Paste AI in Live Studio.
@@ -154,7 +154,7 @@ A: Yes. Clicking Paste AI detects consecutive tab-separated rows outside code bl
 
 ## ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas
 URL: https://markdowntodocs.com/chatgpt-to-google-docs.html
-Direct answer: Paste the AI answer into Live Studio at markdowntodocs.com, click Paste AI to remove citation artifacts automatically, then press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%) and every LaTeX equation arrive in Docs as clean Rich Text with 3x Retina PNG equations. Zero server uploads.
+Summary: Paste any AI response into Live Studio, click Paste AI to strip citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%), and LaTeX math arrive in Google Docs as clean Rich Text with 3x Retina PNG equations — zero cloud uploads.
 
 Steps:
 1. Open Live Studio: Paste the AI answer (or open a .md file) in the split-screen editor.
@@ -180,7 +180,7 @@ A: No. Parsing, cleanup, equation rendering and copying all run inside the brows
 
 ## DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape
 URL: https://markdowntodocs.com/deepseek-kimi-to-word.html
-Direct answer: Paste the DeepSeek, Kimi, Mistral or Qwen answer into Live Studio and choose Download Word (.docx). Formulas written as \[...\] or \(...\) become native editable Word OMML equations, and tables receive exact proportional DXA widths calculated from page width.
+Summary: Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Bracket math (\[...\], \(...\)) converts into editable native Word OMML equations, while tables export with exact proportional DXA column widths.
 
 Steps:
 1. Paste the answer: Bracket notation \[...\] and \(...\) is recognised alongside dollar notation.
@@ -206,7 +206,7 @@ A: No. The DOCX package is assembled locally with bundled fflate.
 
 ## Offline Markdown to PDF: Multi-Page and Single-Page, No Upload
 URL: https://markdowntodocs.com/offline-markdown-to-pdf.html
-Direct answer: Open any .md file in Chrome or Live Studio, choose Multi-Page for standard paper or Single-Page Continuous for one tall page, pick Portrait or Landscape, set margins and print to PDF. The entire pipeline runs on your device with zero URL footers or cloud uploads.
+Summary: Open any .md file in Chrome or Live Studio, choose Multi-Page for standard sheets or Single-Page Continuous for one continuous tall page, pick Portrait or Landscape, set margins, and save cleanly to PDF with zero URL headers or uploads.
 
 Steps:
 1. Open the file: Enable Allow access to file URLs once, then open any local .md file or drop it into Live Studio.

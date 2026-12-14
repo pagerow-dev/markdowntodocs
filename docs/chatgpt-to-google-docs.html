@@ -34,80 +34,125 @@
         <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
-        <a class="btn btn-sm btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
+            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg><span>Get Chrome Extension</span></a>
       </nav>
     </header>
   </div>
   <div class="wrap">
-    <section class="card">
+    <section class="page-hero">
       <h1>Move ChatGPT, Claude, Gemini, Mistral &amp; Perplexity Answers into Google Docs</h1>
-      <div class="tldr"><strong>Direct technical answer:</strong> Paste the AI answer into Live Studio at markdowntodocs.com, click Paste AI to remove citation artifacts automatically, then press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%) and every LaTeX equation arrive in Docs as clean Rich Text with 3x Retina PNG equations. Zero server uploads.</div>
+      <p>Paste any AI response into Live Studio, click Paste AI to strip citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%), and LaTeX math arrive in Google Docs as clean Rich Text with 3x Retina PNG equations — zero cloud uploads.</p>
       <div class="nav">
-        <a class="btn btn-primary" href="./index.html?demo=google-docs#live-studio">Launch Template in Live Studio →</a>
+        <a class="btn btn-primary" href="./index.html?demo=google-docs#live-studio">Try This Workflow in Live Studio →</a>
         <a class="btn btn-key-action" href="./index.html#live-studio">← Live Studio</a>
-        <a class="btn btn-utility" href="./support.html">Support (support@markdowntodocs.com)</a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Visual Before → After Demonstration</h2>
+    <section class="surface-card">
       <div class="seo-demo-grid">
-        <div class="seo-demo-pane">
+        <div class="seo-demo-src">
           <span class="seo-demo-label">Raw AI Clipboard (ChatGPT / Mistral / Gemini)</span>
           <pre>Summary :chatgpt-content-reference{index="1"}
 Download [Spec](sandbox:/mnt/data/spec.pdf)
-$$T = \frac{N}{t_{parse}}$$</pre>
+$$\alpha = \frac{1}{\sqrt{1 - v^2/c^2}}$$
+| Cluster | P95 | QPS |</pre>
         </div>
-        <div class="seo-demo-arrow" aria-hidden="true">→</div>
-        <div class="seo-demo-pane seo-demo-pane-out">
-          <span class="seo-demo-label">Clean Google Docs Paste</span>
-          <ul class="seo-demo-list">
-            <li>Citation markers and dead sandbox:/ links stripped cleanly</li>
-            <li>LaTeX formulas converted to crisp 3x Retina PNG images</li>
-            <li>Tables formatted with explicit &lt;colgroup&gt; widths and word-break: normal</li>
-          </ul>
-        </div>
+        <div class="ui-mock-sheet" aria-label="Google Docs output mockup">
+            <div class="mock-chrome-top">
+              <span>Google Docs · Untitled</span>
+              <span class="mock-pill mock-pill-ruby">3x Retina PNG · Zero OAuth</span>
+            </div>
+            <p class="mock-h2">Findings &amp; Throughput</p>
+            <div class="mock-math-box"><em>α</em> = 1 / √(1 − <em>v</em>² / <em>c</em>²)</div>
+            <table class="mock-table">
+              <thead><tr><th>Cluster</th><th>P95</th><th>QPS</th></tr></thead>
+              <tbody>
+                <tr><td>EU-Central</td><td>11 ms</td><td>14.2k</td></tr>
+                <tr><td>US-East</td><td>13 ms</td><td>18.6k</td></tr>
+              </tbody>
+            </table>
+          </div>
       </div>
       <div class="nav">
-        <a class="btn btn-key-action" href="./index.html?demo=google-docs#live-studio">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-utility" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-primary" href="./index.html?demo=google-docs#live-studio">Try This Workflow in Live Studio →</a>
       </div>
     </section>
 
-    <section class="card">
+    <section class="section-block">
       <h2>Step by step</h2>
-      <ol><li><strong>Open Live Studio.</strong> Paste the AI answer (or open a .md file) in the split-screen editor.</li><li><strong>Auto-clean artifacts.</strong> Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.</li><li><strong>Copy for Google Docs / Word.</strong> One click writes text/html and text/plain to the clipboard through the ClipboardItem API.</li><li><strong>Paste in Docs.</strong> Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional.</li></ol>
-    </section>
-    <section class="card">
-      <h2>Why not just native Google Docs Markdown?</h2>
-      <table class="cmp"><thead><tr><th>Capability</th><th>markdowntodocs.com (100% Local)</th><th>Native Google Docs Markdown</th></tr></thead><tbody>
-        <tr><td>LaTeX &amp; Word OMML Equations</td><td>3x Retina PNG in Google Docs + editable OMML in Word</td><td>Leaves raw LaTeX syntax (\frac{a}{b}) untouched</td></tr>
-        <tr><td>Mermaid Diagrams (Flowchart, Sequence, Gantt, Pie)</td><td>Auto-repairs syntax &amp; exports 2x PNG (White/Transparent) or SVG</td><td>Pastes raw ```mermaid source code</td></tr>
-        <tr><td>ChatGPT / Mistral / DeepSeek / Perplexity Citations</td><td>Auto-cleans reference tokens &amp; dead sandbox:/ links</td><td>Keeps broken markers and dead links</td></tr>
-        <tr><td>100% Local Processing (GDPR-Friendly)</td><td>Runs purely in your browser with zero Drive/cloud uploads</td><td>Requires uploading/importing in Google Drive</td></tr>
-      </tbody></table>
-    </section>
-    <section class="card">
-      <h2>Guides &amp; Converters</h2>
-      <div class="routes-grid">
-        <a class="route-card" href="./markdown-to-google-docs/"><strong>Markdown to Google Docs</strong><span>Rich Text + 3x Retina PNG equations</span></a>
-        <a class="route-card" href="./markdown-to-word/"><strong>Markdown to Word (.docx)</strong><span>Native OMML math &amp; DXA tables</span></a>
-        <a class="route-card" href="./markdown-to-pdf/"><strong>Markdown to PDF</strong><span>Multi-Page &amp; Single-Page PDF</span></a>
-        <a class="route-card" href="./mermaid-to-png/"><strong>Mermaid to PNG (2x)</strong><span>White or Transparent background</span></a>
-        <a class="route-card" href="./mermaid-to-svg/"><strong>Mermaid to SVG</strong><span>Vector SVG + Pan &amp; Zoom viewer</span></a>
-        <a class="route-card" href="./markdown-to-rich-text/"><strong>Markdown to Rich Text</strong><span>Paste into Gmail, Notion, Slack &amp; Docs</span></a>
-        <a class="route-card" href="./markdown-to-html/"><strong>Markdown to Clean HTML</strong><span>Sanitized HTML &amp; standalone .html</span></a>
-        <a class="route-card" href="./markdown-tables-to-excel/"><strong>Markdown Tables to Excel &amp; Sheets</strong><span>1-click Sheets copy &amp; UTF-8 CSV</span></a>
+      <div class="steps-row">
+        <div class="step-open"><strong>1. Open Live Studio</strong><p>Paste the AI answer (or open a .md file) in the split-screen editor.</p></div>
+        <div class="step-open"><strong>2. Auto-clean artifacts</strong><p>Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.</p></div>
+        <div class="step-open"><strong>3. Copy for Google Docs / Word</strong><p>One click writes text/html and text/plain to the clipboard through the ClipboardItem API.</p></div>
+        <div class="step-open"><strong>4. Paste in Docs</strong><p>Press Ctrl+V or Cmd+V. Formulas appear as sharp 3x Retina PNG images, tables stay proportional.</p></div>
       </div>
     </section>
-    <section class="card">
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>1. How do I copy ChatGPT or Mistral output to Google Docs with formulas?</strong><br />Paste the answer into Live Studio at markdowntodocs.com and press Copy for Google Docs / Word. Each equation is rendered locally and pasted as a 3x Retina PNG, so it stays sharp when zoomed.</p>
-      <p><strong>2. Does it work for Claude, Gemini, DeepSeek, Mistral Le Chat and DeepL Write?</strong><br />Yes. The cleaner strips citation markers and normalizes markdown syntax from ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen and Copilot.</p>
-      <p><strong>3. Why do tables break when I paste straight from a chat?</strong><br />Chats copy raw pipe characters or tab-separated snippets. Live Studio converts GFM and TSV tables into proportional HTML tables with explicit colgroup widths and word-break: normal.</p>
-      <p><strong>4. Can I paste markdown into Google Docs without symbols like # and **?</strong><br />Yes. Rich Text copy turns Markdown into formatted headings, bold text and lists, so no markup symbols remain.</p>
-      <p><strong>5. Does the text leave my computer?</strong><br />No. Parsing, cleanup, equation rendering and copying all run inside the browser with zero network requests.</p>
+
+    <section class="section-block">
+      <h2>Why not just native Google Docs Markdown?</h2>
+      <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
+        <table class="cmp"><thead><tr><th>Capability</th><th>markdowntodocs.com (100% Local)</th><th>Native Google Docs Markdown</th></tr></thead><tbody>
+          <tr><td>LaTeX &amp; Word OMML Equations</td><td>3x Retina PNG in Google Docs + editable OMML in Word</td><td>Leaves raw LaTeX syntax (\frac{a}{b}) untouched</td></tr>
+          <tr><td>Mermaid Diagrams (Flowchart, Sequence, Gantt, Pie)</td><td>Auto-repairs syntax &amp; exports 2x PNG (White/Transparent) or SVG</td><td>Pastes raw ```mermaid source code</td></tr>
+          <tr><td>ChatGPT / Mistral / DeepSeek / Perplexity Citations</td><td>Auto-cleans reference tokens &amp; dead sandbox:/ links</td><td>Keeps broken markers and dead links</td></tr>
+          <tr><td>100% Local Processing (GDPR-Friendly)</td><td>Runs purely in your browser with zero Drive/cloud uploads</td><td>Requires uploading/importing in Google Drive</td></tr>
+        </tbody></table>
+      </div>
     </section>
+
+    <section class="section-block">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <details class="faq-item" open><summary>How do I copy ChatGPT or Mistral output to Google Docs with formulas?</summary><div class="faq-body">Paste the answer into Live Studio at markdowntodocs.com and press Copy for Google Docs / Word. Each equation is rendered locally and pasted as a 3x Retina PNG, so it stays sharp when zoomed.</div></details>
+        <details class="faq-item"><summary>Does it work for Claude, Gemini, DeepSeek, Mistral Le Chat and DeepL Write?</summary><div class="faq-body">Yes. The cleaner strips citation markers and normalizes markdown syntax from ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen and Copilot.</div></details>
+        <details class="faq-item"><summary>Why do tables break when I paste straight from a chat?</summary><div class="faq-body">Chats copy raw pipe characters or tab-separated snippets. Live Studio converts GFM and TSV tables into proportional HTML tables with explicit colgroup widths and word-break: normal.</div></details>
+        <details class="faq-item"><summary>Can I paste markdown into Google Docs without symbols like # and **?</summary><div class="faq-body">Yes. Rich Text copy turns Markdown into formatted headings, bold text and lists, so no markup symbols remain.</div></details>
+        <details class="faq-item"><summary>Does the text leave my computer?</summary><div class="faq-body">No. Parsing, cleanup, equation rendering and copying all run inside the browser with zero network requests.</div></details>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Guides &amp; Converters</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="./markdown-to-google-docs/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Rich Text + 3x Retina PNG equations</span></div>
+        </a>
+        <a class="tool-card" href="./markdown-to-word/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Native OMML math &amp; DXA tables</span></div>
+        </a>
+        <a class="tool-card" href="./markdown-to-pdf/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>Multi-Page &amp; Single-Page PDF</span></div>
+        </a>
+        <a class="tool-card" href="./mermaid-to-png/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to PNG (2x)</strong><span class="tool-arrow">→</span></div><span>White or Transparent background</span></div>
+        </a>
+        <a class="tool-card" href="./mermaid-to-svg/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to SVG</strong><span class="tool-arrow">→</span></div><span>Vector SVG + Pan &amp; Zoom viewer</span></div>
+        </a>
+        <a class="tool-card" href="./markdown-to-rich-text/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Rich Text</strong><span class="tool-arrow">→</span></div><span>Paste into Gmail, Notion, Slack &amp; Docs</span></div>
+        </a>
+        <a class="tool-card" href="./markdown-to-html/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Sanitized HTML &amp; standalone .html</span></div>
+        </a>
+        <a class="tool-card" href="./markdown-tables-to-excel/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Tables to Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div><span>1-click Sheets copy &amp; UTF-8 CSV</span></div>
+        </a>
+      </div>
+    </section>
+
     <footer>
       Published by <strong>PageRow</strong> ·
       <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a> ·

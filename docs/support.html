@@ -42,22 +42,29 @@
         <a class="btn btn-sm btn-utility" href="./support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="./privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
-        <a class="btn btn-sm btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
+            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Get Chrome Extension</span>
+        </a>
       </nav>
     </header>
   </div>
 
   <div class="wrap">
-    <div class="card">
-      <h1>Support — markdowntodocs.com</h1>
+    <section class="page-hero">
+      <h1>Support &amp; Troubleshooting</h1>
       <p>
-        Need help with <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> (published by <strong>PageRow</strong>)?
-        Choose a topic below to open our Support Form or send a pre-filled email to
-        <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>.
+        Need help with <strong>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</strong> (published by <strong>PageRow</strong>)? Pick a topic below to open the Support Form or send a pre-filled email to <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>.
       </p>
+    </section>
 
-      <div class="feedback-card" id="support-card">
-        <strong style="font-size: 14px;">1. Pick a topic in 1 click:</strong>
+    <div class="surface-card">
+      <div class="feedback-card" id="support-card" style="margin-top: 0;">
+        <strong style="font-size: 14.5px;">1. Pick a topic in 1 click:</strong>
         <div class="topic-chips" role="group" aria-label="Support topic">
           <button class="topic-chip is-selected" type="button" data-topic="Local .md Auto-Open">Local .md Auto-Open</button>
           <button class="topic-chip" type="button" data-topic="Google Docs Paste">Google Docs Paste</button>
@@ -76,18 +83,66 @@
       </div>
     </div>
 
-    <div id="walkthrough" class="card">
-      <h2>Common Questions &amp; Visual Walkthrough</h2>
-      <ul>
-        <li><strong>Local <code>.md</code> files show raw text:</strong> Open <code>chrome://extensions</code> → <strong>Details</strong> on the extension → enable <strong>Allow access to file URLs</strong>.</li>
-        <li><strong>Wide tables in Google Docs:</strong> Select <strong>Landscape</strong> in <strong>Page &amp; PDF ▾</strong> before clicking <strong>Copy for Google Docs / Word</strong>, then set <em>File → Page setup → Landscape</em> in Google Docs before pasting.</li>
-        <li><strong>Mermaid diagram syntax from AI chats:</strong> Click <strong>Paste AI</strong> to auto-quote node labels with parentheses or special characters, or hover any diagram to export 2x PNG (White / Transparent) or SVG.</li>
-        <li><strong>Excel / Google Sheets tables:</strong> Hover any rendered table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> or <strong>CSV</strong> (UTF-8 BOM).</li>
-      </ul>
-      <p style="margin-bottom: 0;">
+    <section id="walkthrough" class="section-block">
+      <h2>Enable Auto-Open for Local <code>.md</code> Files</h2>
+      <div class="surface-card">
+        <p style="margin-top: 0;">
+          If opening a local <code>file:///.../README.md</code> file shows raw Markdown text in Chrome, turn on file access once:
+          open <code>chrome://extensions</code> → click <strong>Details</strong> on <strong>Markdown Viewer, Editor &amp; Converter</strong> → enable <strong>Allow access to file URLs</strong>.
+        </p>
+        <div class="chrome-ext-card" aria-label="Chrome extensions Allow access to file URLs UI card">
+          <div class="chrome-ext-bar">
+            <span>chrome://extensions/?id=markdown-viewer</span>
+            <span>Details</span>
+          </div>
+          <div class="chrome-ext-head">
+            <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="128" height="128" rx="26" fill="#C62828"/>
+              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+            </svg>
+            <div>
+              <strong>Markdown Viewer, Editor &amp; Converter</strong>
+              <span>100% Local · Manifest V3</span>
+            </div>
+          </div>
+          <div class="chrome-ext-toggle-row">
+            <div>
+              <strong>Allow access to file URLs</strong>
+              <span>Render local <code>file:///*.md</code> files automatically</span>
+            </div>
+            <span class="chrome-switch" aria-hidden="true"><span class="chrome-switch-knob"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Common Questions</h2>
+      <div class="faq-accordion">
+        <details class="faq-item" open>
+          <summary>How do I paste wide tables cleanly into Google Docs?</summary>
+          <div class="faq-body">
+            Open <strong>Page &amp; PDF ▾</strong> in <strong>Live Studio</strong>, switch Orientation to <strong>Landscape</strong> before clicking <strong>Copy for Google Docs / Word</strong>, then set <em>File → Page setup → Landscape</em> in Google Docs before pressing <code>Cmd+V</code> / <code>Ctrl+V</code>.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I fix broken Mermaid diagrams from ChatGPT, Claude, or Mistral?</summary>
+          <div class="faq-body">
+            Click <strong>Paste AI</strong> to auto-quote node labels containing unescaped parentheses or colons. Hover any rendered diagram to copy 2x Retina PNG (White or Transparent), download vector SVG, or inspect with Pan &amp; Zoom.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I export tables directly to Excel or Google Sheets?</summary>
+          <div class="faq-body">
+            Hover any rendered table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> or <strong>CSV</strong> (exported with UTF-8 BOM so accents and Cyrillic open cleanly in Microsoft Excel).
+          </div>
+        </details>
+      </div>
+      <p style="margin-top: 18px; font-size: 13.5px;">
         Publisher: <strong>PageRow</strong> · Canonical URL: <a href="https://markdowntodocs.com/support.html">https://markdowntodocs.com/support.html</a> · Support Email: <a href="mailto:support@markdowntodocs.com">support@markdowntodocs.com</a>
       </p>
-    </div>
+    </section>
 
     <footer>
       Published by <strong>PageRow</strong> ·

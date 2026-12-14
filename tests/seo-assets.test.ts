@@ -85,28 +85,40 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('https://markdowntodocs.com/');
     expect(indexHtml).toContain('href="/favicon.svg"');
     expect(indexHtml).toContain('Get Chrome Extension');
-    expect(indexHtml).toContain('Add to Chrome — Auto-Open .md Files');
-    expect(indexHtml).toContain('Jump to Live Studio');
+    expect(indexHtml).toContain('Add to Chrome — Auto-Open Local .md Files');
+    expect(indexHtml).toContain('Start Editing in Live Studio');
+    expect(indexHtml).toContain('btn-chrome');
+    expect(indexHtml).toContain('<details class="faq-item"');
     expect(indexHtml).toContain('Live Studio');
     expect(indexHtml).toContain('Guides &amp; Converters');
     expect(indexHtml).toContain('Allow access to file URLs');
     expect(indexHtml).toContain('Why 100% Local Beats Cloud Converters');
-    expect(indexHtml).toContain('Convert Markdown &amp; AI Chats into Clean Google Docs, Word &amp; PDF — 100% Locally');
+    expect(indexHtml).toContain('Turn AI Chats &amp; Markdown into Clean Google Docs, Word &amp; PDF');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
     expect(indexHtml).toContain('id="btn-sample"');
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
     expect(indexHtml).toContain('Mistral');
-    expect(indexHtml).toContain('DeepL Write');
+    expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
     expect(indexHtml).toContain('Kimi');
     expect(indexHtml).toContain('./markdown-tables-to-excel/');
+    expect(indexHtml).not.toContain('Direct technical answer:');
+    expect(indexHtml).not.toContain('Visual Before → After Demonstration');
     expect(indexHtml).not.toMatch(/webutilitystudio|zoronext|5cNPYt1mq9QMNvqy5/i);
+
+    const studioSection = indexHtml.match(/<section id="live-studio"[\s\S]*?<\/section>\s*<!-- Airy/);
+    expect(studioSection).not.toBeNull();
+    expect(studioSection![0]).toContain('id="btn-copy-rich"');
+    expect(studioSection![0]).toContain('id="btn-download-docx"');
+    expect(studioSection![0]).toContain('id="btn-download-pdf"');
+    expect(studioSection![0]).toContain('id="btn-merge-files"');
 
     const headerMatch = indexHtml.match(/<header[^>]*>[\s\S]*?<\/header>/);
     expect(headerMatch).not.toBeNull();
     expect(headerMatch![0]).toContain('Markdown Viewer, Editor &amp; Converter');
     expect(headerMatch![0]).toContain('to Google Docs, Word &amp; PDF');
+    expect(headerMatch![0]).toContain('btn-chrome');
     expect(headerMatch![0]).not.toContain('PageRow');
     expect(headerMatch![0]).not.toContain('brand-studio-pill');
 
@@ -118,6 +130,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('"@type":"FAQPage"');
     expect(tablesPage).toContain('"@type":"HowTo"');
     expect(tablesPage).toContain('← Live Studio');
+    expect(tablesPage).toContain('btn-chrome');
+    expect(tablesPage).toContain('<details class="faq-item"');
+    expect(tablesPage).not.toContain('Direct technical answer:');
+    expect(tablesPage).not.toContain('Visual Before → After Demonstration');
 
     const supportHtml = fs.readFileSync(path.join(ROOT, 'docs', 'support.html'), 'utf8');
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'docs', 'privacy.html'), 'utf8');

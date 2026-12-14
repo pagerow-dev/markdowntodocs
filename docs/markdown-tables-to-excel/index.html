@@ -34,77 +34,119 @@
         <a class="btn btn-sm btn-utility" href="../support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="../privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
-        <a class="btn btn-sm btn-primary" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
+            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg><span>Get Chrome Extension</span></a>
       </nav>
     </header>
   </div>
   <div class="wrap">
-    <section class="card">
-      <h1>Markdown Tables to Excel, Google Sheets &amp; UTF-8 CSV</h1>
-      <div class="tldr"><strong>Direct technical answer:</strong> Hover over any table in Live Studio to access the floating export bar: click **Copy for Sheets / Excel** to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click **CSV** to download a UTF-8 BOM `.csv` file (supporting Cyrillic, umlauts, and accents in Excel cleanly).</div>
+    <section class="page-hero">
+      <h1>Markdown Tables to Excel, Sheets &amp; UTF-8 CSV</h1>
+      <p>Hover over any table in Live Studio to access the floating export bar: click Copy for Sheets / Excel to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click CSV to download a UTF-8 BOM `.csv` file.</p>
       <div class="nav">
-        <a class="btn btn-primary" href="../index.html?demo=tables#live-studio">Launch Template in Live Studio →</a>
+        <a class="btn btn-primary" href="../index.html?demo=tables#live-studio">Try This Workflow in Live Studio →</a>
         <a class="btn btn-key-action" href="../index.html#live-studio">← Live Studio</a>
-        <a class="btn btn-utility" href="../support.html">Support (support@markdowntodocs.com)</a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Visual Before → After Demonstration</h2>
+    <section class="surface-card">
       <div class="seo-demo-grid">
-        <div class="seo-demo-pane">
+        <div class="seo-demo-src">
           <span class="seo-demo-label">GFM Pipe Table or AI TSV</span>
-          <pre>| Region | P50 | P99 | Status |
-|---|---|---|---|
-| EU-Central | 3.8ms | 11.2ms | Healthy |
-| US-East | 5.1ms | 14.9ms | Healthy |</pre>
+          <pre>| Region | P50 | Status |
+|---|---|---|
+| EU-Central | 3.8ms | Healthy |
+| US-East | 5.1ms | Healthy |</pre>
         </div>
-        <div class="seo-demo-arrow" aria-hidden="true">→</div>
-        <div class="seo-demo-pane seo-demo-pane-out">
-          <span class="seo-demo-label">Excel / Google Sheets / CSV</span>
-          <ul class="seo-demo-list">
-            <li>1-click Copy for Sheets / Excel preserves every row &amp; column cell</li>
-            <li>UTF-8 BOM CSV download opens cleanly in Excel without garbled characters</li>
-            <li>Paste AI auto-converts raw Gemini/Excel TSV selections into Markdown tables</li>
-          </ul>
-        </div>
+        <div class="ui-mock-sheet" aria-label="Excel and Google Sheets table grid">
+            <div class="mock-chrome-top">
+              <span>Excel &amp; Google Sheets Grid</span>
+              <span class="mock-pill">UTF-8 BOM CSV</span>
+            </div>
+            <table class="mock-excel-grid">
+              <thead><tr><th class="mock-excel-rowhead"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+              <tbody>
+                <tr><td class="mock-excel-rowhead">1</td><td class="mock-excel-active"><strong>Region</strong></td><td><strong>P50</strong></td><td><strong>Status</strong></td></tr>
+                <tr><td class="mock-excel-rowhead">2</td><td>EU-Central</td><td>3.8 ms</td><td>Healthy</td></tr>
+                <tr><td class="mock-excel-rowhead">3</td><td>US-East</td><td>5.1 ms</td><td>Healthy</td></tr>
+              </tbody>
+            </table>
+          </div>
       </div>
       <div class="nav">
-        <a class="btn btn-key-action" href="../index.html?demo=tables#live-studio">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-utility" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-primary" href="../index.html?demo=tables#live-studio">Try This Workflow in Live Studio →</a>
       </div>
     </section>
 
-    <section class="card">
+    <section class="section-block">
       <h2>Step by step</h2>
-      <ol><li><strong>Paste Markdown or AI table.</strong> Paste GFM pipe tables or raw TSV directly using Paste AI in Live Studio.</li><li><strong>Hover the rendered table.</strong> A clean toolbar appears right above the table with Copy for Sheets / Excel and CSV.</li><li><strong>Paste or Download.</strong> Paste with Cmd+V / Ctrl+V into Excel or Google Sheets, or open the downloaded UTF-8 BOM .csv file.</li></ol>
-    </section>
-    <section class="card">
-      <h2>Comparison</h2>
-      <table class="cmp"><thead><tr><th>Export Action</th><th>Format Written</th><th>Why It Matters</th></tr></thead><tbody>
-        <tr><td>Copy for Sheets / Excel</td><td>TSV (text/plain) + HTML (text/html)</td><td>Splits columns into real spreadsheet cells on paste</td></tr>
-        <tr><td>CSV Download</td><td>UTF-8 with BOM (\uFEFF) .csv</td><td>Preserves UTF-8 Cyrillic &amp; European accents in Microsoft Excel</td></tr>
-        <tr><td>Paste AI (TSV → Markdown)</td><td>Auto-converts tab-separated lines</td><td>Turns Gemini "Copy table" &amp; Excel selections into valid GFM</td></tr>
-      </tbody></table>
-    </section>
-    <section class="card">
-      <h2>Guides &amp; Converters</h2>
-      <div class="routes-grid">
-        <a class="route-card" href="../markdown-to-google-docs/"><strong>Markdown to Google Docs</strong><span>Rich Text + 3x Retina PNG equations</span></a>
-        <a class="route-card" href="../markdown-to-word/"><strong>Markdown to Word (.docx)</strong><span>Native OMML math &amp; DXA tables</span></a>
-        <a class="route-card" href="../markdown-to-pdf/"><strong>Markdown to PDF</strong><span>Multi-Page &amp; Single-Page PDF</span></a>
-        <a class="route-card" href="../mermaid-to-png/"><strong>Mermaid to PNG (2x)</strong><span>White or Transparent background</span></a>
-        <a class="route-card" href="../mermaid-to-svg/"><strong>Mermaid to SVG</strong><span>Vector SVG + Pan &amp; Zoom viewer</span></a>
-        <a class="route-card" href="../markdown-to-rich-text/"><strong>Markdown to Rich Text</strong><span>Paste into Gmail, Notion, Slack &amp; Docs</span></a>
-        <a class="route-card" href="../markdown-to-html/"><strong>Markdown to Clean HTML</strong><span>Sanitized HTML &amp; standalone .html</span></a>
-        <a class="route-card" href="../markdown-tables-to-excel/"><strong>Markdown Tables to Excel &amp; Sheets</strong><span>1-click Sheets copy &amp; UTF-8 CSV</span></a>
+      <div class="steps-row">
+        <div class="step-open"><strong>1. Paste Markdown or AI table</strong><p>Paste GFM pipe tables or raw TSV directly using Paste AI in Live Studio.</p></div>
+        <div class="step-open"><strong>2. Hover the rendered table</strong><p>A clean toolbar appears right above the table with Copy for Sheets / Excel and CSV.</p></div>
+        <div class="step-open"><strong>3. Paste or Download</strong><p>Paste with Cmd+V / Ctrl+V into Excel or Google Sheets, or open the downloaded UTF-8 BOM .csv file.</p></div>
       </div>
     </section>
-    <section class="card">
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>1. Why does downloading CSV include a UTF-8 BOM?</strong><br />Microsoft Excel on Windows and macOS requires the UTF-8 Byte Order Mark (\uFEFF) to detect non-ASCII characters (like Cyrillic, German umlauts, or French accents) automatically without garbled encoding.</p>
-      <p><strong>2. Can I convert a Gemini or Excel TSV copy back into a Markdown table?</strong><br />Yes. Clicking Paste AI detects consecutive tab-separated rows outside code blocks and converts them into an escaped Markdown table automatically.</p>
+
+    <section class="section-block">
+      <h2>Comparison</h2>
+      <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
+        <table class="cmp"><thead><tr><th>Export Action</th><th>Format Written</th><th>Why It Matters</th></tr></thead><tbody>
+          <tr><td>Copy for Sheets / Excel</td><td>TSV (text/plain) + HTML (text/html)</td><td>Splits columns into real spreadsheet cells on paste</td></tr>
+          <tr><td>CSV Download</td><td>UTF-8 with BOM (\uFEFF) .csv</td><td>Preserves UTF-8 Cyrillic &amp; European accents in Microsoft Excel</td></tr>
+          <tr><td>Paste AI (TSV → Markdown)</td><td>Auto-converts tab-separated lines</td><td>Turns Gemini "Copy table" &amp; Excel selections into valid GFM</td></tr>
+        </tbody></table>
+      </div>
     </section>
+
+    <section class="section-block">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <details class="faq-item" open><summary>Why does downloading CSV include a UTF-8 BOM?</summary><div class="faq-body">Microsoft Excel on Windows and macOS requires the UTF-8 Byte Order Mark (\uFEFF) to detect non-ASCII characters (like Cyrillic, German umlauts, or French accents) automatically without garbled encoding.</div></details>
+        <details class="faq-item"><summary>Can I convert a Gemini or Excel TSV copy back into a Markdown table?</summary><div class="faq-body">Yes. Clicking Paste AI detects consecutive tab-separated rows outside code blocks and converts them into an escaped Markdown table automatically.</div></details>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Guides &amp; Converters</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="../markdown-to-google-docs/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Rich Text + 3x Retina PNG equations</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-word/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Native OMML math &amp; DXA tables</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-pdf/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>Multi-Page &amp; Single-Page PDF</span></div>
+        </a>
+        <a class="tool-card" href="../mermaid-to-png/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to PNG (2x)</strong><span class="tool-arrow">→</span></div><span>White or Transparent background</span></div>
+        </a>
+        <a class="tool-card" href="../mermaid-to-svg/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to SVG</strong><span class="tool-arrow">→</span></div><span>Vector SVG + Pan &amp; Zoom viewer</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-rich-text/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Rich Text</strong><span class="tool-arrow">→</span></div><span>Paste into Gmail, Notion, Slack &amp; Docs</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-html/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Sanitized HTML &amp; standalone .html</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-tables-to-excel/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Tables to Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div><span>1-click Sheets copy &amp; UTF-8 CSV</span></div>
+        </a>
+      </div>
+    </section>
+
     <footer>
       Published by <strong>PageRow</strong> ·
       <a href="https://markdowntodocs.com/">https://markdowntodocs.com/</a> ·

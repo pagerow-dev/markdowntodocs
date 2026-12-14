@@ -21,6 +21,12 @@ const TODAY = '2026-12-14';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const CHROME_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.6" fill="currentColor"/>
+            <path d="M12 8.4H20.8M8.8 13.8L4.4 6.2M15.2 13.8L10.8 21.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`;
+
 fs.mkdirSync(DOCS_ASSETS, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), path.join(DOCS_ASSETS, 'web-pages.css'));
 const legacyWebConverter = path.join(DOCS_ASSETS, 'web-converter.js');
@@ -37,25 +43,128 @@ const appleIconPng = new Resvg(faviconSvg, {
   .asPng();
 fs.writeFileSync(path.join(DOCS, 'apple-touch-icon.png'), appleIconPng);
 
+function renderVisualPreview(previewType) {
+  switch (previewType) {
+    case 'word':
+      return `<div class="ui-mock-sheet" aria-label="Native Word docx preview">
+            <div class="mock-chrome-top">
+              <span>Microsoft Word · Report.docx</span>
+              <span class="mock-pill">Native .docx (Zero Cloud)</span>
+            </div>
+            <div style="font-size: 10.5px; color: #6E6D68; border-bottom: 1px dashed #E2DFD7; padding-bottom: 4px;">Header: Technical Brief · Page 1 of 2</div>
+            <div class="mock-math-box"><em>E</em> ≤ ∑<sub>k=1..M</sub> α<sub>k</sub> · √Δ<sub>k</sub> <span style="font-size:10px;color:#6E6D68;">(Cambria Math OMML)</span></div>
+            <table class="mock-table">
+              <thead><tr><th>Element</th><th>OOXML Output</th><th>Width</th></tr></thead>
+              <tbody>
+                <tr><td>Equation</td><td>&lt;m:oMathPara&gt;</td><td>Full</td></tr>
+                <tr><td>Table</td><td>Fixed DXA Twips</td><td>12%–40%</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+    case 'pdf':
+      return `<div class="ui-mock-sheet" aria-label="Clean A4 PDF preview">
+            <div class="mock-chrome-top">
+              <span>A4 Portrait · Clean Print</span>
+              <span class="mock-pill mock-pill-ruby">Symmetrical @page Margins · Zero Browser URLs</span>
+            </div>
+            <p class="mock-h2">Quarterly Architecture Review</p>
+            <table class="mock-table">
+              <thead><tr><th>Section</th><th>Pagination</th><th>Margins</th></tr></thead>
+              <tbody>
+                <tr><td>Overview</td><td>Multi-Page</td><td>25.4 mm (1.0")</td></tr>
+                <tr><td>Metrics</td><td>Repeating thead</td><td>Zero URL footers</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size: 10.5px; color: #6E6D68; border-top: 1px dashed #E2DFD7; padding-top: 4px; text-align: right;">Page 1 / 2</div>
+          </div>`;
+    case 'mermaid':
+      return `<div class="ui-mock-sheet" aria-label="Rendered Mermaid vector diagram">
+            <div class="mock-mermaid-wrap">
+              <div class="mock-float-bar">Copy PNG · PNG · SVG</div>
+              <svg viewBox="0 0 260 66" width="100%" height="58" role="img" aria-label="Mermaid diagram in ruby and slate palette">
+                <rect x="4" y="16" width="68" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
+                <text x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Step (v2)</text>
+                <path d="M72 32 H94" stroke="#64748B" stroke-width="1.7"/>
+                <polygon points="92,28 99,32 92,36" fill="#64748B"/>
+                <rect x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+                <text x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Parse</text>
+                <path d="M166 32 H188" stroke="#64748B" stroke-width="1.7"/>
+                <polygon points="186,28 193,32 186,36" fill="#64748B"/>
+                <rect x="194" y="16" width="62" height="32" rx="7" fill="#C62828"/>
+                <text x="225" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" font-family="sans-serif">Export</text>
+              </svg>
+            </div>
+          </div>`;
+    case 'sheets':
+      return `<div class="ui-mock-sheet" aria-label="Excel and Google Sheets table grid">
+            <div class="mock-chrome-top">
+              <span>Excel &amp; Google Sheets Grid</span>
+              <span class="mock-pill">UTF-8 BOM CSV</span>
+            </div>
+            <table class="mock-excel-grid">
+              <thead><tr><th class="mock-excel-rowhead"></th><th>A</th><th>B</th><th>C</th></tr></thead>
+              <tbody>
+                <tr><td class="mock-excel-rowhead">1</td><td class="mock-excel-active"><strong>Region</strong></td><td><strong>P50</strong></td><td><strong>Status</strong></td></tr>
+                <tr><td class="mock-excel-rowhead">2</td><td>EU-Central</td><td>3.8 ms</td><td>Healthy</td></tr>
+                <tr><td class="mock-excel-rowhead">3</td><td>US-East</td><td>5.1 ms</td><td>Healthy</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+    case 'richtext':
+      return `<div class="ui-mock-sheet" aria-label="Gmail and Notion Rich Text preview">
+            <div class="mock-chrome-top">
+              <span>Gmail / Notion Compose</span>
+              <span class="mock-pill mock-pill-ruby">Clean Light Theme</span>
+            </div>
+            <p class="mock-h2">Weekly Product Update</p>
+            <div style="font-size: 11.5px; color: #1C1C1B;">☑ Shipped 100% local Rich Text bridge</div>
+            <div style="font-size: 11.5px; color: #1C1C1B;">☑ Zero dark chat background artifacts</div>
+            <div style="border-left: 3px solid #C62828; padding: 4px 8px; background: #FAF9F6; font-size: 11px; color: #4A4945;">Formatted lists, bold text, and tables paste cleanly.</div>
+          </div>`;
+    case 'html':
+      return `<div class="ui-mock-sheet" aria-label="Clean HTML preview">
+            <div class="mock-chrome-top">
+              <span>Sanitized Output</span>
+              <span class="mock-pill">DOMPurify Sanitized</span>
+            </div>
+            <pre class="mock-code-hl"><span class="mock-tag">&lt;article&gt;</span>
+  <span class="mock-tag">&lt;h1&gt;</span>Release Notes<span class="mock-tag">&lt;/h1&gt;</span>
+  <span class="mock-tag">&lt;table</span> <span class="mock-attr">style</span>="width:100%"<span class="mock-tag">&gt;</span>
+    <span class="mock-tag">&lt;colgroup&gt;&lt;col</span> <span class="mock-attr">style</span>="width:40%"<span class="mock-tag">&gt;</span>...
+<span class="mock-tag">&lt;/article&gt;</span></pre>
+          </div>`;
+    case 'gdocs':
+    default:
+      return `<div class="ui-mock-sheet" aria-label="Google Docs output mockup">
+            <div class="mock-chrome-top">
+              <span>Google Docs · Untitled</span>
+              <span class="mock-pill mock-pill-ruby">3x Retina PNG · Zero OAuth</span>
+            </div>
+            <p class="mock-h2">Findings &amp; Throughput</p>
+            <div class="mock-math-box"><em>α</em> = 1 / √(1 − <em>v</em>² / <em>c</em>²)</div>
+            <table class="mock-table">
+              <thead><tr><th>Cluster</th><th>P95</th><th>QPS</th></tr></thead>
+              <tbody>
+                <tr><td>EU-Central</td><td>11 ms</td><td>14.2k</td></tr>
+                <tr><td>US-East</td><td>13 ms</td><td>18.6k</td></tr>
+              </tbody>
+            </table>
+          </div>`;
+  }
+}
+
 const ROOT_PAGES = [
   {
     slug: 'chatgpt-to-google-docs.html',
     name: 'ChatGPT & AI Chats to Google Docs',
     demoKey: 'google-docs',
+    previewType: 'gdocs',
     title: 'ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas',
     desc: 'Copy ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write and Perplexity answers into Google Docs with tables, headings and 3x Retina PNG formulas. Runs 100% locally in Chrome.',
     h1: 'Move ChatGPT, Claude, Gemini, Mistral &amp; Perplexity Answers into Google Docs',
-    answer: 'Paste the AI answer into Live Studio at markdowntodocs.com, click Paste AI to remove citation artifacts automatically, then press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%) and every LaTeX equation arrive in Docs as clean Rich Text with 3x Retina PNG equations. Zero server uploads.',
-    visualDemo: {
-      beforeTitle: 'Raw AI Clipboard (ChatGPT / Mistral / Gemini)',
-      beforeCode: 'Summary :chatgpt-content-reference{index="1"}\nDownload [Spec](sandbox:/mnt/data/spec.pdf)\n$$T = \\frac{N}{t_{parse}}$$',
-      afterTitle: 'Clean Google Docs Paste',
-      afterItems: [
-        'Citation markers and dead sandbox:/ links stripped cleanly',
-        'LaTeX formulas converted to crisp 3x Retina PNG images',
-        'Tables formatted with explicit <colgroup> widths and word-break: normal',
-      ],
-    },
+    answer: 'Paste any AI response into Live Studio, click Paste AI to strip citation markers automatically, and press Copy for Google Docs / Word. Headings, lists, proportional tables (12%–40%), and LaTeX math arrive in Google Docs as clean Rich Text with 3x Retina PNG equations — zero cloud uploads.',
+    beforeTitle: 'Raw AI Clipboard (ChatGPT / Mistral / Gemini)',
+    beforeCode: 'Summary :chatgpt-content-reference{index="1"}\nDownload [Spec](sandbox:/mnt/data/spec.pdf)\n$$\\alpha = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$\n| Cluster | P95 | QPS |',
     steps: [
       ['Open Live Studio', 'Paste the AI answer (or open a .md file) in the split-screen editor.'],
       ['Auto-clean artifacts', 'Citation tokens, source markers, TSV tables, Mermaid parentheses, and broken sandbox links are repaired locally.'],
@@ -84,20 +193,13 @@ const ROOT_PAGES = [
     slug: 'deepseek-kimi-to-word.html',
     name: 'DeepSeek, Kimi & Qwen to Word',
     demoKey: 'word',
+    previewType: 'word',
     title: 'DeepSeek, Kimi, Mistral & Qwen to Word: Formulas to OMML, Wide Tables to Landscape',
     desc: 'Convert DeepSeek, Kimi, Mistral and Qwen answers to Word DOCX locally. Display math becomes native OMML equations and wide tables export with proportional DXA widths.',
     h1: 'DeepSeek, Kimi &amp; Qwen to Word: Native Equations and Proportional Tables',
-    answer: 'Paste the DeepSeek, Kimi, Mistral or Qwen answer into Live Studio and choose Download Word (.docx). Formulas written as \\[...\\] or \\(...\\) become native editable Word OMML equations, and tables receive exact proportional DXA widths calculated from page width.',
-    visualDemo: {
-      beforeTitle: 'DeepSeek / Kimi Math Output',
-      beforeCode: '\\[\nE \\le \\sum_{k=1}^{M} \\alpha_k \\cdot \\sqrt{\\Delta_k}\n\\]\n| Metric | Result |\n|---|---|',
-      afterTitle: 'Native Word (.docx) OOXML',
-      afterItems: [
-        'Editable <m:oMathPara> equation in Cambria Math',
-        'Fixed DXA table columns (12%–40%) matching Portrait or Landscape margins',
-        '100% offline fflate packaging — zero server uploads',
-      ],
-    },
+    answer: 'Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Download Word (.docx). Bracket math (\\[...\\], \\(...\\)) converts into editable native Word OMML equations, while tables export with exact proportional DXA column widths.',
+    beforeTitle: 'DeepSeek / Kimi Math Output',
+    beforeCode: '\\[\nE \\le \\sum_{k=1}^{M} \\alpha_k \\cdot \\sqrt{\\Delta_k}\n\\]\n| Element | Width |\n|---|---|',
     steps: [
       ['Paste the answer', 'Bracket notation \\[...\\] and \\(...\\) is recognised alongside dollar notation.'],
       ['Check the preview', 'Equations and proportional tables render live with synchronized scrolling.'],
@@ -125,20 +227,13 @@ const ROOT_PAGES = [
     slug: 'offline-markdown-to-pdf.html',
     name: 'Offline Markdown to PDF',
     demoKey: 'pdf',
+    previewType: 'pdf',
     title: 'Offline Markdown to PDF: Multi-Page and Single-Page, No Upload',
     desc: 'Print .md files to Multi-Page or Single-Page Continuous PDF in Portrait or Landscape without browser URL headers or server uploads.',
     h1: 'Offline Markdown to PDF: Private, Local, No Upload',
-    answer: 'Open any .md file in Chrome or Live Studio, choose Multi-Page for standard paper or Single-Page Continuous for one tall page, pick Portrait or Landscape, set margins and print to PDF. The entire pipeline runs on your device with zero URL footers or cloud uploads.',
-    visualDemo: {
-      beforeTitle: 'Local .md or AI Report',
-      beforeCode: '# Spec Draft\n- A4 / Letter / Legal / A3 / A5\n- Multi-Page or Single-Page\n- Zero browser URL headers',
-      afterTitle: 'Isolated @page Print Output',
-      afterItems: [
-        'Exact @page size and Word-standard margins',
-        'Clean header/footer page numbers without chrome-extension:// URLs',
-        'Repeating table headers across page breaks',
-      ],
-    },
+    answer: 'Open any .md file in Chrome or Live Studio, choose Multi-Page for standard sheets or Single-Page Continuous for one continuous tall page, pick Portrait or Landscape, set margins, and save cleanly to PDF with zero URL headers or uploads.',
+    beforeTitle: 'Local .md or AI Report',
+    beforeCode: '# Quarterly Review\n- A4 / Letter / Legal / A3 / A5\n- Multi-Page or Single-Page\n- Zero browser URL headers',
     steps: [
       ['Open the file', 'Enable Allow access to file URLs once, then open any local .md file or drop it into Live Studio.'],
       ['Choose the PDF mode', 'Multi-Page follows paper size. Single-Page Continuous produces one tall page without breaks.'],
@@ -172,20 +267,13 @@ const LANDING_PAGES = [
     path: 'markdown-to-google-docs/',
     name: 'Markdown to Google Docs',
     demoKey: 'google-docs',
+    previewType: 'gdocs',
     title: 'Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral',
     desc: 'Convert Markdown and AI chats (ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat) into Google Docs Rich Text locally with proportional tables and 3x Retina PNG formulas.',
-    h1: 'Markdown to Google Docs Converter (100% Local)',
-    answer: 'Live Studio converts Markdown and AI responses from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into clean Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep bounded column widths (12%–40%) with `word-break: normal`, and equations paste as 3x Retina PNGs — with zero Google Drive OAuth.',
-    visualDemo: {
-      beforeTitle: 'ChatGPT / Claude / Mistral Markdown',
-      beforeCode: '## Findings\n- **Zero OAuth** :contentReference[oaicite:0]{index=0}\n$$\\alpha = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$\n| Region | Latency |',
-      afterTitle: 'Google Docs Rich Text Paste',
-      afterItems: [
-        'Headings, checklists, and bold styles formatted natively',
-        '3x Retina PNG math equations crisp at any zoom level',
-        'Proportional <colgroup> tables without mid-word breaks',
-      ],
-    },
+    h1: 'Markdown to Google Docs Converter',
+    answer: 'Convert Markdown and AI outputs from ChatGPT, Claude, Gemini, DeepSeek, and Mistral into formatted Google Docs Rich Text (`text/html` + `text/plain`) via the browser ClipboardItem API. Tables keep proportional widths (12%–40%) without mid-word breaks, and equations paste as 3x Retina PNGs with zero Google Drive OAuth.',
+    beforeTitle: 'ChatGPT / Claude / Mistral Markdown',
+    beforeCode: '## Findings :contentReference[oaicite:0]{index=0}\n$$\\alpha = \\frac{1}{\\sqrt{1 - v^2/c^2}}$$\n| Cluster | P95 | QPS |\n|---|---|---|',
     steps: [
       ['Paste Markdown or AI output', 'Click Paste AI in Live Studio to strip citations, convert TSV tables, and auto-repair Mermaid syntax.'],
       ['Pick typography & orientation', 'Choose Arial, Calibri, Times New Roman, or Georgia and Portrait or Landscape.'],
@@ -210,20 +298,13 @@ const LANDING_PAGES = [
     path: 'markdown-to-word/',
     name: 'Markdown to Word (.docx)',
     demoKey: 'word',
+    previewType: 'word',
     title: 'Markdown to Word (.docx) Converter — Native OMML Equations & Fixed Tables',
     desc: 'Export Markdown and DeepSeek/ChatGPT/Mistral responses to native Word (.docx) locally with editable OMML formulas and proportional DXA table widths.',
     h1: 'Markdown to Word (.docx) with Editable Equations',
-    answer: 'Live Studio builds genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\\(...\\)`, and `\\[...\\]` formula converts to native editable Word OMML (`<m:oMath>` / `<m:oMathPara>`), and every table receives exact proportional DXA column widths (12%–40%).',
-    visualDemo: {
-      beforeTitle: 'Markdown + Math Input',
-      beforeCode: '\\[ \\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^N (x_i - \\mu)^2} \\]\n| Metric | Description |',
-      afterTitle: 'Native Word (.docx) Archive',
-      afterItems: [
-        'Editable Cambria Math OMML XML inside word/document.xml',
-        'Fixed DXA twip column widths computed from page margins',
-        'Embedded high-DPI Mermaid PNGs inside word/media/',
-      ],
-    },
+    answer: 'Build genuine OOXML `.docx` archives locally in your browser using `fflate`. Every `$...$`, `$$...$$`, `\\(...\\)`, and `\\[...\\]` equation turns into native editable Word OMML (`Cambria Math`), and every table receives exact proportional DXA column widths.',
+    beforeTitle: 'Markdown + LaTeX Source',
+    beforeCode: '\\[ E \\le \\sum_{k=1}^{M} \\alpha_k \\sqrt{\\Delta_k} \\]\n| Element | Width |\n|---|---|',
     steps: [
       ['Load or paste Markdown', 'Supports GFM tables, callouts, checklists, images, Mermaid PNGs, and LaTeX.'],
       ['Select paper & margins', 'Choose A4, Letter, Legal, A3, or A5 in Portrait or Landscape with Word-standard margins.'],
@@ -247,20 +328,13 @@ const LANDING_PAGES = [
     path: 'markdown-to-pdf/',
     name: 'Markdown to PDF',
     demoKey: 'pdf',
+    previewType: 'pdf',
     title: 'Markdown to PDF Offline — Portrait, Landscape, Zero URL Headers',
     desc: 'Convert Markdown to clean Multi-Page or Single-Page Continuous PDFs locally with exact @page margins, Portrait/Landscape orientation, and zero browser URL headers.',
-    h1: 'Markdown to PDF — Multi-Page &amp; Single-Page Continuous',
-    answer: 'Live Studio prints through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.',
-    visualDemo: {
-      beforeTitle: 'Studio Layout Settings',
-      beforeCode: 'Paper: A4 / Letter · Orientation: Portrait / Landscape\nPDF Mode: Multi-Page or Single-Page\nMargins: Normal (25.4 mm) · Zero URLs',
-      afterTitle: 'Clean Printable PDF',
-      afterItems: [
-        '100% full-scale @media print layout without flex clipping',
-        'Optional running Document Title header & Page X / Y footer',
-        'Cmd/Ctrl+P intercepted cleanly inside Live Studio',
-      ],
-    },
+    h1: 'Markdown to PDF — Multi-Page &amp; Single-Page',
+    answer: 'Print through an isolated CSS Paged Media `@page` iframe with exact paper dimensions (A4, Letter, Legal, A3, A5) and zero browser URL headers or footers. Tables repeat headers cleanly across pages without splitting words mid-word.',
+    beforeTitle: 'Studio Layout Settings',
+    beforeCode: 'Paper: A4 / Letter · Orientation: Portrait / Landscape\nPDF Mode: Multi-Page or Single-Page\nMargins: Normal (25.4 mm)',
     steps: [
       ['Choose PDF Mode', 'Pick Multi-Page for standard sheets or Single-Page Continuous for tall dashboards.'],
       ['Adjust Zoom & Margins', 'Inspect with - Auto + zoom, set Normal/Narrow/Wide/Borderless margins.'],
@@ -284,20 +358,13 @@ const LANDING_PAGES = [
     path: 'mermaid-to-png/',
     name: 'Mermaid to PNG (2x)',
     demoKey: 'mermaid',
+    previewType: 'mermaid',
     title: 'Mermaid to PNG Converter (2x Retina, White or Transparent)',
     desc: 'Auto-repair AI Mermaid syntax and export flowcharts, sequence, Gantt, and pie charts as crisp 2x Retina PNG with White or Transparent background.',
     h1: 'Mermaid to 2x Retina PNG (White or Transparent)',
-    answer: 'Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Broken AI node labels containing unquoted parentheses or colons are auto-repaired locally.',
-    visualDemo: {
-      beforeTitle: 'Broken AI Mermaid Block',
-      beforeCode: 'flowchart\n  A[Step (v2)] → B(Validate (UTF-8))\n  B --> C{OK?}',
-      afterTitle: '2x Retina PNG Output',
-      afterItems: [
-        'Auto-quoted labels and normalized arrows render cleanly',
-        '1-click switch between White (#FFFFFF) and Transparent background',
-        'Copy PNG directly to clipboard or download .png offline',
-      ],
-    },
+    answer: 'Hover over any Mermaid diagram in Live Studio to copy or download a 2x Retina PNG with either an opaque White (`#FFFFFF`) or Transparent alpha background. Unquoted parentheses and syntax quirks from AI chats are auto-repaired locally.',
+    beforeTitle: 'Broken AI Mermaid Block',
+    beforeCode: 'flowchart LR\n  A[Step (v2)] → B(Parse (UTF-8))\n  B --> C{Export?}',
     steps: [
       ['Paste ```mermaid code', 'Paste AI output directly; Paste AI auto-quotes tricky labels in [...], (...), and {...}.'],
       ['Hover the diagram', 'A compact toolbar appears with Copy PNG, PNG, SVG, Zoom, and White/Transparent toggle.'],
@@ -321,20 +388,13 @@ const LANDING_PAGES = [
     path: 'mermaid-to-svg/',
     name: 'Mermaid to SVG',
     demoKey: 'mermaid-svg',
+    previewType: 'mermaid',
     title: 'Mermaid to SVG Vector Converter + Pan & Zoom Viewer',
     desc: 'Render Mermaid diagrams locally, inspect complex graphs in a Pan & Zoom modal, and download clean scalable vector SVG files.',
-    h1: 'Mermaid to Scalable SVG + Pan &amp; Zoom Viewer',
-    answer: 'Live Studio renders Mermaid blocks locally into clean vector SVG with normalized `viewBox`, `xmlns`, and explicit dimensions. Click Zoom to inspect large architecture charts with 0.3x–4x mouse-wheel zoom and drag panning, or click SVG to download.',
-    visualDemo: {
-      beforeTitle: 'Mermaid Sequence / Architecture Source',
-      beforeCode: 'sequenceDiagram\n  User->>Studio: Paste AI\n  Studio->>Clip: Export SVG',
-      afterTitle: 'Scalable Vector SVG + Zoom',
-      afterItems: [
-        'Normalized standalone .svg for Figma, Illustrator, and web docs',
-        'Interactive 0.3x–4x Pan & Zoom modal for dense flowcharts',
-        'Zero mermaid.ink server calls — 100% browser rendering',
-      ],
-    },
+    h1: 'Mermaid to Scalable SVG + Pan &amp; Zoom',
+    answer: 'Render Mermaid blocks locally into clean vector SVG with normalized `viewBox`, `xmlns`, and explicit dimensions. Click Zoom to inspect large architecture charts with 0.3x–4x mouse-wheel zoom and drag panning, or click SVG to download.',
+    beforeTitle: 'Mermaid Sequence / Architecture Source',
+    beforeCode: 'flowchart LR\n  A[Step (v2)] --> B[Parse]\n  B --> C[Export SVG]',
     steps: [
       ['Render any Mermaid block', 'Supports flowcharts, sequence diagrams, class, state, ER, Gantt, and pie charts.'],
       ['Click Zoom on hover', 'Inspect dense diagrams fullscreen with scroll-wheel zoom and pointer drag panning.'],
@@ -358,20 +418,13 @@ const LANDING_PAGES = [
     path: 'markdown-to-rich-text/',
     name: 'Markdown to Rich Text',
     demoKey: 'rich-text',
+    previewType: 'richtext',
     title: 'Markdown to Rich Text Converter — Gmail, Notion, Confluence & Slack',
     desc: 'Copy formatted Rich Text from Markdown and AI chats into Gmail, Notion, Confluence, Slack, Google Docs, and Word with zero dark backgrounds or raw symbols.',
-    h1: 'Markdown to Rich Text for Gmail, Notion, Confluence &amp; Slack',
-    answer: 'Live Studio writes clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.',
-    visualDemo: {
-      beforeTitle: 'Markdown / AI Chat Output',
-      beforeCode: '# Weekly Update\n- [x] Shipped local export\n> [!NOTE]\n> Zero server uploads',
-      afterTitle: 'Clean Office & App Paste',
-      afterItems: [
-        'Gmail & Slack receive crisp light inline HTML styles',
-        'Notion & Confluence preserve headings, lists, and callouts',
-        'Task lists render cleanly with ☑ and ☐ markers',
-      ],
-    },
+    h1: 'Markdown to Rich Text for Gmail, Notion &amp; Slack',
+    answer: 'Write clean `text/html` and `text/plain` simultaneously via `ClipboardItem`, stripping dark chat bubble backgrounds and raw `**` / `###` syntax so pasting into Gmail, Notion, Confluence, Slack, Google Docs, or Word preserves clean headings, checklists, callouts, and tables.',
+    beforeTitle: 'Markdown / AI Chat Output',
+    beforeCode: '# Weekly Update\n- [x] Local Rich Text bridge\n> Clean headings, lists & quotes',
     steps: [
       ['Click Paste AI', 'Automatically strips ChatGPT, Claude, Gemini, DeepSeek, Mistral, and Perplexity reference tags.'],
       ['Verify Outline & Preview', 'Jump between headings using Outline ▾ and check formatting live.'],
@@ -395,20 +448,13 @@ const LANDING_PAGES = [
     path: 'markdown-to-html/',
     name: 'Markdown to Clean HTML',
     demoKey: 'html',
+    previewType: 'html',
     title: 'Markdown to Clean HTML & Standalone .html File',
     desc: 'Generate sanitized semantic HTML snippets or self-contained standalone .html documents with proportional tables and embedded Mermaid SVGs offline.',
-    h1: 'Markdown to Clean HTML &amp; Standalone .html',
-    answer: 'Live Studio renders Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.',
-    visualDemo: {
-      beforeTitle: 'Markdown Source',
-      beforeCode: '# Release Notes\n| Module | Status |\n|---|---|\n| Sanitizer | DOMPurify |',
-      afterTitle: 'Sanitized Semantic HTML',
-      afterItems: [
-        'Clean <h1>, <table> with <colgroup>, and inline <svg> diagrams',
-        'DOMPurify removes unsafe scripts and broken sandbox attributes',
-        'Zero external stylesheets or remote script dependencies',
-      ],
-    },
+    h1: 'Markdown to Clean Semantic HTML',
+    answer: 'Render Markdown through `marked` + `DOMPurify` into clean semantic HTML with proportional `<colgroup>` tables, MathML equations, and inline Mermaid SVGs — ready for CMS publishing, newsletters, or offline `.html` archiving with zero external CDNs.',
+    beforeTitle: 'Markdown Source',
+    beforeCode: '# Release Notes\n| Module | Status |\n|---|---|\n| Sanitizer | DOMPurify |',
     steps: [
       ['Author or paste Markdown', 'Preview headings, proportional tables, math, and Mermaid diagrams live in Live Studio.'],
       ['Inspect Clean Output', 'Verify Outline, typography, and table column proportions in real time.'],
@@ -432,20 +478,13 @@ const LANDING_PAGES = [
     path: 'markdown-tables-to-excel/',
     name: 'Markdown Tables to Excel & Sheets',
     demoKey: 'tables',
+    previewType: 'sheets',
     title: 'Markdown Tables to Excel, Google Sheets & UTF-8 CSV — 1-Click Copy',
     desc: 'Copy Markdown and AI chat tables (GFM or TSV) directly into Microsoft Excel and Google Sheets in 1 click, or download UTF-8 BOM CSV files locally.',
-    h1: 'Markdown Tables to Excel, Google Sheets &amp; UTF-8 CSV',
-    answer: 'Hover over any table in Live Studio to access the floating export bar: click **Copy for Sheets / Excel** to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click **CSV** to download a UTF-8 BOM `.csv` file (supporting Cyrillic, umlauts, and accents in Excel cleanly).',
-    visualDemo: {
-      beforeTitle: 'GFM Pipe Table or AI TSV',
-      beforeCode: '| Region | P50 | P99 | Status |\n|---|---|---|---|\n| EU-Central | 3.8ms | 11.2ms | Healthy |\n| US-East | 5.1ms | 14.9ms | Healthy |',
-      afterTitle: 'Excel / Google Sheets / CSV',
-      afterItems: [
-        '1-click Copy for Sheets / Excel preserves every row & column cell',
-        'UTF-8 BOM CSV download opens cleanly in Excel without garbled characters',
-        'Paste AI auto-converts raw Gemini/Excel TSV selections into Markdown tables',
-      ],
-    },
+    h1: 'Markdown Tables to Excel, Sheets &amp; UTF-8 CSV',
+    answer: 'Hover over any table in Live Studio to access the floating export bar: click Copy for Sheets / Excel to copy tab-separated + HTML table data directly into Excel or Google Sheets with intact columns, or click CSV to download a UTF-8 BOM `.csv` file.',
+    beforeTitle: 'GFM Pipe Table or AI TSV',
+    beforeCode: '| Region | P50 | Status |\n|---|---|---|\n| EU-Central | 3.8ms | Healthy |\n| US-East | 5.1ms | Healthy |',
     steps: [
       ['Paste Markdown or AI table', 'Paste GFM pipe tables or raw TSV directly using Paste AI in Live Studio.'],
       ['Hover the rendered table', 'A clean toolbar appears right above the table with Copy for Sheets / Excel and CSV.'],
@@ -494,7 +533,7 @@ function renderPage(p, isNestedDir) {
         <a class="btn btn-sm btn-utility" href="${prefix}support.html">Support</a>
         <a class="btn btn-sm btn-utility" href="${prefix}privacy.html">Privacy</a>
         <button id="theme-btn" class="btn btn-sm btn-utility" type="button">Light / Dark</button>
-        <a class="btn btn-sm btn-primary" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">${CHROME_ICON_SVG}<span>Get Chrome Extension</span></a>
       </nav>`;
 
   const ld = {
@@ -522,7 +561,6 @@ function renderPage(p, isNestedDir) {
   };
 
   const t = p.table;
-  const vd = p.visualDemo;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -556,64 +594,94 @@ function renderPage(p, isNestedDir) {
     </header>
   </div>
   <div class="wrap">
-    <section class="card">
+    <section class="page-hero">
       <h1>${p.h1}</h1>
-      <div class="tldr"><strong>Direct technical answer:</strong> ${esc(p.answer)}</div>
+      <p>${esc(p.answer)}</p>
       <div class="nav">
-        <a class="btn btn-primary" href="${demoHref}">Launch Template in Live Studio →</a>
+        <a class="btn btn-primary" href="${demoHref}">Try This Workflow in Live Studio →</a>
         <a class="btn btn-key-action" href="${prefix}index.html#live-studio">← Live Studio</a>
-        <a class="btn btn-utility" href="${prefix}support.html">Support (${SUPPORT_EMAIL})</a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Visual Before → After Demonstration</h2>
+    <section class="surface-card">
       <div class="seo-demo-grid">
-        <div class="seo-demo-pane">
-          <span class="seo-demo-label">${esc(vd.beforeTitle)}</span>
-          <pre>${esc(vd.beforeCode)}</pre>
+        <div class="seo-demo-src">
+          <span class="seo-demo-label">${esc(p.beforeTitle)}</span>
+          <pre>${esc(p.beforeCode)}</pre>
         </div>
-        <div class="seo-demo-arrow" aria-hidden="true">→</div>
-        <div class="seo-demo-pane seo-demo-pane-out">
-          <span class="seo-demo-label">${esc(vd.afterTitle)}</span>
-          <ul class="seo-demo-list">
-            ${vd.afterItems.map((item) => `<li>${esc(item)}</li>`).join('\n            ')}
-          </ul>
-        </div>
+        ${renderVisualPreview(p.previewType)}
       </div>
       <div class="nav">
-        <a class="btn btn-key-action" href="${demoHref}">Try This Workflow in Live Studio →</a>
-        <a class="btn btn-utility" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">Get Chrome Extension</a>
+        <a class="btn btn-primary" href="${demoHref}">Try This Workflow in Live Studio →</a>
       </div>
     </section>
 
-    <section class="card">
+    <section class="section-block">
       <h2>Step by step</h2>
-      <ol>${p.steps.map(([n, s]) => `<li><strong>${esc(n)}.</strong> ${esc(s)}</li>`).join('')}</ol>
-    </section>
-    <section class="card">
-      <h2>${esc(p.extraTitle || 'Comparison')}</h2>
-      <table class="cmp"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
-        ${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n        ')}
-      </tbody></table>
-    </section>
-    <section class="card">
-      <h2>Guides &amp; Converters</h2>
-      <div class="routes-grid">
-        <a class="route-card" href="${prefix}markdown-to-google-docs/"><strong>Markdown to Google Docs</strong><span>Rich Text + 3x Retina PNG equations</span></a>
-        <a class="route-card" href="${prefix}markdown-to-word/"><strong>Markdown to Word (.docx)</strong><span>Native OMML math &amp; DXA tables</span></a>
-        <a class="route-card" href="${prefix}markdown-to-pdf/"><strong>Markdown to PDF</strong><span>Multi-Page &amp; Single-Page PDF</span></a>
-        <a class="route-card" href="${prefix}mermaid-to-png/"><strong>Mermaid to PNG (2x)</strong><span>White or Transparent background</span></a>
-        <a class="route-card" href="${prefix}mermaid-to-svg/"><strong>Mermaid to SVG</strong><span>Vector SVG + Pan &amp; Zoom viewer</span></a>
-        <a class="route-card" href="${prefix}markdown-to-rich-text/"><strong>Markdown to Rich Text</strong><span>Paste into Gmail, Notion, Slack &amp; Docs</span></a>
-        <a class="route-card" href="${prefix}markdown-to-html/"><strong>Markdown to Clean HTML</strong><span>Sanitized HTML &amp; standalone .html</span></a>
-        <a class="route-card" href="${prefix}markdown-tables-to-excel/"><strong>Markdown Tables to Excel &amp; Sheets</strong><span>1-click Sheets copy &amp; UTF-8 CSV</span></a>
+      <div class="steps-row">
+        ${p.steps.map(([n, s], i) => `<div class="step-open"><strong>${i + 1}. ${esc(n)}</strong><p>${esc(s)}</p></div>`).join('\n        ')}
       </div>
     </section>
-    <section class="card">
-      <h2>Frequently Asked Questions</h2>
-      ${p.faq.map(([q, a], i) => `<p><strong>${i + 1}. ${esc(q)}</strong><br />${esc(a)}</p>`).join('\n      ')}
+
+    <section class="section-block">
+      <h2>${esc(p.extraTitle || 'Comparison')}</h2>
+      <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
+        <table class="cmp"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+          ${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}
+        </tbody></table>
+      </div>
     </section>
+
+    <section class="section-block">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        ${p.faq
+          .map(
+            ([q, a], i) =>
+              `<details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="faq-body">${esc(a)}</div></details>`
+          )
+          .join('\n        ')}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Guides &amp; Converters</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="${prefix}markdown-to-google-docs/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Rich Text + 3x Retina PNG equations</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}markdown-to-word/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Native OMML math &amp; DXA tables</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}markdown-to-pdf/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>Multi-Page &amp; Single-Page PDF</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}mermaid-to-png/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to PNG (2x)</strong><span class="tool-arrow">→</span></div><span>White or Transparent background</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}mermaid-to-svg/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to SVG</strong><span class="tool-arrow">→</span></div><span>Vector SVG + Pan &amp; Zoom viewer</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}markdown-to-rich-text/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Rich Text</strong><span class="tool-arrow">→</span></div><span>Paste into Gmail, Notion, Slack &amp; Docs</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}markdown-to-html/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Sanitized HTML &amp; standalone .html</span></div>
+        </a>
+        <a class="tool-card" href="${prefix}markdown-tables-to-excel/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Tables to Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div><span>1-click Sheets copy &amp; UTF-8 CSV</span></div>
+        </a>
+      </div>
+    </section>
+
     <footer>
       Published by <strong>PageRow</strong> ·
       <a href="${BASE}/">${BASE}/</a> ·
@@ -711,7 +779,7 @@ fs.writeFileSync(
   path.join(DOCS, 'llms-full.txt'),
   `${llmsHead}## Core Capabilities & Architecture\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Privacy & GDPR Model\nAll Markdown parsing (marked), HTML sanitization (DOMPurify), math typesetting (KaTeX), diagram rendering (Mermaid v12), and OOXML/XLSX ZIP assembly (fflate) are bundled locally inside the browser. Zero network requests carry user text, documents, or file paths.\n\n## Supported AI Models & Notation\n- ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot\n- Math delimiters: $...$, $$...$$, \\(...\\), \\[...\\]\n- Tables: GFM pipe tables and pasted Gemini/Excel TSV tables\n- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, pie\n\n${[...LANDING_PAGES, ...ROOT_PAGES].map(
     (p) =>
-      `## ${p.title}\nURL: ${BASE}/${p.path || p.slug}\nDirect answer: ${p.answer}\n\nSteps:\n${p.steps.map(([n, s], i) => `${i + 1}. ${n}: ${s}`).join('\n')}\n\nFAQ:\n${p.faq.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}\n`
+      `## ${p.title}\nURL: ${BASE}/${p.path || p.slug}\nSummary: ${p.answer}\n\nSteps:\n${p.steps.map(([n, s], i) => `${i + 1}. ${n}: ${s}`).join('\n')}\n\nFAQ:\n${p.faq.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}\n`
   ).join('\n')}\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Support Email: ${SUPPORT_EMAIL}\n- Support Form: ${SUPPORT_FORM_URL}\n- Uninstall Feedback Form: ${UNINSTALL_FORM_URL}\n`,
   'utf8'
 );
@@ -741,4 +809,4 @@ await viteBuild({
   },
 });
 
-console.log('GEO pages (8 converters + 3 guides) + apple-touch-icon.png + llms.txt + web Studio generated cleanly.');
+console.log('GEO pages (8 visual converters + 3 guides) + apple-touch-icon.png + llms.txt + web Studio generated cleanly.');
