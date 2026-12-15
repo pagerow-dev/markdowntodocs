@@ -599,7 +599,7 @@ function renderPageBreakGuides(): void {
   });
 }
 
-/** Scales the sheet inside .sheet-stage so centered layout matches scaled pixel dimensions without coordinate drift. */
+/** Scales the sheet inside .sheet-stage so centered layout matches scaled pixel dimensions without left-edge clipping. */
 function applySheetAutoFit(): void {
   const eff = getEffectivePageMm(currentPageSize, currentOrientation);
   const sheetWidthPx = Math.round((eff.widthMm * 96) / 25.4);
@@ -616,21 +616,33 @@ function applySheetAutoFit(): void {
     zoomAutoBtn.textContent = 'Auto';
     const cs = getComputedStyle(previewScroll);
     const padX = (parseFloat(cs.paddingLeft) || 20) + (parseFloat(cs.paddingRight) || 20);
-    const avail = Math.max(0, previewScroll.clientWidth - padX);
-    scale = avail > 0 ? Math.min(1, Math.max(0.35, avail / sheetWidthPx)) : 1;
+    const avail = Math.max(0, previewScroll.clientWidth - padX - 2);
+    scale = avail > 0 ? Math.min(1, Math.max(0.2, avail / sheetWidthPx)) : 1;
+    if (previewScroll.scrollLeft !== 0) {
+      previewScroll.scrollLeft = 0;
+    }
   }
 
   currentSheetScale = scale;
   docSheet.style.transform = scale === 1 ? 'none' : `scale(${scale})`;
 
   const naturalHeight = Math.max(docSheet.scrollHeight, docSheet.offsetHeight, 640);
-  const nextStageW = `${Math.round(sheetWidthPx * scale)}px`;
+  const nextStageW = `${Math.floor(sheetWidthPx * scale)}px`;
   const nextStageH = `${Math.ceil(naturalHeight * scale)}px`;
   if (sheetStage.style.width !== nextStageW) {
     sheetStage.style.width = nextStageW;
   }
   if (sheetStage.style.height !== nextStageH) {
     sheetStage.style.height = nextStageH;
+  }
+}
+
+function resetPreviewToAutoFit(persist = true): void {
+  previewZoom = 'auto';
+  previewScroll.scrollLeft = 0;
+  applySheetAutoFit();
+  if (persist) {
+    void setStorageValue('previewZoom', 'auto');
   }
 }
 
@@ -651,6 +663,7 @@ function stepPreviewZoom(direction: 1 | -1): void {
     next = rev.find((s) => s < current - 2) ?? ZOOM_STEPS[0];
   }
   previewZoom = next;
+  previewScroll.scrollLeft = 0;
   applySheetAutoFit();
   void setStorageValue('previewZoom', previewZoom);
 }
@@ -1812,7 +1825,10 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
     currentPaginationMode = tpl.paginationMode;
     void setStorageValue('paginationMode', currentPaginationMode);
   }
+  previewZoom = 'auto';
+  previewScroll.scrollLeft = 0;
   applyPreviewSettings();
+  void setStorageValue('previewZoom', 'auto');
   renderPreview();
   scheduleSaveDraft();
   if (scrollToStudio) {
@@ -1957,6 +1973,7 @@ function loadSamplePreset(presetId: SamplePresetId): void {
   activeFooterText = '';
   activeDocTitle = '';
   renderPreview();
+  resetPreviewToAutoFit(true);
   void setStorageValues({
     draftMarkdown: preset.markdown,
     draftFilename: preset.filename,
@@ -2053,13 +2070,17 @@ selectLineSpacing.addEventListener('change', () => {
 });
 selectPageSize.addEventListener('change', () => {
   currentPageSize = selectPageSize.value as PageSizeOption;
+  previewZoom = 'auto';
+  previewScroll.scrollLeft = 0;
   applyPreviewSettings();
-  void setStorageValues({ pageSize: currentPageSize, pageSizeManual: true });
+  void setStorageValues({ pageSize: currentPageSize, pageSizeManual: true, previewZoom: 'auto' });
 });
 selectOrientation.addEventListener('change', () => {
   currentOrientation = selectOrientation.value as PageOrientation;
+  previewZoom = 'auto';
+  previewScroll.scrollLeft = 0;
   applyPreviewSettings();
-  void setStorageValue('orientation', currentOrientation);
+  void setStorageValues({ orientation: currentOrientation, previewZoom: 'auto' });
 });
 function syncPaginationButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-pagination-mode]').forEach((btn) => {
@@ -2356,6 +2377,8 @@ document.querySelectorAll<HTMLButtonElement>('.quick-style-item').forEach((item)
     currentOrientation = preset.orientation;
     currentPaginationMode = preset.paginationMode;
     currentPageMargin = preset.pageMargin;
+    previewZoom = 'auto';
+    previewScroll.scrollLeft = 0;
     applyPreviewSettings();
     void setStorageValues({
       quickStyle: currentQuickStyle,
@@ -2365,6 +2388,7 @@ document.querySelectorAll<HTMLButtonElement>('.quick-style-item').forEach((item)
       orientation: currentOrientation,
       paginationMode: currentPaginationMode,
       pageMargin: currentPageMargin,
+      previewZoom: 'auto',
     });
     closeAllToolbarPopovers();
     scheduleAutoRefreshClipboard();
@@ -2396,9 +2420,7 @@ document.addEventListener('click', () => {
 zoomOutBtn.addEventListener('click', () => stepPreviewZoom(-1));
 zoomInBtn.addEventListener('click', () => stepPreviewZoom(1));
 zoomAutoBtn.addEventListener('click', () => {
-  previewZoom = 'auto';
-  applySheetAutoFit();
-  void setStorageValue('previewZoom', 'auto');
+  resetPreviewToAutoFit(true);
 });
 
 // Mermaid Pan & Zoom Modal listeners

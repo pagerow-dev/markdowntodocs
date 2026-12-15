@@ -305,6 +305,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioCss).not.toMatch(forbiddenPinkRegex);
     expect(studioCss).not.toContain('backdrop-filter: blur(2px)');
     expect(studioCss).toContain('z-index: 10000 !important');
+    const previewScrollRule = studioCss.match(/\.preview-scroll\s*\{[^}]*\}/)?.[0] || '';
+    expect(previewScrollRule).toContain('display: block;');
+    expect(previewScrollRule).toContain('overflow-x: auto;');
+    expect(previewScrollRule).not.toContain('justify-content: center');
+    const sheetStageRule = studioCss.match(/\.sheet-stage\s*\{[^}]*\}/)?.[0] || '';
+    expect(sheetStageRule).toContain('margin: 0 auto;');
 
     const webHubCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-hub.css'), 'utf8');
     expect(webHubCss).toContain('scroll-margin-top: 12px;');
@@ -561,6 +567,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioTs).toContain("chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') })");
     expect(studioTs).not.toContain("'noopener'");
     expect(studioTs).toContain('function scheduleRenderPreview');
+    expect(studioTs).toContain('previewScroll.scrollLeft = 0');
+    expect(studioTs).toContain('Math.max(0.2, avail / sheetWidthPx)');
 
     const auditMd = fs.readFileSync(path.join(ROOT, 'competitor_ux_audit.md'), 'utf8');
     expect(auditMd).toContain('MassiveMark');

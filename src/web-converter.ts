@@ -24,7 +24,7 @@ import {
   renderMarkdownToHtml,
 } from './markdown-engine';
 import { buildPrintDocumentHtml, computeSinglePageHeightMm } from './print-document';
-import type { DocFont, PageOrientation, PageSizeOption } from './storage';
+import { getEffectivePageMm, type DocFont, type PageOrientation, type PageSizeOption } from './storage';
 
 const STORAGE_DRAFT_KEY = 'markdowntodocs_web_draft_v1';
 const STORAGE_THEME_KEY = 'markdowntodocs_web_theme_v1';
@@ -160,18 +160,23 @@ function initWebConverter(): void {
 
   const applyWebZoom = (): void => {
     const zoomStyle = paper.style as CSSStyleDeclaration & { zoom: string };
+    const wrap = paper.parentElement;
     if (webZoom === 'auto') {
-      const wrap = paper.parentElement;
-      const targetWidth = orientation === 'landscape' ? 780 : 580;
-      const avail = wrap && wrap.clientWidth > 0 ? wrap.clientWidth - 32 : 0;
+      const eff = getEffectivePageMm(currentPageSize, orientation);
+      const targetWidth = Math.round((eff.widthMm * 96) / 25.4);
+      const cs = wrap ? getComputedStyle(wrap) : null;
+      const padX = cs ? (parseFloat(cs.paddingLeft) || 16) + (parseFloat(cs.paddingRight) || 16) : 32;
+      const avail = wrap && wrap.clientWidth > 0 ? Math.max(0, wrap.clientWidth - padX - 2) : 0;
       if (avail > 0 && targetWidth > avail) {
-        zoomStyle.zoom = String(Math.min(1, Math.max(0.45, avail / targetWidth)));
+        zoomStyle.zoom = String(Math.min(1, Math.max(0.2, avail / targetWidth)));
       } else {
         zoomStyle.zoom = '';
       }
+      if (wrap && wrap.scrollLeft !== 0) wrap.scrollLeft = 0;
       if (zoomAutoBtn) zoomAutoBtn.textContent = 'Auto';
     } else {
       zoomStyle.zoom = String(webZoom / 100);
+      if (wrap && wrap.scrollLeft !== 0) wrap.scrollLeft = 0;
       if (zoomAutoBtn) zoomAutoBtn.textContent = `${webZoom}%`;
     }
   };
@@ -421,6 +426,7 @@ function initWebConverter(): void {
       paper.classList.add('landscape');
       if (orientBtn) orientBtn.textContent = 'Orientation: Landscape';
     }
+    webZoom = 'auto';
     renderLive();
   };
 
@@ -437,6 +443,8 @@ function initWebConverter(): void {
     orientBtn.textContent =
       orientation === 'landscape' ? 'Orientation: Landscape' : 'Orientation: Portrait';
     landscapeHint?.classList.toggle('hidden', orientation !== 'landscape');
+    webZoom = 'auto';
+    applyWebZoom();
   });
 
   fontSelect?.addEventListener('change', () => {
@@ -446,6 +454,12 @@ function initWebConverter(): void {
 
   pageSelect?.addEventListener('change', () => {
     currentPageSize = pageSelect.value as PageSizeOption;
+    webZoom = 'auto';
+    applyWebZoom();
+  });
+
+  window.addEventListener('resize', () => {
+    if (webZoom === 'auto') applyWebZoom();
   });
 
   outlineBtn?.addEventListener('click', (e) => {
