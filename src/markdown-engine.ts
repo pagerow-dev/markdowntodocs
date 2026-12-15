@@ -559,38 +559,212 @@ export function computeSmartPageBreakPositions(
   return breaks;
 }
 
-export const SAMPLE_AI_DOC = `# Quarterly Product Brief
+export type SamplePresetId =
+  | 'business-report'
+  | 'university-paper'
+  | 'math-homework'
+  | 'meeting-notes'
+  | 'technical-spec';
+
+export interface SamplePreset {
+  id: SamplePresetId;
+  title: string;
+  subtitle: string;
+  filename: string;
+  markdown: string;
+}
+
+export const SAMPLE_PRESETS: SamplePreset[] = [
+  {
+    id: 'business-report',
+    title: 'Business Report',
+    subtitle: 'Q4 revenue table, margin formula & flowchart',
+    filename: 'q4-business-report.md',
+    markdown: `# Q4 Business & Revenue Report
 
 > [!TIP]
 > Formatted ==100% locally== in your browser for **Google Docs**, **Word (.docx)**, and **PDF** with zero uploads.
 
-## Executive Summary & Export Fidelity
+## Executive Revenue Summary
 
-Convert AI chats, wide tables, Mermaid diagrams, and formulas like $\\text{Margin} = \\frac{\\text{Rev} - \\text{Cost}}{\\text{Rev}}$ directly in local memory.
+Strong enterprise renewals pushed Q4 recurring revenue to **$2.93M**, up **24.6%** year-over-year while keeping net retention at **118%**.
 
-| Format | Output Fidelity | Privacy |
-|:---|:---|---:|
-| **Google Docs / Word** | Rich Text + 3x PNG Math | 0 bytes sent |
-| **Word (.docx)** | Native OOXML + Editable OMML | 0 bytes sent |
-| **PDF & Excel / Sheets** | Continuous PDF & UTF-8 BOM CSV | 0 bytes sent |
+| Region | Q4 Revenue | Q4 Target | YoY Growth |
+|:---|---:|---:|---:|
+| **North America** | $1,420,000 | $1,300,000 | +26.4% |
+| **Europe** | $890,000 | $840,000 | +19.2% |
+| **Asia-Pacific** | $620,000 | $560,000 | +28.9% |
 
-## Throughput & Latency Formula
+## Margin & Growth Model
+
+Operating margin expanded across all three cohorts based on $\\text{Margin} = \\frac{\\text{Rev} - \\text{Cost}}{\\text{Rev}}$:
 
 $$
-T_{\\text{total}} = \\frac{N_{\\text{tokens}}}{R_{\\text{parse}}} + \\sum_{k=1}^{M} t_{\\text{render},k}
+\\text{Net Growth} = \\frac{R_{Q4} - R_{Q3}}{R_{Q3}} \\times 100\\% = +14.8\\%
 $$
 
-## Local Processing Pipeline
+## Reporting Workflow
 
 \`\`\`mermaid
 flowchart LR
-  A["AI Chat / .md"] --> B["Clean & Repair"]
-  B --> C["Google Docs / Word"]
-  B --> D["Clean PDF / Excel"]
+  A["Q4 Sales Data"] --> B["Regional Forecast"]
+  B --> C["Google Docs Deck"]
+  B --> D["Executive PDF"]
 \`\`\`
 
-## Ready-to-Ship Checklist
+## Q1 Action Checklist
 
-- [x] Paste cleanly from ChatGPT, Claude, Mistral, DeepSeek, or Gemini
-- [x] Export editable Word (.docx) equations or continuous Single-Page PDF
-`;
+- [x] Finalize Q1 enterprise expansion budget across North America & Europe
+- [x] Share formatted **Q4 Revenue Report** with Finance leadership
+`,
+  },
+  {
+    id: 'university-paper',
+    title: 'University Paper',
+    subtitle: 'Academic paper with blockquotes & citations',
+    filename: 'university-paper.md',
+    markdown: `# Grid-Scale Battery Storage in Renewable Power Systems
+
+**Author:** Maya Patel · **Course:** Energy Systems Policy (ENV-412)
+
+## Abstract
+
+Expanding utility-scale lithium-iron-phosphate (LFP) and sodium-ion storage lowers renewable curtailment during evening peak demand. Recent grid filings reported by the [IEA Electricity Market Report](https://www.iea.org/) and peer-reviewed modeling in [Nature Energy](https://www.nature.com/nenergy/) show steep declines in 4-hour storage costs.
+
+> "Deploying four-hour battery storage alongside utility solar shifts peak thermal dispatch by up to 38% during summer evening ramps." — *Annual Grid Flexibility Review*
+
+## Regional Cost & Duration Comparison
+
+| Chemistry | Cycle Life | Round-Trip Efficiency | Target Role |
+|:---|---:|---:|:---|
+| **LFP Utility Pack** | 6,000+ cycles | 88% | Daily 4-hour peak shifting |
+| **Sodium-Ion** | 4,500+ cycles | 85% | Cold-climate substations |
+| **Vanadium Flow** | 15,000+ cycles | 74% | Multi-day industrial backup |
+
+## Dispatch Optimization Objective
+
+$$
+\\min \\sum_{t=1}^{24} \\left( c_t \\cdot P_{\\text{grid}}(t) + \\lambda \\cdot P_{\\text{curtail}}(t) \\right)
+$$
+
+## Key Findings
+
+1. Co-located solar and 4-hour storage reduces transmission congestion bottlenecks.
+2. Standardized interconnection queues cut project commissioning timelines by 7 months.
+`,
+  },
+  {
+    id: 'math-homework',
+    title: 'Math Homework',
+    subtitle: 'Calculus integrals, statistics & LaTeX matrices',
+    filename: 'math-homework.md',
+    markdown: `# Applied Calculus & Linear Algebra — Problem Set 4
+
+**Name:** Alex Chen · **Course:** MATH-204
+
+## Problem 1: Definite Gaussian Integral
+
+Evaluate the improper integral over $[0, \\infty)$:
+
+$$
+I = \\int_{0}^{\\infty} e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2} \\approx 0.8862
+$$
+
+## Problem 2: Sample Standard Deviation
+
+Given measurements $x_1, x_2, \\dots, x_N$ with mean $\\mu = \\frac{1}{N}\\sum_{i=1}^{N} x_i$, compute $\\sigma$:
+
+$$
+\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}
+$$
+
+## Problem 3: Matrix Transformation & Eigenvalues
+
+Compute the product $A\\vec{v}$ for the linear transformation matrix $A$:
+
+$$
+A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}, \\qquad
+A \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}
+$$
+
+| Step | Expression | Verified Result |
+|:---|:---|---:|
+| Determinant | $\\det(A) = (3)(2) - (1)(0)$ | $6$ |
+| Trace | $\\operatorname{tr}(A) = 3 + 2$ | $5$ |
+`,
+  },
+  {
+    id: 'meeting-notes',
+    title: 'Meeting Notes',
+    subtitle: 'Weekly sync decisions & owner action items',
+    filename: 'meeting-notes.md',
+    markdown: `# Product & Operations Weekly Sync
+
+**Date:** December 15, 2026 · **Attendees:** Jordan, Priya, Sam, Elena
+
+## Key Decisions
+
+| Topic | Decision Approved | Owner | Target Date |
+|:---|:---|:---|:---|
+| Onboarding Flow | Launch guided workspace presets | Priya | Dec 20 |
+| Q1 Roadmap | Prioritize customer self-serve templates | Jordan | Jan 08 |
+| Security Review | Complete quarterly audit sign-off | Sam | Jan 12 |
+
+## Discussion Notes
+
+- Mobile navigation and dark-mode contrast checks passed across all key viewports.
+- Support team requested cleaner copy-paste formatting for tables exported from spreadsheets.
+
+> [!NOTE]
+> Next check-in is scheduled for **Monday at 10:00 AM** — bring updated Q1 milestone estimates.
+
+## Action Checklist
+
+- [x] Publish updated support FAQ and onboarding instructions
+- [ ] Share **Q1 Roadmap Brief** in Google Docs with department leads
+- [ ] Review customer feedback tags before Friday's release cut
+`,
+  },
+  {
+    id: 'technical-spec',
+    title: 'Technical Spec',
+    subtitle: 'API rate limiter design, code & Mermaid flow',
+    filename: 'technical-spec.md',
+    markdown: `# Edge API Rate Limiter — Technical Specification
+
+**Status:** Approved · **Service:** \`api-gateway-v2\`
+
+## Overview
+
+Enforce sliding-window request quotas per tenant at the edge without blocking healthy burst traffic.
+
+\`\`\`typescript
+export interface RateQuota {
+  tenantId: string;
+  limitPerMinute: number;
+  remaining: number;
+  resetEpochSec: number;
+}
+\`\`\`
+
+## Request Enforcement Flow
+
+\`\`\`mermaid
+flowchart LR
+  Req["Incoming Request"] --> Edge["Edge Limiter"]
+  Edge -->|Within Quota| Core["Upstream API"]
+  Edge -->|Exceeded| Reject["429 Retry-After"]
+\`\`\`
+
+## Latency & Quota Targets
+
+| Tier | Limit / min | Max P99 Overhead | Burst Allowance |
+|:---|---:|---:|---:|
+| **Starter** | 600 req/min | 1.8 ms | 1.5x |
+| **Growth** | 3,000 req/min | 1.5 ms | 2.0x |
+| **Enterprise** | 25,000 req/min | 1.2 ms | Custom |
+`,
+  },
+];
+
+export const SAMPLE_AI_DOC = SAMPLE_PRESETS[0].markdown;

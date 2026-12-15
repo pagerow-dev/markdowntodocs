@@ -696,6 +696,71 @@ body {
   z-index: 420;
 }
 
+.format-option-toggle {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding: 7px 6px 2px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.format-option-toggle input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sample-menu-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(300px, calc(100vw - 32px));
+  padding: 8px;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 26px rgba(28, 28, 27, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 420;
+}
+
+.sample-preset-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sample-preset-item:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.sample-preset-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sample-preset-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
 .outline-menu-popover {
   position: absolute;
   top: calc(100% + 6px);
@@ -1140,6 +1205,28 @@ body {
 .footer-sep {
   color: var(--text-muted);
   flex-shrink: 0;
+}
+
+.cleanup-status-summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #F3F1EC;
+  border: 1px solid #DCD9D0;
+  color: #1C1C1B;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 360px;
+}
+
+[data-theme='dark'] .cleanup-status-summary {
+  background-color: #252932;
+  border-color: #363C4A;
+  color: #F3F4F6;
 }
 
 .doc-settings-summary-btn {
@@ -2548,6 +2635,7 @@ body {
 [data-theme='dark'] .modal-card,
 [data-theme='dark'] .rating-widget,
 [data-theme='dark'] .format-menu-popover,
+[data-theme='dark'] .sample-menu-popover,
 [data-theme='dark'] .outline-menu-popover,
 [data-theme='dark'] .quick-styles-popover,
 [data-theme='dark'] .page-setup-popover,
@@ -2697,7 +2785,9 @@ body {
   .hint-banner,
   .quick-guide,
   .editor-pane,
+  .sample-menu-popover,
   .outline-menu-popover,
+  .format-menu-popover,
   .pane-toolbar-stack,
   .pane-footer,
   .preview-float-toolbar,
@@ -2834,6 +2924,7 @@ body {
   }
 
   .format-menu-popover,
+  .sample-menu-popover,
   .outline-menu-popover,
   .quick-styles-popover,
   .page-setup-popover,
@@ -2862,6 +2953,7 @@ body {
   }
 
   [data-theme='dark'] .format-menu-popover,
+  [data-theme='dark'] .sample-menu-popover,
   [data-theme='dark'] .outline-menu-popover,
   [data-theme='dark'] .quick-styles-popover,
   [data-theme='dark'] .page-setup-popover,

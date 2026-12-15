@@ -41,13 +41,13 @@
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
           <span data-theme-label="true">System</span>
         </button>
-        <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+        <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="/#live-studio" title="Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime."><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
             <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
             <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
             <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
             <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
-          </svg><span class="chrome-cta-full">Get Chrome Extension</span><span class="chrome-cta-short" aria-hidden="true">Get Extension</span></a>
+          </svg><span class="chrome-cta-full">Chrome Extension · Coming Soon</span><span class="chrome-cta-short" aria-hidden="true">Coming Soon</span></a>
       </div>
     </header>
   </div>
@@ -175,16 +175,13 @@ $$\alpha = \frac{1}{\sqrt{1 - v^2/c^2}}$$
             100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
           </p>
           <div class="footer-chrome-wrap">
-            <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="/#live-studio" title="Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime."><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
             <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
             <path fill="#34A853" d="M12 22A10 10 0 0 1 4.34 3.74L7.67 9.5A5 5 0 0 0 16.33 14.5L12 22z"/>
             <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
             <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
-          </svg>
-              <span>Get Chrome Extension</span>
-            </a>
+          </svg><span class="chrome-cta-full">Chrome Extension · Coming Soon</span></a>
           </div>
         </div>
 
@@ -284,6 +281,44 @@ $$\alpha = \frac{1}{\sqrt{1 - v^2/c^2}}$$
           try{localStorage.setItem(wk,cur);localStorage.setItem(sk,JSON.stringify(cur));}catch(e){}
         });
       });
+      var cwsUrl="";
+      if(!cwsUrl){
+        var cwsTimer=null;
+        function showCwsToast(){
+          var existing=document.getElementById('cws-coming-soon-toast');
+          if(!existing){
+            existing=document.createElement('div');
+            existing.id='cws-coming-soon-toast';
+            existing.className='cws-coming-soon-toast';
+            existing.setAttribute('role','status');
+            var msg=document.createElement('span');
+            msg.textContent="Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.";
+            var link=document.createElement('a');
+            link.href='/#live-studio';
+            link.className='cws-toast-link';
+            link.textContent='Open Live Studio \u2192';
+            var close=document.createElement('button');
+            close.type='button';
+            close.className='cws-toast-close';
+            close.setAttribute('aria-label','Close notice');
+            close.textContent='\u00d7';
+            close.addEventListener('click',function(){existing.classList.add('is-hidden');});
+            existing.appendChild(msg);
+            existing.appendChild(link);
+            existing.appendChild(close);
+            document.body.appendChild(existing);
+          }
+          existing.classList.remove('is-hidden');
+          if(cwsTimer)clearTimeout(cwsTimer);
+          cwsTimer=setTimeout(function(){existing.classList.add('is-hidden');},7000);
+        }
+        document.querySelectorAll('[data-cws-cta]').forEach(function(cta){
+          cta.addEventListener('click',function(e){
+            e.preventDefault();
+            showCwsToast();
+          });
+        });
+      }
     })();
   </script>
 </body>

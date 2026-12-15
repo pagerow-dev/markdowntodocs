@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanAiArtifacts, hasAiArtifacts } from '../src/ai-cleaner';
+import { cleanAiArtifacts, cleanAiArtifactsWithStats, hasAiArtifacts } from '../src/ai-cleaner';
 import { buildRichTextHtml } from '../src/clipboard-html';
 import { buildPrintDocumentHtml, computeSinglePageHeightMm } from '../src/print-document';
 import { renderMarkdownToHtml } from '../src/markdown-engine';
@@ -46,6 +46,31 @@ describe('AI Artifact Cleaner, Regional Page Auto-Detection & Clean Print Iframe
     expect(htmlBeforeCode).not.toContain('sandbox:/mnt/data/spec.pdf');
     expect(htmlBeforeCode).toContain('Architecture Spec');
     expect(htmlBeforeCode).toContain('https://example.com/docs');
+  });
+
+  it('preserves clickable source links by default and optionally strips them when stripSourceLinks is enabled', () => {
+    const sample = [
+      '1\\. Revenue outlook improved:contentReference[oaicite:1]{index=1} per [IEA Report](https://www.iea.org/reports) and [Reuters](https://www.reuters.com).【2:0†source】',
+      '',
+      '$$E = mc^2$$',
+      '',
+      '`[Code Link](https://example.com/code)`',
+    ].join('\n');
+
+    const preserved = cleanAiArtifactsWithStats(sample);
+    expect(preserved.cleaned).toContain('1. Revenue outlook improved per [IEA Report](https://www.iea.org/reports) and [Reuters](https://www.reuters.com).');
+    expect(preserved.cleaned).not.toContain(':contentReference');
+    expect(preserved.cleaned).not.toContain('【2:0†source】');
+    expect(preserved.stats.markersRemoved).toBeGreaterThanOrEqual(3);
+    expect(preserved.stats.linksStripped).toBe(0);
+
+    const stripped = cleanAiArtifactsWithStats(sample, { stripSourceLinks: true });
+    expect(stripped.cleaned).toContain('per IEA Report and Reuters.');
+    expect(stripped.cleaned).not.toContain('https://www.iea.org/reports');
+    expect(stripped.cleaned).not.toContain('https://www.reuters.com');
+    expect(stripped.cleaned).toContain('$$E = mc^2$$');
+    expect(stripped.cleaned).toContain('`[Code Link](https://example.com/code)`');
+    expect(stripped.stats.linksStripped).toBe(2);
   });
 
   it('auto-detects US Letter for US/Canada/Mexico timezones and locales, and A4 for the rest of the world', () => {

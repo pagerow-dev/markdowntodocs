@@ -5,9 +5,19 @@ import {
   extractHeadings,
   renderMarkdownToHtml,
   SAMPLE_AI_DOC,
+  SAMPLE_PRESETS,
   type BlockSpan,
+  type SamplePresetId,
 } from './markdown-engine';
-import { cleanAiArtifacts, htmlTableToMarkdown, isExportedHtmlPayload } from './ai-cleaner';
+import {
+  cleanAiArtifacts,
+  cleanAiArtifactsWithStats,
+  hasAiArtifacts,
+  htmlTableToMarkdown,
+  isExportedHtmlPayload,
+  type CleanAiStats,
+} from './ai-cleaner';
+import { CWS_COMING_SOON_MESSAGE, CWS_EXTENSION_URL } from './config/extension';
 import { copyRichTextToClipboard } from './clipboard-html';
 import { downloadDocxWithMedia } from './docx-export';
 import {
@@ -121,6 +131,10 @@ const localSetupModal = el<HTMLDivElement>('local-setup-modal');
 
 const btnFormatMenu = el<HTMLButtonElement>('btn-format-menu');
 const formatMenuPopover = el<HTMLDivElement>('format-menu-popover');
+const btnSampleMenu = el<HTMLButtonElement>('btn-sample');
+const sampleMenuPopover = optEl<HTMLDivElement>('sample-menu-popover');
+const chkStripSourceLinks = optEl<HTMLInputElement>('chk-strip-source-links');
+const cleanupStatusSummaryEl = optEl<HTMLSpanElement>('cleanup-status-summary');
 const btnMoreMenu = el<HTMLButtonElement>('btn-more-menu');
 const moreMenuPopover = el<HTMLDivElement>('more-menu-popover');
 const popoverMobileBackdrop = optEl<HTMLDivElement>('popover-mobile-backdrop');
@@ -194,7 +208,8 @@ let mmdPanX = 0;
 let mmdPanY = 0;
 let mmdActiveSvg = '';
 let mmdActiveName = 'diagram';
-let currentFilename = 'sample-ai-brief.md';
+let currentFilename = 'q4-business-report.md';
+let currentStripSourceLinks = false;
 let draftIsMerged = false;
 let activeHeaderText = '';
 let activeFooterText = '';
@@ -381,6 +396,43 @@ function formatActionSummary(
   const head = parts.slice(0, -1).join(', ');
   const tail = parts[parts.length - 1];
   return `${prefix} — ${head} & ${tail}`;
+}
+
+function setCleanupStatusSummary(message: string | null): void {
+  if (!cleanupStatusSummaryEl) return;
+  if (!message) {
+    cleanupStatusSummaryEl.textContent = '';
+    cleanupStatusSummaryEl.classList.add('hidden');
+    cleanupStatusSummaryEl.removeAttribute('title');
+    return;
+  }
+  cleanupStatusSummaryEl.textContent = message;
+  cleanupStatusSummaryEl.title = message;
+  cleanupStatusSummaryEl.classList.remove('hidden');
+}
+
+function formatStatusCleanupSummary(
+  verb: 'Formatted' | 'Loaded',
+  rawMd: string,
+  cleanedMd: string,
+  stats?: CleanAiStats
+): string {
+  const counts = countMarkdownArtifacts(rawMd, cleanedMd);
+  const parts: string[] = [];
+  if (counts.tables > 0) parts.push(`${counts.tables} table${counts.tables === 1 ? '' : 's'}`);
+  if (counts.equations > 0) parts.push(`${counts.equations} equation${counts.equations === 1 ? '' : 's'}`);
+  if (counts.diagrams > 0) parts.push(`${counts.diagrams} diagram${counts.diagrams === 1 ? '' : 's'}`);
+  const markersCount = stats?.markersRemoved ?? (rawMd !== cleanedMd ? 1 : 0);
+  if (markersCount > 0) {
+    parts.push(`${markersCount} AI marker${markersCount === 1 ? '' : 's'} cleaned`);
+  }
+  if (stats && stats.linksStripped > 0) {
+    parts.push(`${stats.linksStripped} link${stats.linksStripped === 1 ? '' : 's'} stripped`);
+  }
+  if (parts.length === 0) {
+    return `✓ ${verb}: Markdown ready`;
+  }
+  return `✓ ${verb}: ${parts.join(' · ')}`;
 }
 
 function applyThemePreference(pref: ThemePreference): void {
@@ -1238,6 +1290,7 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
     textarea.value = loaded[0].content;
     renderPreview();
     scheduleSaveDraft();
+    setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', loaded[0].content, loaded[0].content));
     showToast(`Loaded ${loaded[0].name}`);
     return;
   }
@@ -1330,9 +1383,9 @@ function downloadBlobText(content: string, filename: string, mimeType: string): 
 async function performRichCopy(): Promise<void> {
   try {
     const raw = textarea.value;
-    const cleaned = cleanAiArtifacts(raw);
-    const preRenderedMedia = await prepareDocumentMediaForExport(raw);
-    await copyRichTextToClipboard(raw, {
+    const cleaned = cleanAiArtifacts(raw, { stripSourceLinks: currentStripSourceLinks });
+    const preRenderedMedia = await prepareDocumentMediaForExport(cleaned);
+    await copyRichTextToClipboard(cleaned, {
       docFont: currentDocFont,
       fontSizePt: currentFontSizePt,
       lineSpacing: currentLineSpacing,
@@ -1379,6 +1432,7 @@ async function init(): Promise<void> {
     'showDocTitleHeader',
     'showPageNumbers',
     'syncScroll',
+    'stripSourceLinks',
     'draftMarkdown',
     'draftFilename',
     'draftIsMerged',
@@ -1406,6 +1460,10 @@ async function init(): Promise<void> {
     stored.viewMode === 'editor' || stored.viewMode === 'preview' ? stored.viewMode : 'split';
   showDocTitleHeader = stored.showDocTitleHeader;
   showPageNumbers = stored.showPageNumbers;
+  currentStripSourceLinks = Boolean(stored.stripSourceLinks);
+  if (chkStripSourceLinks) {
+    chkStripSourceLinks.checked = currentStripSourceLinks;
+  }
 
   let initialThemePref: ThemePreference = stored.theme;
   if (isWebHub) {
@@ -1469,31 +1527,72 @@ async function init(): Promise<void> {
   } else if (stored.draftMarkdown && !looksMerged && !isExportedHtmlPayload(stored.draftMarkdown)) {
     const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
     const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
-    const isSampleFile = !stored.draftFilename || stored.draftFilename === 'sample-ai-brief.md';
+    const isSampleFile =
+      !stored.draftFilename ||
+      stored.draftFilename === 'sample-ai-brief.md' ||
+      stored.draftFilename === 'q4-business-report.md';
     let restoredMarkdown = stored.draftMarkdown;
-    if (isSampleFile && restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0')) {
+    let restoredFilename = stored.draftFilename || 'q4-business-report.md';
+    if (
+      isSampleFile &&
+      (restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0') ||
+        restoredMarkdown.includes('Quarterly Product Brief') ||
+        restoredMarkdown.includes('Native OOXML'))
+    ) {
       restoredMarkdown = SAMPLE_AI_DOC;
+      restoredFilename = 'q4-business-report.md';
     } else if (isSampleFile && restoredMarkdown.includes(legacyBrand)) {
       restoredMarkdown = restoredMarkdown.replace(legacyBrand, updatedBrand);
     }
     textarea.value = restoredMarkdown;
-    currentFilename = stored.draftFilename || 'sample-ai-brief.md';
+    currentFilename = restoredFilename;
     draftIsMerged = false;
-    if (restoredMarkdown !== stored.draftMarkdown) {
-      await setStorageValue('draftMarkdown', restoredMarkdown);
+    if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
+      await setStorageValues({
+        draftMarkdown: restoredMarkdown,
+        draftFilename: restoredFilename,
+      });
     }
   } else {
     textarea.value = SAMPLE_AI_DOC;
-    currentFilename = 'sample-ai-brief.md';
+    currentFilename = 'q4-business-report.md';
     draftIsMerged = false;
     await setStorageValues({
       draftMarkdown: SAMPLE_AI_DOC,
-      draftFilename: 'sample-ai-brief.md',
+      draftFilename: 'q4-business-report.md',
       draftIsMerged: false,
     });
   }
 
+  initWebsiteCwsButtons();
   renderPreview();
+}
+
+function initWebsiteCwsButtons(): void {
+  if (!isWebHub || typeof document === 'undefined') return;
+  const buttons = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-cws-cta]'));
+  for (const btn of buttons) {
+    const fullSpan = btn.querySelector<HTMLElement>('.chrome-cta-full');
+    const shortSpan = btn.querySelector<HTMLElement>('.chrome-cta-short');
+    if (CWS_EXTENSION_URL) {
+      btn.href = CWS_EXTENSION_URL;
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
+      btn.setAttribute('title', 'Install from Chrome Web Store');
+      if (fullSpan) fullSpan.textContent = 'Get Chrome Extension';
+      if (shortSpan) shortSpan.textContent = 'Get Extension';
+    } else {
+      btn.href = '#live-studio';
+      btn.removeAttribute('target');
+      btn.removeAttribute('rel');
+      btn.setAttribute('title', CWS_COMING_SOON_MESSAGE);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast(CWS_COMING_SOON_MESSAGE, 7000);
+        document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
 }
 
 interface WebDemoTemplate {
@@ -1737,6 +1836,36 @@ textarea.addEventListener('input', () => {
   scheduleAutoRefreshClipboard();
 });
 
+textarea.addEventListener('paste', (e) => {
+  const clipText = e.clipboardData?.getData('text/plain') || '';
+  if (!clipText) return;
+  if (isExportedHtmlPayload(clipText)) {
+    e.preventDefault();
+    showToast('Clipboard has exported HTML — Markdown editor left unchanged', 5000);
+    return;
+  }
+  const cleanOptions = { stripSourceLinks: currentStripSourceLinks };
+  if (hasAiArtifacts(clipText, cleanOptions)) {
+    e.preventDefault();
+    const { cleaned, stats } = cleanAiArtifactsWithStats(clipText, cleanOptions);
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? start;
+    if (typeof textarea.setRangeText === 'function') {
+      textarea.setRangeText(cleaned, start, end, 'end');
+    } else {
+      textarea.value = textarea.value.slice(0, start) + cleaned + textarea.value.slice(end);
+    }
+    renderPreview();
+    scheduleSaveDraft();
+    scheduleAutoRefreshClipboard();
+    setCleanupStatusSummary(formatStatusCleanupSummary('Formatted', clipText, cleaned, stats));
+    return;
+  }
+  window.setTimeout(() => {
+    setCleanupStatusSummary(formatStatusCleanupSummary('Formatted', clipText, clipText));
+  }, 0);
+});
+
 // Sync Scroll between editor and preview
 textarea.addEventListener('scroll', () => {
   if (!syncScrollEnabled || syncSource === 'preview') return;
@@ -1799,7 +1928,9 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
       showToast('Clipboard has exported HTML — Markdown editor left unchanged', 5000);
       return;
     }
-    const cleaned = cleanAiArtifacts(clip);
+    const { cleaned, stats } = cleanAiArtifactsWithStats(clip, {
+      stripSourceLinks: currentStripSourceLinks,
+    });
     textarea.value = cleaned;
     currentFilename = 'ai-response.md';
     draftIsMerged = false;
@@ -1808,6 +1939,7 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
     activeDocTitle = '';
     renderPreview();
     scheduleSaveDraft();
+    setCleanupStatusSummary(formatStatusCleanupSummary('Formatted', clip, cleaned, stats));
     showToast(formatActionSummary('paste', clip, cleaned), 6000);
   } catch {
     textarea.focus();
@@ -1815,9 +1947,10 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
   }
 });
 
-el<HTMLButtonElement>('btn-sample').addEventListener('click', () => {
-  textarea.value = SAMPLE_AI_DOC;
-  currentFilename = 'sample-ai-brief.md';
+function loadSamplePreset(presetId: SamplePresetId): void {
+  const preset = SAMPLE_PRESETS.find((p) => p.id === presetId) ?? SAMPLE_PRESETS[0];
+  textarea.value = preset.markdown;
+  currentFilename = preset.filename;
   draftIsMerged = false;
   mergeFiles = [];
   activeHeaderText = '';
@@ -1825,11 +1958,39 @@ el<HTMLButtonElement>('btn-sample').addEventListener('click', () => {
   activeDocTitle = '';
   renderPreview();
   void setStorageValues({
-    draftMarkdown: SAMPLE_AI_DOC,
-    draftFilename: 'sample-ai-brief.md',
+    draftMarkdown: preset.markdown,
+    draftFilename: preset.filename,
     draftIsMerged: false,
   });
-});
+  setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', preset.markdown, preset.markdown));
+  showToast(`Loaded "${preset.title}" sample`);
+}
+
+if (sampleMenuPopover) {
+  btnSampleMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = sampleMenuPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    if (willOpen) {
+      mountPopoverForViewport(sampleMenuPopover);
+    }
+    sampleMenuPopover.classList.toggle('hidden', !willOpen);
+    btnSampleMenu.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  sampleMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+  document.querySelectorAll<HTMLButtonElement>('.sample-preset-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const presetId = (item.getAttribute('data-sample-preset') || 'business-report') as SamplePresetId;
+      loadSamplePreset(presetId);
+      closeAllToolbarPopovers();
+    });
+  });
+} else {
+  btnSampleMenu.addEventListener('click', () => {
+    loadSamplePreset('business-report');
+  });
+}
 
 el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   textarea.value = '';
@@ -1838,6 +1999,7 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   activeHeaderText = '';
   activeFooterText = '';
   activeDocTitle = '';
+  setCleanupStatusSummary(null);
   renderPreview();
   scheduleSaveDraft();
 });
@@ -1961,9 +2123,18 @@ document.querySelectorAll<HTMLButtonElement>('.fmt-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const fmt = btn.getAttribute('data-fmt') || '';
     applyMarkdownFormat(fmt);
-    formatMenuPopover.classList.add('hidden');
-    btnFormatMenu.setAttribute('aria-expanded', 'false');
+    closeAllToolbarPopovers();
   });
+});
+
+chkStripSourceLinks?.addEventListener('change', () => {
+  currentStripSourceLinks = chkStripSourceLinks.checked;
+  void setStorageValue('stripSourceLinks', currentStripSourceLinks);
+  showToast(
+    currentStripSourceLinks
+      ? 'Strip source links enabled for Paste AI'
+      : 'Source links preserved for Paste AI'
+  );
 });
 
 // Workspace View Mode Cycle Button (Split -> Preview -> Editor)
@@ -1989,6 +2160,7 @@ const TOOLBAR_POPOVERS: HTMLElement[] = [
   quickStylesPopover,
   pageSetupPopover,
   moreMenuPopover,
+  ...(sampleMenuPopover ? [sampleMenuPopover] : []),
 ];
 
 const popoverHomeMap = new Map<HTMLElement, { parent: Node; nextSibling: Node | null }>();
@@ -2032,7 +2204,8 @@ function syncMobilePopoverBackdrop(): void {
     !outlineMenuPopover.classList.contains('hidden') ||
     !quickStylesPopover.classList.contains('hidden') ||
     !pageSetupPopover.classList.contains('hidden') ||
-    !moreMenuPopover.classList.contains('hidden');
+    !moreMenuPopover.classList.contains('hidden') ||
+    Boolean(sampleMenuPopover && !sampleMenuPopover.classList.contains('hidden'));
   popoverMobileBackdrop.classList.toggle('hidden', !anyOpen);
 }
 
@@ -2042,6 +2215,7 @@ function closeAllToolbarPopovers(): void {
     restorePopoverHome(popover);
   }
   btnFormatMenu.setAttribute('aria-expanded', 'false');
+  btnSampleMenu.setAttribute('aria-expanded', 'false');
   btnOutlineMenu.setAttribute('aria-expanded', 'false');
   btnQuickStyles.setAttribute('aria-expanded', 'false');
   btnPageSetup.setAttribute('aria-expanded', 'false');

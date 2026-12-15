@@ -9,6 +9,7 @@ import {
   renderMarkdownToHtml,
   sanitizeRenderedHtml,
   SAMPLE_AI_DOC,
+  SAMPLE_PRESETS,
 } from '../src/markdown-engine';
 import { buildRichTextHtml } from '../src/clipboard-html';
 import { buildCleanHtmlSnippet, buildStandaloneHtmlDocument } from '../src/lib/htmlExport';
@@ -40,9 +41,17 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     expect(outline[0]).toEqual({
       id: 'md-h-0',
       level: 1,
-      text: 'Quarterly Product Brief',
+      text: 'Q4 Business & Revenue Report',
     });
 
+    expect(SAMPLE_PRESETS.map((p) => p.id)).toEqual([
+      'business-report',
+      'university-paper',
+      'math-homework',
+      'meeting-notes',
+      'technical-spec',
+    ]);
+    expect(SAMPLE_AI_DOC).not.toMatch(/OOXML|OMML|UTF-8 BOM/);
     expect(SAMPLE_AI_DOC).not.toContain('data:image/svg+xml;base64,');
     expect(html).toContain('<img src="data:image/png;base64,');
     expect(html).toContain('<div class="mermaid-block"');

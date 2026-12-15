@@ -161,7 +161,7 @@
           <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
           <span id="theme-cycle-label">System</span>
         </button>
-        <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="#live-studio" title="Chrome Extension is in final Chrome Web Store review">
           <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
             <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
@@ -169,8 +169,8 @@
             <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
             <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
           </svg>
-          <span class="chrome-cta-full">Get Chrome Extension</span>
-          <span class="chrome-cta-short" aria-hidden="true">Get Extension</span>
+          <span class="chrome-cta-full">Chrome Extension · Coming Soon</span>
+          <span class="chrome-cta-short" aria-hidden="true">Coming Soon</span>
         </a>
       </div>
     </header>
@@ -412,7 +412,32 @@
                   <span>Paste AI</span>
                 </button>
                 <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
-                <button id="btn-sample" class="btn btn-sm btn-utility" type="button">Sample</button>
+                <div class="popover-anchor">
+                  <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Load a real-world sample document">Sample ▾</button>
+                  <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
+                    <button class="popover-mobile-close" type="button" aria-label="Close samples">✕</button>
+                    <button class="sample-preset-item" data-sample-preset="business-report" type="button" role="menuitem">
+                      <span class="sample-preset-title">Business Report</span>
+                      <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                    </button>
+                    <button class="sample-preset-item" data-sample-preset="university-paper" type="button" role="menuitem">
+                      <span class="sample-preset-title">University Paper</span>
+                      <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                    </button>
+                    <button class="sample-preset-item" data-sample-preset="math-homework" type="button" role="menuitem">
+                      <span class="sample-preset-title">Math Homework</span>
+                      <span class="sample-preset-sub">Calculus integrals, statistics &amp; LaTeX matrices</span>
+                    </button>
+                    <button class="sample-preset-item" data-sample-preset="meeting-notes" type="button" role="menuitem">
+                      <span class="sample-preset-title">Meeting Notes</span>
+                      <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                    </button>
+                    <button class="sample-preset-item" data-sample-preset="technical-spec" type="button" role="menuitem">
+                      <span class="sample-preset-title">Technical Spec</span>
+                      <span class="sample-preset-sub">API rate limiter design, code &amp; Mermaid flow</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="popover-anchor">
                   <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
                   <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
@@ -435,6 +460,10 @@
                     <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
                     <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
                     <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                    <label class="format-option-toggle" title="Strip external clickable source links when pasting AI chats">
+                      <input id="chk-strip-source-links" type="checkbox" />
+                      <span>Strip source links</span>
+                    </label>
                   </div>
                 </div>
                 <button id="btn-find" class="btn btn-icon-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
@@ -476,9 +505,10 @@
                 <span>100% Local</span>
               </span>
               <span class="footer-sep" aria-hidden="true">·</span>
-              <span id="filename-indicator">sample-ai-brief.md</span>
+              <span id="filename-indicator">q4-business-report.md</span>
               <span class="footer-sep" aria-hidden="true">·</span>
               <span id="doc-stats">0 words · 0 min read</span>
+              <span id="cleanup-status-summary" class="cleanup-status-summary hidden" role="status" aria-live="polite"></span>
             </div>
             <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>
           </div>
@@ -1028,7 +1058,7 @@ $$T = \frac{N}{R_{parse}}$$
             <li><span class="plan-check-ruby">✓</span><span><strong>Single-Page Continuous PDF &amp; Headers</strong> — one continuous PDF without cutting tables or diagrams + headers &amp; footers</span></li>
             <li><span class="plan-check-ruby">✓</span><span><strong>Document Accent Colors &amp; Quick Styles</strong> — custom document accent palettes &amp; 1-click formatting presets</span></li>
           </ul>
-          <a class="btn btn-chrome plan-tier-cta" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-chrome plan-tier-cta" data-cws-cta="true" href="#live-studio" title="Chrome Extension is in final Chrome Web Store review">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
               <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
@@ -1036,7 +1066,7 @@ $$T = \frac{N}{R_{parse}}$$
               <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
               <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
             </svg>
-            <span>Get Chrome Extension — Try PRO Free</span>
+            <span class="chrome-cta-full">Chrome Extension · Coming Soon</span>
           </a>
         </article>
       </div>
@@ -1188,7 +1218,7 @@ $$T = \frac{N}{R_{parse}}$$
             100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
           </p>
           <div class="footer-chrome-wrap">
-            <a class="btn btn-sm btn-chrome" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="#live-studio" title="Chrome Extension is in final Chrome Web Store review">
               <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#EA4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.74A9.97 9.97 0 0 1 12 2z"/>
                 <path fill="#FBBC05" d="M20.66 7A10 10 0 0 1 12 22l4.33-7.5A5 5 0 0 0 12 7h8.66z"/>
@@ -1196,7 +1226,7 @@ $$T = \frac{N}{R_{parse}}$$
                 <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
                 <circle cx="12" cy="12" r="3.2" fill="#4285F4"/>
               </svg>
-              <span>Get Chrome Extension</span>
+              <span class="chrome-cta-full">Chrome Extension · Coming Soon</span>
             </a>
           </div>
         </div>

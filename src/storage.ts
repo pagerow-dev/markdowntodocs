@@ -352,6 +352,7 @@ export interface StorageSchema {
   showDocTitleHeader: boolean;
   showPageNumbers: boolean;
   syncScroll: boolean;
+  stripSourceLinks: boolean;
   draftMarkdown: string;
   draftFilename: string;
   draftIsMerged: boolean;
@@ -381,8 +382,9 @@ export const DEFAULT_STORAGE: StorageSchema = {
   showDocTitleHeader: false,
   showPageNumbers: false,
   syncScroll: true,
+  stripSourceLinks: false,
   draftMarkdown: '',
-  draftFilename: 'sample-ai-brief.md',
+  draftFilename: 'q4-business-report.md',
   draftIsMerged: false,
   dismissedFileUrlHint: false,
   quickGuideDismissed: false,

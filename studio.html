@@ -214,7 +214,31 @@
                 <span>Paste AI</span>
               </button>
               <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
-              <button id="btn-sample" class="btn btn-sm btn-utility" type="button">Sample</button>
+              <div class="popover-anchor">
+                <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Load a real-world sample document">Sample ▾</button>
+                <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
+                  <button class="sample-preset-item" data-sample-preset="business-report" type="button" role="menuitem">
+                    <span class="sample-preset-title">Business Report</span>
+                    <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                  </button>
+                  <button class="sample-preset-item" data-sample-preset="university-paper" type="button" role="menuitem">
+                    <span class="sample-preset-title">University Paper</span>
+                    <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                  </button>
+                  <button class="sample-preset-item" data-sample-preset="math-homework" type="button" role="menuitem">
+                    <span class="sample-preset-title">Math Homework</span>
+                    <span class="sample-preset-sub">Calculus integrals, statistics &amp; LaTeX matrices</span>
+                  </button>
+                  <button class="sample-preset-item" data-sample-preset="meeting-notes" type="button" role="menuitem">
+                    <span class="sample-preset-title">Meeting Notes</span>
+                    <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                  </button>
+                  <button class="sample-preset-item" data-sample-preset="technical-spec" type="button" role="menuitem">
+                    <span class="sample-preset-title">Technical Spec</span>
+                    <span class="sample-preset-sub">API rate limiter design, code &amp; Mermaid flow</span>
+                  </button>
+                </div>
+              </div>
               <div class="popover-anchor">
                 <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
                 <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
@@ -235,6 +259,10 @@
                   <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
                   <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
                   <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                  <label class="format-option-toggle" title="Strip external clickable source links when pasting AI chats">
+                    <input id="chk-strip-source-links" type="checkbox" />
+                    <span>Strip source links</span>
+                  </label>
                 </div>
               </div>
               <button id="btn-find" class="btn btn-icon-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
@@ -279,9 +307,10 @@
               Local .md Auto-Open: Setup
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span id="filename-indicator">sample-ai-brief.md</span>
+            <span id="filename-indicator">q4-business-report.md</span>
             <span class="footer-sep" aria-hidden="true">·</span>
             <span id="doc-stats">0 words · 0 min read</span>
+            <span id="cleanup-status-summary" class="cleanup-status-summary hidden" role="status" aria-live="polite"></span>
           </div>
           <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>
         </div>

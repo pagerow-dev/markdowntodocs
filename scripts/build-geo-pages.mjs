@@ -16,7 +16,11 @@ const SUPPORT_EMAIL = 'support@markdowntodocs.com';
 const SUPPORT_FORM_URL = 'https://forms.gle/zqfSjAYLtBGDnu7j8';
 const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
-const CWS_URL = 'https://chromewebstore.google.com';
+const extConfigSrc = fs.readFileSync(path.join(ROOT, 'src', 'config', 'extension.ts'), 'utf8');
+const CWS_URL = (extConfigSrc.match(/export const CWS_EXTENSION_URL = '([^']*)';/) || [])[1] ?? '';
+const CWS_COMING_SOON_MSG =
+  (extConfigSrc.match(/export const CWS_COMING_SOON_MESSAGE =\s*'([^']*)';/) || [])[1] ??
+  'Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.';
 const TODAY = '2026-12-15';
 const ASSET_VER = '20261215a';
 
@@ -33,6 +37,13 @@ const CHROME_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hi
           </svg>`;
 
 const SYSTEM_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`;
+
+function renderChromeCta(withShortLabel) {
+  if (CWS_URL) {
+    return `<a class="btn btn-sm btn-chrome" data-cws-cta="true" href="${esc(CWS_URL)}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span>${withShortLabel ? '<span class="chrome-cta-short" aria-hidden="true">Get Extension</span>' : ''}</a>`;
+  }
+  return `<a class="btn btn-sm btn-chrome" data-cws-cta="true" href="/#live-studio" title="${esc(CWS_COMING_SOON_MSG)}">${CHROME_ICON_SVG}<span class="chrome-cta-full">Chrome Extension · Coming Soon</span>${withShortLabel ? '<span class="chrome-cta-short" aria-hidden="true">Coming Soon</span>' : ''}</a>`;
+}
 
 const THREE_STATE_THEME_SCRIPT = `(function(){
       var wk='markdowntodocs_web_theme_v1',sk='md_studio_theme';
@@ -77,6 +88,44 @@ const THREE_STATE_THEME_SCRIPT = `(function(){
           try{localStorage.setItem(wk,cur);localStorage.setItem(sk,JSON.stringify(cur));}catch(e){}
         });
       });
+      var cwsUrl=${JSON.stringify(CWS_URL)};
+      if(!cwsUrl){
+        var cwsTimer=null;
+        function showCwsToast(){
+          var existing=document.getElementById('cws-coming-soon-toast');
+          if(!existing){
+            existing=document.createElement('div');
+            existing.id='cws-coming-soon-toast';
+            existing.className='cws-coming-soon-toast';
+            existing.setAttribute('role','status');
+            var msg=document.createElement('span');
+            msg.textContent=${JSON.stringify(CWS_COMING_SOON_MSG)};
+            var link=document.createElement('a');
+            link.href='/#live-studio';
+            link.className='cws-toast-link';
+            link.textContent='Open Live Studio \\u2192';
+            var close=document.createElement('button');
+            close.type='button';
+            close.className='cws-toast-close';
+            close.setAttribute('aria-label','Close notice');
+            close.textContent='\\u00d7';
+            close.addEventListener('click',function(){existing.classList.add('is-hidden');});
+            existing.appendChild(msg);
+            existing.appendChild(link);
+            existing.appendChild(close);
+            document.body.appendChild(existing);
+          }
+          existing.classList.remove('is-hidden');
+          if(cwsTimer)clearTimeout(cwsTimer);
+          cwsTimer=setTimeout(function(){existing.classList.add('is-hidden');},7000);
+        }
+        document.querySelectorAll('[data-cws-cta]').forEach(function(cta){
+          cta.addEventListener('click',function(e){
+            e.preventDefault();
+            showCwsToast();
+          });
+        });
+      }
     })();`;
 
 function renderSiteFooter(prefix) {
@@ -96,10 +145,7 @@ function renderSiteFooter(prefix) {
             100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
           </p>
           <div class="footer-chrome-wrap">
-            <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">
-              ${CHROME_ICON_SVG}
-              <span>Get Chrome Extension</span>
-            </a>
+            ${renderChromeCta(false)}
           </div>
         </div>
 
@@ -692,7 +738,7 @@ function renderPage(p, isNestedDir) {
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">System</span>
         </button>
-        <a class="btn btn-sm btn-chrome" href="${CWS_URL}" target="_blank" rel="noopener noreferrer">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span><span class="chrome-cta-short" aria-hidden="true">Get Extension</span></a>
+        ${renderChromeCta(true)}
       </div>`;
 
   const ld = {

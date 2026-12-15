@@ -35,11 +35,27 @@ export function rowsToMarkdownTable(rows: string[][]): string {
   return [norm[0], sep, ...norm.slice(1)].join('\n');
 }
 
+export interface CleanAiOptions {
+  stripSourceLinks?: boolean;
+}
+
+export interface CleanAiStats {
+  markersRemoved: number;
+  linksStripped: number;
+  tsvTablesConverted: number;
+}
+
+export interface CleanAiResult {
+  cleaned: string;
+  stats: CleanAiStats;
+}
+
 /** Converts blocks of 2+ consecutive tab-separated lines (Excel / Gemini table copy) to Markdown tables. Fenced code is skipped. */
-export function convertTsvTables(text: string): string {
+function convertTsvTablesWithCount(text: string): { text: string; tablesConverted: number } {
   const lines = text.split('\n');
   const out: string[] = [];
   let inFence = false;
+  let tablesConverted = 0;
   let i = 0;
   const tabs = (l: string): number => (l.match(/\t/g) || []).length;
   while (i < lines.length) {
@@ -57,6 +73,7 @@ export function convertTsvTables(text: string): string {
       if (j - i >= 2) {
         const rows = lines.slice(i, j).map((l) => l.replace(/\r$/, '').split('\t'));
         out.push(rowsToMarkdownTable(rows));
+        tablesConverted++;
         i = j;
         continue;
       }
@@ -64,7 +81,11 @@ export function convertTsvTables(text: string): string {
     out.push(line);
     i++;
   }
-  return out.join('\n');
+  return { text: out.join('\n'), tablesConverted };
+}
+
+export function convertTsvTables(text: string): string {
+  return convertTsvTablesWithCount(text).text;
 }
 
 /** Converts a clipboard text/html fragment that consists solely of a <table> into a Markdown table; otherwise returns null. */
@@ -168,18 +189,44 @@ export function escapeUnsafeHtmlTags(text: string): string {
   return out + text.slice(last);
 }
 
-function cleanProseSegment(chunk: string): string {
+function cleanProseSegment(
+  chunk: string,
+  options: CleanAiOptions,
+  stats: CleanAiStats
+): string {
   let out = escapeUnsafeHtmlTags(chunk);
 
+  // Strip zero-width invisible AI tokens before marker cleanup
+  out = out.replace(/[\u200B-\u200D\uFEFF]/g, () => {
+    stats.markersRemoved++;
+    return '';
+  });
+
   // 1. ChatGPT / OpenAI internal content-reference citations
-  out = out.replace(/:chatgpt-content-reference\{index="[^"]*"\}/g, '');
-  out = out.replace(/:contentReference\[[^\]]*\]\{[^}]*\}/g, '');
+  out = out.replace(/:chatgpt-content-reference\{index="[^"]*"\}/g, () => {
+    stats.markersRemoved++;
+    return '';
+  });
+  out = out.replace(/:contentReference\[[^\]]*\]\{[^}]*\}/g, () => {
+    stats.markersRemoved++;
+    return '';
+  });
 
   // 2. Bracketed dagger citations e.g. 【4:0†source】
-  out = out.replace(/【[^】]*†[^】]*】/g, '');
+  out = out.replace(/【[^】]*†[^】]*】/g, () => {
+    stats.markersRemoved++;
+    return '';
+  });
 
-  // 3. Perplexity / ChatGPT internal cite tokens e.g. citeturn0search1
-  out = out.replace(/[\uE200-\uE202]*\bciteturn\d+\w+\b[\uE200-\uE202]*/gi, '');
+  // 3. Perplexity / ChatGPT internal cite tokens e.g. citeturn0search1 & PUA markers
+  out = out.replace(/[\uE200-\uE202]*\bciteturn\d+\w+\b[\uE200-\uE202]*/gi, () => {
+    stats.markersRemoved++;
+    return '';
+  });
+  out = out.replace(/[\uE200-\uE202]+/g, () => {
+    stats.markersRemoved++;
+    return '';
+  });
 
   // 4. Broken local/sandbox Markdown images (![alt](src) without http://, https://, or data:)
   // Must run BEFORE sandbox:/ link unwrapping so no stray leading "!" remains.
@@ -196,6 +243,7 @@ function cleanProseSegment(chunk: string): string {
     if (/^(?:https?:\/\/|data:)/i.test(url)) {
       return full;
     }
+    stats.markersRemoved++;
     return '';
   });
 
@@ -203,6 +251,7 @@ function cleanProseSegment(chunk: string): string {
   out = out.replace(
     /(?:\*{0,2}`?([^\s\[\]()`*]+)`?\*{0,2}\s*)?\[([^\]]+)\]\((?:sandbox:|attachment:)([^)\s]+)\)(\*{0,2})/gi,
     (_full, prefix: string | undefined, label: string, path: string, trailing: string) => {
+      stats.markersRemoved++;
       const formatted = formatSandboxAttachment(label, path);
       let name = path.split(/[?#]/)[0].split('/').filter(Boolean).pop() || '';
       try {
@@ -220,9 +269,33 @@ function cleanProseSegment(chunk: string): string {
       return wrapped ? formatted : `${formatted}${trailing}`;
     }
   );
-  out = out.replace(/\[([^\]]+)\]\(sandbox:\/[^)]+\)/gi, '$1');
-  out = out.replace(/\[([^\]]+)\]\(file:\/\/[^)]+\)/gi, '$1');
-  out = out.replace(/sandbox:\/\S+/gi, '');
+  out = out.replace(/\[([^\]]+)\]\(sandbox:\/[^)]+\)/gi, (_m, label: string) => {
+    stats.markersRemoved++;
+    return label;
+  });
+  out = out.replace(/\[([^\]]+)\]\(file:\/\/[^)]+\)/gi, (_m, label: string) => {
+    stats.markersRemoved++;
+    return label;
+  });
+  out = out.replace(/sandbox:\/\S+/gi, () => {
+    stats.markersRemoved++;
+    return '';
+  });
+
+  // 5b. Preserve clickable external source links ([Source](https://...)) by default;
+  // strip external links only when the user explicitly enables `stripSourceLinks`.
+  if (options.stripSourceLinks) {
+    out = out.replace(/(?<!!)\[([^\]]+)\]\(https?:\/\/[^)\s]+(?:\s+"[^"]*")?\)/gi, (_m, label: string) => {
+      stats.linksStripped++;
+      return label;
+    });
+  }
+
+  // 5c. Clean unnecessary AI backslash escapes on ordered lists (1\. -> 1.)
+  out = out.replace(/(^|\n)([ \t]*\d+)\\\.([ \t]+)/g, (_m, pre: string, num: string, sp: string) => {
+    stats.markersRemoved++;
+    return `${pre}${num}.${sp}`;
+  });
 
   // 6. Normalize circular bullet markers (•, ◦, ▪) into standard Markdown list items
   out = out.replace(/^([ \t]*)[•◦▪][ \t]+/gm, '$1- ');
@@ -393,17 +466,27 @@ export function normalizeMermaidSyntax(rawCode: string): string {
 
 /**
  * Removes internal AI assistant citation tokens and broken sandbox:/ links
- * from prose while normalizing ```mermaid blocks and leaving other code untouched.
+ * from prose while preserving clickable source links (unless stripSourceLinks is true),
+ * normalizing ```mermaid blocks, and leaving code blocks untouched.
  */
-export function cleanAiArtifacts(input: string): string {
-  const markdown = convertTsvTables(input);
+export function cleanAiArtifactsWithStats(
+  input: string,
+  options: CleanAiOptions = {}
+): CleanAiResult {
+  const tsv = convertTsvTablesWithCount(input);
+  const markdown = tsv.text;
+  const stats: CleanAiStats = {
+    markersRemoved: 0,
+    linksStripped: 0,
+    tsvTablesConverted: tsv.tablesConverted,
+  };
   const segments: string[] = [];
   let lastIndex = 0;
 
   for (const match of markdown.matchAll(CODE_SEGMENT_REGEX)) {
     const idx = match.index ?? 0;
     if (idx > lastIndex) {
-      segments.push(cleanProseSegment(markdown.slice(lastIndex, idx)));
+      segments.push(cleanProseSegment(markdown.slice(lastIndex, idx), options, stats));
     }
     const block = match[0];
     const mermaidMatch = block.match(/^([ \t]*)```mermaid[ \t]*\r?\n([\s\S]*?)\r?\n([ \t]*)```[ \t]*$/i);
@@ -419,17 +502,23 @@ export function cleanAiArtifacts(input: string): string {
   }
 
   if (lastIndex < markdown.length) {
-    segments.push(cleanProseSegment(markdown.slice(lastIndex)));
+    segments.push(cleanProseSegment(markdown.slice(lastIndex), options, stats));
   }
 
   // Final dedupe pass: name`name` -> `name`
-  return segments
+  const cleaned = segments
     .join('')
     .replace(/(?<![A-Za-z0-9_.-])`?([A-Za-z0-9_.-]+)``?\1`/g, '`$1`');
+
+  return { cleaned, stats };
 }
 
-export function hasAiArtifacts(markdown: string): boolean {
-  return cleanAiArtifacts(markdown) !== markdown;
+export function cleanAiArtifacts(input: string, options: CleanAiOptions = {}): string {
+  return cleanAiArtifactsWithStats(input, options).cleaned;
+}
+
+export function hasAiArtifacts(markdown: string, options: CleanAiOptions = {}): boolean {
+  return cleanAiArtifacts(markdown, options) !== markdown;
 }
 
 /**
