@@ -1371,6 +1371,7 @@ table.cmp tr:last-child td {
   margin-bottom: 0;
 }
 
+.footer-col .footer-col-title,
 .footer-col h4 {
   margin: 0 0 12px;
   font-size: 12.5px;

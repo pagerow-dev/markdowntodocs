@@ -115,6 +115,30 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Why 100% local beats cloud converters');
     expect(indexHtml).toContain('Turn AI chats &amp; Markdown into clean Google Docs, Word, and PDF');
     expect(indexHtml).toContain('Why not just native Google Docs Markdown?');
+    expect(indexHtml).toContain('<meta name="referrer" content="strict-origin-when-cross-origin" />');
+    expect(indexHtml).toContain('<meta http-equiv="Content-Security-Policy"');
+    expect(indexHtml).toContain('"name": "PRO · Early Access"');
+    expect(indexHtml).toContain('"featureList"');
+
+    // Sync FAQPage JSON-LD word-for-word with visible FAQ accordion
+    const faqLdMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(faqLdMatch).not.toBeNull();
+    const ldGraph = JSON.parse(faqLdMatch![1])['@graph'] as Array<Record<string, unknown>>;
+    const faqSchema = ldGraph.find((node) => node['@type'] === 'FAQPage') as {
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    const visibleFaq = [...indexHtml.matchAll(/<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
+      (m) => ({
+        q: m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
+        a: m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
+      })
+    );
+    expect(visibleFaq.length).toBe(6);
+    expect(faqSchema.mainEntity).toHaveLength(6);
+    faqSchema.mainEntity.forEach((entry, idx) => {
+      expect(entry.name).toBe(visibleFaq[idx].q);
+      expect(entry.acceptedAnswer.text).toBe(visibleFaq[idx].a);
+    });
     expect(indexHtml).toContain('id="btn-sample"');
     expect(indexHtml).toContain('id="btn-paste-ai"');
     expect(indexHtml).toContain('id="mobile-pane-switcher"');
@@ -127,9 +151,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Combined_Report.docx');
     expect(indexHtml).toContain('Free forever vs. PRO');
     expect(indexHtml).toContain('Support &amp; Legal');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261214o"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261214o"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261214o"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261215a"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261215a"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261215a"');
     expect(indexHtml).toContain('class="header-actions"');
     expect(indexHtml).toContain('class="site-top-nav header-nav"');
     expect(indexHtml).toContain('class="chrome-cta-short"');
@@ -314,7 +338,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261214o');
+    expect(tablesPage).toContain('web-pages.css?v=20261215a');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');
@@ -423,6 +447,53 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(sitemap).toContain('https://markdowntodocs.com/markdown-tables-to-excel/');
     expect(sitemap).toContain('https://markdowntodocs.com/mermaid-to-svg/');
     expect(sitemap).toContain('https://markdowntodocs.com/support.html');
+    expect(sitemap).toContain('https://markdowntodocs.com/privacy.html');
+    expect(sitemap).not.toContain('uninstall.html');
+    expect(sitemap).not.toContain('/index.html');
+    expect(sitemap.match(/<url>/g)?.length).toBe(11);
+
+    // Uninstall noindex + security headers & SEO/heading checks across all public HTML pages
+    expect(uninstallHtml).toContain('<meta name="robots" content="noindex, follow" />');
+    const indexableFiles = [
+      'index.html',
+      'support.html',
+      'privacy.html',
+      'markdown-to-google-docs/index.html',
+      'markdown-to-word/index.html',
+      'markdown-to-pdf/index.html',
+      'mermaid-to-png/index.html',
+      'mermaid-to-svg/index.html',
+      'markdown-to-rich-text/index.html',
+      'markdown-to-html/index.html',
+      'markdown-tables-to-excel/index.html',
+    ];
+    for (const rel of indexableFiles) {
+      const html = fs.readFileSync(path.join(ROOT, 'docs', rel), 'utf8');
+      expect(html).toContain('<meta name="referrer" content="strict-origin-when-cross-origin" />');
+      expect(html).toContain('<meta http-equiv="Content-Security-Policy"');
+      const titleText = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/&amp;/g, '&').trim();
+      expect(titleText.length).toBeGreaterThanOrEqual(50);
+      expect(titleText.length).toBeLessThanOrEqual(62);
+      const descText = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '').replace(/&amp;/g, '&').trim();
+      expect(descText.length).toBeGreaterThanOrEqual(135);
+      expect(descText.length).toBeLessThanOrEqual(158);
+      expect(html.match(/<h1\b/gi)?.length).toBe(1);
+      expect(html).not.toMatch(/<div class="footer-col">\s*<h4\b/i);
+      const blankLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)];
+      for (const link of blankLinks) {
+        expect(link[0]).toMatch(/rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
+      }
+    }
+
+    const mediaExportTs = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'mediaExport.ts'), 'utf8');
+    expect(mediaExportTs).toContain("securityLevel: 'strict'");
+    expect(mediaExportTs).toContain('startOnLoad: false');
+
+    const markdownEngineTs = fs.readFileSync(path.join(ROOT, 'src', 'markdown-engine.ts'), 'utf8');
+    expect(markdownEngineTs).toContain('trust: false');
+    expect(markdownEngineTs).toContain('FORBID_TAGS');
+    expect(markdownEngineTs).toContain('FORBID_ATTR');
+    expect(markdownEngineTs).toContain('ALLOWED_URI_REGEXP');
   });
 
   it('verifies content.ts does not import docx-export or fflate and studio.ts avoids noopener on welcome.html', () => {
@@ -433,6 +504,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const studioTs = fs.readFileSync(path.join(ROOT, 'src', 'studio.ts'), 'utf8');
     expect(studioTs).toContain("chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') })");
     expect(studioTs).not.toContain("'noopener'");
+    expect(studioTs).toContain('function scheduleRenderPreview');
 
     const auditMd = fs.readFileSync(path.join(ROOT, 'competitor_ux_audit.md'), 'utf8');
     expect(auditMd).toContain('MassiveMark');

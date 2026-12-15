@@ -516,7 +516,13 @@ function getWebStorage(): Storage | null {
 
 export function clearFallbackStorageForTests(): void {
   const ws = getWebStorage();
-  if (ws) ws.clear();
+  if (ws) {
+    try {
+      ws.clear();
+    } catch {
+      // Ignore storage access errors
+    }
+  }
   memoryFallback.clear();
 }
 
@@ -562,10 +568,14 @@ export async function setStorageValues(partial: Partial<StorageSchema>): Promise
   for (const [k, v] of Object.entries(partial)) {
     const serialized = JSON.stringify(v);
     if (ws) {
-      ws.setItem(LOCAL_PREFIX + k, serialized);
-    } else {
-      memoryFallback.set(LOCAL_PREFIX + k, serialized);
+      try {
+        ws.setItem(LOCAL_PREFIX + k, serialized);
+        continue;
+      } catch {
+        // Ignore storage quota / strict incognito errors and fall back to memory
+      }
     }
+    memoryFallback.set(LOCAL_PREFIX + k, serialized);
   }
 }
 

@@ -203,6 +203,7 @@ let mergeFiles: MergeFileItem[] = [];
 let copyBtnTimer: number | undefined;
 let draftTimer: number | undefined;
 let autoCopyTimer: number | undefined;
+let previewRenderTimer: number | null = null;
 let mermaidPreviewGen = 0;
 let currentSheetScale = 1;
 let currentExportScale: 2 | 3 = 2;
@@ -1035,6 +1036,10 @@ function attachTableExportToolbars(): void {
 }
 
 function renderPreview(): void {
+  if (previewRenderTimer !== null) {
+    window.clearTimeout(previewRenderTimer);
+    previewRenderTimer = null;
+  }
   const md = textarea.value;
   previewBody.innerHTML = renderMarkdownToHtml(md);
   applySmartColgroupToPreviewTables();
@@ -1050,6 +1055,16 @@ function renderPreview(): void {
       renderPageBreakGuides();
     });
   }
+}
+
+function scheduleRenderPreview(delayMs = 150): void {
+  if (previewRenderTimer !== null) {
+    window.clearTimeout(previewRenderTimer);
+  }
+  previewRenderTimer = window.setTimeout(() => {
+    previewRenderTimer = null;
+    renderPreview();
+  }, delayMs);
 }
 
 function scheduleSaveDraft(): void {
@@ -1717,7 +1732,7 @@ document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
 
 // Editor & Formatting bar listeners
 textarea.addEventListener('input', () => {
-  renderPreview();
+  scheduleRenderPreview(150);
   scheduleSaveDraft();
   scheduleAutoRefreshClipboard();
 });

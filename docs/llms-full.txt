@@ -1,27 +1,32 @@
 # Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-> https://markdowntodocs.com/ — 100% local GDPR-friendly Live Studio & Chrome Manifest V3 extension published by PageRow. Supports ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot, and local .md files. Zero server uploads. Support: support@markdowntodocs.com.
+> https://markdowntodocs.com/ — 100% local Markdown viewer, editor, AI chat cleaner, and document converter published by PageRow. Runs locally in the browser and Chrome extension with zero server uploads. Supports 14+ AI platforms and local .md files. Support: support@markdowntodocs.com.
 
 ## Core Capabilities & Architecture
-- Live Studio (https://markdowntodocs.com/) & Chrome Manifest V3 extension running 100% locally in browser memory — GDPR-friendly with zero server uploads, zero Google Drive OAuth, and zero telemetry.
-- Supported AI assistants (global & European): ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, and Copilot — strips citation markers, reference tokens, and broken sandbox:/ links while auto-converting TSV tables.
-- Auto-renders local .md and .markdown files in Chrome on double-click (after enabling Allow access to file URLs) with a Rendered / Raw toggle.
-- Markdown to Google Docs: Rich Text via ClipboardItem API with proportional tables (12%–40% bounded column widths, overflow-wrap: break-word; word-break: normal) and crisp 2x/3x Retina PNG equations.
-- Markdown to Word (.docx): Offline OOXML assembly via fflate with native editable Word OMML equations (<m:oMath> and <m:oMathPara> in Cambria Math) and fixed-layout proportional DXA column widths.
-- Markdown to PDF: Isolated @page print iframe with zero chrome-extension:// or browser URL headers; Multi-Page and Single-Page Continuous modes; Portrait & Landscape; A4, Letter, Legal, A3, A5.
-- Mermaid to PNG (2x) & SVG: Local Mermaid v12 rendering with automatic AI syntax repair, Pan & Zoom inspector (0.3x–4x), 2x Retina PNG (White or Transparent background), and normalized vector SVG export.
-- Markdown Tables to Excel & Google Sheets + Rich Text / Clean HTML: Hover any table for 1-click Copy for Sheets / Excel or UTF-8 BOM CSV export; paste clean light-mode Rich Text into Gmail, Notion, Confluence, and Slack; DOMPurify-sanitized HTML.
-- Batch multi-file .md merge with optional page breaks, running headers/footers, Document Accent colors, Quick Styles, Outline jump menu, and synchronized scrolling.
-- Publisher: PageRow (https://markdowntodocs.com/) · Support: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8 · Uninstall Form: https://forms.gle/gJb8syKJEdGC7fV6A.
+- 100% local in-browser processing: Live Studio (https://markdowntodocs.com/) and the Chrome Manifest V3 extension run strictly in browser memory with zero file uploads, zero Google Drive OAuth, and zero analytics or tracking.
+- 14+ AI platforms supported: Cleans citation markers, reference tokens, broken sandbox:/ links, and tab-separated tables copied from ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, and Doubao.
+- Local .md & .markdown file auto-open: Double-click any local Markdown file in Chrome (after enabling Allow access to file URLs) to view a clean formatted page with a Rendered / Raw toggle.
+- Markdown to Google Docs: ClipboardItem Rich Text transfer preserves headings, callouts, checklists, balanced column widths (12%–40% bounds with normal word wrapping), and crisp 2x/3x Retina PNG equations.
+- Offline Word (.docx) export: Generates standard OOXML documents via fflate with native editable Word OMML equations (<m:oMath> and <m:oMathPara> in Cambria Math), matched paper dimensions, and fixed-layout column widths.
+- Markdown to PDF: Prints via an isolated @page frame without chrome-extension:// or browser URL headers; supports Multi-Page and Single-Page Continuous modes, Portrait & Landscape orientation, and A4, Letter, Legal, A3, and A5 paper sizes.
+- Mermaid diagrams (v12, strict security): Auto-repairs common AI syntax mistakes (unquoted parentheses, colons, arrows, unclosed subgraphs) and exports 2x Retina PNG (White or Transparent), normalized vector SVG, or interactive Pan & Zoom inspection.
+- Excel, Google Sheets & Rich Text / HTML: 1-click Copy for Sheets / Excel or UTF-8 BOM CSV download directly from any table hover toolbar, clean light-mode Rich Text for Gmail, Notion, Confluence, and Slack, plus DOMPurify-sanitized HTML.
+- Batch multi-file .md merge: Combine multiple .md or .txt files into a single document with custom ordering, optional filename headings, horizontal dividers, page breaks, and Word running headers/footers.
+- Pricing & Early Access: Core Live Studio workflows (Markdown viewer, Paste AI, Google Docs Rich Text, Multi-Page PDF, Mermaid PNG/SVG, Excel/CSV) are Free Forever ($0). PRO features (native Word .docx, Batch Merge, Single-Page Continuous PDF & running headers/footers, Document Accent colors & Quick Styles) are unlocked free under PRO · Early Access.
+- Publisher & Support: Published by PageRow (https://markdowntodocs.com/) · Support email: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8.
 
-## Privacy & GDPR Model
-All Markdown parsing (marked), HTML sanitization (DOMPurify), math typesetting (KaTeX), diagram rendering (Mermaid v12), and OOXML/XLSX ZIP assembly (fflate) are bundled locally inside the browser. Zero network requests carry user text, documents, or file paths.
+## Privacy, Security & Architecture
+All Markdown parsing (marked), strict HTML sanitization (DOMPurify with forbidden tags/attributes and restricted URI schemes), math typesetting (KaTeX with trust: false), diagram rendering (Mermaid v12 with securityLevel: strict), and OOXML/XLSX ZIP assembly (fflate) run locally inside browser memory. Zero external requests carry user documents, prompts, or file paths.
 
-## Supported AI Models & Notation
-- ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot
+## Supported AI Platforms & Notation
+- AI assistants: ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, Doubao
 - Math delimiters: $...$, $$...$$, \(...\), \[...\]
-- Tables: GFM pipe tables and pasted Gemini/Excel TSV tables
-- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, pie
+- Tables: GFM pipe tables and pasted Gemini / Excel tab-separated tables
+- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie charts
+
+## Plans: Free Forever vs. PRO · Early Access
+- Free Forever ($0): Markdown viewer & split editor, local .md auto-open, Paste AI cleanup, Copy for Google Docs / Word (Rich Text + 3x Retina PNG equations), Multi-Page PDF & 10 office fonts, Mermaid 2x PNG/SVG, Excel/Sheets copy & UTF-8 BOM CSV.
+- PRO · Early Access (Unlocked Free): Native Word (.docx) export with editable OMML equations, Batch Multi-File .md Merge, Single-Page Continuous PDF & running headers/footers, Document Accent colors & Quick Styles.
 
 ## Markdown to Google Docs Converter — ChatGPT, Claude, Gemini, DeepSeek & Mistral
 URL: https://markdowntodocs.com/markdown-to-google-docs/

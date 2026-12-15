@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
-  <meta name="description" content="Turn AI chats and Markdown (ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat, DeepL Write, Perplexity &amp; local .md files) into Google Docs, Word (.docx) with native OMML equations, and clean PDF — 100% locally in your browser with zero uploads." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self' https://forms.gle https://docs.google.com; base-uri 'self'; object-src 'none';" />
+  <title>Markdown to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
+  <meta name="description" content="Convert AI chats and Markdown into clean Google Docs, editable Word (.docx) with equations, and PDF — 100% locally in your browser with zero uploads." />
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261214o" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261214o" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261215a" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261215a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,12 +22,32 @@
         "url": "https://markdowntodocs.com/",
         "operatingSystem": "Web, Chrome, Windows, macOS, Linux, ChromeOS",
         "applicationCategory": "ProductivityApplication",
-        "description": "100% local GDPR-friendly Markdown viewer, editor, and converter for ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Copilot, and local .md files. Exports Google Docs Rich Text (with Retina PNG equations), native Word (.docx) with OMML math, clean PDF, HTML, SVG/PNG Mermaid diagrams, and Excel/CSV tables.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
+        "description": "100% local Markdown studio and Chrome extension for ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Copilot, and local .md files. Exports Google Docs Rich Text, Word (.docx) with editable OMML math, Multi-Page & Continuous PDF, Mermaid PNG/SVG, and Excel/CSV tables.",
+        "featureList": [
+          "100% local in-browser processing with zero file uploads or telemetry",
+          "Paste AI cleanup for 14+ AI platforms including ChatGPT, Claude, Mistral, DeepSeek, and Gemini",
+          "Google Docs Rich Text copy with 3x Retina PNG equations and balanced column widths",
+          "Offline Word (.docx) generation with native editable OMML math formulas",
+          "Multi-Page and Single-Page Continuous PDF export with zero browser URL headers",
+          "Mermaid syntax auto-repair with 2x Retina PNG, vector SVG, and Pan & Zoom",
+          "1-click Markdown table copy to Excel / Google Sheets and UTF-8 BOM CSV export",
+          "Batch multi-file .md merge with ordering, dividers, and page breaks"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Forever",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO · Early Access",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "All PRO features (native Word .docx with OMML equations, batch multi-file .md merge, Single-Page Continuous PDF & headers, Document Accent colors & Quick Styles) unlocked free during Early Access."
+          }
+        ],
         "publisher": {
           "@type": "Organization",
           "name": "PageRow",
@@ -38,50 +60,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why not just use native Google Docs Markdown paste, and how does Google Docs export work?",
+            "name": "How does Google Docs conversion work, and why not just native Google Docs Markdown?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Native Google Docs Markdown leaves LaTeX formulas ($$...$$), Mermaid code blocks, and AI citation tokens untouched and flattens table columns. Copy for Google Docs / Word writes formatted text/html and text/plain locally via ClipboardItem, turning equations into 2x/3x Retina PNGs and tables into proportional non-breaking layouts without Google Drive OAuth."
+              "text": "Native Google Docs leaves math equations and ```mermaid blocks as raw code and keeps AI citation markers. Clicking Copy for Google Docs / Word prepares clean Rich Text in one step with crisp formulas and balanced tables — ready to paste with Cmd+V / Ctrl+V and zero Google Drive sign-in."
             }
           },
           {
             "@type": "Question",
-            "name": "How are Word (.docx) equations and wide tables preserved?",
+            "name": "Are Word (.docx) equations editable, and how do I merge multiple .md files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The offline OOXML generator converts LaTeX math ($...$, $$...$$, \\(...\\), \\[...\\]) into native editable Word OMML equations (<m:oMath> and <m:oMathPara>) and builds fixed-layout tables with proportional DXA widths based on your chosen paper size, orientation, and margins."
+              "text": "Yes. Download Word (.docx) creates genuine Word documents with editable equations and clean table columns matched to your page layout. To combine several files or AI answers into one report, click Merge .md Files, add your files in order, choose dividers or page breaks, and insert them straight into the editor."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I export a PDF without browser URL headers or clipped pages?",
+            "name": "Can I control fonts, page sizes, or export a continuous Single-Page PDF without page breaks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download PDF prints through an isolated @page document iframe that strips extension and browser UI URL headers. You can pick Multi-Page or Single-Page Continuous layout, Portrait or Landscape orientation, and standard A4, Letter, Legal, A3, or A5 paper sizes."
+              "text": "Yes. Pick from 10 office fonts (including Arial, Calibri, Times New Roman, and Georgia) and 10–20 pt sizes right above the preview. Open Page & PDF ▾ to choose A4, Letter, Legal, A3, or A5 paper, Portrait or Landscape orientation, custom margins, and Single-Page (No Breaks) mode — all exported cleanly without browser URL headers."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it render and repair Mermaid diagrams from ChatGPT, Claude, Mistral, or DeepSeek?",
+            "name": "Can it repair and export Mermaid diagrams from AI chats?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Paste AI automatically repairs common Mermaid syntax errors such as unquoted parentheses inside node labels, Unicode arrows, and unclosed subgraphs. Hover any diagram to copy or download 2x Retina PNG (White or Transparent background), download vector SVG, or inspect in Pan & Zoom."
+              "text": "Yes. Paste AI automatically quotes tricky labels and fixes arrows from ChatGPT, Claude, and Mistral. Hover any diagram to copy or download sharp 2x PNG (White or Transparent background), download vector SVG, or inspect with Pan & Zoom."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I copy Markdown tables directly to Excel or Google Sheets, or paste Rich Text into Gmail and Notion?",
+            "name": "Can I copy Markdown tables to Excel / Google Sheets or paste Rich Text into Gmail & Notion?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Hover any rendered table in Live Studio to copy it for Google Sheets / Excel or download UTF-8 BOM CSV. Copy for Google Docs / Word also pastes cleanly into Gmail, Notion, Confluence, and Slack without dark chat bubble backgrounds."
+              "text": "Yes. Hover any table in Live Studio to copy it directly for Google Sheets / Excel or download a UTF-8 CSV file. Copy for Google Docs / Word also pastes cleanly into Gmail, Notion, Confluence, and Slack without dark backgrounds."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my Markdown or AI chat text ever uploaded to a server (GDPR)?",
+            "name": "Does my Markdown or AI chat text (ChatGPT, Claude, Mistral, DeepL Write) ever leave my device?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Parsing (marked), sanitization (DOMPurify), math (KaTeX), Mermaid v12 rendering, and DOCX/ZIP assembly (fflate) all run 100% locally in your browser with zero external servers, zero telemetry, and zero cloud uploads — completely GDPR-friendly."
+              "text": "Never. Everything runs 100% locally inside your browser tab with zero servers, zero tracking, and zero cloud uploads."
             }
           }
         ]
@@ -1180,7 +1202,7 @@ $$T = \frac{N}{R_{parse}}$$
         </div>
 
         <div class="footer-col">
-          <h4>Converters</h4>
+          <p class="footer-col-title">Converters</p>
           <ul>
             <li><a href="./markdown-to-google-docs/">Markdown to Google Docs</a></li>
             <li><a href="./markdown-to-word/">Markdown to Word (.docx)</a></li>
@@ -1191,7 +1213,7 @@ $$T = \frac{N}{R_{parse}}$$
         </div>
 
         <div class="footer-col">
-          <h4>Diagrams &amp; Tables</h4>
+          <p class="footer-col-title">Diagrams &amp; Tables</p>
           <ul>
             <li><a href="./mermaid-to-png/">Mermaid to 2x PNG</a></li>
             <li><a href="./mermaid-to-svg/">Mermaid to Vector SVG</a></li>
@@ -1201,7 +1223,7 @@ $$T = \frac{N}{R_{parse}}$$
         </div>
 
         <div class="footer-col">
-          <h4>Product &amp; Guides</h4>
+          <p class="footer-col-title">Product &amp; Guides</p>
           <ul>
             <li><a href="#live-studio">Live Studio</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
@@ -1211,7 +1233,7 @@ $$T = \frac{N}{R_{parse}}$$
         </div>
 
         <div class="footer-col">
-          <h4>Support &amp; Legal</h4>
+          <p class="footer-col-title">Support &amp; Legal</p>
           <ul>
             <li><a href="./support.html">Support Center</a></li>
             <li><a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
@@ -1413,6 +1435,6 @@ $$T = \frac{N}{R_{parse}}$$
 
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261214o" defer></script>
+  <script src="./assets/studio-web.js?v=20261215a" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { renderMarkdownToHtml } from './markdown-engine';
+import { renderMarkdownToHtml, sanitizeRenderedHtml } from './markdown-engine';
 import { isSimpleInlineFormula, isSimpleSingleVariable, latexToRichHtml, parseLatexAst } from './omml';
 import { renderFormulaToRetinaPng, type FormulaPngRenderer } from './math-png';
 import type { PreparedDocumentMedia } from './lib/mediaExport';
@@ -337,7 +337,8 @@ export function buildRichTextHtml(
   });
 
   const plainText = (cloneForPlain.textContent || markdown).replace(/\n{3,}/g, '\n\n').trim();
-  const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>${wrapper.outerHTML}</body></html>`;
+  const safeWrapperHtml = sanitizeRenderedHtml(wrapper.outerHTML);
+  const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>${safeWrapperHtml}</body></html>`;
   return { html: fullHtml, plainText };
 }
 

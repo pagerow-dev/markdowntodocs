@@ -1,3 +1,4 @@
+import { sanitizeRenderedHtml } from '../markdown-engine';
 import {
   DOC_ACCENTS,
   getEffectivePageMm,
@@ -45,7 +46,7 @@ export function buildCleanHtmlSnippet(renderedHtml: string): string {
   out = out.replace(/<div class="mermaid-status">[\s\S]*?<\/div>/gi, '');
   out = out.replace(/<pre class="mermaid-source">[\s\S]*?<\/pre>/gi, '');
   out = out.replace(/<div class="table-scroll-wrap">\s*(<table>[\s\S]*?<\/table>)\s*<\/div>/gi, '$1');
-  return out.trim();
+  return sanitizeRenderedHtml(out, { allowSvg: true }).trim();
 }
 
 /**
@@ -61,7 +62,7 @@ export function buildStandaloneHtmlDocument(options: StandaloneHtmlOptions): str
   const accentHex = DOC_ACCENTS[options.docAccent ?? 'slate']?.hex ?? '#1C1C1B';
   const eff = getEffectivePageMm(options.pageSize ?? 'a4', options.orientation ?? 'portrait');
   const maxWidthPx = Math.round((eff.widthMm * 96) / 25.4);
-  const bodyHtml = stripUiHoverControls(options.renderedHtml);
+  const bodyHtml = sanitizeRenderedHtml(stripUiHoverControls(options.renderedHtml), { allowSvg: true });
 
   const css = `
 *, *::before, *::after { box-sizing: border-box; }

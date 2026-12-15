@@ -7,9 +7,11 @@ import {
   extractHeadings,
   formatMarkdown,
   renderMarkdownToHtml,
+  sanitizeRenderedHtml,
   SAMPLE_AI_DOC,
 } from '../src/markdown-engine';
 import { buildRichTextHtml } from '../src/clipboard-html';
+import { buildCleanHtmlSnippet, buildStandaloneHtmlDocument } from '../src/lib/htmlExport';
 import { isSimpleInlineFormula, isSimpleSingleVariable } from '../src/omml';
 import { OFFICE_FONTS, resolveEffectiveTheme, type DocFont } from '../src/storage';
 
@@ -19,7 +21,7 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
       `${SAMPLE_AI_DOC}\n\n` +
       '- [x] Check\n\n' +
       '```ts\nconst x = 1;\n```\n\n' +
-      '![Icon](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==)\n\n' +
+      '![Icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z0xQAAAAASUVORK5CYII=)\n\n' +
       '> [!WARNING]\n> Watch out for edge cases.\n';
     const html = renderMarkdownToHtml(md);
     expect(html).toContain('<h1 id="md-h-0">');
@@ -42,7 +44,7 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     });
 
     expect(SAMPLE_AI_DOC).not.toContain('data:image/svg+xml;base64,');
-    expect(html).toContain('<img src="data:image/svg+xml;base64,');
+    expect(html).toContain('<img src="data:image/png;base64,');
     expect(html).toContain('<div class="mermaid-block"');
   });
 
@@ -289,6 +291,59 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     expect(richHtml).toContain(pngStub);
     expect(richHtml).toContain('alt="Mermaid Diagram 1"');
     expect(richHtml).not.toContain('mermaid-block');
+  });
+
+  it('blocks XSS tags, inline event attributes, and unsafe URI schemes across preview, Rich Text, and HTML export', () => {
+    const pngUri =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO7Z0xQAAAAASUVORK5CYII=';
+    const rawHtmlEvil = [
+      '<div>',
+      '<script>alert(1)</script><style>body{display:none}</style><iframe src="https://evil.test"></iframe>',
+      '<object data="x"></object><embed src="x" /><form action="https://evil.test"></form><base href="https://evil.test/" /><meta http-equiv="refresh" content="0" /><link rel="stylesheet" href="x" />',
+      '<a href="javascript:alert(1)" onclick="alert(2)" onmouseover="alert(3)" onfocus="alert(4)" autofocus>Bad JS Link</a>',
+      '<a href="vbscript:msgbox(1)">Bad VB Link</a>',
+      '<img src="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIj48L3N2Zz4=" onerror="alert(5)" onload="alert(6)" />',
+      `<a href="https://markdowntodocs.com/">Safe HTTPS</a> <a href="mailto:support@markdowntodocs.com">Safe Mail</a> <a href="#top">Anchor</a>`,
+      `<img src="${pngUri}" alt="png" /> <img src="data:image/jpeg;base64,/9j/4AAQ" alt="jpg" /> <img src="data:image/webp;base64,UklGRg==" alt="webp" />`,
+      '<input type="checkbox" checked disabled />',
+      '</div>',
+    ].join('');
+
+    const sanitizedDirect = sanitizeRenderedHtml(rawHtmlEvil);
+    expect(sanitizedDirect).toContain('type="checkbox"');
+
+    const xssMarkdown = [
+      '# Security Audit',
+      '',
+      '<script>alert(1)</script><style>body{display:none}</style><iframe src="https://evil.test"></iframe>',
+      '[Bad JS](javascript:alert(1)) · [Bad VB](vbscript:msgbox(1))',
+      '<a href="https://example.com" onclick="alert(2)" onmouseover="alert(3)" onfocus="alert(4)" autofocus>Link</a>',
+      '<img src="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIj48L3N2Zz4=" onerror="alert(5)" onload="alert(6)" />',
+      `[Safe HTTPS](https://markdowntodocs.com/) · [Safe Mail](mailto:support@markdowntodocs.com) · [Anchor](#top) · ![OK](${pngUri})`,
+      '<img src="data:image/jpeg;base64,/9j/4AAQ" alt="jpg" /> <img src="data:image/webp;base64,UklGRg==" alt="webp" />',
+    ].join('\n\n');
+
+    const preview = renderMarkdownToHtml(xssMarkdown);
+    const { html: rich } = buildRichTextHtml(xssMarkdown);
+    const richBody = rich.split('<body>')[1] || rich;
+    const snippet = buildCleanHtmlSnippet(preview);
+    const standalone = buildStandaloneHtmlDocument({ renderedHtml: preview, title: 'Audit' });
+    const standaloneBody = standalone.split('<body>')[1] || standalone;
+
+    for (const output of [sanitizedDirect, preview, richBody, snippet, standaloneBody]) {
+      expect(output).not.toMatch(/<(script|style|iframe|object|embed|form|base|meta|link)\b/i);
+      expect(output).not.toMatch(/\bon(error|load|click|mouseover|focus)\b\s*=/i);
+      expect(output).not.toContain('autofocus');
+      expect(output).not.toMatch(/javascript:/i);
+      expect(output).not.toMatch(/vbscript:/i);
+      expect(output).not.toContain('data:image/svg+xml;');
+      expect(output).toContain('https://markdowntodocs.com/');
+      expect(output).toContain('mailto:support@markdowntodocs.com');
+      expect(output).toContain('href="#top"');
+      expect(output).toContain('data:image/png;base64,');
+      expect(output).toContain('data:image/jpeg;base64,');
+      expect(output).toContain('data:image/webp;base64,');
+    }
   });
 
   it('computes smart visual page-break positions without slicing through indivisible blocks', () => {

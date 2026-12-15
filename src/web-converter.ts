@@ -715,7 +715,16 @@ function initWebConverter(): void {
     setPreset('ai', 'preset-ai');
   }
 
-  editor.addEventListener('input', renderLive);
+  let liveRenderTimer: number | null = null;
+  editor.addEventListener('input', () => {
+    if (liveRenderTimer !== null) {
+      window.clearTimeout(liveRenderTimer);
+    }
+    liveRenderTimer = window.setTimeout(() => {
+      liveRenderTimer = null;
+      renderLive();
+    }, 150);
+  });
 }
 
 if (document.readyState === 'loading') {
