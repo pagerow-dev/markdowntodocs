@@ -298,7 +298,7 @@
           </button>
           <div class="popover-anchor">
             <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, How It Works, Guides &amp; Converters, Support &amp; Privacy">
-              <span>More ▾</span>
+              <span>More</span><span class="dropdown-caret" aria-hidden="true">▾</span>
             </button>
             <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Guides">
               <button class="popover-mobile-close" type="button" aria-label="Close menu">✕</button>
@@ -369,7 +369,7 @@
               <strong>Clean AI &amp; Markdown Input</strong>
             </div>
             <div>
-              Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links) or drop local <code>.md</code> files.
+              Click <em>Paste AI</em> for ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen &amp; Copilot (auto-strips citation tags &amp; sandbox links), drop local <code>.md</code> files, or test 5 built-in task templates in <strong>Samples ▾</strong> (Business Report, University Paper, Math Homework, Meeting Notes &amp; Technical Spec).
             </div>
           </div>
           <div class="guide-step">
@@ -413,9 +413,10 @@
                 </button>
                 <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
                 <div class="popover-anchor">
-                  <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Load a real-world sample document">Sample ▾</button>
+                  <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Try 5 ready-made templates: Business Report, University Paper, Math Homework, Meeting Notes &amp; Technical Spec"><span>Samples</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                   <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
                     <button class="popover-mobile-close" type="button" aria-label="Close samples">✕</button>
+                    <div class="sample-menu-header">Try a ready-made template by task:</div>
                     <button class="sample-preset-item" data-sample-preset="business-report" type="button" role="menuitem">
                       <span class="sample-preset-title">Business Report</span>
                       <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
@@ -439,7 +440,7 @@
                   </div>
                 </div>
                 <div class="popover-anchor">
-                  <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading">Outline ▾</button>
+                  <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading"><span>Outline</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                   <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
                     <button class="popover-mobile-close" type="button" aria-label="Close outline">✕</button>
                     <div class="outline-popover-title">Document Outline</div>
@@ -447,7 +448,7 @@
                   </div>
                 </div>
                 <div class="popover-anchor">
-                  <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting">Format ▾</button>
+                  <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting"><span>Format</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                   <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
                     <button class="popover-mobile-close" type="button" aria-label="Close formatting tools">✕</button>
                     <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
@@ -522,7 +523,7 @@
               <div class="preview-single-controls">
                 <div class="popover-anchor">
                   <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
-                    <span>Quick Styles ▾</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span>
+                    <span>Quick Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span>
                   </button>
                   <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
                     <button class="popover-mobile-close" type="button" aria-label="Close Quick Styles">✕</button>
@@ -569,7 +570,7 @@
                   <option value="24">24 pt</option>
                 </select>
                 <div class="popover-anchor">
-                  <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent">Page &amp; PDF ▾</button>
+                  <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent"><span>Page &amp; PDF</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                   <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
                     <button class="popover-mobile-close" type="button" aria-label="Close Page &amp; PDF Settings">✕</button>
                     <div class="popover-section-title">Sheet &amp; PDF</div>
@@ -708,6 +709,7 @@
             <ul class="feature-bullets">
               <li><span class="feature-bullet-mark">✓</span><span>Strips ChatGPT, Claude, Gemini, DeepSeek &amp; Mistral citation tags</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Pastes formulas cleanly without raw <code>#</code> or <code>**</code> syntax</span></li>
+              <li><span class="feature-bullet-mark">✓</span><span>Includes 5 ready-made templates in <strong>Samples ▾</strong> for instant testing</span></li>
               <li><span class="feature-bullet-mark">✓</span><span>Zero Google Drive login required</span></li>
             </ul>
             <div class="feature-actions">

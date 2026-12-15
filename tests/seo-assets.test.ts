@@ -99,6 +99,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('data-sample-preset="technical-spec"');
     expect(indexHtml).toContain('id="chk-strip-source-links"');
     expect(indexHtml).toContain('id="cleanup-status-summary"');
+    expect(indexHtml).toContain('class="dropdown-caret"');
+    expect(indexHtml).toContain('Try a ready-made template by task:');
+    expect(indexHtml).toContain('<span>Samples</span>');
     expect(indexHtml).toContain('UNLOCKED FREE NOW');
     expect(indexHtml).toContain('INCLUDED · $0');
     expect(indexHtml).toContain('Mermaid Charts &amp; Excel/CSV Export');
@@ -311,6 +314,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(previewScrollRule).not.toContain('justify-content: center');
     const sheetStageRule = studioCss.match(/\.sheet-stage\s*\{[^}]*\}/)?.[0] || '';
     expect(sheetStageRule).toContain('margin: 0 auto;');
+    expect(studioCss).toContain('appearance: none;');
+    expect(studioCss).toContain('padding: 0 30px 0 10px;');
+    expect(studioCss).toContain('min-width: 164px;');
+    expect(studioCss).toContain('.dropdown-caret');
 
     const webHubCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-hub.css'), 'utf8');
     expect(webHubCss).toContain('scroll-margin-top: 12px;');
@@ -436,6 +443,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioHtml).toContain('data-sample-preset="technical-spec"');
     expect(studioHtml).toContain('id="chk-strip-source-links"');
     expect(studioHtml).toContain('id="cleanup-status-summary"');
+    expect(studioHtml).toContain('class="dropdown-caret"');
+    expect(studioHtml).toContain('Try a ready-made template by task:');
+    expect(studioHtml).toContain('<span>Samples</span>');
     expect(uninstallHtml).toContain('https://forms.gle/gJb8syKJEdGC7fV6A');
     expect(uninstallHtml).toContain('class="site-footer"');
     expect(uninstallHtml).not.toContain('./uninstall.html');

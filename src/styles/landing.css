@@ -1857,7 +1857,7 @@ table.landing-cmp code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 3px;
 }
 
@@ -1870,6 +1870,8 @@ table.landing-cmp code {
 .tool-arrow {
   color: var(--text-muted, #6E6D68);
   font-size: 14px;
+  margin-left: 8px;
+  flex-shrink: 0;
   transition: transform 0.14s ease, color 0.14s ease;
 }
 
