@@ -10,11 +10,12 @@
    - Verified zero forbidden keywords (`free`, `best`, `recommended`, `premium`, `#1`, `Microsoft`, `Tier-1`, `Tier-2`).
 3. **Store Graphic Assets (`store-assets/*.png`)**
    - All assets verified as 24-bit RGB PNG (no alpha channel, no gradients, no drop shadows):
-     - `promo-440x280.png` (Small Promo Tile 440x280)
-     - `screenshot-1-1280x800.png` (Light Mode Studio)
-     - `screenshot-2-1280x800.png` (Dark Mode Studio + KaTeX + Copied Rich Text)
-     - `screenshot-3-1280x800.png` (Raw `.md` Auto-Viewer `[Rendered | Raw]` + `file://` Hint)
-     - `screenshot-4-1280x800.png` (Multi-File Merge + DOCX / PDF + `100% Local · PRO · Early Access`)
+     - `promo-440x280.png` (Small Promo Tile 440x280 — Before / After)
+     - `screenshot-1-1280x800.png` (No More Broken Formatting — Raw AI Cleanup)
+     - `screenshot-2-1280x800.png` (Copy AI Answers to Google Docs)
+     - `screenshot-3-1280x800.png` (Equations You Can Edit in Word)
+     - `screenshot-4-1280x800.png` (PDFs Without Awkward Page Breaks)
+     - `screenshot-5-1280x800.png` (Multiple Files. One Polished Document.)
 4. **Privacy & URLs**
    - Publisher: `PageRow`
    - Privacy Policy URL: `https://markdowntodocs.com/privacy.html`

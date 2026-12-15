@@ -20,7 +20,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       { file: 'screenshot-2-1280x800.png', w: 1280, h: 800 },
       { file: 'screenshot-3-1280x800.png', w: 1280, h: 800 },
       { file: 'screenshot-4-1280x800.png', w: 1280, h: 800 },
+      { file: 'screenshot-5-1280x800.png', w: 1280, h: 800 },
     ];
+
+    const actualPngs = fs
+      .readdirSync(path.join(ROOT, 'store-assets'))
+      .filter((f) => f.endsWith('.png'))
+      .sort();
+    expect(actualPngs).toEqual(expected.map((item) => item.file).sort());
 
     for (const item of expected) {
       const buf = fs.readFileSync(path.join(ROOT, 'store-assets', item.file));
