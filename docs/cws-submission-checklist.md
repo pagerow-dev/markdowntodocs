@@ -2,7 +2,7 @@
 
 1. **Extension Package (`release/markdown-docs-pdf-studio.zip`)**
    - Built via `npm test && npm run build && npm run package`.
-   - Confirm ZIP size is `< 2500 KB`.
+   - Confirm ZIP size is `< 5 MB`.
    - Confirm `store-listings/`, `store-assets/`, `docs/`, `*.md`, `node_modules/`, and `.git/` are NOT present inside `dist/` or the ZIP.
    - Confirm `public/manifest.json` uses `"__MSG_extName__"` and `"__MSG_extDescription__"` with `"default_locale": "en"`.
 2. **Store Listing Localizations (`store-listings/*.md`)**

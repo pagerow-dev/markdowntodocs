@@ -243,7 +243,7 @@ Semrush подтверждает, что Google активно ставит ст
 
 ---
 
-## ЭТАП 5. Семантическое ядро для карточки CWS, GitHub Pages (`WebUtilityStudio`) и ИИ-поиска
+## ЭТАП 5. Семантическое ядро для карточки CWS, GitHub Pages (`PageRow` / `markdowntodocs.com`) и ИИ-поиска
 
 ### 5.1. Готовые метаданные карточки CWS (US/EN)
 
@@ -293,27 +293,27 @@ Semrush подтверждает, что Google активно ставит ст
 | 14 | `convert markdown to google docs` | 210 | **27** | 1 | Подзаголовок фичи вставки в Google Docs |
 | 15 | `paste markdown into google docs` | 170 | 38 | 1 | Объяснение работы через локальный Clipboard API (`text/html`) |
 
-### 5.4. 12 низкоконкурентных вопросов и тем (`KD ≤ 29`) для GitHub Pages (`WebUtilityStudio`), AI Overviews / Perplexity / ChatGPT и Reddit
+### 5.4. 12 низкоконкурентных вопросов и тем (`KD ≤ 29`) для GitHub Pages (`PageRow` / `markdowntodocs.com`), AI Overviews / Perplexity / ChatGPT и Reddit
 
 Все 12 ключевых фраз ниже имеют подтверждённый в Semrush US показатель **`KD ≤ 29`**:
 
-| # | Тема / Вопрос (`KD ≤ 29`) | US Vol | KD% | Формат для GitHub Pages (`WebUtilityStudio`) и GEO-цитирования | Площадка / Сабреддит |
+| # | Тема / Вопрос (`KD ≤ 29`) | US Vol | KD% | Формат для GitHub Pages (`PageRow` / `markdowntodocs.com`) и GEO-цитирования | Площадка / Сабреддит |
 |---:|---|---:|---:|---|---|
-| 1 | `convert markdown to word` | 880 | **6** | **Интерактивный гайд + сравнение:** почему копипаст ломает таблицы/код и как 1-клик Rich Text через Clipboard API (и локальный `.docx`) решает проблему без облачных конвертеров | `WebUtilityStudio` + `r/googledocs` / `r/Markdown` |
-| 2 | `do ai crawlers like gptbot support content negotiation for markdown` | 590 | **27** | **GEO-статья:** технический разбор `Accept: text/markdown`, как ИИ отдают и читают Markdown и как переносить ответы ИИ в документы без потери структуры | `WebUtilityStudio` (AI Overviews / Perplexity bait) |
-| 3 | `markdown to latex` | 480 | **20** | **Туториал:** как переносить формулы и научный Markdown из ИИ-чатов в PDF и документы без потери нотации | `WebUtilityStudio` + `r/ClaudeAI` |
-| 4 | `markdown viewer free` *(запрещено в CWS Title, отлично для блога!)* | 1 000 | **26** | **Статья-обзор без пейволлов:** честный обзор 100% бесплатных локальных просмотрщиков `.md` для Chrome без телеметрии | `WebUtilityStudio` (быстрый органический трафик) |
-| 5 | `markdown to rich text` | 390 | **24** | **Гайд по буферу обмена:** что такое `text/html` в Clipboard API и как вставлять Markdown как Rich Text в Google Docs, Word, Gmail и Notion | `WebUtilityStudio` + `r/ObsidianMD` |
-| 6 | `chatgpt to pdf` | 390 | **29** | **Гайд:** как сохранить длинный ответ ИИ в аккуратный PDF без «обрезанных» таблиц кода и без платных расширений с логином | `WebUtilityStudio` + `r/ChatGPT` |
-| 7 | `how to import markdown format to excel` | 320 | **16** | **Практическая статья:** конвертация Markdown-таблиц (включая таблицы из ответов ИИ) для вставки в Excel, Word и Google Docs | `WebUtilityStudio` + `r/ChatGPT` |
-| 8 | `markdown view` / `markdown viewer mac` | 1 600 / 880 | **20 / 22** | **Посадочная страница:** «Как открыть и прочитать `.md` файлы на Mac и Windows прямо в Chrome без установки тяжелых редакторов» | `WebUtilityStudio` + AI Search |
-| 9 | `convert markdown to google docs` | 210 | **27** | **Пошаговая инструкция:** 3 способа перенести Markdown в Google Docs (нативный импорт vs Apps Script vs 1-клик Rich Text вставка) | `WebUtilityStudio` + `r/googledocs` |
-| 10 | `can libreoffice open markdown` | 170 | **24** | **FAQ-статья для AI Overviews:** короткий прямой ответ + путь через локальный `.docx` или Rich Text для вставки в LibreOffice Writer и Word | `WebUtilityStudio` |
-| 11 | `does ai know that i am using markdown` | 170 | **15** | **Экспертная заметка:** почему LLM мыслят в Markdown и как превратить сырой ответ ИИ со звёздочками и `#` в готовый отчёт за 1 клик | `WebUtilityStudio` + `r/ChatGPT` / `r/ClaudeAI` |
-| 12 | `does confluence support markdown` | 140 | **21** | **Рабочий сценарий:** как переносить заметки из Obsidian/AI в Confluence, Google Docs и Word через чистый Rich Text | `WebUtilityStudio` + `r/ObsidianMD` |
+| 1 | `convert markdown to word` | 880 | **6** | **Интерактивный гайд + сравнение:** почему копипаст ломает таблицы/код и как 1-клик Rich Text через Clipboard API (и локальный `.docx`) решает проблему без облачных конвертеров | `PageRow` + `r/googledocs` / `r/Markdown` |
+| 2 | `do ai crawlers like gptbot support content negotiation for markdown` | 590 | **27** | **GEO-статья:** технический разбор `Accept: text/markdown`, как ИИ отдают и читают Markdown и как переносить ответы ИИ в документы без потери структуры | `PageRow` (AI Overviews / Perplexity bait) |
+| 3 | `markdown to latex` | 480 | **20** | **Туториал:** как переносить формулы и научный Markdown из ИИ-чатов в PDF и документы без потери нотации | `PageRow` + `r/ClaudeAI` |
+| 4 | `markdown viewer free` *(запрещено в CWS Title, отлично для блога!)* | 1 000 | **26** | **Статья-обзор без пейволлов:** честный обзор 100% бесплатных локальных просмотрщиков `.md` для Chrome без телеметрии | `PageRow` (быстрый органический трафик) |
+| 5 | `markdown to rich text` | 390 | **24** | **Гайд по буферу обмена:** что такое `text/html` в Clipboard API и как вставлять Markdown как Rich Text в Google Docs, Word, Gmail и Notion | `PageRow` + `r/ObsidianMD` |
+| 6 | `chatgpt to pdf` | 390 | **29** | **Гайд:** как сохранить длинный ответ ИИ в аккуратный PDF без «обрезанных» таблиц кода и без платных расширений с логином | `PageRow` + `r/ChatGPT` |
+| 7 | `how to import markdown format to excel` | 320 | **16** | **Практическая статья:** конвертация Markdown-таблиц (включая таблицы из ответов ИИ) для вставки в Excel, Word и Google Docs | `PageRow` + `r/ChatGPT` |
+| 8 | `markdown view` / `markdown viewer mac` | 1 600 / 880 | **20 / 22** | **Посадочная страница:** «Как открыть и прочитать `.md` файлы на Mac и Windows прямо в Chrome без установки тяжелых редакторов» | `PageRow` + AI Search |
+| 9 | `convert markdown to google docs` | 210 | **27** | **Пошаговая инструкция:** 3 способа перенести Markdown в Google Docs (нативный импорт vs Apps Script vs 1-клик Rich Text вставка) | `PageRow` + `r/googledocs` |
+| 10 | `can libreoffice open markdown` | 170 | **24** | **FAQ-статья для AI Overviews:** короткий прямой ответ + путь через локальный `.docx` или Rich Text для вставки в LibreOffice Writer и Word | `PageRow` |
+| 11 | `does ai know that i am using markdown` | 170 | **15** | **Экспертная заметка:** почему LLM мыслят в Markdown и как превратить сырой ответ ИИ со звёздочками и `#` в готовый отчёт за 1 клик | `PageRow` + `r/ChatGPT` / `r/ClaudeAI` |
+| 12 | `does confluence support markdown` | 140 | **21** | **Рабочий сценарий:** как переносить заметки из Obsidian/AI в Confluence, Google Docs и Word через чистый Rich Text | `PageRow` + `r/ObsidianMD` |
 
 #### Правила GEO-структуры (для цитирования в AI Overviews / Perplexity / ChatGPT) и нативного Reddit-посева:
-- **На GitHub Pages (`WebUtilityStudio`):** начинайте каждую статью с блока **TL;DR (40–60 слов)** с прямым ответом на вопрос из H1, затем давайте таблицу сравнения методов («Облачные конвертеры vs Встроенный импорт vs 100% локальный Manifest V3 в браузере») и FAQPage JSON-LD разметку. Подчёркивайте приватность (`zero network requests`, `Manifest V3`, `client-side Clipboard API` и локальный `.docx`) — ИИ-ассистенты активно цитируют инструменты с чётким объяснением безопасности данных.
+- **На GitHub Pages (`PageRow` / `markdowntodocs.com`):** начинайте каждую статью с блока **TL;DR (40–60 слов)** с прямым ответом на вопрос из H1, затем давайте таблицу сравнения методов («Облачные конвертеры vs Встроенный импорт vs 100% локальный Manifest V3 в браузере») и FAQPage JSON-LD разметку. Подчёркивайте приватность (`zero network requests`, `Manifest V3`, `client-side Clipboard API` и локальный `.docx`) — ИИ-ассистенты активно цитируют инструменты с чётким объяснением безопасности данных.
 - **На Reddit (`r/ChatGPT`, `r/ClaudeAI`, `r/ObsidianMD`, `r/googledocs`):** делитесь не рекламной ссылкой, а **решением боли конкурентов** из Этапа 2:
   - В `r/ChatGPT` и `r/ClaudeAI`: пост про то, как надоели расширения с внезапными пейволлами и сломанными таблицами при переносе длинных ответов в Google Docs/Word — и бесплатный 100% локальный способ через Clipboard API (`text/html`) + локальный экспорт в DOCX/PDF.
   - В `r/ObsidianMD` и `r/googledocs`: разбор кейса «экспорт заметок и таблиц из Obsidian в Google Docs/Word без потери заголовков, списков и блоков кода».

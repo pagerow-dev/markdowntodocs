@@ -446,13 +446,16 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(sitemap).toContain('https://markdowntodocs.com/markdown-to-google-docs/');
     expect(sitemap).toContain('https://markdowntodocs.com/markdown-tables-to-excel/');
     expect(sitemap).toContain('https://markdowntodocs.com/mermaid-to-svg/');
+    expect(sitemap).toContain('https://markdowntodocs.com/chatgpt-to-google-docs.html');
+    expect(sitemap).toContain('https://markdowntodocs.com/deepseek-kimi-to-word.html');
+    expect(sitemap).toContain('https://markdowntodocs.com/offline-markdown-to-pdf.html');
     expect(sitemap).toContain('https://markdowntodocs.com/support.html');
     expect(sitemap).toContain('https://markdowntodocs.com/privacy.html');
     expect(sitemap).not.toContain('uninstall.html');
     expect(sitemap).not.toContain('/index.html');
-    expect(sitemap.match(/<url>/g)?.length).toBe(11);
+    expect(sitemap.match(/<url>/g)?.length).toBe(14);
 
-    // Uninstall noindex + security headers & SEO/heading checks across all public HTML pages
+    // Uninstall noindex + security headers & SEO/heading checks across all 14 indexable HTML pages
     expect(uninstallHtml).toContain('<meta name="robots" content="noindex, follow" />');
     const indexableFiles = [
       'index.html',
@@ -466,11 +469,15 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       'markdown-to-rich-text/index.html',
       'markdown-to-html/index.html',
       'markdown-tables-to-excel/index.html',
+      'chatgpt-to-google-docs.html',
+      'deepseek-kimi-to-word.html',
+      'offline-markdown-to-pdf.html',
     ];
     for (const rel of indexableFiles) {
       const html = fs.readFileSync(path.join(ROOT, 'docs', rel), 'utf8');
       expect(html).toContain('<meta name="referrer" content="strict-origin-when-cross-origin" />');
       expect(html).toContain('<meta http-equiv="Content-Security-Policy"');
+      expect(html).not.toMatch(/DataDoc Lab|WebUtilityStudio|ZoroNext/i);
       const titleText = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/&amp;/g, '&').trim();
       expect(titleText.length).toBeGreaterThanOrEqual(50);
       expect(titleText.length).toBeLessThanOrEqual(62);
@@ -483,6 +490,33 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       for (const link of blankLinks) {
         expect(link[0]).toMatch(/rel="[^"]*noopener[^"]*noreferrer[^"]*"/i);
       }
+    }
+
+    // Verify Semrush low-KD FAQ clusters and PageRow branding across converters, GEO pages, and playbooks
+    expect(tablesPage).toContain('How do I import a Markdown table into Excel or Google Sheets?');
+    const pdfPage = fs.readFileSync(path.join(ROOT, 'docs', 'markdown-to-pdf', 'index.html'), 'utf8');
+    expect(pdfPage).toContain('ChatGPT conversation to PDF');
+    const offlinePdfPage = fs.readFileSync(path.join(ROOT, 'docs', 'offline-markdown-to-pdf.html'), 'utf8');
+    expect(offlinePdfPage).toContain('long ChatGPT chat to PDF');
+    const wordPage = fs.readFileSync(path.join(ROOT, 'docs', 'markdown-to-word', 'index.html'), 'utf8');
+    expect(wordPage).toContain('Markdown and LaTeX math delimiters');
+    const gdocsPage = fs.readFileSync(path.join(ROOT, 'docs', 'markdown-to-google-docs', 'index.html'), 'utf8');
+    expect(gdocsPage).toContain('Markdown and LaTeX formulas');
+    const htmlPage = fs.readFileSync(path.join(ROOT, 'docs', 'markdown-to-html', 'index.html'), 'utf8');
+    expect(htmlPage).toContain('AI crawlers');
+
+    const packageMjs = fs.readFileSync(path.join(ROOT, 'scripts', 'package.mjs'), 'utf8');
+    expect(packageMjs).toContain('5 * 1024 * 1024');
+    expect(packageMjs).toContain("'growth-kit/'");
+    expect(packageMjs).toContain("'markdown_seo_geo_masterplan.md'");
+
+    for (const docRel of [
+      'markdown_seo_geo_masterplan.md',
+      'markdown_seo_masterplan.md',
+      'growth-kit/top-launch-playbook.md',
+    ]) {
+      const content = fs.readFileSync(path.join(ROOT, docRel), 'utf8');
+      expect(content).not.toMatch(/DataDoc Lab|WebUtilityStudio|ZoroNext|@webutilitystudio/i);
     }
 
     const mediaExportTs = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'mediaExport.ts'), 'utf8');

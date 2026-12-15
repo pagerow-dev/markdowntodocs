@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const RELEASE_DIR = path.join(ROOT, 'release');
 const ZIP_PATH = path.join(RELEASE_DIR, 'markdown-docs-pdf-studio.zip');
-const MAX_BYTES = 2500 * 1024; // 2500 KB (includes bundled local Mermaid + KaTeX + fflate)
+const MAX_BYTES = 5 * 1024 * 1024; // 5 MB (includes bundled local Mermaid + KaTeX + fflate + marked + DOMPurify)
 
 if (!fs.existsSync(DIST)) {
   throw new Error('dist/ does not exist. Run npm run build first.');
@@ -48,7 +48,7 @@ for (const forbidden of ['store-listings/', 'store-assets/', 'docs/', 'growth-ki
 }
 
 if (stat.size >= MAX_BYTES) {
-  throw new Error(`Release ZIP size ${stat.size} bytes (${kb} KB) exceeds 2500 KB limit!`);
+  throw new Error(`Release ZIP size ${stat.size} bytes (${kb} KB) exceeds 5 MB limit!`);
 }
 
-console.log(`ZIP verification passed: < 2500 KB (${kb} KB), zero external CDNs, and zero store/docs folders.`);
+console.log(`ZIP verification passed: < 5 MB (${kb} KB), zero external CDNs, and zero store/docs folders.`);

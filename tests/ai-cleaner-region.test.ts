@@ -240,7 +240,7 @@ describe('AI Artifact Cleaner, Regional Page Auto-Detection & Clean Print Iframe
     });
   });
 
-  it('builds UTM-tagged share links for 5 platforms and lists 3 local WebUtilityStudio tools', () => {
+  it('builds UTM-tagged share links for 5 platforms and lists 3 local PageRow tools', () => {
     const shareUrl = getShareUrl();
     expect(shareUrl).toContain('utm_source=extension_share');
     const links = buildShareLinks(shareUrl);

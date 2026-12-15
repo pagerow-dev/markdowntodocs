@@ -1,6 +1,6 @@
 # SEO / ASO / GEO Masterplan — Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-Издатель: DataDoc Lab · Дата исследования: 10 декабря 2026 · Источник данных: Semrush MCP (все цифры — из ответов API; ничего не выдумано).
+Издатель: PageRow (markdowntodocs.com · support@markdowntodocs.com · pagerow.app@gmail.com) · Дата исследования: 10 декабря 2026 · Источник данных: Semrush MCP (все цифры — из ответов API; ничего не выдумано).
 
 > [!WARNING]
 > **Фактический бюджет Semrush ≠ заявленный.** Заявлено до 30 000 юнитов, но по `usage.api_units_left` на аккаунте на старте этой сессии было **4 140** юнитов (ранее уже потрачено 7 160 из 10 000 — см. `markdown_seo_masterplan.md`). Больше потратить технически невозможно, поэтому объём этапов сокращён пропорционально. Расход: **3 060** юнитов, остаток **1 080** (резерв сохранён).

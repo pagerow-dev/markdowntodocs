@@ -393,6 +393,7 @@ const ROOT_PAGES = [
     },
     faq: [
       ['How do I convert markdown to PDF without uploading the file?', 'Use Live Studio at markdowntodocs.com or the Chrome extension locally. It renders the file in the browser and prints through an isolated @page frame.'],
+      ['How do I export a long ChatGPT chat to PDF without broken tables or page cuts?', 'Click Paste AI in Live Studio to clean citation markers and repair Mermaid charts, select Single-Page Continuous under Page & PDF ▾, and click Download PDF. The entire chat exports locally as one continuous PDF with zero browser URL headers.'],
       ['What is Single-Page Continuous PDF?', 'The whole document is placed on one tall page without page breaks, ideal for wide diagrams and screen reading.'],
       ['Can I print Landscape?', 'Yes. Orientation and margins are adjustable in both PDF modes.'],
       ['Does it work offline?', 'Yes. All libraries are bundled, so conversion works offline.'],
@@ -432,6 +433,7 @@ const LANDING_PAGES = [
     faq: [
       ['Does it require Google Drive OAuth?', 'No. It uses your local browser clipboard only — zero Google Drive permissions needed.'],
       ['How do I paste wide tables cleanly?', 'Switch to Landscape, click Copy for Google Docs / Word, and set File → Page setup → Landscape in Google Docs before pasting.'],
+      ['How are Markdown and LaTeX formulas ($...$, $$...$$, \\[...\\]) handled in Google Docs?', 'Every inline ($...$, \\(...\\)) and display ($$...$$, \\[...\\]) LaTeX formula is typeset locally and copied as a sharp 3x Retina PNG inside the Rich Text payload, so equations paste cleanly into Google Docs without leaving raw LaTeX syntax.'],
     ],
   },
   {
@@ -462,6 +464,7 @@ const LANDING_PAGES = [
     },
     faq: [
       ['Are Word equations editable?', 'Yes. Live Studio saves real editable Microsoft Word equations rather than flat pictures.'],
+      ['Which Markdown and LaTeX math delimiters convert into native Word equations?', 'Live Studio automatically converts inline $...$ and \\(...\\) as well as display $$...$$ and \\[...\\] LaTeX formulas into editable Microsoft Word OMML equations, while keeping currency like $100 and code blocks untouched.'],
       ['Are table words broken in the middle?', 'No. Columns automatically balance to text length and wrap whole words cleanly between spaces.'],
     ],
   },
@@ -492,6 +495,7 @@ const LANDING_PAGES = [
       ],
     },
     faq: [
+      ['How can I save a long ChatGPT conversation to PDF without cut-off tables or diagrams?', 'Paste the conversation into Live Studio using Paste AI, open Page & PDF ▾, and switch PDF Mode to Single-Page Continuous (or Landscape for wide tables). Everything exports cleanly in one uninterrupted PDF without slicing Mermaid charts or code blocks across page breaks.'],
       ['Why do other web converters shrink PDFs?', 'They fail to reset flex/overflow containers in @media print. Live Studio prints from a clean block-level document frame.'],
       ['Can I export Landscape PDFs?', 'Yes. Toggle Orientation to Landscape for wide tables and diagrams.'],
     ],
@@ -617,6 +621,7 @@ const LANDING_PAGES = [
     },
     faq: [
       ['Does generated HTML load any external fonts or CDNs?', 'No. All rendered equations and diagrams are self-contained and work offline.'],
+      ['Is the exported HTML clean and compatible with static parsers and AI crawlers?', 'Yes. Live Studio produces semantic HTML (h1–h6 headings, proportional colgroup tables, lists, and code blocks) sanitized with strict DOMPurify rules and zero inline scripts, trackers, or external CDNs, so it stays cleanly readable by browsers, CMS importers, and AI crawlers.'],
       ['Is unsafe HTML cleaned automatically?', 'Yes. Potentially harmful scripts and attributes are stripped automatically in the browser.'],
     ],
   },
@@ -647,6 +652,7 @@ const LANDING_PAGES = [
       ],
     },
     faq: [
+      ['How do I import a Markdown table into Excel or Google Sheets?', 'Paste your Markdown table into Live Studio, hover over the rendered table, and click Copy for Sheets / Excel (then press Cmd+V or Ctrl+V in Excel or Google Sheets), or click CSV to download a UTF-8 BOM .csv file that opens cleanly in Microsoft Excel without garbled characters.'],
       ['Why does downloading CSV include a UTF-8 BOM?', 'Microsoft Excel on Windows and macOS requires the UTF-8 Byte Order Mark (\\uFEFF) to detect non-ASCII characters (like Cyrillic, German umlauts, or French accents) automatically without garbled encoding.'],
       ['Can I convert a Gemini or Excel TSV copy back into a Markdown table?', 'Yes. Clicking Paste AI detects consecutive tab-separated rows outside code blocks and converts them into an escaped Markdown table automatically.'],
     ],
@@ -859,6 +865,7 @@ fs.writeFileSync(path.join(DOCS, 'CNAME'), 'markdowntodocs.com\n', 'utf8');
 const sitemapUrls = [
   { loc: `${BASE}/`, prio: '1.0' },
   ...LANDING_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.9' })),
+  ...ROOT_PAGES.map((p) => ({ loc: `${BASE}/${p.slug}`, prio: '0.9' })),
   { loc: `${BASE}/support.html`, prio: '0.6' },
   { loc: `${BASE}/privacy.html`, prio: '0.5' },
 ];

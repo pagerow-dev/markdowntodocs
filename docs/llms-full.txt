@@ -45,6 +45,9 @@ A: No. It uses your local browser clipboard only — zero Google Drive permissio
 Q: How do I paste wide tables cleanly?
 A: Switch to Landscape, click Copy for Google Docs / Word, and set File → Page setup → Landscape in Google Docs before pasting.
 
+Q: How are Markdown and LaTeX formulas ($...$, $$...$$, \[...\]) handled in Google Docs?
+A: Every inline ($...$, \(...\)) and display ($$...$$, \[...\]) LaTeX formula is typeset locally and copied as a sharp 3x Retina PNG inside the Rich Text payload, so equations paste cleanly into Google Docs without leaving raw LaTeX syntax.
+
 ## Markdown to Word (.docx) Converter — Editable Equations & Clean Tables
 URL: https://markdowntodocs.com/markdown-to-word/
 Summary: Create genuine Microsoft Word (.docx) files completely locally in your browser. Every math equation turns into an editable native Word equation, and every table gets balanced column widths matched to your chosen paper format and margins.
@@ -57,6 +60,9 @@ Steps:
 FAQ:
 Q: Are Word equations editable?
 A: Yes. Live Studio saves real editable Microsoft Word equations rather than flat pictures.
+
+Q: Which Markdown and LaTeX math delimiters convert into native Word equations?
+A: Live Studio automatically converts inline $...$ and \(...\) as well as display $$...$$ and \[...\] LaTeX formulas into editable Microsoft Word OMML equations, while keeping currency like $100 and code blocks untouched.
 
 Q: Are table words broken in the middle?
 A: No. Columns automatically balance to text length and wrap whole words cleanly between spaces.
@@ -71,6 +77,9 @@ Steps:
 3. Download PDF: Save directly from Chrome Print dialog with 100% local rendering and zero URL headers.
 
 FAQ:
+Q: How can I save a long ChatGPT conversation to PDF without cut-off tables or diagrams?
+A: Paste the conversation into Live Studio using Paste AI, open Page & PDF ▾, and switch PDF Mode to Single-Page Continuous (or Landscape for wide tables). Everything exports cleanly in one uninterrupted PDF without slicing Mermaid charts or code blocks across page breaks.
+
 Q: Why do other web converters shrink PDFs?
 A: They fail to reset flex/overflow containers in @media print. Live Studio prints from a clean block-level document frame.
 
@@ -138,6 +147,9 @@ FAQ:
 Q: Does generated HTML load any external fonts or CDNs?
 A: No. All rendered equations and diagrams are self-contained and work offline.
 
+Q: Is the exported HTML clean and compatible with static parsers and AI crawlers?
+A: Yes. Live Studio produces semantic HTML (h1–h6 headings, proportional colgroup tables, lists, and code blocks) sanitized with strict DOMPurify rules and zero inline scripts, trackers, or external CDNs, so it stays cleanly readable by browsers, CMS importers, and AI crawlers.
+
 Q: Is unsafe HTML cleaned automatically?
 A: Yes. Potentially harmful scripts and attributes are stripped automatically in the browser.
 
@@ -151,6 +163,9 @@ Steps:
 3. Paste or Download: Paste with Cmd+V / Ctrl+V into Excel or Google Sheets, or open the downloaded UTF-8 BOM .csv file.
 
 FAQ:
+Q: How do I import a Markdown table into Excel or Google Sheets?
+A: Paste your Markdown table into Live Studio, hover over the rendered table, and click Copy for Sheets / Excel (then press Cmd+V or Ctrl+V in Excel or Google Sheets), or click CSV to download a UTF-8 BOM .csv file that opens cleanly in Microsoft Excel without garbled characters.
+
 Q: Why does downloading CSV include a UTF-8 BOM?
 A: Microsoft Excel on Windows and macOS requires the UTF-8 Byte Order Mark (\uFEFF) to detect non-ASCII characters (like Cyrillic, German umlauts, or French accents) automatically without garbled encoding.
 
@@ -222,6 +237,9 @@ Steps:
 FAQ:
 Q: How do I convert markdown to PDF without uploading the file?
 A: Use Live Studio at markdowntodocs.com or the Chrome extension locally. It renders the file in the browser and prints through an isolated @page frame.
+
+Q: How do I export a long ChatGPT chat to PDF without broken tables or page cuts?
+A: Click Paste AI in Live Studio to clean citation markers and repair Mermaid charts, select Single-Page Continuous under Page & PDF ▾, and click Download PDF. The entire chat exports locally as one continuous PDF with zero browser URL headers.
 
 Q: What is Single-Page Continuous PDF?
 A: The whole document is placed on one tall page without page breaks, ideal for wide diagrams and screen reading.

@@ -5,9 +5,9 @@
 ## Чек-лист запуска
 
 - [ ] Загрузить ZIP из `release/` в CWS, заполнить 54 локали из `store-listings/`.
-- [ ] Включить GitHub Pages: ветка main, папка `/docs`. Проверить `https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/`, `sitemap.xml`, `robots.txt`, `llms.txt`.
+- [ ] Включить GitHub Pages: ветка main, папка `/docs`. Проверить `https://markdowntodocs.com/`, `sitemap.xml`, `robots.txt`, `llms.txt`.
 - [ ] Добавить ссылку на CWS-карточку в `docs/index.html` (кнопка Add to Chrome) и в `llms*.txt` после получения ID.
-- [ ] Видео на YouTube `@webutilitystudio`: 3 коротких ролика (ChatGPT → Google Docs; DeepSeek → Word; offline MD → PDF), в описании ссылки на 3 GEO-страницы.
+- [ ] Видео-демо для PageRow (`markdowntodocs.com`): 3 коротких ролика (ChatGPT → Google Docs; DeepSeek → Word; offline MD → PDF), в описании ссылки на 3 GEO-страницы.
 - [ ] День 1–3: посты (ниже), по одному в день. Отвечать на комментарии в первые 2 часа.
 - [ ] Неделя 2: публичный GitHub README (шаблон ниже), заявка в списки «awesome-markdown».
 - [ ] Неделя 2–4: Search Console + GA4 (ниже). Раз в неделю смотреть запросы `markdown to word`, `chatgpt to word`, `md to pdf`.
@@ -44,7 +44,7 @@ Docs' Markdown import handles basics, but chat output with tables and LaTeX stil
 ```markdown
 # Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-100% local Chrome extension (Manifest V3) by DataDoc Lab. Converts Markdown and AI answers
+100% local Chrome extension (Manifest V3) by PageRow (markdowntodocs.com). Converts Markdown and AI answers
 (ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, Copilot) to Google Docs Rich Text,
 Word .docx and PDF without uploading text.
 
@@ -59,27 +59,27 @@ Word .docx and PDF without uploading text.
 No servers, no accounts, no telemetry, no external CDN. See PRIVACY.
 
 ## Guides
-- ChatGPT to Google Docs: <docs URL>/chatgpt-to-google-docs.html
-- DeepSeek / Kimi / Qwen to Word: <docs URL>/deepseek-kimi-to-word.html
-- Offline Markdown to PDF: <docs URL>/offline-markdown-to-pdf.html
+- ChatGPT to Google Docs: https://markdowntodocs.com/chatgpt-to-google-docs.html
+- DeepSeek / Kimi / Qwen to Word: https://markdowntodocs.com/deepseek-kimi-to-word.html
+- Offline Markdown to PDF: https://markdowntodocs.com/offline-markdown-to-pdf.html
 
 ## FAQ
 Q: How do I convert markdown to Word without uploading? A: ...
-Install: <Chrome Web Store URL> · Video: https://www.youtube.com/@webutilitystudio
+Install: <Chrome Web Store URL> · Web Studio: https://markdowntodocs.com/ · Support: support@markdowntodocs.com
 ```
 
 ## Google Search Console + GA4
 
 **Search Console**
-1. Добавить ресурс «Префикс URL» `https://webutilitystudio.github.io/markdown-docs-pdf-studio-privacy/`.
+1. Добавить ресурс «Префикс URL» `https://markdowntodocs.com/`.
 2. Подтвердить через HTML-тег (meta в `<head>` `docs/*.html`) или файл верификации в `docs/`.
 3. Sitemaps → отправить `sitemap.xml`.
-4. URL Inspection → Request indexing для 4 основных страниц.
+4. URL Inspection → Request indexing для 14 основных страниц.
 5. Отчёт «Эффективность»: фильтр запросов `markdown`, `chatgpt`, `deepseek`; сравнивать по странам.
 
 **GA4**
 1. Создать ресурс и веб-поток данных для домена GitHub Pages.
 2. Вставить `gtag.js` только в `docs/` (никогда в расширение — оно без телеметрии; обновить privacy.html перед включением и показать баннер согласия для EEA).
-3. События: клик «Add to Chrome» (`cws_click`), использование песочницы (`sandbox_use`), клик YouTube.
+3. События: клик «Add to Chrome» (`cws_click`), использование песочницы (`sandbox_use`), клик поддержки/документации.
 4. Связать GA4 с Search Console (Admin → Product links).
 5. Отдельно отслеживать реферальный трафик из ChatGPT/Perplexity (источники `chatgpt.com`, `perplexity.ai`).
