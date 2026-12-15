@@ -318,6 +318,15 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioCss).toContain('padding: 0 30px 0 10px;');
     expect(studioCss).toContain('min-width: 164px;');
     expect(studioCss).toContain('.dropdown-caret');
+    expect(studioCss).toContain('.scenario-bar');
+    expect(studioCss).toContain('.scenario-chip.is-active');
+    expect(studioCss).toContain('#F4F3EF !important;');
+    expect(studioCss).toContain('#232730 !important;');
+
+    expect(indexHtml).toContain('Try a scenario:');
+    expect(indexHtml).toContain('class="scenario-chip is-active"');
+    expect(webPagesCss).toContain('#F4F3EF !important;');
+    expect(webPagesCss).toContain('#232730 !important;');
 
     const webHubCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-hub.css'), 'utf8');
     expect(webHubCss).toContain('scroll-margin-top: 12px;');
@@ -441,6 +450,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioHtml).toContain('data-sample-preset="math-homework"');
     expect(studioHtml).toContain('data-sample-preset="meeting-notes"');
     expect(studioHtml).toContain('data-sample-preset="technical-spec"');
+    expect(studioHtml).toContain('Try a scenario:');
+    expect(studioHtml).toContain('class="scenario-chip is-active"');
     expect(studioHtml).toContain('id="chk-strip-source-links"');
     expect(studioHtml).toContain('id="cleanup-status-summary"');
     expect(studioHtml).toContain('class="dropdown-caret"');
@@ -560,6 +571,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const mediaExportTs = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'mediaExport.ts'), 'utf8');
     expect(mediaExportTs).toContain("securityLevel: 'strict'");
     expect(mediaExportTs).toContain('startOnLoad: false');
+    expect(mediaExportTs).toContain("edgeLabelBackground: '#F4F3EF'");
+    expect(mediaExportTs).toContain('nodeSpacing: 44');
+    expect(mediaExportTs).toContain('rankSpacing: 56');
+    expect(mediaExportTs).toContain('applyOpaqueEdgeLabelPills');
 
     const markdownEngineTs = fs.readFileSync(path.join(ROOT, 'src', 'markdown-engine.ts'), 'utf8');
     expect(markdownEngineTs).toContain('trust: false');

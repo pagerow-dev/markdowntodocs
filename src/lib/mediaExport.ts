@@ -157,18 +157,25 @@ export async function renderMermaidToSvg(
             lineColor: '#C62828',
             secondaryColor: '#F3F1EC',
             tertiaryColor: '#FFFFFF',
+            edgeLabelBackground: '#F4F3EF',
             fontFamily: 'Inter, system-ui, sans-serif',
           },
           securityLevel: 'strict',
           suppressErrorRendering: true,
-          flowchart: { htmlLabels: false },
+          flowchart: {
+            htmlLabels: false,
+            curve: 'basis',
+            padding: 16,
+            nodeSpacing: 44,
+            rankSpacing: 56,
+          },
           sequence: { useMaxWidth: true },
         });
         mermaidInitialized = true;
       }
       const id = `md_mmd_${++mermaidCounter}`;
       const res = await mermaid.render(id, trimmed);
-      return res?.svg || null;
+      return res?.svg ? applyOpaqueEdgeLabelPills(res.svg, '#F4F3EF', '#1C1C1B') : null;
     } catch {
       return null;
     }
@@ -178,14 +185,88 @@ export async function renderMermaidToSvg(
   return task;
 }
 
-function normalizeSvgForRasterization(svgMarkup: string): {
+export function applyOpaqueEdgeLabelPills(
+  svgMarkup: string,
+  pillBg = '#F4F3EF',
+  textColor = '#1C1C1B'
+): string {
+  if (!svgMarkup || typeof DOMParser === 'undefined') return svgMarkup;
+  try {
+    const doc = new DOMParser().parseFromString(svgMarkup, 'image/svg+xml');
+    const svgEl = doc.documentElement;
+    if (!svgEl || svgEl.tagName.toLowerCase() !== 'svg') {
+      return svgMarkup;
+    }
+
+    svgEl.querySelectorAll('style').forEach((styleEl) => {
+      let cssText = styleEl.textContent || '';
+      cssText = cssText.replace(
+        /(\.edgeLabel\s+rect\s*\{[^}]*?)opacity\s*:\s*0\.5/gi,
+        `$1opacity:1;fill:${pillBg};background-color:${pillBg}`
+      );
+      cssText = cssText.replace(
+        /(\.edgeLabel(?:\s+p)?\s*\{[^}]*?)background-color\s*:\s*[^;}]+/gi,
+        `$1background-color:${pillBg}`
+      );
+      cssText = cssText.replace(
+        /(\.labelBkg\s*\{[^}]*?)background-color\s*:\s*(?:rgba\([^)]+\)|transparent)/gi,
+        `$1background-color:${pillBg};opacity:1`
+      );
+      styleEl.textContent = cssText;
+    });
+
+    svgEl.querySelectorAll('.edgeLabel rect, .edgeLabel rect.background, rect.labelBkg').forEach((rect) => {
+      if (rect.getAttribute('data-pill-padded') !== '1') {
+        const x = parseFloat(rect.getAttribute('x') || '');
+        const y = parseFloat(rect.getAttribute('y') || '');
+        const width = parseFloat(rect.getAttribute('width') || '');
+        const height = parseFloat(rect.getAttribute('height') || '');
+        if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
+          if (Number.isFinite(x)) rect.setAttribute('x', String(x - 8));
+          if (Number.isFinite(y)) rect.setAttribute('y', String(y - 3));
+          rect.setAttribute('width', String(width + 16));
+          rect.setAttribute('height', String(height + 6));
+        }
+        rect.setAttribute('data-pill-padded', '1');
+      }
+      rect.setAttribute('rx', '6');
+      rect.setAttribute('ry', '6');
+      rect.setAttribute('fill', pillBg);
+      rect.setAttribute('fill-opacity', '1');
+      rect.setAttribute('opacity', '1');
+      rect.setAttribute('style', `fill: ${pillBg}; fill-opacity: 1; opacity: 1;`);
+    });
+
+    svgEl.querySelectorAll('.edgeLabel span, .labelBkg').forEach((node) => {
+      if (node.tagName.toLowerCase() === 'rect') return;
+      node.setAttribute(
+        'style',
+        `background-color: ${pillBg}; color: ${textColor}; padding: 2px 8px; border-radius: 6px; opacity: 1;`
+      );
+    });
+
+    return new XMLSerializer().serializeToString(svgEl);
+  } catch {
+    return svgMarkup;
+  }
+}
+
+function normalizeSvgForRasterization(
+  svgMarkup: string,
+  bg: 'white' | 'transparent' = 'white'
+): {
   svg: string;
   widthPx: number;
   heightPx: number;
 } {
+  const preparedSvg = applyOpaqueEdgeLabelPills(
+    svgMarkup,
+    bg === 'white' ? '#FFFFFF' : '#F4F3EF',
+    '#1C1C1B'
+  );
   if (typeof DOMParser !== 'undefined') {
     try {
-      const doc = new DOMParser().parseFromString(svgMarkup, 'image/svg+xml');
+      const doc = new DOMParser().parseFromString(preparedSvg, 'image/svg+xml');
       const svgEl = doc.documentElement;
       if (svgEl && svgEl.tagName.toLowerCase() === 'svg') {
         const vb = (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
@@ -213,7 +294,7 @@ function normalizeSvgForRasterization(svgMarkup: string): {
       // Fallback below
     }
   }
-  return { svg: svgMarkup, widthPx: 640, heightPx: 360 };
+  return { svg: preparedSvg, widthPx: 640, heightPx: 360 };
 }
 
 function loadHtmlImage(src: string, crossOrigin?: string): Promise<HTMLImageElement | null> {
@@ -253,7 +334,7 @@ export async function rasterizeSvgToRetinaPng(
 ): Promise<RasterizedMedia | null> {
   if (!svgMarkup || typeof document === 'undefined') return null;
 
-  const { svg, widthPx, heightPx } = normalizeSvgForRasterization(svgMarkup);
+  const { svg, widthPx, heightPx } = normalizeSvgForRasterization(svgMarkup, bg);
   const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   const img = await loadHtmlImage(svgDataUrl);
   if (!img) return null;
@@ -383,7 +464,8 @@ export function downloadDataUrl(dataUrl: string, filename: string): void {
 }
 
 export function downloadSvgMarkup(svgMarkup: string, filename: string): void {
-  const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+  const cleanSvg = applyOpaqueEdgeLabelPills(svgMarkup, '#F4F3EF', '#1C1C1B');
+  const blob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   downloadDataUrl(url, filename);
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);

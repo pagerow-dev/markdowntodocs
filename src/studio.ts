@@ -1301,7 +1301,9 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
     currentFilename = loaded[0].name;
     draftIsMerged = false;
     textarea.value = loaded[0].content;
+    syncActiveSamplePresetUi(null);
     renderPreview();
+    resetDocumentScrollToTop();
     scheduleSaveDraft();
     setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', loaded[0].content, loaded[0].content));
     showToast(`Loaded ${loaded[0].name}`);
@@ -1578,7 +1580,10 @@ async function init(): Promise<void> {
   }
 
   initWebsiteCwsButtons();
+  const matchedPreset = SAMPLE_PRESETS.find((p) => p.markdown === textarea.value);
+  syncActiveSamplePresetUi(matchedPreset?.id ?? null);
   renderPreview();
+  resetDocumentScrollToTop();
 }
 
 function initWebsiteCwsButtons(): void {
@@ -1808,6 +1813,36 @@ Preview sanitized HTML headings, proportional tables, and code blocks ready for 
   },
 };
 
+function resetDocumentScrollToTop(): void {
+  textarea.scrollTop = 0;
+  try {
+    textarea.setSelectionRange(0, 0);
+  } catch {
+    /* ignore selection errors on hidden mobile textarea */
+  }
+  previewScroll.scrollTop = 0;
+  previewScroll.scrollLeft = 0;
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      textarea.scrollTop = 0;
+      previewScroll.scrollTop = 0;
+      previewScroll.scrollLeft = 0;
+    });
+  }
+}
+
+function syncActiveSamplePresetUi(activeId: SamplePresetId | null): void {
+  document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]').forEach((chip) => {
+    const isMatch = activeId !== null && chip.getAttribute('data-sample-preset') === activeId;
+    chip.classList.toggle('is-active', isMatch);
+    chip.setAttribute('aria-pressed', String(isMatch));
+  });
+  document.querySelectorAll<HTMLButtonElement>('.sample-preset-item[data-sample-preset]').forEach((item) => {
+    const isMatch = activeId !== null && item.getAttribute('data-sample-preset') === activeId;
+    item.classList.toggle('is-active', isMatch);
+  });
+}
+
 function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
   const tpl = WEB_DEMO_TEMPLATES[demoKey];
   if (!tpl) return;
@@ -1827,9 +1862,11 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
   }
   previewZoom = 'auto';
   previewScroll.scrollLeft = 0;
+  syncActiveSamplePresetUi(null);
   applyPreviewSettings();
   void setStorageValue('previewZoom', 'auto');
   renderPreview();
+  resetDocumentScrollToTop();
   scheduleSaveDraft();
   if (scrollToStudio) {
     document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1838,15 +1875,40 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
   showToast(tpl.toastMessage || `Loaded "${tpl.label}" in Live Studio`, tpl.toastMessage ? 6500 : 4000);
 }
 
+const DEMO_KEY_TO_PRESET: Record<
+  string,
+  { presetId: SamplePresetId; paginationMode?: PaginationMode; toastMessage?: string }
+> = {
+  'google-docs': { presetId: 'business-report' },
+  word: { presetId: 'math-homework' },
+  pdf: {
+    presetId: 'university-paper',
+    paginationMode: 'single-page',
+    toastMessage: 'Loaded "University Paper" in Single-Page Continuous PDF mode',
+  },
+  mermaid: { presetId: 'technical-spec' },
+  tables: { presetId: 'meeting-notes' },
+};
+
 document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const key = btn.getAttribute('data-load-demo') || '';
+    const mapped = DEMO_KEY_TO_PRESET[key];
+    if (mapped) {
+      loadSamplePreset(mapped.presetId, {
+        scrollToStudio: true,
+        paginationMode: mapped.paginationMode,
+        toastMessage: mapped.toastMessage,
+      });
+      return;
+    }
     loadWebDemoTemplate(key, true);
   });
 });
 
 // Editor & Formatting bar listeners
 textarea.addEventListener('input', () => {
+  syncActiveSamplePresetUi(null);
   scheduleRenderPreview(150);
   scheduleSaveDraft();
   scheduleAutoRefreshClipboard();
@@ -1953,7 +2015,9 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
     activeHeaderText = '';
     activeFooterText = '';
     activeDocTitle = '';
+    syncActiveSamplePresetUi(null);
     renderPreview();
+    resetDocumentScrollToTop();
     scheduleSaveDraft();
     setCleanupStatusSummary(formatStatusCleanupSummary('Formatted', clip, cleaned, stats));
     showToast(formatActionSummary('paste', clip, cleaned), 6000);
@@ -1963,7 +2027,15 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
   }
 });
 
-function loadSamplePreset(presetId: SamplePresetId): void {
+function loadSamplePreset(
+  presetId: SamplePresetId,
+  options?: {
+    scrollToStudio?: boolean;
+    paginationMode?: PaginationMode;
+    orientation?: PageOrientation;
+    toastMessage?: string;
+  }
+): void {
   const preset = SAMPLE_PRESETS.find((p) => p.id === presetId) ?? SAMPLE_PRESETS[0];
   textarea.value = preset.markdown;
   currentFilename = preset.filename;
@@ -1972,16 +2044,40 @@ function loadSamplePreset(presetId: SamplePresetId): void {
   activeHeaderText = '';
   activeFooterText = '';
   activeDocTitle = '';
+
+  const targetOrientation = options?.orientation ?? 'portrait';
+  if (targetOrientation !== currentOrientation) {
+    currentOrientation = targetOrientation;
+    void setStorageValue('orientation', currentOrientation);
+  }
+  if (options?.paginationMode && options.paginationMode !== currentPaginationMode) {
+    currentPaginationMode = options.paginationMode;
+    void setStorageValue('paginationMode', currentPaginationMode);
+  }
+  applyPreviewSettings();
   renderPreview();
   resetPreviewToAutoFit(true);
+  resetDocumentScrollToTop();
+  syncActiveSamplePresetUi(preset.id);
   void setStorageValues({
     draftMarkdown: preset.markdown,
     draftFilename: preset.filename,
     draftIsMerged: false,
   });
   setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', preset.markdown, preset.markdown));
-  showToast(`Loaded "${preset.title}" sample`);
+  if (options?.scrollToStudio) {
+    document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobilePane('preview');
+  }
+  showToast(options?.toastMessage || `Loaded "${preset.title}" sample`);
 }
+
+document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const presetId = (chip.getAttribute('data-sample-preset') || 'business-report') as SamplePresetId;
+    loadSamplePreset(presetId);
+  });
+});
 
 if (sampleMenuPopover) {
   btnSampleMenu.addEventListener('click', (e) => {
@@ -2016,6 +2112,7 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   activeHeaderText = '';
   activeFooterText = '';
   activeDocTitle = '';
+  syncActiveSamplePresetUi(null);
   setCleanupStatusSummary(null);
   renderPreview();
   scheduleSaveDraft();

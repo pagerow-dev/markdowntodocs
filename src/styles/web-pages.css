@@ -1552,3 +1552,41 @@ table.cmp tr:last-child td {
   opacity: 0.8;
   flex-shrink: 0;
 }
+
+.mermaid .edgeLabel,
+.mermaid .edgeLabel span,
+.mermaid .labelBkg {
+  background-color: #F4F3EF !important;
+  color: #1C1C1B !important;
+  padding: 2px 8px;
+  border-radius: 6px;
+  opacity: 1 !important;
+}
+
+.mermaid .edgeLabel rect,
+.mermaid .edgeLabel rect.background,
+.mermaid rect.labelBkg {
+  fill: #F4F3EF !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  rx: 6px;
+  ry: 6px;
+}
+
+[data-theme='dark'] .mermaid .edgeLabel,
+[data-theme='dark'] .mermaid .edgeLabel span,
+[data-theme='dark'] .mermaid .labelBkg {
+  background-color: #232730 !important;
+  color: #F3F4F6 !important;
+  opacity: 1 !important;
+}
+
+[data-theme='dark'] .mermaid .edgeLabel rect,
+[data-theme='dark'] .mermaid .edgeLabel rect.background,
+[data-theme='dark'] .mermaid rect.labelBkg {
+  fill: #232730 !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  rx: 6px;
+  ry: 6px;
+}
