@@ -108,7 +108,7 @@ function saveRgba2xToRgb24Png(rgba2xBuffer, targetWidth, targetHeight, outPath) 
   );
 }
 
-function logoSvgOnLight(size = 44) {
+function logoSvgOnLight(size = 34) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
     <rect width="128" height="128" rx="26" fill="#C62828"/>
     <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
@@ -116,7 +116,7 @@ function logoSvgOnLight(size = 44) {
   </svg>`;
 }
 
-function logoSvgWhite(size = 44, rx = 26) {
+function logoSvgWhite(size = 46, rx = 26) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
     <rect width="128" height="128" rx="${rx}" fill="#FFFFFF"/>
     <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#C62828"/>
@@ -149,36 +149,37 @@ function buildPromoTileHtml() {
     .tile {
       width: 440px;
       height: 280px;
-      padding: 14px 16px 15px;
+      padding: 12px 16px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: radial-gradient(ellipse at 50% 15%, #D32F2F 0%, #C62828 55%, #B71C1C 100%);
     }
-    .top-row {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
     .logo-wrap {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
     }
     .ai-pill {
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: #181A20;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
     .headline {
       text-align: center;
@@ -191,25 +192,26 @@ function buildPromoTileHtml() {
     }
     .ba-grid {
       display: grid;
-      grid-template-columns: 0.92fr 18px 1.24fr;
-      gap: 5px;
-      align-items: stretch;
+      grid-template-columns: 184px 1fr 184px;
+      gap: 6px;
+      align-items: center;
       height: 148px;
     }
     .dark-card {
-      background: #16181D;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 9px 8px;
+      width: 184px;
+      height: 148px;
+      background: #181A20;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 11px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 7px;
+      justify-content: space-between;
       font-family: ${MONO_STACK};
-      font-size: 10px;
-      line-height: 1.3;
+      font-size: 10.5px;
+      line-height: 1.35;
       color: #E5E7EB;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
       overflow: hidden;
     }
     .dark-line {
@@ -225,15 +227,17 @@ function buildPromoTileHtml() {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       color: #FFFFFF;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .white-card {
+      width: 184px;
+      height: 148px;
       background: #FFFFFF;
-      border-radius: 10px;
-      padding: 8px 8px;
+      border-radius: 11px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -245,15 +249,14 @@ function buildPromoTileHtml() {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 3px;
+      gap: 4px;
     }
     .mini-pill {
-      font-size: 7.8px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      padding: 2.5px 5px;
+      padding: 2.5px 6px;
       border-radius: 5px;
-      background: #F3F1EC;
+      background: #F5F4F0;
       border: 1px solid #D6D3CB;
       color: #1C1C1B;
       white-space: nowrap;
@@ -264,47 +267,56 @@ function buildPromoTileHtml() {
       color: #FFFFFF;
     }
     .doc-h {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #1C1C1B;
       letter-spacing: -0.02em;
-      margin-top: 2px;
+      line-height: 1.15;
+    }
+    .doc-total {
+      font-size: 10.5px;
+      color: #374151;
+      line-height: 1.2;
+    }
+    .doc-total strong {
+      color: #1C1C1B;
+      font-weight: 800;
     }
     .mini-tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.5px;
+      font-size: 10px;
       border: 1px solid #E5E7EB;
       border-radius: 6px;
       overflow: hidden;
     }
-    .mini-tbl th {
-      background: #F4F3EE;
-      color: #57534E;
-      font-weight: 700;
-      text-align: left;
-      padding: 4px 7px;
-      border-bottom: 1px solid #E5E7EB;
-    }
     .mini-tbl td {
-      padding: 5px 7px;
+      padding: 4px 7px;
       font-weight: 600;
       color: #1C1C1B;
+      border-bottom: 1px solid #F0EDE5;
     }
-    .mini-tbl .growth {
-      color: #16A34A;
+    .mini-tbl tr:last-child td {
+      border-bottom: none;
+    }
+    .mini-tbl .growth-cell {
+      text-align: right;
+    }
+    .mini-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #ECFDF5;
+      color: #15803D;
       font-weight: 800;
-      text-align: right;
-    }
-    .mini-tbl th.num {
-      text-align: right;
+      font-size: 9.5px;
     }
   </style>
 </head>
 <body>
   <div class="tile">
-    <div class="top-row">
-      <div class="logo-wrap">${logoSvgWhite(44, 24)}</div>
+    <div class="top-bar">
+      <div class="logo-wrap">${logoSvgWhite(46, 22)}</div>
       <div class="ai-pill">ChatGPT · Claude · Gemini</div>
     </div>
 
@@ -312,9 +324,10 @@ function buildPromoTileHtml() {
 
     <div class="ba-grid">
       <div class="dark-card">
-        <div class="dark-line"><span class="syn">###</span> Q4 Summary</div>
-        <div class="dark-line"><span class="syn">**</span>Important:<span class="syn">**</span> Revenue</div>
+        <div class="dark-line"><span class="syn">###</span> Q4 Revenue</div>
+        <div class="dark-line"><span class="syn">**</span>Total:<span class="syn">**</span> $48,200</div>
         <div class="dark-line"><span class="syn">|</span> USA <span class="syn">|</span> +24% <span class="syn">|</span></div>
+        <div class="dark-line"><span class="syn">|</span> Europe <span class="syn">|</span> +19% <span class="syn">|</span></div>
       </div>
 
       <div class="arrow-col">→</div>
@@ -322,16 +335,15 @@ function buildPromoTileHtml() {
       <div class="white-card">
         <div class="mini-pills">
           <span class="mini-pill is-ruby">Google Docs</span>
-          <span class="mini-pill">Word (.docx)</span>
-          <span class="mini-pill">Clean PDF</span>
+          <span class="mini-pill">Word</span>
+          <span class="mini-pill">PDF</span>
         </div>
-        <div class="doc-h">Q4 Summary</div>
+        <div class="doc-h">Q4 Revenue</div>
+        <div class="doc-total"><strong>Total:</strong> $48,200</div>
         <table class="mini-tbl">
-          <thead>
-            <tr><th>Region</th><th class="num">Growth</th></tr>
-          </thead>
           <tbody>
-            <tr><td>USA</td><td class="growth">+24%</td></tr>
+            <tr><td>USA</td><td class="growth-cell"><span class="mini-badge">+24%</span></td></tr>
+            <tr><td>Europe</td><td class="growth-cell"><span class="mini-badge">+19%</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -341,7 +353,15 @@ function buildPromoTileHtml() {
 </html>`;
 }
 
-function buildSlideShell({ tag, title, subtitle, titleSizePx = 56, extraCss = '', bodyHtml }) {
+function buildSymmetricSlide({
+  tag,
+  title,
+  subtitle,
+  bridgeLabel,
+  leftHtml,
+  rightHtml,
+  extraCss = '',
+}) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -362,147 +382,230 @@ function buildSlideShell({ tag, title, subtitle, titleSizePx = 56, extraCss = ''
       height: 800px;
       display: flex;
       flex-direction: column;
-      background: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #FAF9F6 58%, #F3F0E8 100%);
+      background: #FAF9F6;
     }
-    .header {
-      padding: 32px 48px 20px;
+    .header-band {
+      height: 140px;
+      padding: 20px 44px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       flex-shrink: 0;
     }
     .tag-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 18px;
+      padding: 5px 16px;
       border-radius: 999px;
       background: #C62828;
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.01em;
-      box-shadow: 0 4px 12px rgba(198, 40, 40, 0.2);
     }
-    .header h1 {
-      margin: 14px 0 8px;
-      font-size: ${titleSizePx}px;
+    .header-band h1 {
+      margin: 10px 0 6px;
+      font-size: 38px;
       font-weight: 800;
       color: #1C1C1B;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
       white-space: nowrap;
     }
-    .header p {
-      font-size: 23px;
+    .header-band p {
+      font-size: 18px;
       font-weight: 500;
-      color: #57534E;
-      letter-spacing: -0.01em;
+      color: #4A4945;
       line-height: 1.3;
+      white-space: nowrap;
     }
     .stage {
       flex: 1;
       min-height: 0;
-      padding: 8px 48px 40px;
-      display: flex;
-      align-items: stretch;
+      padding: 10px 44px 42px;
+      display: grid;
+      grid-template-columns: 510px 150px 510px;
+      gap: 11px;
+      justify-content: center;
+      align-items: center;
     }
     .card-dark {
-      background: #16181D;
-      border: 1.5px solid #2A2E39;
+      width: 510px;
+      height: 580px;
+      background: #181A20;
+      border: 1px solid #2A2E39;
       border-radius: 18px;
-      padding: 26px 28px;
+      padding: 24px 26px;
       color: #E5E7EB;
-      box-shadow: 0 18px 40px rgba(20, 22, 27, 0.16);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(20, 22, 27, 0.16);
+      overflow: hidden;
     }
     .card-white {
+      width: 510px;
+      height: 580px;
       background: #FFFFFF;
-      border: 1.5px solid #DDD8CE;
+      border: 1px solid #E4E1DA;
       border-radius: 18px;
-      padding: 26px 30px;
+      padding: 24px 26px;
       color: #1C1C1B;
-      box-shadow: 0 18px 42px rgba(28, 28, 27, 0.09);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 16px 38px rgba(28, 28, 27, 0.08);
+      overflow: hidden;
     }
-    .card-eyebrow {
+    .card-white.is-word {
+      padding: 0;
+    }
+    .bridge-wrap {
+      width: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bridge-btn {
+      width: 150px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: #C62828;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(198, 40, 40, 0.32);
+    }
+    .bridge-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .eyebrow-dark { color: #9CA3AF; }
     .eyebrow-good { color: #15803D; }
-    .code-lines {
+    .eyebrow-bad-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+    .eyebrow-good-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #ECFDF5;
+      border: 1.5px solid #86EFAC;
+      color: #15803D;
+      font-size: 13px;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+    .raw-box {
+      background: #101217;
+      border: 1px solid #2A2F3A;
+      border-radius: 12px;
+      padding: 18px 18px;
       font-family: ${MONO_STACK};
-      font-size: 20px;
-      line-height: 1.62;
+      font-size: 15.5px;
+      line-height: 1.68;
       color: #F3F4F6;
+    }
+    .raw-line {
+      white-space: nowrap;
+      overflow: hidden;
     }
     .err-u {
       color: #FCA5A5;
       font-weight: 700;
       text-decoration: underline wavy #EF4444;
-      text-underline-offset: 4px;
+      text-underline-offset: 3px;
     }
-    .ruby-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 15px 22px;
-      border-radius: 14px;
-      background: #C62828;
-      color: #FFFFFF;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      box-shadow: 0 12px 26px rgba(198, 40, 40, 0.34);
-      white-space: nowrap;
-    }
-    .arrow-ruby {
+    .dark-foot {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      font-weight: 800;
-      color: #C62828;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #9CA3AF;
+      padding-top: 12px;
+      border-top: 1px solid #2A2E39;
+    }
+    .doc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
     .doc-h2 {
-      font-size: 30px;
+      font-size: 23px;
       font-weight: 800;
       color: #1C1C1B;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
     .doc-p {
-      font-size: 21px;
+      font-size: 16.5px;
       line-height: 1.45;
       color: #292524;
+    }
+    .doc-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #292524;
+    }
+    .doc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #C62828;
+      margin-top: 8px;
+      flex-shrink: 0;
     }
     .doc-tbl {
       width: 100%;
       border-collapse: collapse;
-      border: 1.5px solid #E5E2DA;
+      border: 1.5px solid #E4E1DA;
       border-radius: 10px;
       overflow: hidden;
-      font-size: 19px;
+      font-size: 15.5px;
     }
     .doc-tbl th {
       background: #F4F2EC;
-      color: #44403C;
+      color: #4A4945;
       font-weight: 700;
       text-align: left;
-      padding: 12px 16px;
-      border-bottom: 1.5px solid #E5E2DA;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid #E4E1DA;
     }
     .doc-tbl td {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid #F0EDE5;
       color: #1C1C1B;
       font-weight: 600;
@@ -515,44 +618,66 @@ function buildSlideShell({ tag, title, subtitle, titleSizePx = 56, extraCss = ''
     }
     .pos-pill {
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 7px;
+      padding: 2px 9px;
+      border-radius: 6px;
       background: #ECFDF5;
       color: #15803D;
       font-weight: 800;
+      font-size: 14.5px;
     }
-    .fmt-pills {
+    .export-pills {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #EDEAE2;
     }
-    .fmt-pill {
-      padding: 8px 16px;
-      border-radius: 9px;
-      font-size: 16px;
+    .export-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .export-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 700;
-      background: #F3F1EC;
-      border: 1.5px solid #D6D3CB;
+      background: #F5F3EE;
+      border: 1px solid #D6D3CB;
       color: #1C1C1B;
       white-space: nowrap;
     }
-    .fmt-pill.is-ruby {
+    .export-pill.is-ruby {
       background: #C62828;
       border-color: #C62828;
       color: #FFFFFF;
+    }
+    .white-foot-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B6760;
+      white-space: nowrap;
     }
     ${extraCss}
   </style>
 </head>
 <body>
   <div class="slide">
-    <div class="header">
+    <div class="header-band">
       <div class="tag-pill">${tag}</div>
       <h1>${title}</h1>
       <p>${subtitle}</p>
     </div>
     <div class="stage">
-      ${bodyHtml}
+      ${leftHtml}
+      <div class="bridge-wrap">
+        <div class="bridge-btn">
+          ${logoSvgWhite(34, 8)}
+          <div class="bridge-text">${bridgeLabel}</div>
+        </div>
+      </div>
+      ${rightHtml}
     </div>
   </div>
 </body>
@@ -560,62 +685,58 @@ function buildSlideShell({ tag, title, subtitle, titleSizePx = 56, extraCss = ''
 }
 
 function buildScreenshot1Html() {
-  return buildSlideShell({
+  return buildSymmetricSlide({
     tag: '1-Click AI &amp; Markdown Formatter',
     title: 'Stop Pasting Broken AI Formatting',
     subtitle: 'Turn messy ChatGPT &amp; Markdown text into clean Google Docs, Word &amp; PDF in 1 click.',
-    extraCss: `
-      .s1-grid {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr auto 1.12fr;
-        gap: 20px;
-        align-items: center;
-      }
-      .s1-card {
-        height: 496px;
-      }
+    bridgeLabel: 'Paste AI → Clean',
+    leftHtml: `
+      <div class="card-dark">
+        <div class="eyebrow eyebrow-dark">MESSY AI TEXT</div>
+        <div class="raw-box">
+          <div class="raw-line"><span class="err-u">###</span> Q4 Executive Summary</div>
+          <div class="raw-line" style="margin-top: 10px;"><span class="err-u">**</span>Net Revenue:<span class="err-u">**</span> $2.94M (+22% YoY)</div>
+          <div class="raw-line" style="margin-top: 10px;"><span class="err-u">-</span> <span class="err-u">**</span>Key Driver:<span class="err-u">**</span> Enterprise AI adoption</div>
+          <div class="raw-line" style="margin-top: 16px;"><span class="err-u">|</span> Region <span class="err-u">|</span> Revenue <span class="err-u">|</span> Growth <span class="err-u">|</span></div>
+          <div class="raw-line"><span class="err-u">|---|---|---|</span></div>
+          <div class="raw-line">| USA | $1.42M | +24% |</div>
+          <div class="raw-line">| Europe | $890K | +19% |</div>
+          <div class="raw-line">| APAC | $630K | +31% |</div>
+        </div>
+        <div class="dark-foot">
+          <span>Raw hashes, stars &amp; broken pipes</span>
+          <span>Zero cleanup needed</span>
+        </div>
+      </div>
     `,
-    bodyHtml: `
-      <div class="s1-grid">
-        <div class="card-dark s1-card">
-          <div class="card-eyebrow eyebrow-dark">MESSY AI TEXT</div>
-          <div class="code-lines">
-            <div><span class="err-u">###</span> Summary</div>
-            <div><span class="err-u">**</span>Revenue:<span class="err-u">**</span> $2.9M</div>
-            <div style="margin-top: 12px;"><span class="err-u">|</span> Region <span class="err-u">|</span> Growth <span class="err-u">|</span></div>
-            <div><span class="err-u">|---|---|</span></div>
-            <div>| USA | +24% |</div>
-            <div>| Europe | +19% |</div>
+    rightHtml: `
+      <div class="card-white">
+        <div class="eyebrow eyebrow-good">✓ READY DOCUMENT</div>
+        <div class="doc-body">
+          <div class="doc-h2">Q4 Executive Summary</div>
+          <div class="doc-p"><strong>Net Revenue:</strong> $2.94M (+22% YoY)</div>
+          <div class="doc-bullet">
+            <span class="doc-dot"></span>
+            <span><strong>Key Driver:</strong> Enterprise AI adoption</span>
           </div>
-          <div style="font-size: 15px; color: #9CA3AF; font-weight: 600;">Raw hashes, stars &amp; broken pipes</div>
+          <table class="doc-tbl">
+            <thead>
+              <tr><th>Region</th><th class="num">Revenue</th><th class="num">Growth</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>USA</td><td class="num">$1.42M</td><td class="num"><span class="pos-pill">+24%</span></td></tr>
+              <tr><td>Europe</td><td class="num">$890K</td><td class="num"><span class="pos-pill">+19%</span></td></tr>
+              <tr><td>APAC</td><td class="num">$630K</td><td class="num"><span class="pos-pill">+31%</span></td></tr>
+            </tbody>
+          </table>
         </div>
-
-        <div class="ruby-cta" style="padding: 18px 22px; font-size: 20px;">
-          ${logoSvgWhite(34, 8)}
-          <span>Paste AI → Clean</span>
-        </div>
-
-        <div class="card-white s1-card">
-          <div class="card-eyebrow eyebrow-good">✓ READY DOCUMENT</div>
-          <div style="display: flex; flex-direction: column; gap: 16px;">
-            <div class="doc-h2">Summary</div>
-            <div class="doc-p"><strong>Revenue:</strong> $2.9M</div>
-            <table class="doc-tbl">
-              <thead>
-                <tr><th>Region</th><th class="num">Growth</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>USA</td><td class="num"><span class="pos-pill">+24%</span></td></tr>
-                <tr><td>Europe</td><td class="num"><span class="pos-pill">+19%</span></td></tr>
-              </tbody>
-            </table>
+        <div class="export-pills">
+          <div class="export-pill-group">
+            <span class="export-pill is-ruby">Google Docs</span>
+            <span class="export-pill">Word (.docx)</span>
+            <span class="export-pill">Clean PDF</span>
           </div>
-          <div class="fmt-pills">
-            <span class="fmt-pill is-ruby">Google Docs</span>
-            <span class="fmt-pill">Word (.docx)</span>
-            <span class="fmt-pill">PDF</span>
-          </div>
+          <span class="white-foot-note">100% Local</span>
         </div>
       </div>
     `,
@@ -623,80 +744,75 @@ function buildScreenshot1Html() {
 }
 
 function buildScreenshot2Html() {
-  const roiHtml = renderKatexHtml('\\text{ROI} = \\frac{\\text{Gain}}{\\text{Cost}}');
-  return buildSlideShell({
+  const roiHtml = renderKatexHtml('\\text{ROI} = \\frac{\\text{Net Gain}}{\\text{Total Cost}}');
+  return buildSymmetricSlide({
     tag: 'Instant Google Docs Export',
     title: 'From AI Chat to Google Docs in 1 Second',
     subtitle: 'No Drive login, no broken tables, no raw symbols — just copy and paste.',
+    bridgeLabel: 'Copy to Docs →',
     extraCss: `
-      .s2-grid {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 48px 1.18fr;
-        gap: 16px;
-        align-items: center;
-      }
-      .s2-card {
-        height: 496px;
-      }
       .copied-banner {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px 16px;
-        border-radius: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
         background: #ECFDF5;
-        border: 2px solid #86EFAC;
+        border: 1.5px solid #86EFAC;
         color: #15803D;
-        font-size: 19px;
+        font-size: 15px;
         font-weight: 800;
-        white-space: nowrap;
+        text-align: center;
       }
-      .math-box {
-        padding: 12px 16px;
-        border-radius: 12px;
+      .math-card {
+        padding: 14px 16px;
+        border-radius: 10px;
         background: #FAF9F6;
-        border: 1.5px solid #E5E2DA;
-        font-size: 22px;
+        border: 1.5px solid #E4E1DA;
+        font-size: 20px;
       }
-      .math-box .katex-display {
+      .math-card .katex-display {
         margin: 0;
       }
     `,
-    bodyHtml: `
-      <div class="s2-grid">
-        <div class="card-dark s2-card">
-          <div class="card-eyebrow eyebrow-dark">RAW AI RESPONSE</div>
-          <div class="code-lines" style="font-size: 18.5px; line-height: 1.58;">
-            <div>## Q4 Metrics</div>
-            <div style="margin-top: 8px;">| Metric | Result |</div>
-            <div>|---|---|</div>
-            <div>| Revenue | $2.93M |</div>
-            <div>| Margin | 34.2% |</div>
-            <div style="margin-top: 10px; color: #D1D5DB;">$$\\text{ROI} = \\frac{\\text{Gain}}{\\text{Cost}}$$</div>
-          </div>
-          <div class="ruby-cta" style="width: 100%;">
-            ${logoSvgWhite(32, 8)}
-            <span>Copy for Google Docs</span>
-          </div>
+    leftHtml: `
+      <div class="card-dark">
+        <div class="eyebrow eyebrow-dark">RAW AI RESPONSE</div>
+        <div class="raw-box" style="font-size: 15px; line-height: 1.68;">
+          <div class="raw-line"><span class="err-u">##</span> Q4 Unit Economics</div>
+          <div class="raw-line" style="margin-top: 12px;"><span class="err-u">|</span> Metric <span class="err-u">|</span> Performance <span class="err-u">|</span></div>
+          <div class="raw-line"><span class="err-u">|---|---|</span></div>
+          <div class="raw-line">| Revenue | $2.93M |</div>
+          <div class="raw-line">| Gross Margin | 74.2% |</div>
+          <div class="raw-line">| Net ROI | 3.4x |</div>
+          <div style="margin-top: 16px; color: #D1D5DB; word-break: break-word;">$$\\text{ROI} = \\frac{\\text{Net Gain}}{\\text{Total Cost}}$$</div>
         </div>
-
-        <div class="arrow-ruby">→</div>
-
-        <div class="card-white s2-card">
-          <div class="copied-banner">✓ Copied — Press Cmd+V in Google Docs</div>
-          <div class="doc-h2" style="margin-top: 4px;">Q4 Metrics</div>
+        <div class="dark-foot">
+          <span>Tables + LaTeX math preserved</span>
+          <span>Zero OAuth required</span>
+        </div>
+      </div>
+    `,
+    rightHtml: `
+      <div class="card-white">
+        <div class="copied-banner">✓ Copied — Press Cmd+V in Google Docs</div>
+        <div class="doc-body">
+          <div class="doc-h2">Q4 Unit Economics</div>
           <table class="doc-tbl">
             <thead>
-              <tr><th>Metric</th><th class="num">Result</th></tr>
+              <tr><th>Metric</th><th class="num">Performance</th></tr>
             </thead>
             <tbody>
               <tr><td>Revenue</td><td class="num">$2.93M</td></tr>
-              <tr><td>Margin</td><td class="num"><span class="pos-pill">34.2%</span></td></tr>
+              <tr><td>Gross Margin</td><td class="num"><span class="pos-pill">74.2%</span></td></tr>
+              <tr><td>Net ROI</td><td class="num"><span class="pos-pill">3.4x</span></td></tr>
             </tbody>
           </table>
-          <div class="math-box">${roiHtml}</div>
+          <div class="math-card">${roiHtml}</div>
+        </div>
+        <div class="export-pills">
+          <div class="export-pill-group">
+            <span class="export-pill is-ruby">Google Docs Ready</span>
+            <span class="export-pill">3x Retina Math</span>
+          </div>
+          <span class="white-foot-note">Direct Clipboard</span>
         </div>
       </div>
     `,
@@ -704,131 +820,135 @@ function buildScreenshot2Html() {
 }
 
 function buildScreenshot3Html() {
-  const stdDevHtml = renderKatexHtml('\\sigma = \\sqrt{\\frac{1}{N}\\sum (x_i - \\mu)^2}');
-  return buildSlideShell({
+  const stdDevHtml = renderKatexHtml('\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}');
+  return buildSymmetricSlide({
     tag: 'Native Word (.docx) Export',
     title: 'Real Word Files with Editable Math',
     subtitle: 'Turn raw LaTeX formulas into native Microsoft Word equations — never blurry images.',
+    bridgeLabel: 'Export .docx →',
     extraCss: `
-      .s3-grid {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 48px 1.15fr;
-        gap: 16px;
-        align-items: center;
-      }
-      .s3-card {
-        height: 496px;
-      }
-      .word-card {
-        height: 496px;
-        background: #FFFFFF;
-        border: 1.5px solid #DDD8CE;
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 18px 42px rgba(28, 28, 27, 0.09);
-        display: flex;
-        flex-direction: column;
-      }
       .word-topbar {
         background: #185ABD;
         color: #FFFFFF;
-        padding: 15px 24px;
+        padding: 13px 22px;
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 18px;
+        gap: 10px;
+        font-size: 16px;
         font-weight: 700;
+        flex-shrink: 0;
       }
-      .word-w-badge {
-        width: 30px;
-        height: 30px;
-        border-radius: 6px;
+      .word-w {
+        width: 26px;
+        height: 26px;
+        border-radius: 5px;
         background: #FFFFFF;
         color: #185ABD;
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 900;
         display: inline-flex;
         align-items: center;
         justify-content: center;
       }
-      .word-body {
+      .word-inner {
         flex: 1;
-        padding: 28px 32px;
+        padding: 18px 24px 20px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
       .eq-select-box {
         position: relative;
-        padding: 24px 20px;
-        border: 2.5px solid #2563EB;
+        padding: 12px 14px;
+        border: 2px solid #2563EB;
         background: #EFF6FF;
         border-radius: 8px;
-        font-size: 28px;
-        color: #111827;
+        font-size: 19px;
       }
       .eq-select-box .katex-display {
         margin: 0;
       }
-      .handle-dot {
+      .dot {
         position: absolute;
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
         background: #FFFFFF;
-        border: 2.5px solid #2563EB;
+        border: 2px solid #2563EB;
         border-radius: 2px;
       }
-      .h-tl { top: -6px; left: -6px; }
-      .h-tr { top: -6px; right: -6px; }
-      .h-bl { bottom: -6px; left: -6px; }
-      .h-br { bottom: -6px; right: -6px; }
-      .editable-pill {
+      .d-tl { top: -5px; left: -5px; }
+      .d-tr { top: -5px; right: -5px; }
+      .d-bl { bottom: -5px; left: -5px; }
+      .d-br { bottom: -5px; right: -5px; }
+      .omml-tag {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 4px 10px;
         border-radius: 999px;
         background: #DBEAFE;
         color: #1D4ED8;
-        font-size: 17px;
+        font-size: 12.5px;
         font-weight: 800;
-        align-self: flex-start;
       }
     `,
-    bodyHtml: `
-      <div class="s3-grid">
-        <div class="card-dark s3-card">
-          <div class="card-eyebrow eyebrow-dark">LATEX MARKDOWN</div>
-          <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="font-size: 22px; font-weight: 700; color: #F9FAFB;">## Standard Deviation</div>
-            <div style="background: #0F1115; border: 1px solid #2E3440; border-radius: 12px; padding: 20px 18px; font-family: ${MONO_STACK}; font-size: 19px; line-height: 1.55; color: #E5E7EB; word-break: break-word;">
-              $$\\sigma = \\sqrt{\\frac{1}{N}\\sum (x_i - \\mu)^2}$$
-            </div>
+    leftHtml: `
+      <div class="card-dark">
+        <div class="eyebrow eyebrow-dark">LATEX MARKDOWN</div>
+        <div class="raw-box" style="font-size: 14.5px; line-height: 1.6;">
+          <div class="raw-line"><span class="err-u">##</span> Statistical Variance Model</div>
+          <div style="margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #181B22; border: 1px solid #303644; color: #E5E7EB; word-break: break-word;">
+            $$\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}$$
           </div>
-          <div class="ruby-cta" style="width: 100%;">
-            ${logoSvgWhite(32, 8)}
-            <span>Download Word (.docx)</span>
-          </div>
+          <div class="raw-line" style="margin-top: 12px;"><span class="err-u">|</span> Parameter <span class="err-u">|</span> Value <span class="err-u">|</span></div>
+          <div class="raw-line"><span class="err-u">|---|---|</span></div>
+          <div class="raw-line">| Sample Size (N) | 1,240 |</div>
+          <div class="raw-line">| Mean (μ) | 98.4 ms |</div>
+          <div class="raw-line">| Std Dev (σ) | 4.18 ms |</div>
         </div>
-
-        <div class="arrow-ruby">→</div>
-
-        <div class="word-card">
-          <div class="word-topbar">
-            <span class="word-w-badge">W</span>
-            <span>Statistics_Report.docx</span>
-          </div>
-          <div class="word-body">
-            <div class="doc-h2">Standard Deviation</div>
-            <div class="eq-select-box">
-              <span class="handle-dot h-tl"></span>
-              <span class="handle-dot h-tr"></span>
-              <span class="handle-dot h-bl"></span>
-              <span class="handle-dot h-br"></span>
-              ${stdDevHtml}
+        <div class="dark-foot">
+          <span>LaTeX → Native Word OMML</span>
+          <span>Offline builder</span>
+        </div>
+      </div>
+    `,
+    rightHtml: `
+      <div class="card-white is-word">
+        <div class="word-topbar">
+          <span class="word-w">W</span>
+          <span>Statistics_Report.docx</span>
+        </div>
+        <div class="word-inner">
+          <div class="doc-body" style="gap: 11px;">
+            <div class="doc-h2" style="font-size: 21px;">Statistical Variance Model</div>
+            <div>
+              <div class="eq-select-box">
+                <span class="dot d-tl"></span>
+                <span class="dot d-tr"></span>
+                <span class="dot d-bl"></span>
+                <span class="dot d-br"></span>
+                ${stdDevHtml}
+              </div>
+              <div class="omml-tag">✓ Editable Native Equation (OMML)</div>
             </div>
-            <div class="editable-pill">✓ Editable Native Equation (OMML)</div>
+            <table class="doc-tbl" style="font-size: 14.5px;">
+              <thead>
+                <tr><th>Parameter</th><th class="num">Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sample Size (N)</td><td class="num">1,240</td></tr>
+                <tr><td>Mean (μ)</td><td class="num">98.4 ms</td></tr>
+                <tr><td>Std Dev (σ)</td><td class="num">4.18 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="export-pills" style="padding-top: 10px;">
+            <div class="export-pill-group">
+              <span class="export-pill is-ruby">Word (.docx)</span>
+              <span class="export-pill">Cambria Math</span>
+            </div>
+            <span class="white-foot-note">100% Editable</span>
           </div>
         </div>
       </div>
@@ -837,114 +957,98 @@ function buildScreenshot3Html() {
 }
 
 function buildScreenshot4Html() {
-  return buildSlideShell({
+  return buildSymmetricSlide({
     tag: 'Clean PDF Export',
     title: 'Clean PDFs Without Cut Tables or URLs',
     subtitle: 'Export seamless Single-Page PDFs or paginated reports locally in Chrome.',
+    bridgeLabel: 'Clean PDF →',
     extraCss: `
-      .s4-grid {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-        align-items: stretch;
-      }
-      .pdf-bad {
-        background: #F0EFEA;
-        border: 2px solid #D6D3CB;
-        border-radius: 18px;
-        padding: 22px 26px;
+      .bad-sheet {
+        background: #F4F3EF;
+        border: 1px solid #303542;
+        border-radius: 12px;
+        padding: 16px 18px;
+        color: #1C1C1B;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        color: #44403C;
+        gap: 11px;
       }
-      .pdf-good {
-        background: #FFFFFF;
-        border: 3px solid #16A34A;
-        border-radius: 18px;
-        padding: 22px 26px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 18px 42px rgba(22, 163, 74, 0.12);
-      }
-      .badge-bad {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 14px;
-        border-radius: 9px;
-        background: #E7E5E4;
-        color: #57534E;
-        font-size: 16px;
-        font-weight: 800;
-        align-self: flex-start;
-      }
-      .badge-good {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 16px;
-        border-radius: 9px;
-        background: #ECFDF5;
-        border: 1.5px solid #86EFAC;
-        color: #15803D;
-        font-size: 16px;
-        font-weight: 800;
-        align-self: flex-start;
-      }
-      .chrome-url-line {
+      .bad-url-bar {
         display: flex;
         justify-content: space-between;
         font-family: ${MONO_STACK};
-        font-size: 12.5px;
+        font-size: 11.5px;
         color: #9CA3AF;
-        padding-bottom: 8px;
         border-bottom: 1px solid #DCD9D0;
+        padding-bottom: 6px;
       }
-      .cut-zone {
+      .bad-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        background: #FFFFFF;
+        border: 1px solid #DDD8CE;
+      }
+      .bad-tbl th {
+        background: #ECEAE3;
+        color: #57534E;
+        text-align: left;
+        padding: 8px 10px;
+        font-weight: 700;
+        border-bottom: 1px solid #DDD8CE;
+      }
+      .bad-tbl td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #F0EDE5;
+      }
+      .bad-tbl th.num, .bad-tbl td.num {
+        text-align: right;
+      }
+      .cut-divider {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: -6px 0;
-        z-index: 2;
+        margin: 4px 0;
       }
-      .cut-line {
+      .cut-dash {
         width: 100%;
-        border-top: 3px dashed #DC2626;
+        border-top: 2.5px dashed #DC2626;
       }
-      .cut-pill {
+      .cut-badge {
         position: absolute;
-        padding: 5px 14px;
+        padding: 4px 10px;
         border-radius: 999px;
         background: #DC2626;
         color: #FFFFFF;
-        font-size: 12.5px;
+        font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.04em;
         white-space: nowrap;
       }
-      .flow-card {
-        background: #FAF9F6;
-        border: 1.5px solid #E5E2DA;
-        border-radius: 12px;
-        padding: 12px 16px;
+      .total-box {
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: #F7F6F2;
+        border: 1px solid #E4E1DA;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
+        font-size: 16px;
+        font-weight: 800;
+        color: #1C1C1B;
       }
     `,
-    bodyHtml: `
-      <div class="s4-grid">
-        <div class="pdf-bad">
-          <div class="badge-bad">✕ Standard Print</div>
-          <div class="chrome-url-line">
+    leftHtml: `
+      <div class="card-dark">
+        <div class="eyebrow-bad-pill">✕ Standard Browser Print</div>
+        <div class="bad-sheet">
+          <div class="bad-url-bar">
             <span>12/15/2026</span>
             <span>https://chatgpt.com/c/8f2a9c41</span>
           </div>
-          <table class="doc-tbl" style="opacity: 0.85; font-size: 17px; background: #FAF9F6;">
+          <div style="font-size: 18px; font-weight: 800; color: #374151;">Q4 Regional Revenue</div>
+          <table class="bad-tbl">
             <thead>
               <tr><th>Region</th><th class="num">Revenue</th><th class="num">Growth</th></tr>
             </thead>
@@ -952,25 +1056,32 @@ function buildScreenshot4Html() {
               <tr><td>North America</td><td class="num">$1.42M</td><td class="num">+26%</td></tr>
             </tbody>
           </table>
-          <div class="cut-zone">
-            <div class="cut-line"></div>
-            <div class="cut-pill">TABLE CUT ACROSS PAGE BREAK</div>
+          <div class="cut-divider">
+            <div class="cut-dash"></div>
+            <div class="cut-badge">TABLE CUT ACROSS PAGE BREAK</div>
           </div>
-          <table class="doc-tbl" style="opacity: 0.85; font-size: 17px; background: #FAF9F6;">
+          <table class="bad-tbl">
             <tbody>
               <tr><td>Europe</td><td class="num">$890K</td><td class="num">+19%</td></tr>
               <tr><td>APAC</td><td class="num">$620K</td><td class="num">+29%</td></tr>
             </tbody>
           </table>
-          <div style="display: flex; justify-content: flex-end; font-family: ${MONO_STACK}; font-size: 12.5px; color: #9CA3AF;">
+          <div style="text-align: right; font-family: ${MONO_STACK}; font-size: 11px; color: #9CA3AF;">
             Page 1 of 2
           </div>
         </div>
-
-        <div class="pdf-good">
-          <div class="badge-good">✓ Single-Page Continuous PDF</div>
-          <div class="doc-h2" style="font-size: 26px;">Q4 Revenue Overview</div>
-          <table class="doc-tbl" style="font-size: 17px;">
+        <div class="dark-foot">
+          <span>Browser URL headers &amp; split rows</span>
+          <span>Hard to read</span>
+        </div>
+      </div>
+    `,
+    rightHtml: `
+      <div class="card-white">
+        <div class="eyebrow-good-pill">✓ Single-Page Continuous PDF</div>
+        <div class="doc-body">
+          <div class="doc-h2">Q4 Regional Revenue</div>
+          <table class="doc-tbl">
             <thead>
               <tr><th>Region</th><th class="num">Revenue</th><th class="num">Growth</th></tr>
             </thead>
@@ -978,22 +1089,17 @@ function buildScreenshot4Html() {
               <tr><td>North America</td><td class="num">$1.42M</td><td class="num"><span class="pos-pill">+26%</span></td></tr>
               <tr><td>Europe</td><td class="num">$890K</td><td class="num"><span class="pos-pill">+19%</span></td></tr>
               <tr><td>APAC</td><td class="num">$620K</td><td class="num"><span class="pos-pill">+29%</span></td></tr>
+              <tr><td>LATAM</td><td class="num">$480K</td><td class="num"><span class="pos-pill">+21%</span></td></tr>
             </tbody>
           </table>
-          <div class="flow-card">
-            <svg width="450" height="58" viewBox="0 0 450 58" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="9" width="118" height="40" rx="9" fill="#FFFFFF" stroke="#D6D3CB" stroke-width="2"/>
-              <text x="61" y="34" text-anchor="middle" font-family="${FONT_STACK}" font-size="14" font-weight="700" fill="#1C1C1B">Markdown</text>
-              <path d="M126 29 H158" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M153 23 L161 29 L153 35" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="166" y="9" width="118" height="40" rx="9" fill="#FFFFFF" stroke="#D6D3CB" stroke-width="2"/>
-              <text x="225" y="34" text-anchor="middle" font-family="${FONT_STACK}" font-size="14" font-weight="700" fill="#1C1C1B">Format</text>
-              <path d="M290 29 H322" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M317 23 L325 29 L317 35" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="330" y="9" width="118" height="40" rx="9" fill="#ECFDF5" stroke="#16A34A" stroke-width="2"/>
-              <text x="389" y="34" text-anchor="middle" font-family="${FONT_STACK}" font-size="14" font-weight="800" fill="#15803D">Clean PDF</text>
-            </svg>
+          <div class="total-box">
+            <span>Total Q4 Revenue</span>
+            <span style="color: #15803D;">$3.41M</span>
           </div>
+        </div>
+        <div class="export-pills">
+          <span class="white-foot-note">Zero Browser URLs · Symmetrical Word Margins</span>
+          <span class="export-pill is-ruby">Clean PDF</span>
         </div>
       </div>
     `,
@@ -1001,124 +1107,163 @@ function buildScreenshot4Html() {
 }
 
 function buildScreenshot5Html() {
-  return buildSlideShell({
+  return buildSymmetricSlide({
     tag: 'Local .md Viewer &amp; Merge',
     title: 'Open Local .md Files &amp; Merge Into One Report',
     subtitle: 'Double-click any Markdown file in Chrome or combine chapters into one Word or PDF.',
-    titleSizePx: 50,
+    bridgeLabel: 'Merge Files →',
     extraCss: `
-      .s5-grid {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 0.9fr auto 1.18fr;
-        gap: 24px;
+      .file-item {
+        background: #232630;
+        border: 1px solid #323746;
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
         align-items: center;
+        gap: 14px;
       }
-      .file-stack {
+      .file-name {
+        font-size: 16.5px;
+        font-weight: 800;
+        color: #F9FAFB;
+      }
+      .file-sub {
+        font-size: 13.5px;
+        color: #9CA3AF;
+        margin-top: 2px;
+      }
+      .sep-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: #101217;
+        border: 1px solid #2A2F3A;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #E5E7EB;
+      }
+      .sep-pill {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #252A36;
+        border: 1px solid #3B4254;
+        color: #F9FAFB;
+        font-size: 12.5px;
+      }
+      .sec-card {
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: #FAF9F6;
+        border: 1px solid #E4E1DA;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 7px;
       }
-      .md-file-card {
-        background: #FFFFFF;
-        border: 1.5px solid #DDD8CE;
-        border-radius: 16px;
-        padding: 20px 22px;
+      .sec-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #1C1C1B;
+      }
+      .sec-copy {
+        font-size: 13.5px;
+        color: #4A4945;
+        line-height: 1.35;
+      }
+      .chk-row {
         display: flex;
         align-items: center;
-        gap: 16px;
-        box-shadow: 0 10px 26px rgba(28, 28, 27, 0.07);
-      }
-      .md-file-name {
-        font-size: 20px;
-        font-weight: 800;
-        color: #1C1C1B;
-        letter-spacing: -0.015em;
-      }
-      .md-file-sub {
-        font-size: 15px;
-        font-weight: 500;
-        color: #57534E;
-        margin-top: 3px;
-      }
-      .report-card {
-        height: 496px;
-      }
-      .chapter-box {
-        background: #FAF9F6;
-        border: 1.5px solid #E5E2DA;
-        border-radius: 12px;
-        padding: 15px 18px;
-      }
-      .chapter-title {
-        font-size: 19px;
-        font-weight: 800;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
         color: #1C1C1B;
       }
-      .chapter-sub {
-        font-size: 15px;
-        color: #57534E;
-        margin-top: 4px;
+      .chk-box {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: #16A34A;
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
     `,
-    bodyHtml: `
-      <div class="s5-grid">
-        <div class="file-stack">
-          <div class="md-file-card">
-            ${logoSvgOnLight(48)}
+    leftHtml: `
+      <div class="card-dark">
+        <div class="eyebrow eyebrow-dark">LOCAL .MD FILES · 3 SELECTED</div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="file-item">
+            ${logoSvgOnLight(38)}
             <div>
-              <div class="md-file-name">01-Intro.md</div>
-              <div class="md-file-sub">Executive overview</div>
+              <div class="file-name">01-Intro.md</div>
+              <div class="file-sub">Executive goals &amp; scope</div>
             </div>
           </div>
-          <div class="md-file-card">
-            ${logoSvgOnLight(48)}
+          <div class="file-item">
+            ${logoSvgOnLight(38)}
             <div>
-              <div class="md-file-name">02-Research.md</div>
-              <div class="md-file-sub">Market tables &amp; insights</div>
+              <div class="file-name">02-Research.md</div>
+              <div class="file-sub">Market tables &amp; ROI</div>
             </div>
           </div>
-          <div class="md-file-card">
-            ${logoSvgOnLight(48)}
+          <div class="file-item">
+            ${logoSvgOnLight(38)}
             <div>
-              <div class="md-file-name">03-Summary.md</div>
-              <div class="md-file-sub">Final recommendations</div>
+              <div class="file-name">03-Summary.md</div>
+              <div class="file-sub">Action items &amp; timeline</div>
             </div>
+          </div>
+          <div class="sep-bar">
+            <span>Chapter Separator</span>
+            <span class="sep-pill">Separator: Page Break</span>
+          </div>
+        </div>
+        <div class="dark-foot">
+          <span>Combine unlimited .md chapters</span>
+          <span>100% Local</span>
+        </div>
+      </div>
+    `,
+    rightHtml: `
+      <div class="card-white">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #EDEAE2;">
+          <div style="font-size: 18px; font-weight: 800; color: #1C1C1B;">Combined_Report.docx / .pdf</div>
+          <div class="export-pill-group">
+            <span class="export-pill is-ruby" style="padding: 4px 9px; font-size: 11.5px;">Word (.docx)</span>
+            <span class="export-pill" style="padding: 4px 9px; font-size: 11.5px;">Clean PDF</span>
           </div>
         </div>
 
-        <div class="ruby-cta" style="padding: 18px 24px; font-size: 20px;">
-          <span>Merge Files →</span>
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="sec-card">
+            <div class="sec-title">1. Executive Summary</div>
+            <div class="sec-copy">Q4 goals aligned across enterprise AI onboarding and client reporting workflows.</div>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">2. Market Benchmarks</div>
+            <table class="doc-tbl" style="font-size: 13px; background: #FFFFFF;">
+              <tbody>
+                <tr><td>USA</td><td class="num"><span class="pos-pill" style="font-size: 12.5px;">+24%</span></td><td>EU</td><td class="num"><span class="pos-pill" style="font-size: 12.5px;">+19%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-title">3. Launch Checklist</div>
+            <div class="chk-row"><span class="chk-box">✓</span><span>Verify regional ROI projections</span></div>
+            <div class="chk-row"><span class="chk-box">✓</span><span>Export combined Word &amp; PDF brief</span></div>
+          </div>
         </div>
 
-        <div class="card-white report-card">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1.5px solid #ECE9E0;">
-            <div class="doc-h2" style="font-size: 26px;">Combined Report</div>
-            <div class="fmt-pills">
-              <span class="fmt-pill is-ruby" style="padding: 6px 12px; font-size: 14px;">Word (.docx)</span>
-              <span class="fmt-pill" style="padding: 6px 12px; font-size: 14px;">Clean PDF</span>
-            </div>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 14px;">
-            <div class="chapter-box">
-              <div class="chapter-title">1. Intro</div>
-              <div class="chapter-sub">Annual goals, scope &amp; key takeaways</div>
-            </div>
-            <div class="chapter-box">
-              <div class="chapter-title">2. Research</div>
-              <div class="chapter-sub">Regional benchmarks, tables &amp; growth charts</div>
-            </div>
-            <div class="chapter-box">
-              <div class="chapter-title">3. Summary</div>
-              <div class="chapter-sub">Approved action items &amp; launch checklist</div>
-            </div>
-          </div>
-
-          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; color: #15803D;">
-            <span>✓ 3 Chapters Merged Locally</span>
-            <span style="color: #57534E;">Zero Uploads</span>
-          </div>
+        <div class="export-pills">
+          <span style="font-size: 13.5px; font-weight: 800; color: #15803D;">✓ 3 Chapters Merged Locally</span>
+          <span class="white-foot-note">Zero Cloud Uploads</span>
         </div>
       </div>
     `,
