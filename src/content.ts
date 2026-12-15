@@ -54,8 +54,6 @@ function buildViewerStyles(theme: ThemeMode): string {
   const text = isDark ? '#F5F4F0' : '#1C1C1B';
   const muted = isDark ? '#B8B5AC' : '#575550';
   const accent = isDark ? '#F5F4F0' : '#1C1C1B';
-  const accentFg = isDark ? '#1C1C1B' : '#FAF9F6';
-  const accentHover = isDark ? '#E2DFD7' : '#333330';
 
   return `
     :host {
@@ -91,13 +89,14 @@ function buildViewerStyles(theme: ThemeMode): string {
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background-color: ${accent};
-      color: ${accentFg};
+      background-color: #C62828;
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
     }
     .controls {
       display: flex;
@@ -145,12 +144,12 @@ function buildViewerStyles(theme: ThemeMode): string {
       font-size: 16px;
     }
     .btn-primary {
-      background-color: ${accent};
-      border-color: ${accent};
-      color: ${accentFg};
+      background-color: #C62828;
+      border-color: #C62828;
+      color: #FFFFFF;
     }
     .btn-primary:hover {
-      background-color: ${accentHover};
+      background-color: #A61D1D;
     }
     .file-banner {
       max-width: 860px;
@@ -275,9 +274,11 @@ async function mountMarkdownViewer(): Promise<void> {
   brand.className = 'brand';
   const mark = document.createElement('span');
   mark.className = 'mark';
-  mark.textContent = 'PR';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.innerHTML =
+    '<svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="28" fill="#C62828"/><path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/><path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/></svg>';
   const title = document.createElement('span');
-  title.textContent = `PageRow · ${filename}`;
+  title.textContent = filename;
   brand.append(mark, title);
 
   const controls = document.createElement('div');
@@ -308,7 +309,7 @@ async function mountMarkdownViewer(): Promise<void> {
   const btnStudio = document.createElement('button');
   btnStudio.type = 'button';
   btnStudio.className = 'btn btn-primary';
-  btnStudio.textContent = 'Open in PageRow';
+  btnStudio.textContent = 'Open in Live Studio';
 
   controls.append(seg, btnTheme, btnCopy, btnStudio);
   toolbar.append(brand, controls);
