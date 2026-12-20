@@ -56,9 +56,16 @@ import {
 import { buildShareLinks, getShareUrl } from './share';
 import {
   dismissRatingWidget,
+  getRatingLinks,
+  recordRatingLinkClick,
   recordSuccessfulAction,
-  submitRating,
 } from './rating';
+import {
+  resolveInitialDraft,
+  shouldProtectCurrentDraft,
+  stripUtf8Bom,
+  type DraftSnapshot,
+} from './lib/draftUtils';
 import {
   detectDefaultPageSize,
   DOC_ACCENTS,
@@ -211,6 +218,9 @@ let mmdActiveName = 'diagram';
 let currentFilename = 'q4-business-report.md';
 let currentStripSourceLinks = false;
 let draftIsMerged = false;
+let lastDraftBackup: DraftSnapshot | null = null;
+let toastActionBtn: HTMLButtonElement | null = null;
+let toastActionHandler: (() => void) | null = null;
 let activeHeaderText = '';
 let activeFooterText = '';
 let activeDocTitle = '';
@@ -296,8 +306,38 @@ function createAutoDismissToast(container: HTMLElement, closeBtnId: string): Toa
 const mainToastCtrl = createAutoDismissToast(toastEl, 'btn-toast-close');
 const eaToastCtrl = createAutoDismissToast(eaToastEl, 'btn-ea-toast-close');
 
-function showToast(message: string, durationMs = 6000): void {
+function showToast(
+  message: string,
+  durationMs = 6000,
+  action?: { label: string; onClick: () => void }
+): void {
   toastMessageEl.textContent = message;
+  if (action) {
+    if (!toastActionBtn) {
+      toastActionBtn = document.createElement('button');
+      toastActionBtn.type = 'button';
+      toastActionBtn.className = 'toast-action-btn';
+      toastActionBtn.addEventListener('click', () => {
+        const handler = toastActionHandler;
+        toastActionHandler = null;
+        if (toastActionBtn) toastActionBtn.classList.add('hidden');
+        mainToastCtrl.dismiss();
+        handler?.();
+      });
+      const closeBtn = optEl<HTMLButtonElement>('btn-toast-close');
+      if (closeBtn) {
+        toastEl.insertBefore(toastActionBtn, closeBtn);
+      } else {
+        toastEl.appendChild(toastActionBtn);
+      }
+    }
+    toastActionHandler = action.onClick;
+    toastActionBtn.textContent = action.label;
+    toastActionBtn.classList.remove('hidden');
+  } else {
+    toastActionHandler = null;
+    if (toastActionBtn) toastActionBtn.classList.add('hidden');
+  }
   mainToastCtrl.show(durationMs);
 }
 
@@ -493,7 +533,14 @@ function applyViewMode(mode: ViewMode): void {
   workspaceEl.setAttribute('data-view-mode', mode);
   viewModeIcon.innerHTML = VIEW_MODE_ICONS[mode];
   viewModeLabel.textContent = VIEW_MODE_LABELS[mode];
-  viewModeBtn.setAttribute('title', 'Switch layout: Split / Preview Only / Editor Only');
+  const viewModeTitle =
+    mode === 'split'
+      ? 'Side by side (click to switch layout)'
+      : mode === 'preview'
+        ? 'Preview only (click to switch layout)'
+        : 'Editor only (click to switch layout)';
+  viewModeBtn.setAttribute('title', viewModeTitle);
+  viewModeBtn.setAttribute('aria-label', mode === 'split' ? 'Side by side layout' : viewModeTitle);
   if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
       applySheetAutoFit();
@@ -516,6 +563,8 @@ function applySyncScrollToggle(enabled: boolean): void {
   syncScrollEnabled = enabled;
   syncScrollBtn.classList.toggle('btn-toggle-active', enabled);
   syncScrollBtn.setAttribute('aria-pressed', String(enabled));
+  syncScrollBtn.setAttribute('title', 'Sync scrolling');
+  syncScrollBtn.setAttribute('aria-label', 'Sync scrolling');
 }
 
 function resolveDocumentTitle(): string {
@@ -957,7 +1006,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       copyPngBtn.type = 'button';
       copyPngBtn.className = 'preview-float-btn hover-export-btn';
       copyPngBtn.textContent = 'Copy PNG';
-      copyPngBtn.title = 'Copy Retina PNG diagram to clipboard';
+      copyPngBtn.title = 'Copy PNG diagram to clipboard';
       copyPngBtn.addEventListener('click', async () => {
         try {
           const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, currentExportScale, bgMode);
@@ -966,7 +1015,8 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
             return;
           }
           await copyPngBytesToClipboard(png.pngBytes);
-          showToast(`Copied ${currentExportScale}x PNG diagram (${bgMode})`);
+          const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
+          showToast(`Copied ${scaleLabel} PNG diagram (${bgMode})`);
         } catch {
           showToast('Image clipboard unavailable in this browser context');
         }
@@ -976,7 +1026,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       pngBtn.type = 'button';
       pngBtn.className = 'preview-float-btn hover-export-btn';
       pngBtn.textContent = 'PNG';
-      pngBtn.title = 'Download Retina PNG';
+      pngBtn.title = 'Download PNG diagram';
       pngBtn.addEventListener('click', async () => {
         const png = await rasterizeSvgToRetinaPng(svgMarkup, `Mermaid Diagram ${idx + 1}`, currentExportScale, bgMode);
         if (!png) {
@@ -984,7 +1034,8 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
           return;
         }
         downloadDataUrl(png.dataUrl, `${baseSlug}-diagram-${idx + 1}.png`);
-        showToast(`Downloaded ${currentExportScale}x PNG diagram (${bgMode})`);
+        const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
+        showToast(`Downloaded ${scaleLabel} PNG diagram (${bgMode})`);
       });
 
       const svgBtn = document.createElement('button');
@@ -1278,7 +1329,7 @@ async function readFilesFromList(fileList: FileList | File[]): Promise<MergeFile
   const files = Array.from(fileList);
   const items: MergeFileItem[] = [];
   for (const file of files) {
-    const content = await file.text();
+    const content = stripUtf8Bom(await file.text());
     items.push({
       id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       name: file.name,
@@ -1298,6 +1349,20 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
   }
 
   if (loaded.length === 1 && !openMergeOnSingle) {
+    const protectDraft = shouldProtectCurrentDraft(
+      textarea.value,
+      SAMPLE_PRESETS.map((p) => p.markdown)
+    );
+    if (protectDraft) {
+      lastDraftBackup = {
+        markdown: textarea.value,
+        filename: currentFilename,
+        isMerged: draftIsMerged,
+      };
+    } else {
+      lastDraftBackup = null;
+    }
+
     currentFilename = loaded[0].name;
     draftIsMerged = false;
     textarea.value = loaded[0].content;
@@ -1306,7 +1371,25 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
     resetDocumentScrollToTop();
     scheduleSaveDraft();
     setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', loaded[0].content, loaded[0].content));
-    showToast(`Loaded ${loaded[0].name}`);
+
+    if (protectDraft && lastDraftBackup) {
+      const backup = lastDraftBackup;
+      showToast(`Loaded ${loaded[0].name}`, 9000, {
+        label: 'Undo',
+        onClick: () => {
+          textarea.value = backup.markdown;
+          currentFilename = backup.filename;
+          draftIsMerged = backup.isMerged;
+          lastDraftBackup = null;
+          renderPreview();
+          resetDocumentScrollToTop();
+          scheduleSaveDraft();
+          showToast(`Restored ${backup.filename}`, 3500);
+        },
+      });
+    } else {
+      showToast(`Loaded ${loaded[0].name}`);
+    }
     return;
   }
 
@@ -1413,7 +1496,7 @@ async function performRichCopy(): Promise<void> {
     copyRichBtn.textContent = '✓ Copied! Ready to Paste';
     copyBtnTimer = window.setTimeout(() => {
       copyRichBtn.classList.remove('btn-copied');
-      copyRichBtn.textContent = 'Copy for Google Docs / Word';
+      copyRichBtn.textContent = 'Copy for Google Docs';
     }, 4000);
 
     const summary = formatActionSummary('copy', raw, cleaned);
@@ -1522,9 +1605,6 @@ async function init(): Promise<void> {
 
   const params = new URLSearchParams(window.location.search);
   const demoKey = params.get('demo') || '';
-  const looksMerged =
-    stored.draftIsMerged ||
-    (stored.draftFilename || '').toLowerCase().startsWith('merged-');
 
   if (isWebHub && demoKey && demoKey in WEB_DEMO_TEMPLATES) {
     loadWebDemoTemplate(demoKey, false);
@@ -1532,51 +1612,64 @@ async function init(): Promise<void> {
       document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   } else if (params.get('source') === 'viewer' && stored.viewerHandoff) {
-    textarea.value = stored.viewerHandoff.markdown;
+    textarea.value = stripUtf8Bom(stored.viewerHandoff.markdown);
     currentFilename = stored.viewerHandoff.filename || 'document.md';
     draftIsMerged = false;
     if (stored.viewerHandoff.isFileUrl && !stored.dismissedFileUrlHint) {
       fileUrlHint.classList.remove('hidden');
     }
     await setStorageValue('viewerHandoff', null);
-  } else if (stored.draftMarkdown && !looksMerged && !isExportedHtmlPayload(stored.draftMarkdown)) {
-    const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
-    const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
-    const isSampleFile =
-      !stored.draftFilename ||
-      stored.draftFilename === 'sample-ai-brief.md' ||
-      stored.draftFilename === 'q4-business-report.md';
-    let restoredMarkdown = stored.draftMarkdown;
-    let restoredFilename = stored.draftFilename || 'q4-business-report.md';
-    if (
-      isSampleFile &&
-      (restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0') ||
-        restoredMarkdown.includes('Quarterly Product Brief') ||
-        restoredMarkdown.includes('Native OOXML'))
-    ) {
-      restoredMarkdown = SAMPLE_AI_DOC;
-      restoredFilename = 'q4-business-report.md';
-    } else if (isSampleFile && restoredMarkdown.includes(legacyBrand)) {
-      restoredMarkdown = restoredMarkdown.replace(legacyBrand, updatedBrand);
-    }
-    textarea.value = restoredMarkdown;
-    currentFilename = restoredFilename;
-    draftIsMerged = false;
-    if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
+  } else {
+    const resolved = resolveInitialDraft(
+      {
+        draftMarkdown: stored.draftMarkdown,
+        draftFilename: stored.draftFilename,
+        draftIsMerged: stored.draftIsMerged,
+      },
+      SAMPLE_AI_DOC
+    );
+
+    if (!resolved.usedFallback) {
+      const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
+      const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
+      const isSampleFile =
+        !resolved.isMerged &&
+        (!resolved.filename ||
+          resolved.filename === 'sample-ai-brief.md' ||
+          resolved.filename === 'q4-business-report.md');
+      let restoredMarkdown = resolved.markdown;
+      let restoredFilename = resolved.filename;
+      if (
+        isSampleFile &&
+        (restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0') ||
+          restoredMarkdown.includes('Quarterly Product Brief') ||
+          restoredMarkdown.includes('Native OOXML'))
+      ) {
+        restoredMarkdown = SAMPLE_AI_DOC;
+        restoredFilename = 'q4-business-report.md';
+      } else if (isSampleFile && restoredMarkdown.includes(legacyBrand)) {
+        restoredMarkdown = restoredMarkdown.replace(legacyBrand, updatedBrand);
+      }
+      textarea.value = restoredMarkdown;
+      currentFilename = restoredFilename;
+      draftIsMerged = resolved.isMerged;
+      if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
+        await setStorageValues({
+          draftMarkdown: restoredMarkdown,
+          draftFilename: restoredFilename,
+          draftIsMerged: resolved.isMerged,
+        });
+      }
+    } else {
+      textarea.value = SAMPLE_AI_DOC;
+      currentFilename = 'q4-business-report.md';
+      draftIsMerged = false;
       await setStorageValues({
-        draftMarkdown: restoredMarkdown,
-        draftFilename: restoredFilename,
+        draftMarkdown: SAMPLE_AI_DOC,
+        draftFilename: 'q4-business-report.md',
+        draftIsMerged: false,
       });
     }
-  } else {
-    textarea.value = SAMPLE_AI_DOC;
-    currentFilename = 'q4-business-report.md';
-    draftIsMerged = false;
-    await setStorageValues({
-      draftMarkdown: SAMPLE_AI_DOC,
-      draftFilename: 'q4-business-report.md',
-      draftIsMerged: false,
-    });
   }
 
   initWebsiteCwsButtons();
@@ -2217,8 +2310,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-export-scale]').forEach((btn
     syncExportScaleButtons();
     showToast(
       currentExportScale === 3
-        ? 'Export scale set to 3x Ultra-Retina (PRO)'
-        : 'Export scale set to 2x Retina'
+        ? 'Export scale set to High-res (3x) (PRO)'
+        : 'Export scale set to Standard (2x)'
     );
   });
 });
@@ -2299,8 +2392,47 @@ function isMobilePopoverViewport(): boolean {
   );
 }
 
+const MOBILE_SHEET_TITLES: Record<string, string> = {
+  'format-menu-popover': 'Format',
+  'quick-styles-popover': 'Quick Styles',
+  'page-setup-popover': 'Page & PDF',
+  'sample-menu-popover': 'Samples',
+  'outline-menu-popover': 'Outline',
+  'more-menu-popover': 'More',
+};
+
+function ensureMobileSheetHeader(popover: HTMLElement): void {
+  let header = popover.querySelector<HTMLElement>(':scope > .mobile-sheet-header');
+  if (header) return;
+
+  const titleText = MOBILE_SHEET_TITLES[popover.id] || popover.getAttribute('aria-label') || 'Options';
+  header = document.createElement('div');
+  header.className = 'mobile-sheet-header';
+
+  const titleSpan = document.createElement('span');
+  titleSpan.className = 'mobile-sheet-title';
+  titleSpan.textContent = titleText;
+
+  let closeBtn = popover.querySelector<HTMLButtonElement>(':scope > .popover-mobile-close');
+  if (!closeBtn) {
+    closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'popover-mobile-close';
+    closeBtn.setAttribute('aria-label', `Close ${titleText}`);
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAllToolbarPopovers();
+    });
+  }
+
+  header.append(titleSpan, closeBtn);
+  popover.insertBefore(header, popover.firstChild);
+}
+
 function mountPopoverForViewport(popover: HTMLElement): void {
   if (!isMobilePopoverViewport()) return;
+  ensureMobileSheetHeader(popover);
   if (popover.parentNode !== document.body) {
     document.body.appendChild(popover);
   }
@@ -2751,7 +2883,7 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
   if (await shouldShowEarlyAccessCard()) {
     showEarlyAccessCard(6000);
   } else {
-    showToast('Downloaded Word (.docx) with native OMML equations', 6000);
+    showToast('Downloaded Word (.docx) with editable equations in Word', 6000);
   }
   await trackExportSuccess();
 });
@@ -2949,20 +3081,40 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
   await trackExportSuccess();
 });
 
-// Rating widget
+// Rating widget (neutral equal links — no review gating)
 optEl<HTMLButtonElement>('btn-dismiss-rating')?.addEventListener('click', async () => {
   ratingWidget?.classList.add('hidden');
   await dismissRatingWidget();
 });
 
-document.querySelectorAll<HTMLButtonElement>('.star-btn').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    const stars = Number(btn.getAttribute('data-stars') || '5');
-    const target = await submitRating(stars);
+const rateCwsLink = optEl<HTMLAnchorElement>('btn-rate-cws');
+const rateFeedbackLink = optEl<HTMLAnchorElement>('btn-rate-feedback');
+const ratingLinks = getRatingLinks();
+
+if (rateCwsLink) {
+  if (ratingLinks.cwsUrl) {
+    rateCwsLink.href = ratingLinks.cwsUrl;
+    rateCwsLink.target = '_blank';
+    rateCwsLink.rel = 'noopener noreferrer';
+    rateCwsLink.classList.remove('hidden');
+    rateCwsLink.addEventListener('click', () => {
+      ratingWidget?.classList.add('hidden');
+      void recordRatingLinkClick('cws');
+    });
+  } else {
+    rateCwsLink.classList.add('hidden');
+  }
+}
+
+if (rateFeedbackLink) {
+  rateFeedbackLink.href = ratingLinks.feedbackUrl;
+  rateFeedbackLink.target = '_blank';
+  rateFeedbackLink.rel = 'noopener noreferrer';
+  rateFeedbackLink.addEventListener('click', () => {
     ratingWidget?.classList.add('hidden');
-    window.open(target.url, '_blank', 'noopener,noreferrer');
+    void recordRatingLinkClick('feedback');
   });
-});
+}
 
 // Close modals, popovers & search on Escape
 document.addEventListener('keydown', (e) => {

@@ -16,10 +16,11 @@ import {
 } from '../src/licensing';
 import {
   FEEDBACK_FORM_URL,
-  getRatingTarget,
+  getCwsReviewUrl,
+  getRatingLinks,
   RATING_TRIGGER_THRESHOLD,
+  recordRatingLinkClick,
   recordSuccessfulAction,
-  submitRating,
 } from '../src/rating';
 
 describe('Licensing & Rating Flow', () => {
@@ -67,7 +68,7 @@ describe('Licensing & Rating Flow', () => {
     expect(await getPlanBadgeText()).toBe(PLAN_BADGE_EARLY_ACCESS);
   });
 
-  it('triggers rating widget on 3rd successful export and routes 1-3 vs 4-5 stars correctly', async () => {
+  it('triggers neutral rating widget on 3rd successful export with zero review gating', async () => {
     expect(RATING_TRIGGER_THRESHOLD).toBe(3);
     expect(FEEDBACK_FORM_URL).toBe('https://forms.gle/zqfSjAYLtBGDnu7j8');
 
@@ -80,13 +81,20 @@ describe('Licensing & Rating Flow', () => {
     const r3 = await recordSuccessfulAction();
     expect(r3.shouldShowWidget).toBe(true);
 
-    expect(getRatingTarget(4).kind).toBe('cws');
-    expect(getRatingTarget(5).kind).toBe('cws');
-    expect(getRatingTarget(3)).toEqual({ kind: 'feedback', url: FEEDBACK_FORM_URL });
-    expect(getRatingTarget(1)).toEqual({ kind: 'feedback', url: FEEDBACK_FORM_URL });
+    // No broken 404 /reviews URL when CWS_EXTENSION_URL is empty
+    expect(getCwsReviewUrl('')).toBeNull();
+    expect(getRatingLinks('')).toEqual({
+      cwsUrl: null,
+      feedbackUrl: FEEDBACK_FORM_URL,
+    });
 
-    const submitted = await submitRating(2);
-    expect(submitted.url).toBe(FEEDBACK_FORM_URL);
+    // When configured, returns equal neutral links for every user
+    expect(getRatingLinks('https://chromewebstore.google.com/detail/test-id/')).toEqual({
+      cwsUrl: 'https://chromewebstore.google.com/detail/test-id/reviews',
+      feedbackUrl: FEEDBACK_FORM_URL,
+    });
+
+    await recordRatingLinkClick('feedback');
 
     const r4 = await recordSuccessfulAction();
     expect(r4.shouldShowWidget).toBe(false);

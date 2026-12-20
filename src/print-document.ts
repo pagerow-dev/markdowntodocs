@@ -197,6 +197,8 @@ html, body {
   color: #111827;
   padding: 1px 4px;
   border-radius: 3px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet ul,
 .document-sheet ol {
@@ -218,6 +220,8 @@ html, body {
   border-radius: 0 6px 6px 0;
   break-inside: avoid;
   page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet blockquote p:last-child {
   margin-bottom: 0;
@@ -231,6 +235,8 @@ html, body {
   color: #111827;
   break-inside: avoid;
   page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet .md-callout-note {
   border-left-color: #64748B;
@@ -272,6 +278,8 @@ html, body {
   color: #111827;
   break-inside: avoid;
   page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet code {
   font-family: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
@@ -280,6 +288,8 @@ html, body {
   color: #111827;
   padding: 2px 5px;
   border-radius: 4px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet pre code {
   background-color: transparent;
@@ -315,6 +325,8 @@ html, body {
 .document-sheet th {
   background-color: #F1F5F9;
   font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .document-sheet.compact-tables table {
   table-layout: fixed;

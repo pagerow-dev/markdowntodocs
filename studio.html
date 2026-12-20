@@ -25,15 +25,15 @@
       </div>
 
       <div class="actions-group">
-        <button id="btn-copy-rich" class="btn btn-primary" type="button">Copy for Google Docs / Word</button>
-        <button id="btn-download-docx" class="btn btn-export btn-key-action" type="button">
+        <button id="btn-copy-rich" class="btn btn-primary" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">Copy for Google Docs</button>
+        <button id="btn-download-docx" class="btn btn-export btn-key-action" type="button" title="Editable equations in Word">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="16" y1="13" x2="8" y2="13"></line>
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
-          <span>Download Word (.docx)</span><span class="pro-tag pro-badge">PRO</span>
+          <span>Download Word (.docx)</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span>
         </button>
         <button id="btn-download-pdf" class="btn btn-export btn-key-action" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,10 +54,10 @@
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>
           </svg>
-          <span>Merge .md Files</span><span class="pro-tag pro-badge">PRO</span>
+          <span>Merge .md Files</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span>
         </button>
         <span class="header-divider" aria-hidden="true"></span>
-        <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Switch layout: Split / Preview Only / Editor Only">
+        <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Side by side (click to switch layout)" aria-label="Side by side layout">
           <span id="view-mode-icon" class="btn-svg-icon" aria-hidden="true"></span>
           <span id="view-mode-label">Split</span>
         </button>
@@ -92,11 +92,11 @@
             <div class="popover-section-title">Share Extension</div>
             <button id="btn-copy-share-link" class="btn btn-sm btn-primary share-copy-btn" type="button">Copy Chrome Web Store Link</button>
             <div class="share-social-grid">
-              <a id="share-telegram" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
-              <a id="share-whatsapp" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a id="share-x" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-              <a id="share-linkedin" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a id="share-reddit" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer">Reddit</a>
+              <a id="share-telegram" class="btn btn-xs" href="https://t.me/share/url?url=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a id="share-whatsapp" class="btn btn-xs" href="https://wa.me/?text=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a id="share-x" class="btn btn-xs" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+              <a id="share-linkedin" class="btn btn-xs" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a id="share-reddit" class="btn btn-xs" href="https://www.reddit.com/submit?url=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">Reddit</a>
             </div>
             <div class="popover-divider"></div>
             <div class="popover-section-title">Web Hub &amp; Local Tools</div>
@@ -194,7 +194,7 @@
             <strong>Exact 1:1 Export Anywhere</strong>
           </div>
           <div>
-            Copy 3x Retina PNG equations (<code>\[...\]</code> &amp; <code>$$...$$</code>) into Google Docs, download Word OMML <code>.docx</code>, or Multi-/Single-Page <code>.pdf</code>.
+            Copy High-res (3x) PNG equations (<code>\[...\]</code> &amp; <code>$$...$$</code>) into Google Docs, download Word <code>.docx</code> with editable equations in Word, or Multi-/Single-Page <code>.pdf</code>.
           </div>
         </div>
       </div>
@@ -336,7 +336,7 @@
             <div class="preview-single-controls">
               <div class="popover-anchor">
                 <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
-                  <span>Quick Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge">PRO</span>
+                  <span>Quick Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
                 </button>
                 <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
                   <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
@@ -421,7 +421,7 @@
                       <option value="normal" selected>Normal — 25.4 mm (1.0")</option>
                       <option value="wide">Wide — 25.4 / 50.8 mm (1" × 2")</option>
                     </select>
-                    <p class="popover-hint">Tip: Keep Chrome Print Margins on «Default» to auto-apply selected margins.</p>
+                    <p class="popover-hint">Tip: Keep Print Margins on «Default», turn off «Headers and footers», and enable «Background graphics» to keep shaded callouts &amp; table headers.</p>
                   </div>
                   <div class="popover-row">
                     <label class="popover-label" for="select-line-spacing">Line Spacing</label>
@@ -438,7 +438,7 @@
                   <div class="popover-divider"></div>
                   <div class="popover-section-title popover-section-with-badge">
                     <span>Headers, Footers &amp; Accent</span>
-                    <span class="pro-tag pro-tag-mini pro-badge">PRO</span>
+                    <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
                   </div>
                   <label class="checkbox-row">
                     <input id="chk-header-title" type="checkbox" />
@@ -451,7 +451,7 @@
                   <div class="popover-row">
                     <div class="popover-section-with-badge">
                       <span class="popover-label">Document Accent</span>
-                      <span class="pro-tag pro-tag-mini pro-badge">PRO</span>
+                      <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
                     </div>
                     <div id="doc-accent-row" class="accent-swatch-row" role="group" aria-label="Document Accent Color">
                       <button class="accent-swatch active" data-doc-accent="slate" type="button" aria-pressed="true" title="Slate (#1E293B)" style="background-color: #1E293B;"></button>
@@ -462,7 +462,7 @@
                   </div>
                 </div>
               </div>
-              <button id="btn-sync-scroll" class="btn btn-sm btn-toggle-active" type="button" title="Synchronize editor and preview scrolling">Sync</button>
+              <button id="btn-sync-scroll" class="btn btn-sm btn-toggle-active" type="button" title="Sync scrolling" aria-label="Sync scrolling">Sync</button>
             </div>
           </div>
         </div>
@@ -506,19 +506,19 @@
           <ul class="plan-list">
             <li>
               <strong>Markdown Viewer &amp; Split Workspace</strong>
-              <span>Auto-open <code>.md</code>, sync scroll, <code>Paste AI</code> for 20+ AI platforms.</span>
+              <span>Auto-open <code>.md</code>, sync scrolling, <code>Paste AI</code> for 14+ AI platforms.</span>
             </li>
             <li>
-              <strong>Copy for Google Docs / Word</strong>
-              <span>Rich Text HTML + 3x Retina PNG equations &amp; proportional tables.</span>
+              <strong>Copy for Google Docs</strong>
+              <span>Rich Text HTML + High-res (3x) PNG equations &amp; tables that fit the page.</span>
             </li>
             <li>
               <strong>Standard Multi-Page PDF &amp; Typography</strong>
-              <span>10 office fonts, 10–24 pt, 5 paper sizes, margins &amp; line spacing.</span>
+              <span>10 office fonts, 10–24 pt (10 sizes), 5 paper sizes, margins &amp; line spacing.</span>
             </li>
             <li>
               <strong>Mermaid Charts &amp; Excel/CSV Export</strong>
-              <span>Auto-repaired Mermaid 2x PNG/SVG + 1-click copy to Excel / Sheets.</span>
+              <span>Auto-repaired Mermaid Standard (2x) PNG/SVG + 1-click copy to Excel / Sheets.</span>
             </li>
           </ul>
         </section>
@@ -526,12 +526,12 @@
         <section class="plan-card plan-card-pro" aria-label="PRO Early Access plan">
           <div class="plan-card-head">
             <h3 class="plan-card-title">PRO · Early Access</h3>
-            <span class="plan-pill plan-pill-pro pro-badge">UNLOCKED FREE NOW</span>
+            <span class="plan-pill plan-pill-pro pro-badge" title="Free during Early Access">UNLOCKED FREE NOW</span>
           </div>
           <ul class="plan-list">
             <li>
               <strong>Native Word (.docx) Export</strong>
-              <span>Offline OOXML with editable OMML equations, balanced tables &amp; headers.</span>
+              <span>Local Word export with editable equations in Word, tables that fit the page &amp; headers.</span>
             </li>
             <li>
               <strong>Batch Multi-File .md Merge</strong>
@@ -551,21 +551,26 @@
       <p id="early-access-copy" class="form-msg">
         Early Access: All PRO features above are unlocked free during launch. License activation will only be required after Early Access ends.
       </p>
-      <div class="field-group">
-        <label class="field-label" for="license-key-input">License Key (Optional during Early Access)</label>
-        <input
-          id="license-key-input"
-          class="text-input"
-          type="text"
-          placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-          autocomplete="off"
-        />
-      </div>
-      <p id="license-feedback" class="form-msg hidden"></p>
-      <div class="modal-footer">
-        <button id="btn-clear-license" class="btn" type="button">Remove Key</button>
-        <button id="btn-save-license" class="btn btn-primary" type="button">Activate Key</button>
-      </div>
+      <details class="license-key-disclosure">
+        <summary class="license-key-toggle">Already purchased? Enter license key</summary>
+        <div class="license-key-body">
+          <div class="field-group">
+            <label class="field-label" for="license-key-input">License Key (Optional during Early Access)</label>
+            <input
+              id="license-key-input"
+              class="text-input"
+              type="text"
+              placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+              autocomplete="off"
+            />
+          </div>
+          <p id="license-feedback" class="form-msg hidden"></p>
+          <div class="modal-footer">
+            <button id="btn-clear-license" class="btn" type="button">Remove Key</button>
+            <button id="btn-save-license" class="btn btn-primary" type="button">Activate Key</button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -665,19 +670,16 @@
     </div>
   </div>
 
-  <!-- Rating Widget -->
-  <aside id="rating-widget" class="rating-widget hidden" aria-label="Rate this extension">
+  <!-- Rating Widget (neutral equal links, no review gating) -->
+  <aside id="rating-widget" class="rating-widget hidden" aria-label="Share feedback">
     <div class="modal-header">
       <strong style="font-size: 14px;">Enjoying this extension?</strong>
-      <button id="btn-dismiss-rating" class="btn btn-sm" type="button">✕</button>
+      <button id="btn-dismiss-rating" class="btn btn-sm" type="button" aria-label="Dismiss">✕</button>
     </div>
-    <p class="form-msg">Tap a rating to share quick feedback (100% optional):</p>
-    <div class="rating-stars">
-      <button class="star-btn" data-stars="1" type="button">1★</button>
-      <button class="star-btn" data-stars="2" type="button">2★</button>
-      <button class="star-btn" data-stars="3" type="button">3★</button>
-      <button class="star-btn" data-stars="4" type="button">4★</button>
-      <button class="star-btn" data-stars="5" type="button">5★</button>
+    <p class="form-msg">Share a review or report an issue (100% optional):</p>
+    <div class="rating-actions">
+      <a id="btn-rate-cws" class="btn btn-sm rating-action-link" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate on Chrome Web Store</a>
+      <a id="btn-rate-feedback" class="btn btn-sm rating-action-link" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Report an issue / Feedback</a>
     </div>
   </aside>
 

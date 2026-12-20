@@ -31,15 +31,7 @@
         "file:///*.markdown",
         "file:///*.mdown",
         "file:///*.mkd",
-        "https://raw.githubusercontent.com/*",
-        "http://*/*.md",
-        "https://*/*.md",
-        "http://*/*.markdown",
-        "https://*/*.markdown",
-        "http://*/*.md?*",
-        "https://*/*.md?*",
-        "http://*/*.markdown?*",
-        "https://*/*.markdown?*"
+        "https://raw.githubusercontent.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

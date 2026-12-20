@@ -304,7 +304,8 @@ async function mountMarkdownViewer(): Promise<void> {
   const btnCopy = document.createElement('button');
   btnCopy.type = 'button';
   btnCopy.className = 'btn';
-  btnCopy.textContent = 'Copy for Google Docs / Word';
+  btnCopy.textContent = 'Copy for Google Docs';
+  btnCopy.title = 'Paste cleanly with Ctrl+V / Cmd+V';
 
   const btnStudio = document.createElement('button');
   btnStudio.type = 'button';
@@ -371,12 +372,16 @@ async function mountMarkdownViewer(): Promise<void> {
   });
 
   btnCopy.addEventListener('click', async () => {
-    await copyRichTextToClipboard(rawText, { docFont: 'arial', fontSizePt: 11 });
-    const prev = btnCopy.textContent;
-    btnCopy.textContent = 'Copied!';
+    const prev = btnCopy.textContent || 'Copy for Google Docs';
+    try {
+      await copyRichTextToClipboard(rawText, { docFont: 'arial', fontSizePt: 11 });
+      btnCopy.textContent = 'Copied!';
+    } catch {
+      btnCopy.textContent = 'Copy failed';
+    }
     setTimeout(() => {
       btnCopy.textContent = prev;
-    }, 1800);
+    }, 2200);
   });
 
   btnStudio.addEventListener('click', async () => {

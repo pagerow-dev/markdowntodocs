@@ -34,7 +34,10 @@ if (fs.existsSync(ZIP_PATH)) {
   fs.unlinkSync(ZIP_PATH);
 }
 
-execSync(`zip -9 -r "${ZIP_PATH}" .`, { cwd: DIST, stdio: 'inherit' });
+execSync(
+  `zip -9 -r "${ZIP_PATH}" . -x '*.DS_Store' '*/.DS_Store' '__MACOSX/*' '*/__MACOSX/*' '*Thumbs.db' '*.map'`,
+  { cwd: DIST, stdio: 'inherit' }
+);
 
 const stat = fs.statSync(ZIP_PATH);
 const kb = (stat.size / 1024).toFixed(2);
@@ -45,6 +48,14 @@ for (const forbidden of ['store-listings/', 'store-assets/', 'docs/', 'growth-ki
   if (listing.includes(forbidden)) {
     throw new Error(`Forbidden path "${forbidden}" found inside release ZIP!`);
   }
+}
+for (const junk of ['.DS_Store', '__MACOSX', 'Thumbs.db']) {
+  if (listing.includes(junk)) {
+    throw new Error(`Forbidden OS junk "${junk}" found inside release ZIP!`);
+  }
+}
+if (/\.map\b/i.test(listing)) {
+  throw new Error('Source map (*.map) found inside release ZIP!');
 }
 
 if (stat.size >= MAX_BYTES) {

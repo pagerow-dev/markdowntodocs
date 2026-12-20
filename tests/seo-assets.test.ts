@@ -52,6 +52,14 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(manifest.description).toBe('__MSG_extDescription__');
     expect(manifest.permissions).toEqual(['storage']);
     expect(manifest.web_accessible_resources).toBeUndefined();
+    expect(manifest.externally_connectable).toBeUndefined();
+    expect(manifest.content_scripts[0].matches).toEqual([
+      'file:///*.md',
+      'file:///*.markdown',
+      'file:///*.mdown',
+      'file:///*.mkd',
+      'https://raw.githubusercontent.com/*',
+    ]);
   });
 
   it('verifies GitHub Pages kit completeness & JSON-LD schemas', () => {
@@ -290,7 +298,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
     expect(studioCss).toContain('background: #C62828 !important;');
-    expect(studioCss).toContain('.select-size-ctrl {\n  width: 74px;\n  min-width: 74px;\n}');
+    expect(studioCss).toContain('.select-size-ctrl {\n  width: 86px;\n  min-width: 86px;\n}');
     expect(studioCss).toContain("[data-theme='dark'] .mermaid-block,\n[data-theme='dark'] .mermaid-block.mermaid-ready,\n[data-theme='dark'] .mermaid-card {\n  background-color: #1A1D24;");
     expect(studioCss).toContain('#252A34');
     expect(studioCss).toContain('#3A4150');

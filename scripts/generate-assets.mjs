@@ -385,8 +385,8 @@ function buildScreenshot4Svg() {
   </svg>`;
 }
 
-// 1. Extension icons (16, 32, 48, 128)
-for (const size of [16, 32, 48, 128]) {
+// 1. Extension icons (16, 32, 48, 64, 128)
+for (const size of [16, 32, 48, 64, 128]) {
   const pngBuffer = renderSvgToRgbaPng(buildIconSvg(size), size);
   const outPath = path.join(ICONS_DIR, `icon${size}.png`);
   fs.writeFileSync(outPath, pngBuffer);

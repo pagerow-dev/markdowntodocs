@@ -4,3 +4,8 @@ release/
 .DS_Store
 .env*
 *.log
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+*token*.json
