@@ -152,7 +152,6 @@ const fontPickerPopover = optEl<HTMLDivElement>('font-picker-popover');
 const btnSizePicker = optEl<HTMLButtonElement>('btn-size-picker');
 const sizePickerLabel = optEl<HTMLSpanElement>('size-picker-label');
 const sizePickerPopover = optEl<HTMLDivElement>('size-picker-popover');
-const sampleStatusBadge = optEl<HTMLSpanElement>('sample-status-badge');
 const pageSetupLiveLabel = optEl<HTMLSpanElement>('page-setup-live-label');
 const pdfBtnSub = optEl<HTMLSpanElement>('pdf-btn-sub');
 const btnSampleMenu = el<HTMLButtonElement>('btn-sample');
@@ -364,9 +363,19 @@ function showEarlyAccessCard(durationMs = 6000): void {
 
 function applyFileSchemeAccessState(allowed: boolean): void {
   if (!fileAccessStatusBtn) return;
-  fileAccessStatusBtn.textContent = allowed
+  const fullLabel = allowed
     ? 'Local .md Auto-Open: Active'
-    : 'Local .md Auto-Open: Setup';
+    : 'Local .md Auto-Open: Setup — click for instructions';
+  fileAccessStatusBtn.textContent = '';
+  const dot = document.createElement('span');
+  dot.className = 'file-access-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.className = 'file-access-label';
+  label.textContent = 'Auto-Open';
+  fileAccessStatusBtn.append(dot, label);
+  fileAccessStatusBtn.title = fullLabel;
+  fileAccessStatusBtn.setAttribute('aria-label', fullLabel);
   fileAccessStatusBtn.classList.toggle('file-access-active', allowed);
   fileAccessStatusBtn.classList.toggle('file-access-setup', !allowed);
 }
@@ -455,16 +464,27 @@ function formatActionSummary(
   return `${prefix} — ${head} & ${tail}`;
 }
 
-function setCleanupStatusSummary(message: string | null): void {
+function setCleanupStatusSummary(message: { full: string; short: string } | string | null): void {
   if (!cleanupStatusSummaryEl) return;
   if (!message) {
     cleanupStatusSummaryEl.textContent = '';
     cleanupStatusSummaryEl.classList.add('hidden');
     cleanupStatusSummaryEl.removeAttribute('title');
+    cleanupStatusSummaryEl.removeAttribute('aria-label');
     return;
   }
-  cleanupStatusSummaryEl.textContent = message;
-  cleanupStatusSummaryEl.title = message;
+  const full = typeof message === 'string' ? message : message.full;
+  const short = typeof message === 'string' ? message : message.short;
+  cleanupStatusSummaryEl.textContent = '';
+  const fullSpan = document.createElement('span');
+  fullSpan.className = 'cleanup-full';
+  fullSpan.textContent = full;
+  const shortSpan = document.createElement('span');
+  shortSpan.className = 'cleanup-short';
+  shortSpan.textContent = short;
+  cleanupStatusSummaryEl.append(fullSpan, shortSpan);
+  cleanupStatusSummaryEl.title = full;
+  cleanupStatusSummaryEl.setAttribute('aria-label', full);
   cleanupStatusSummaryEl.classList.remove('hidden');
 }
 
@@ -473,23 +493,38 @@ function formatStatusCleanupSummary(
   rawMd: string,
   cleanedMd: string,
   stats?: CleanAiStats
-): string {
+): { full: string; short: string } {
   const counts = countMarkdownArtifacts(rawMd, cleanedMd);
-  const parts: string[] = [];
-  if (counts.tables > 0) parts.push(`${counts.tables} table${counts.tables === 1 ? '' : 's'}`);
-  if (counts.equations > 0) parts.push(`${counts.equations} equation${counts.equations === 1 ? '' : 's'}`);
-  if (counts.diagrams > 0) parts.push(`${counts.diagrams} diagram${counts.diagrams === 1 ? '' : 's'}`);
+  const fullParts: string[] = [];
+  const shortParts: string[] = [];
+  if (counts.tables > 0) {
+    fullParts.push(`${counts.tables} table${counts.tables === 1 ? '' : 's'}`);
+    shortParts.push(`${counts.tables} tbl`);
+  }
+  if (counts.equations > 0) {
+    fullParts.push(`${counts.equations} equation${counts.equations === 1 ? '' : 's'}`);
+    shortParts.push(`${counts.equations} eq`);
+  }
+  if (counts.diagrams > 0) {
+    fullParts.push(`${counts.diagrams} diagram${counts.diagrams === 1 ? '' : 's'}`);
+    shortParts.push(`${counts.diagrams} diag`);
+  }
   const markersCount = stats?.markersRemoved ?? (rawMd !== cleanedMd ? 1 : 0);
   if (markersCount > 0) {
-    parts.push(`${markersCount} AI marker${markersCount === 1 ? '' : 's'} cleaned`);
+    fullParts.push(`${markersCount} AI marker${markersCount === 1 ? '' : 's'} cleaned`);
+    shortParts.push(`${markersCount} AI`);
   }
   if (stats && stats.linksStripped > 0) {
-    parts.push(`${stats.linksStripped} link${stats.linksStripped === 1 ? '' : 's'} stripped`);
+    fullParts.push(`${stats.linksStripped} link${stats.linksStripped === 1 ? '' : 's'} stripped`);
+    shortParts.push(`${stats.linksStripped} link`);
   }
-  if (parts.length === 0) {
-    return `✓ ${verb}: ready`;
+  if (fullParts.length === 0) {
+    return { full: `✓ ${verb}: ready`, short: '✓ Ready' };
   }
-  return `✓ ${verb}: ${parts.join(' · ')}`;
+  return {
+    full: `✓ ${verb}: ${fullParts.join(' · ')}`,
+    short: `✓ ${shortParts.join(' · ')}`,
+  };
 }
 
 function applyThemePreference(pref: ThemePreference): void {
@@ -599,27 +634,57 @@ function updateSettingsSummary(): void {
   const eff = getEffectivePageMm(currentPageSize, currentOrientation);
   const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
 
-  const dimLabel =
-    currentPageSize === 'letter'
-      ? currentOrientation === 'landscape'
-        ? 'Letter (11 × 8.5 in)'
-        : 'Letter (8.5 × 11 in)'
-      : currentPageSize === 'legal'
-        ? currentOrientation === 'landscape'
-          ? 'Legal (14 × 8.5 in)'
-          : 'Legal (8.5 × 14 in)'
-        : `${meta.shortLabel} (${eff.widthMm} × ${eff.heightMm} mm)`;
+  const makeSpan = (className: string, text: string): HTMLSpanElement => {
+    const span = document.createElement('span');
+    span.className = className;
+    span.textContent = text;
+    return span;
+  };
+
+  docSettingsSummaryEl.textContent = '';
 
   if (currentPaginationMode === 'single-page') {
-    docSettingsSummaryEl.textContent =
-      `${eff.widthMm} mm × Auto Height · Single-Page · Continuous · ${currentFontSizePt} pt · ${fontLabel}`;
+    const fullText = `${eff.widthMm} mm × Auto Height · Single-Page · Continuous · ${currentFontSizePt} pt · ${fontLabel}`;
+    docSettingsSummaryEl.append(
+      makeSpan('summary-paper', `${eff.widthMm} mm × Auto`),
+      makeSpan('summary-dim', ' Height'),
+      makeSpan('summary-secondary', ' · Single-Page · Continuous'),
+      makeSpan('summary-sep', ' · '),
+      makeSpan('summary-typo', `${currentFontSizePt} pt · ${fontLabel}`)
+    );
+    docSettingsSummaryEl.title = fullText;
+    docSettingsSummaryEl.setAttribute('aria-label', fullText);
     return;
   }
 
+  const dimOnly =
+    currentPageSize === 'letter'
+      ? currentOrientation === 'landscape'
+        ? '11 × 8.5 in'
+        : '8.5 × 11 in'
+      : currentPageSize === 'legal'
+        ? currentOrientation === 'landscape'
+          ? '14 × 8.5 in'
+          : '8.5 × 14 in'
+        : `${eff.widthMm} × ${eff.heightMm} mm`;
+
   const orientationLabel = currentOrientation === 'landscape' ? 'Landscape' : 'Portrait';
   const marginLabel = PAGE_MARGINS[currentPageMargin]?.shortLabel || 'Normal Margins';
-  docSettingsSummaryEl.textContent =
-    `${dimLabel} · ${orientationLabel} · Multi-Page · ${marginLabel} · ${currentFontSizePt} pt · ${fontLabel}`;
+  const fullText = `${meta.shortLabel} (${dimOnly}) · ${orientationLabel} · Multi-Page · ${marginLabel} · ${currentFontSizePt} pt · ${fontLabel}`;
+
+  const paperSpan = makeSpan('summary-paper', meta.shortLabel);
+  paperSpan.append(makeSpan('summary-dim', ` (${dimOnly})`));
+
+  docSettingsSummaryEl.append(
+    paperSpan,
+    makeSpan('summary-sep', ' · '),
+    makeSpan('summary-orient', orientationLabel),
+    makeSpan('summary-secondary', ` · Multi-Page · ${marginLabel}`),
+    makeSpan('summary-sep', ' · '),
+    makeSpan('summary-typo', `${currentFontSizePt} pt · ${fontLabel}`)
+  );
+  docSettingsSummaryEl.title = fullText;
+  docSettingsSummaryEl.setAttribute('aria-label', fullText);
 }
 
 function renderPageBreakGuides(): void {
@@ -1190,8 +1255,17 @@ function renderPreview(): void {
   attachTableExportToolbars();
   renderOutline(md);
   const stats = computeDocStats(md);
-  docStatsEl.textContent = `${stats.words} words · ${stats.readingMinutes} min read`;
+  docStatsEl.textContent = '';
+  const wordsSpan = document.createElement('span');
+  wordsSpan.className = 'stat-words';
+  wordsSpan.textContent = `${stats.words} words`;
+  const readSpan = document.createElement('span');
+  readSpan.className = 'stat-read-time';
+  readSpan.textContent = ` · ${stats.readingMinutes} min read`;
+  docStatsEl.append(wordsSpan, readSpan);
+  docStatsEl.title = `${stats.words} words · ${stats.readingMinutes} min read`;
   filenameEl.textContent = currentFilename;
+  filenameEl.title = currentFilename;
   void hydrateMermaidPreview(md);
   if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
@@ -1967,9 +2041,6 @@ function syncActiveSamplePresetUi(activeId: SamplePresetId | null): void {
     item.classList.toggle('is-active', isMatch);
     item.setAttribute('aria-checked', String(isMatch));
   });
-  if (sampleStatusBadge) {
-    sampleStatusBadge.classList.toggle('hidden', activeId === null);
-  }
 }
 
 function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {

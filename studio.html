@@ -18,20 +18,12 @@
             <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
           </svg>
         </span>
-        <div class="brand-title-wrap">
-          <span id="app-brand-title" class="brand-title" data-preserve-title="true">Markdown to Docs</span>
+        <div id="app-brand-title" class="brand-title-wrap" data-preserve-title="true">
+          <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
+          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
         </div>
       </div>
 
-      <div class="header-right-compact">
-        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Cycle theme: Auto → Light → Dark">
-          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
-          <span id="theme-cycle-label">Auto</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="studio-action-bar">
       <div class="actions-group">
         <button id="btn-copy-rich" class="btn btn-primary btn-copy-hero" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">
           <span class="btn-primary-main">Copy for Google Docs</span>
@@ -132,8 +124,16 @@
             </div>
           </div>
         </div>
+        <span class="header-divider header-theme-divider" aria-hidden="true"></span>
       </div>
-    </div>
+
+      <div class="header-right-compact">
+        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Cycle theme: Auto → Light → Dark">
+          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Auto</span>
+        </button>
+      </div>
+    </header>
 
     <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
       <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
@@ -221,10 +221,7 @@
       <section class="pane editor-pane">
         <div class="pane-toolbar-stack">
           <div class="pane-header-bar">
-            <span class="pane-title-wrap">
-              <span class="pane-title">Markdown</span>
-              <span id="sample-status-badge" class="sample-status-badge hidden" title="Unmodified sample template">Sample</span>
-            </span>
+            <span class="pane-title">Markdown</span>
             <div class="pane-controls">
               <button id="btn-paste-ai" class="btn btn-sm btn-key-paste" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -337,13 +334,14 @@
               </svg>
               <span>100% Local</span>
             </span>
-            <button id="btn-file-access-status" class="file-access-badge file-access-setup" type="button" title="Check or configure Chrome permission for double-clicking local .md files">
-              Local .md Auto-Open: Setup
+            <button id="btn-file-access-status" class="file-access-badge file-access-setup" type="button" title="Local .md Auto-Open: Setup" aria-label="Local .md Auto-Open: Setup">
+              <span class="file-access-dot" aria-hidden="true"></span>
+              <span class="file-access-label">Auto-Open</span>
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
             <span id="filename-indicator">q4-business-report.md</span>
             <span class="footer-sep" aria-hidden="true">·</span>
-            <span id="doc-stats">0 words · 0 min read</span>
+            <span id="doc-stats"><span class="stat-words">0 words</span><span class="stat-read-time"> · 0 min read</span></span>
             <span id="cleanup-status-summary" class="cleanup-status-summary hidden" role="status" aria-live="polite"></span>
           </div>
           <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>

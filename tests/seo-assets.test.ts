@@ -140,9 +140,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221a"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221a"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221a"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221b"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221b"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221b"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('Processed locally in your browser · No uploads · No sign-up');
     expect(indexHtml).toContain('class="header-actions"');
@@ -342,7 +342,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
 
     const headerMatch = indexHtml.match(/<header[^>]*>[\s\S]*?<\/header>/);
     expect(headerMatch).not.toBeNull();
-    expect(headerMatch![0]).toContain('Markdown to Docs');
+    expect(headerMatch![0]).toContain('Markdown Viewer, Editor &amp; Converter');
+    expect(headerMatch![0]).toContain('to Google Docs, Word &amp; PDF');
     expect(headerMatch![0]).toContain('How It Works');
     expect(headerMatch![0]).toContain('Guides');
     expect(headerMatch![0]).toContain('Support');

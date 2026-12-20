@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://markdowntodocs.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221a" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261221a" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261221b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -140,7 +140,8 @@
           </svg>
         </span>
         <div id="app-brand-title" class="brand-title-wrap" data-preserve-title="true">
-          <span class="brand-line-1">Markdown to Docs</span>
+          <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
+          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
         </div>
       </a>
 
@@ -198,6 +199,16 @@
   <section id="live-studio" class="studio-shell web-studio-frame" aria-label="Live Studio Workspace">
     <div class="studio-frame-inner">
       <div class="studio-action-bar">
+        <span class="studio-action-title">
+          <span class="m-studio-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+              <rect width="128" height="128" rx="26" fill="#C62828"/>
+              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span>Live Studio</span>
+        </span>
         <div class="actions-group">
           <button id="btn-copy-rich" class="btn btn-primary btn-copy-hero" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">
             <span class="btn-primary-main">Copy for Google Docs</span>
@@ -351,10 +362,7 @@
         <section class="pane editor-pane">
           <div class="pane-toolbar-stack">
             <div class="pane-header-bar">
-              <span class="pane-title-wrap">
-                <span class="pane-title">Markdown</span>
-                <span id="sample-status-badge" class="sample-status-badge hidden" title="Unmodified sample template">Sample</span>
-              </span>
+              <span class="pane-title">Markdown</span>
               <div class="pane-controls">
                 <button id="btn-paste-ai" class="btn btn-sm btn-key-paste" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -470,7 +478,7 @@
               <span class="footer-sep" aria-hidden="true">·</span>
               <span id="filename-indicator">q4-business-report.md</span>
               <span class="footer-sep" aria-hidden="true">·</span>
-              <span id="doc-stats">0 words · 0 min read</span>
+              <span id="doc-stats"><span class="stat-words">0 words</span><span class="stat-read-time"> · 0 min read</span></span>
               <span id="cleanup-status-summary" class="cleanup-status-summary hidden" role="status" aria-live="polite"></span>
             </div>
             <button id="btn-save-md" class="btn btn-xs" type="button" title="Download current Markdown file">Save .md</button>
@@ -1451,6 +1459,6 @@ $$T = \frac{N}{R_{parse}}$$
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261221a" defer></script>
+  <script src="./assets/studio-web.js?v=20261221b" defer></script>
 </body>
 </html>

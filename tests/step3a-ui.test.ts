@@ -35,8 +35,10 @@ describe('Step 3A Unified Light UI', () => {
       expect(html).toContain('id="btn-find"');
       expect(html).toContain('id="outline-list"');
       expect(html).toContain('id="chk-strip-source-links"');
-      expect(html).toContain('id="sample-status-badge"');
+      expect(html).not.toContain('id="sample-status-badge"');
       expect(html).not.toContain('id="btn-tools-menu"');
+      expect(html).toContain('Markdown Viewer, Editor &amp; Converter');
+      expect(html).toContain('to Google Docs, Word &amp; PDF');
 
       // Right pane: Styles [PRO] ▾ with caret strictly after PRO
       expect(html).toContain('id="btn-quick-styles"');
@@ -70,6 +72,15 @@ describe('Step 3A Unified Light UI', () => {
       expect(html).toContain('id="mobile-bottom-bar"');
       expect(html).not.toContain('href="#"');
     }
+
+    const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
+    expect(studioHtml).toContain('Auto-Open');
+    expect(studioHtml).toContain('title="Local .md Auto-Open: Setup"');
+    expect(studioHtml).not.toContain('<div class="studio-action-bar">');
+
+    const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
+    expect(indexHtml).toContain('class="studio-action-title"');
+    expect(indexHtml).toContain('?v=20261221b');
   });
 
   it('syncs site copy with Step 2 (14+ AI, 10–24 pt, no jargon, collapsed license key, no modal dup)', () => {
