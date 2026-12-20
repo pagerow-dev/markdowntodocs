@@ -61,6 +61,10 @@ import {
   recordSuccessfulAction,
 } from './rating';
 import {
+  formatPageSettingsLabel,
+  formatPdfButtonCaption,
+} from './lib/uiLabels';
+import {
   resolveInitialDraft,
   shouldProtectCurrentDraft,
   stripUtf8Bom,
@@ -136,8 +140,13 @@ const eaToastEl = el<HTMLDivElement>('early-access-toast');
 const fileAccessStatusBtn = optEl<HTMLButtonElement>('btn-file-access-status');
 const localSetupModal = el<HTMLDivElement>('local-setup-modal');
 
-const btnFormatMenu = el<HTMLButtonElement>('btn-format-menu');
-const formatMenuPopover = el<HTMLDivElement>('format-menu-popover');
+const btnFormatMenu = optEl<HTMLButtonElement>('btn-format-menu');
+const formatMenuPopover = optEl<HTMLDivElement>('format-menu-popover');
+const btnToolsMenu = optEl<HTMLButtonElement>('btn-tools-menu');
+const toolsMenuPopover = optEl<HTMLDivElement>('tools-menu-popover');
+const sampleStatusBadge = optEl<HTMLSpanElement>('sample-status-badge');
+const pageSetupLiveLabel = optEl<HTMLSpanElement>('page-setup-live-label');
+const pdfBtnSub = optEl<HTMLSpanElement>('pdf-btn-sub');
 const btnSampleMenu = el<HTMLButtonElement>('btn-sample');
 const sampleMenuPopover = optEl<HTMLDivElement>('sample-menu-popover');
 const chkStripSourceLinks = optEl<HTMLInputElement>('chk-strip-source-links');
@@ -163,8 +172,8 @@ const pageBreakGuides = el<HTMLDivElement>('page-break-guides');
 const findBar = el<HTMLDivElement>('find-bar');
 const findInput = el<HTMLInputElement>('find-input');
 const findCount = el<HTMLSpanElement>('find-count');
-const btnOutlineMenu = el<HTMLButtonElement>('btn-outline-menu');
-const outlineMenuPopover = el<HTMLDivElement>('outline-menu-popover');
+const btnOutlineMenu = optEl<HTMLButtonElement>('btn-outline-menu');
+const outlineMenuPopover = optEl<HTMLDivElement>('outline-menu-popover');
 const outlineListEl = el<HTMLElement>('outline-list');
 const zoomOutBtn = el<HTMLButtonElement>('btn-zoom-out');
 const zoomAutoBtn = el<HTMLButtonElement>('btn-zoom-auto');
@@ -470,7 +479,7 @@ function formatStatusCleanupSummary(
     parts.push(`${stats.linksStripped} link${stats.linksStripped === 1 ? '' : 's'} stripped`);
   }
   if (parts.length === 0) {
-    return `✓ ${verb}: Markdown ready`;
+    return `✓ ${verb}: ready`;
   }
   return `✓ ${verb}: ${parts.join(' · ')}`;
 }
@@ -540,7 +549,7 @@ function applyViewMode(mode: ViewMode): void {
         ? 'Preview only (click to switch layout)'
         : 'Editor only (click to switch layout)';
   viewModeBtn.setAttribute('title', viewModeTitle);
-  viewModeBtn.setAttribute('aria-label', mode === 'split' ? 'Side by side layout' : viewModeTitle);
+  viewModeBtn.setAttribute('aria-label', mode === 'split' ? 'Side by side' : viewModeTitle);
   if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
       applySheetAutoFit();
@@ -812,6 +821,16 @@ function applyPreviewSettings(): void {
   chkPageNumbers.checked = showPageNumbers;
 
   updateSettingsSummary();
+  if (pageSetupLiveLabel) {
+    pageSetupLiveLabel.textContent = formatPageSettingsLabel(
+      currentPageSize,
+      currentDocFont,
+      currentFontSizePt
+    );
+  }
+  if (pdfBtnSub) {
+    pdfBtnSub.textContent = formatPdfButtonCaption(currentPageSize);
+  }
   if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
       applySheetAutoFit();
@@ -1491,12 +1510,13 @@ async function performRichCopy(): Promise<void> {
       preRenderedMedia,
     });
 
+    const copyLabelEl = copyRichBtn.querySelector<HTMLElement>('.btn-primary-main') || copyRichBtn;
     copyBtnTimer && window.clearTimeout(copyBtnTimer);
     copyRichBtn.classList.add('btn-copied');
-    copyRichBtn.textContent = '✓ Copied! Ready to Paste';
+    copyLabelEl.textContent = '✓ Copied! Ready to Paste';
     copyBtnTimer = window.setTimeout(() => {
       copyRichBtn.classList.remove('btn-copied');
-      copyRichBtn.textContent = 'Copy for Google Docs';
+      copyLabelEl.textContent = 'Copy for Google Docs';
     }, 4000);
 
     const summary = formatActionSummary('copy', raw, cleaned);
@@ -1690,8 +1710,11 @@ function initWebsiteCwsButtons(): void {
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
       btn.setAttribute('title', 'Install from Chrome Web Store');
-      if (fullSpan) fullSpan.textContent = 'Get Chrome Extension';
-      if (shortSpan) shortSpan.textContent = 'Get Extension';
+      btn.classList.remove('hidden');
+      if (fullSpan) fullSpan.textContent = btn.hasAttribute('data-cws-header-cta') ? 'Add to Chrome' : 'Get Chrome Extension';
+      if (shortSpan) shortSpan.textContent = 'Add';
+    } else if (btn.hasAttribute('data-cws-header-cta')) {
+      btn.classList.add('hidden');
     } else {
       btn.href = '#live-studio';
       btn.removeAttribute('target');
@@ -1933,7 +1956,11 @@ function syncActiveSamplePresetUi(activeId: SamplePresetId | null): void {
   document.querySelectorAll<HTMLButtonElement>('.sample-preset-item[data-sample-preset]').forEach((item) => {
     const isMatch = activeId !== null && item.getAttribute('data-sample-preset') === activeId;
     item.classList.toggle('is-active', isMatch);
+    item.setAttribute('aria-checked', String(isMatch));
   });
+  if (sampleStatusBadge) {
+    sampleStatusBadge.classList.toggle('hidden', activeId === null);
+  }
 }
 
 function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
@@ -2199,6 +2226,14 @@ if (sampleMenuPopover) {
 }
 
 el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
+  closeAllToolbarPopovers();
+  const protect = shouldProtectCurrentDraft(
+    textarea.value,
+    SAMPLE_PRESETS.map((p) => p.markdown)
+  );
+  const backup: DraftSnapshot | null = protect
+    ? { markdown: textarea.value, filename: currentFilename, isMerged: draftIsMerged }
+    : null;
   textarea.value = '';
   currentFilename = 'untitled.md';
   draftIsMerged = false;
@@ -2209,6 +2244,21 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   setCleanupStatusSummary(null);
   renderPreview();
   scheduleSaveDraft();
+  if (backup) {
+    lastDraftBackup = backup;
+    showToast('Cleared editor', 9000, {
+      label: 'Undo',
+      onClick: () => {
+        textarea.value = backup.markdown;
+        currentFilename = backup.filename;
+        draftIsMerged = backup.isMerged;
+        lastDraftBackup = null;
+        renderPreview();
+        scheduleSaveDraft();
+        showToast(`Restored ${backup.filename}`, 3500);
+      },
+    });
+  }
 });
 
 const fileInput = el<HTMLInputElement>('file-input');
@@ -2366,8 +2416,9 @@ document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => 
 });
 
 const TOOLBAR_POPOVERS: HTMLElement[] = [
-  formatMenuPopover,
-  outlineMenuPopover,
+  ...(toolsMenuPopover ? [toolsMenuPopover] : []),
+  ...(formatMenuPopover ? [formatMenuPopover] : []),
+  ...(outlineMenuPopover ? [outlineMenuPopover] : []),
   quickStylesPopover,
   pageSetupPopover,
   moreMenuPopover,
@@ -2393,9 +2444,10 @@ function isMobilePopoverViewport(): boolean {
 }
 
 const MOBILE_SHEET_TITLES: Record<string, string> = {
+  'tools-menu-popover': 'Tools',
   'format-menu-popover': 'Format',
-  'quick-styles-popover': 'Quick Styles',
-  'page-setup-popover': 'Page & PDF',
+  'quick-styles-popover': 'Styles',
+  'page-setup-popover': 'Page settings',
   'sample-menu-popover': 'Samples',
   'outline-menu-popover': 'Outline',
   'more-menu-popover': 'More',
@@ -2449,13 +2501,7 @@ function restorePopoverHome(popover: HTMLElement): void {
 
 function syncMobilePopoverBackdrop(): void {
   if (!popoverMobileBackdrop) return;
-  const anyOpen =
-    !formatMenuPopover.classList.contains('hidden') ||
-    !outlineMenuPopover.classList.contains('hidden') ||
-    !quickStylesPopover.classList.contains('hidden') ||
-    !pageSetupPopover.classList.contains('hidden') ||
-    !moreMenuPopover.classList.contains('hidden') ||
-    Boolean(sampleMenuPopover && !sampleMenuPopover.classList.contains('hidden'));
+  const anyOpen = TOOLBAR_POPOVERS.some((p) => !p.classList.contains('hidden'));
   popoverMobileBackdrop.classList.toggle('hidden', !anyOpen);
 }
 
@@ -2464,9 +2510,10 @@ function closeAllToolbarPopovers(): void {
     popover.classList.add('hidden');
     restorePopoverHome(popover);
   }
-  btnFormatMenu.setAttribute('aria-expanded', 'false');
+  btnToolsMenu?.setAttribute('aria-expanded', 'false');
+  btnFormatMenu?.setAttribute('aria-expanded', 'false');
   btnSampleMenu.setAttribute('aria-expanded', 'false');
-  btnOutlineMenu.setAttribute('aria-expanded', 'false');
+  btnOutlineMenu?.setAttribute('aria-expanded', 'false');
   btnQuickStyles.setAttribute('aria-expanded', 'false');
   btnPageSetup.setAttribute('aria-expanded', 'false');
   btnMoreMenu.setAttribute('aria-expanded', 'false');
@@ -2552,34 +2599,102 @@ optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async
   }
 });
 
-// Outline ▾ Popover in Markdown Input toolbar
-btnOutlineMenu.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const willOpen = outlineMenuPopover.classList.contains('hidden');
-  closeAllToolbarPopovers();
-  if (willOpen) {
-    renderOutline(textarea.value);
-    mountPopoverForViewport(outlineMenuPopover);
-  }
-  outlineMenuPopover.classList.toggle('hidden', !willOpen);
-  btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
-  syncMobilePopoverBackdrop();
-});
-outlineMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+// Unified Tools ▾ Popover (Format + Find + Clear + Outline)
+if (btnToolsMenu && toolsMenuPopover) {
+  btnToolsMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = toolsMenuPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    if (willOpen) {
+      renderOutline(textarea.value);
+      mountPopoverForViewport(toolsMenuPopover);
+    }
+    toolsMenuPopover.classList.toggle('hidden', !willOpen);
+    btnToolsMenu.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  toolsMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+}
 
-// Format ▾ Popover
-btnFormatMenu.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const willOpen = formatMenuPopover.classList.contains('hidden');
+// Reset Formatting button inside More ▾
+optEl<HTMLButtonElement>('btn-reset-formatting')?.addEventListener('click', () => {
+  currentQuickStyle = 'clean-sans';
+  currentDocFont = 'arial';
+  currentFontSizePt = 11;
+  currentLineSpacing = '1.15';
+  currentOrientation = 'portrait';
+  currentPaginationMode = 'multi-page';
+  currentPageMargin = 'normal';
+  currentPageSize = detectDefaultPageSize();
+  currentDocAccent = 'slate';
+  showDocTitleHeader = false;
+  showPageNumbers = false;
+  previewZoom = 'auto';
+  previewScroll.scrollLeft = 0;
+  applyDocAccent(currentDocAccent);
+  applyPreviewSettings();
+  void setStorageValues({
+    quickStyle: currentQuickStyle,
+    docFont: currentDocFont,
+    fontSizePt: currentFontSizePt,
+    lineSpacing: currentLineSpacing,
+    orientation: currentOrientation,
+    paginationMode: currentPaginationMode,
+    pageMargin: currentPageMargin,
+    pageSize: currentPageSize,
+    pageSizeManual: false,
+    docAccent: currentDocAccent,
+    showDocTitleHeader: false,
+    showPageNumbers: false,
+    previewZoom: 'auto',
+  });
   closeAllToolbarPopovers();
-  if (willOpen) {
-    mountPopoverForViewport(formatMenuPopover);
-  }
-  formatMenuPopover.classList.toggle('hidden', !willOpen);
-  btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
-  syncMobilePopoverBackdrop();
+  showToast('Reset formatting to default');
 });
-formatMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+
+// Sticky mobile bottom action bar delegation
+document.querySelectorAll<HTMLButtonElement>('[data-mobile-action]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const action = btn.getAttribute('data-mobile-action');
+    if (action === 'copy') copyRichBtn.click();
+    else if (action === 'word') optEl<HTMLButtonElement>('btn-download-docx')?.click();
+    else if (action === 'pdf') optEl<HTMLButtonElement>('btn-download-pdf')?.click();
+    else if (action === 'more') btnMoreMenu.click();
+  });
+});
+
+// Outline ▾ Popover in Markdown Input toolbar (legacy direct trigger if present)
+if (btnOutlineMenu && outlineMenuPopover) {
+  btnOutlineMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = outlineMenuPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    if (willOpen) {
+      renderOutline(textarea.value);
+      mountPopoverForViewport(outlineMenuPopover);
+    }
+    outlineMenuPopover.classList.toggle('hidden', !willOpen);
+    btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  outlineMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+}
+
+// Format ▾ Popover (legacy direct trigger if present)
+if (btnFormatMenu && formatMenuPopover) {
+  btnFormatMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = formatMenuPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    if (willOpen) {
+      mountPopoverForViewport(formatMenuPopover);
+    }
+    formatMenuPopover.classList.toggle('hidden', !willOpen);
+    btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  formatMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+}
 
 // Quick Styles ▾ Popover
 btnQuickStyles.addEventListener('click', (e) => {
@@ -2764,6 +2879,7 @@ function jumpToFindMatch(index: number): void {
 }
 
 el<HTMLButtonElement>('btn-find').addEventListener('click', () => {
+  closeAllToolbarPopovers();
   const willOpen = findBar.classList.contains('hidden');
   findBar.classList.toggle('hidden', !willOpen);
   if (willOpen) {

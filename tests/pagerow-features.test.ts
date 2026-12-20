@@ -175,7 +175,8 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioHtml).toContain('markdowntodocs.com');
     expect(studioHtml).not.toContain('PageRow');
     expect(studioHtml).toContain('btn-key-paste');
-    expect(studioHtml).toContain('btn-key-action');
+    expect(studioHtml).toContain('btn-tier2');
+    expect(studioHtml).toContain('btn-tier3');
     expect(studioHtml).toContain('btn-utility');
     expect(studioHtml).toContain('header-divider');
     expect(studioHtml).toContain('id="btn-help"');
@@ -188,8 +189,9 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioHtml).toContain('#059669');
     expect(studioHtml).toContain('#1E293B');
     expect(studioHtml).toContain('Document Accent Colors');
-    expect(studioHtml).toContain('id="btn-outline-menu"');
-    expect(studioHtml).toContain('id="outline-menu-popover"');
+    expect(studioHtml).toContain('id="btn-tools-menu"');
+    expect(studioHtml).toContain('id="tools-menu-popover"');
+    expect(studioHtml).toContain('id="outline-list"');
     expect(studioHtml).toContain('id="sheet-stage"');
     expect(studioHtml).toContain('id="btn-zoom-out"');
     expect(studioHtml).toContain('id="btn-zoom-auto"');
@@ -219,7 +221,8 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(docsIndex).toContain('id="btn-download-pdf"');
     expect(docsIndex).toContain('id="btn-merge-files"');
     expect(docsIndex).toContain('id="btn-paste-ai"');
-    expect(docsIndex).toContain('id="btn-outline-menu"');
+    expect(docsIndex).toContain('id="btn-tools-menu"');
+    expect(docsIndex).toContain('id="outline-list"');
     expect(docsIndex).toContain('id="btn-zoom-auto"');
     expect(docsIndex).toContain('id="mermaid-zoom-modal"');
     expect(docsIndex).toContain('id="mobile-pane-switcher"');

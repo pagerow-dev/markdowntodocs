@@ -95,7 +95,7 @@ body.web-hub-page {
 
 .web-hub-page .actions-group {
   flex: 1 1 auto;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .web-more-nav {

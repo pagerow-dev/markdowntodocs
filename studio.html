@@ -10,42 +10,60 @@
 <body>
   <div class="studio-shell">
     <header class="studio-header">
-      <div class="brand-group">
+      <div class="brand-group" title="Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <rect width="128" height="128" rx="28" fill="#C62828"/>
             <path d="M13 102V26H31L48 56L65 26H83V102H66V57L48 87L30 57V102H13Z" fill="#FFFFFF"/>
             <path d="M107 26V72H118L98 103L78 72H89V26H107Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <div class="brand-title-wrap">
-          <span id="app-brand-title" class="brand-title">Markdown Viewer, Editor &amp; Converter to Google Docs, Word &amp; PDF</span>
-          <span class="brand-domain">markdowntodocs.com</span>
+          <span id="app-brand-title" class="brand-title" data-preserve-title="true">Markdown to Docs</span>
         </div>
       </div>
 
+      <div class="header-right-compact">
+        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Cycle theme: Auto → Light → Dark">
+          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Auto</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-action-bar">
       <div class="actions-group">
-        <button id="btn-copy-rich" class="btn btn-primary" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">Copy for Google Docs</button>
-        <button id="btn-download-docx" class="btn btn-export btn-key-action" type="button" title="Editable equations in Word">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="btn-copy-rich" class="btn btn-primary btn-copy-hero" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">
+          <span class="btn-primary-main">Copy for Google Docs</span>
+          <span class="btn-sub-caption">Then Ctrl+V in your doc</span>
+        </button>
+        <button id="btn-download-docx" class="btn btn-export btn-tier2" type="button" title="Free during Early Access. Later: $2.99/mo or $39 once">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="16" y1="13" x2="8" y2="13"></line>
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
-          <span>Download Word (.docx)</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span>
+          <span class="btn-tier2-copy">
+            <span class="btn-tier2-top"><span>Word (.docx)</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span></span>
+            <span class="btn-sub-caption">Editable equations</span>
+          </span>
         </button>
-        <button id="btn-download-pdf" class="btn btn-export btn-key-action" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="btn-download-pdf" class="btn btn-export btn-tier2" type="button" title="Export clean PDF without website URL header or footer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span>Download PDF</span>
+          <span class="btn-tier2-copy">
+            <span class="btn-tier2-top"><span>PDF</span></span>
+            <span id="pdf-btn-sub" class="btn-sub-caption">Clean A4 · No URL</span>
+          </span>
         </button>
+        <span class="header-divider" aria-hidden="true"></span>
         <button
           id="btn-merge-files"
-          class="btn btn-key-action"
+          class="btn btn-tier3"
           type="button"
           title="Combine multiple .md or .txt files into one document with optional page breaks and headers"
         >
@@ -54,19 +72,14 @@
             <polyline points="2 17 12 22 22 17"></polyline>
             <polyline points="2 12 12 17 22 12"></polyline>
           </svg>
-          <span>Merge .md Files</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span>
+          <span>Merge</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span>
         </button>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="btn-view-mode" class="btn btn-view-cycle btn-utility" type="button" title="Side by side (click to switch layout)" aria-label="Side by side layout">
+        <button id="btn-view-mode" class="btn btn-view-cycle btn-tier3" type="button" title="Side by side (click to switch layout)" aria-label="Side by side">
           <span id="view-mode-icon" class="btn-svg-icon" aria-hidden="true"></span>
-          <span id="view-mode-label">Split</span>
-        </button>
-        <button id="btn-theme-cycle" class="btn btn-theme-cycle btn-utility" type="button" title="Cycle theme: Auto → Light → Dark">
-          <span id="theme-cycle-icon" class="btn-svg-icon" aria-hidden="true"></span>
-          <span id="theme-cycle-label">Auto</span>
+          <span id="view-mode-label" class="view-mode-label-wide">Split</span>
         </button>
         <div class="popover-anchor">
-          <button id="btn-more-menu" class="btn btn-utility" type="button" aria-expanded="false" title="Quick Guide, PRO Early Access, Share Extension &amp; More Tools">
+          <button id="btn-more-menu" class="btn btn-tier3" type="button" aria-expanded="false" title="Quick Guide, Free vs PRO, Reset Formatting &amp; Tools">
             <span>More</span><span class="dropdown-caret" aria-hidden="true">▾</span>
           </button>
           <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Studio Tools">
@@ -82,7 +95,10 @@
               </button>
               <button id="btn-plan-badge" class="btn btn-sm more-action-btn" type="button" title="Early Access PRO Status &amp; License">
                 <span class="pro-dot" aria-hidden="true"></span>
-                <span id="plan-badge-label">PRO · Early Access</span>
+                <span id="plan-badge-label">Free vs PRO · Early Access</span>
+              </button>
+              <button id="btn-reset-formatting" class="btn btn-sm more-action-btn" type="button" title="Reset font, size, margins, and layout to default">
+                <span>Reset Formatting</span>
               </button>
               <button id="btn-local-setup" class="btn btn-sm more-action-btn" type="button" title="How to open local .md files automatically on double-click">
                 <span>Local .md Auto-Open Setup</span>
@@ -117,7 +133,7 @@
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
       <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
@@ -200,23 +216,15 @@
       </div>
     </section>
 
-    <div id="scenario-bar" class="scenario-bar" role="group" aria-label="Try a scenario">
-      <span class="scenario-bar-label">Try a scenario:</span>
-      <div class="scenario-bar-chips">
-        <button class="scenario-chip is-active" data-sample-preset="business-report" type="button" aria-pressed="true">Business Report</button>
-        <button class="scenario-chip" data-sample-preset="university-paper" type="button" aria-pressed="false">University Paper</button>
-        <button class="scenario-chip" data-sample-preset="math-homework" type="button" aria-pressed="false">Math Homework</button>
-        <button class="scenario-chip" data-sample-preset="meeting-notes" type="button" aria-pressed="false">Meeting Notes</button>
-        <button class="scenario-chip" data-sample-preset="technical-spec" type="button" aria-pressed="false">Technical Spec</button>
-      </div>
-    </div>
-
     <main id="workspace" class="workspace" data-view-mode="split">
-      <!-- Left Column: Markdown Input (single 42px header bar) -->
+      <!-- Left Column: Markdown (clean single bar) -->
       <section class="pane editor-pane">
         <div class="pane-toolbar-stack">
           <div class="pane-header-bar">
-            <span class="pane-title">Markdown Input</span>
+            <span class="pane-title-wrap">
+              <span class="pane-title">Markdown</span>
+              <span id="sample-status-badge" class="sample-status-badge hidden" title="Unmodified sample template">Sample</span>
+            </span>
             <div class="pane-controls">
               <button id="btn-paste-ai" class="btn btn-sm btn-key-paste" type="button" title="Paste &amp; clean AI response or Markdown from clipboard">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -252,38 +260,41 @@
                 </div>
               </div>
               <div class="popover-anchor">
-                <button id="btn-outline-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Jump to section heading"><span>Outline</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
-                <div id="outline-menu-popover" class="outline-menu-popover hidden" role="menu" aria-label="Document Outline">
-                  <div class="outline-popover-title">Document Outline</div>
-                  <nav id="outline-list" class="outline-list"></nav>
-                </div>
-              </div>
-              <div class="popover-anchor">
-                <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" title="Insert Markdown formatting"><span>Format</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
-                <div id="format-menu-popover" class="format-menu-popover hidden" role="menu" aria-label="Markdown formatting tools">
-                  <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
-                  <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
-                  <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
-                  <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
-                  <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
-                  <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
-                  <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
-                  <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
-                  <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
-                  <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                <button id="btn-tools-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="dialog" title="Format, Find, Clear &amp; Outline"><span>Tools</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
+                <div id="tools-menu-popover" class="tools-menu-popover hidden" role="dialog" aria-label="Tools">
+                  <div class="popover-section-title">Format</div>
+                  <div class="tools-fmt-grid">
+                    <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
+                    <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
+                    <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
+                    <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
+                    <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
+                    <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
+                    <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
+                    <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
+                    <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
+                    <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
+                  </div>
                   <label class="format-option-toggle" title="Strip external clickable source links when pasting AI chats">
                     <input id="chk-strip-source-links" type="checkbox" />
                     <span>Strip source links</span>
                   </label>
+                  <div class="popover-divider"></div>
+                  <div class="tools-action-row">
+                    <button id="btn-find" class="btn btn-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <span>Find</span>
+                    </button>
+                    <button id="btn-clear" class="btn btn-sm btn-utility" type="button" title="Clear editor (with Undo)">Clear</button>
+                  </div>
+                  <div class="popover-divider"></div>
+                  <div class="outline-popover-title">Outline</div>
+                  <nav id="outline-list" class="outline-list"></nav>
                 </div>
               </div>
-              <button id="btn-find" class="btn btn-icon-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </button>
-              <button id="btn-clear" class="btn btn-sm btn-utility" type="button">Clear</button>
               <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
             </div>
           </div>
@@ -328,17 +339,17 @@
         </div>
       </section>
 
-      <!-- Right Column: Document Preview (single 42px header bar) -->
+      <!-- Right Column: Preview (3 clean controls: Styles PRO, A4 · Arial 11 pt ▾, Sync) -->
       <section class="pane preview-pane">
         <div class="pane-toolbar-stack">
           <div class="pane-header-bar">
-            <span class="pane-title">Document Preview</span>
+            <span class="pane-title">Preview</span>
             <div class="preview-single-controls">
               <div class="popover-anchor">
                 <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
-                  <span>Quick Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+                  <span>Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
                 </button>
-                <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Quick Styles">
+                <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Styles">
                   <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
                     <span class="quick-style-title">Clean Sans (Modern Docs)</span>
                     <span class="quick-style-sub">Arial · 11 pt · 1.15 Spacing · Portrait · Normal Margins</span>
@@ -357,33 +368,43 @@
                   </button>
                 </div>
               </div>
-              <select id="select-doc-font" class="select-ctrl select-font-ctrl" aria-label="Document font" title="Office Font">
-                <option value="arial" selected>Arial</option>
-                <option value="calibri">Calibri</option>
-                <option value="times">Times New Roman</option>
-                <option value="georgia">Georgia</option>
-                <option value="cambria">Cambria</option>
-                <option value="garamond">Garamond</option>
-                <option value="verdana">Verdana</option>
-                <option value="tahoma">Tahoma</option>
-                <option value="trebuchet">Trebuchet MS</option>
-                <option value="courier">Courier New</option>
-              </select>
-              <select id="select-font-size" class="select-ctrl select-size-ctrl" aria-label="Font size" title="Font Size">
-                <option value="10">10 pt</option>
-                <option value="11" selected>11 pt</option>
-                <option value="12">12 pt</option>
-                <option value="13">13 pt</option>
-                <option value="14">14 pt</option>
-                <option value="16">16 pt</option>
-                <option value="18">18 pt</option>
-                <option value="20">20 pt</option>
-                <option value="22">22 pt</option>
-                <option value="24">24 pt</option>
-              </select>
               <div class="popover-anchor">
-                <button id="btn-page-setup" class="btn btn-sm" type="button" aria-expanded="false" title="Paper format, PDF mode, margins, line spacing, headers &amp; accent"><span>Page &amp; PDF</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
-                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page &amp; PDF Settings">
+                <button id="btn-page-setup" class="btn btn-sm btn-live-sheet" type="button" aria-expanded="false" title="Font, size, paper format, PDF mode, margins, line spacing, headers &amp; accent"><span id="page-setup-live-label">A4 · Arial 11 pt</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
+                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page settings">
+                  <div class="popover-section-title">Typography</div>
+                  <div class="popover-two-col popover-font-row">
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-doc-font">Font</label>
+                      <select id="select-doc-font" class="select-ctrl" aria-label="Document font" title="Office Font">
+                        <option value="arial" selected>Arial</option>
+                        <option value="calibri">Calibri</option>
+                        <option value="times">Times New Roman</option>
+                        <option value="georgia">Georgia</option>
+                        <option value="cambria">Cambria</option>
+                        <option value="garamond">Garamond</option>
+                        <option value="verdana">Verdana</option>
+                        <option value="tahoma">Tahoma</option>
+                        <option value="trebuchet">Trebuchet MS</option>
+                        <option value="courier">Courier New</option>
+                      </select>
+                    </div>
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-font-size">Size</label>
+                      <select id="select-font-size" class="select-ctrl" aria-label="Font size" title="Font Size">
+                        <option value="10">10 pt</option>
+                        <option value="11" selected>11 pt</option>
+                        <option value="12">12 pt</option>
+                        <option value="13">13 pt</option>
+                        <option value="14">14 pt</option>
+                        <option value="16">16 pt</option>
+                        <option value="18">18 pt</option>
+                        <option value="20">20 pt</option>
+                        <option value="22">22 pt</option>
+                        <option value="24">24 pt</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="popover-divider"></div>
                   <div class="popover-section-title">Sheet &amp; PDF</div>
                   <div class="popover-row">
                     <label class="popover-label" for="select-page-size">Paper Format</label>
@@ -407,34 +428,43 @@
                       <label class="popover-label" for="select-pagination">PDF Mode</label>
                       <select id="select-pagination" class="select-ctrl" aria-label="PDF pagination mode" title="PDF Pagination Mode">
                         <option value="multi-page" selected>Multi-Page</option>
-                        <option value="single-page">Single-Page (No Breaks) · PRO</option>
+                        <option value="single-page">Single-Page Continuous · PRO</option>
                       </select>
+                    </div>
+                  </div>
+                  <div class="popover-row">
+                    <span class="popover-label">Export Scale (PNG / Math)</span>
+                    <div class="popover-seg-group" role="group" aria-label="Export Scale">
+                      <button class="popover-seg-btn is-active" data-export-scale="2" type="button" aria-pressed="true">Standard (2x)</button>
+                      <button class="popover-seg-btn" data-export-scale="3" type="button" aria-pressed="false"><span>High-res (3x)</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span></button>
                     </div>
                   </div>
                   <div class="popover-divider"></div>
                   <div class="popover-section-title">Margins &amp; Spacing</div>
-                  <div class="popover-row">
-                    <label class="popover-label" for="select-margin">Margins</label>
-                    <select id="select-margin" class="select-ctrl" aria-label="Page margin">
-                      <option value="none">None / Borderless (0 mm)</option>
-                      <option value="narrow">Narrow — 12.7 mm (0.5")</option>
-                      <option value="normal" selected>Normal — 25.4 mm (1.0")</option>
-                      <option value="wide">Wide — 25.4 / 50.8 mm (1" × 2")</option>
-                    </select>
-                    <p class="popover-hint">Tip: Keep Print Margins on «Default», turn off «Headers and footers», and enable «Background graphics» to keep shaded callouts &amp; table headers.</p>
+                  <div class="popover-two-col">
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-margin">Margins</label>
+                      <select id="select-margin" class="select-ctrl" aria-label="Page margin">
+                        <option value="none">None (0 mm)</option>
+                        <option value="narrow">Narrow (12.7 mm)</option>
+                        <option value="normal" selected>Normal (25.4 mm)</option>
+                        <option value="wide">Wide (25 / 51 mm)</option>
+                      </select>
+                    </div>
+                    <div class="popover-row">
+                      <label class="popover-label" for="select-line-spacing">Line Spacing</label>
+                      <select id="select-line-spacing" class="select-ctrl" aria-label="Line spacing" title="Line Spacing">
+                        <option value="1.0">1.0</option>
+                        <option value="1.15" selected>1.15</option>
+                        <option value="1.35">1.35</option>
+                        <option value="1.45">1.45</option>
+                        <option value="1.5">1.5</option>
+                        <option value="1.6">1.6</option>
+                        <option value="2.0">2.0</option>
+                      </select>
+                    </div>
                   </div>
-                  <div class="popover-row">
-                    <label class="popover-label" for="select-line-spacing">Line Spacing</label>
-                    <select id="select-line-spacing" class="select-ctrl" aria-label="Line spacing" title="Line Spacing">
-                      <option value="1.0">1.0</option>
-                      <option value="1.15" selected>1.15</option>
-                      <option value="1.35">1.35</option>
-                      <option value="1.45">1.45</option>
-                      <option value="1.5">1.5</option>
-                      <option value="1.6">1.6</option>
-                      <option value="2.0">2.0</option>
-                    </select>
-                  </div>
+                  <p class="popover-hint">Tip: Keep Print Margins on «Default», turn off «Headers and footers», and enable «Background graphics» to keep shaded callouts &amp; table headers.</p>
                   <div class="popover-divider"></div>
                   <div class="popover-section-title popover-section-with-badge">
                     <span>Headers, Footers &amp; Accent</span>
@@ -696,6 +726,13 @@
     <button id="btn-ea-toast-close" class="toast-close-btn" type="button" aria-label="Close notification">×</button>
   </div>
 
+  <div id="popover-mobile-backdrop" class="popover-mobile-backdrop hidden" aria-hidden="true"></div>
+  <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick export actions">
+    <button class="btn btn-primary mobile-bar-primary" type="button" data-mobile-action="copy">Copy for Google Docs</button>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">Word</button>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="pdf">PDF</button>
+    <button class="btn mobile-bar-more" type="button" data-mobile-action="more" aria-label="More actions">⋯</button>
+  </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
   <script type="module" src="./src/studio.ts"></script>
