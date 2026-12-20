@@ -144,6 +144,14 @@ const btnFormatMenu = optEl<HTMLButtonElement>('btn-format-menu');
 const formatMenuPopover = optEl<HTMLDivElement>('format-menu-popover');
 const btnToolsMenu = optEl<HTMLButtonElement>('btn-tools-menu');
 const toolsMenuPopover = optEl<HTMLDivElement>('tools-menu-popover');
+const btnEditorMore = optEl<HTMLButtonElement>('btn-editor-more');
+const editorMorePopover = optEl<HTMLDivElement>('editor-more-popover');
+const btnFontPicker = optEl<HTMLButtonElement>('btn-font-picker');
+const fontPickerLabel = optEl<HTMLSpanElement>('font-picker-label');
+const fontPickerPopover = optEl<HTMLDivElement>('font-picker-popover');
+const btnSizePicker = optEl<HTMLButtonElement>('btn-size-picker');
+const sizePickerLabel = optEl<HTMLSpanElement>('size-picker-label');
+const sizePickerPopover = optEl<HTMLDivElement>('size-picker-popover');
 const sampleStatusBadge = optEl<HTMLSpanElement>('sample-status-badge');
 const pageSetupLiveLabel = optEl<HTMLSpanElement>('page-setup-live-label');
 const pdfBtnSub = optEl<HTMLSpanElement>('pdf-btn-sub');
@@ -811,6 +819,7 @@ function applyPreviewSettings(): void {
 
   selectDocFont.value = currentDocFont;
   selectFontSize.value = String(currentFontSizePt);
+  syncFontAndSizeCapsuleUi();
   selectPageSize.value = currentPageSize;
   selectOrientation.value = currentOrientation;
   selectPagination.value = currentPaginationMode;
@@ -2199,18 +2208,18 @@ document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]
   });
 });
 
-if (sampleMenuPopover) {
-  btnSampleMenu.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const willOpen = sampleMenuPopover.classList.contains('hidden');
-    closeAllToolbarPopovers();
-    if (willOpen) {
-      mountPopoverForViewport(sampleMenuPopover);
-    }
-    sampleMenuPopover.classList.toggle('hidden', !willOpen);
-    btnSampleMenu.setAttribute('aria-expanded', String(willOpen));
-    syncMobilePopoverBackdrop();
-  });
+  if (sampleMenuPopover) {
+    btnSampleMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = sampleMenuPopover.classList.contains('hidden');
+      closeAllToolbarPopovers();
+      sampleMenuPopover.classList.toggle('hidden', !willOpen);
+      if (willOpen) {
+        mountPopoverForViewport(sampleMenuPopover, btnSampleMenu, 'left');
+      }
+      btnSampleMenu.setAttribute('aria-expanded', String(willOpen));
+      syncMobilePopoverBackdrop();
+    });
   sampleMenuPopover.addEventListener('click', (e) => e.stopPropagation());
   document.querySelectorAll<HTMLButtonElement>('.sample-preset-item').forEach((item) => {
     item.addEventListener('click', () => {
@@ -2418,8 +2427,11 @@ document.querySelectorAll<HTMLButtonElement>('.accent-swatch').forEach((btn) => 
 const TOOLBAR_POPOVERS: HTMLElement[] = [
   ...(toolsMenuPopover ? [toolsMenuPopover] : []),
   ...(formatMenuPopover ? [formatMenuPopover] : []),
+  ...(editorMorePopover ? [editorMorePopover] : []),
   ...(outlineMenuPopover ? [outlineMenuPopover] : []),
   quickStylesPopover,
+  ...(fontPickerPopover ? [fontPickerPopover] : []),
+  ...(sizePickerPopover ? [sizePickerPopover] : []),
   pageSetupPopover,
   moreMenuPopover,
   ...(sampleMenuPopover ? [sampleMenuPopover] : []),
@@ -2435,6 +2447,9 @@ for (const popover of TOOLBAR_POPOVERS) {
   }
 }
 
+let activePopoverEl: HTMLElement | null = null;
+let activePopoverTrigger: HTMLElement | null = null;
+
 function isMobilePopoverViewport(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -2446,12 +2461,89 @@ function isMobilePopoverViewport(): boolean {
 const MOBILE_SHEET_TITLES: Record<string, string> = {
   'tools-menu-popover': 'Tools',
   'format-menu-popover': 'Format',
+  'editor-more-popover': 'Editor tools',
   'quick-styles-popover': 'Styles',
+  'font-picker-popover': 'Document font',
+  'size-picker-popover': 'Font size',
   'page-setup-popover': 'Page settings',
   'sample-menu-popover': 'Samples',
   'outline-menu-popover': 'Outline',
   'more-menu-popover': 'More',
 };
+
+function syncFontAndSizeCapsuleUi(): void {
+  const fontMeta = OFFICE_FONTS[currentDocFont] ?? OFFICE_FONTS.arial;
+  if (fontPickerLabel) {
+    fontPickerLabel.textContent = fontMeta.label;
+    fontPickerLabel.style.fontFamily = fontMeta.cssStack;
+  }
+  if (sizePickerLabel) {
+    sizePickerLabel.textContent = `${currentFontSizePt} pt`;
+  }
+  document.querySelectorAll<HTMLButtonElement>('.font-option-item').forEach((item) => {
+    const active = item.getAttribute('data-font-value') === currentDocFont;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll<HTMLButtonElement>('.size-option-item').forEach((item) => {
+    const active = Number(item.getAttribute('data-size-value')) === currentFontSizePt;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll<HTMLButtonElement>('.quick-style-item').forEach((item) => {
+    const active = item.getAttribute('data-quick-style') === currentQuickStyle;
+    item.classList.toggle('is-active', active);
+  });
+}
+
+function positionPopoverFixed(
+  popover: HTMLElement,
+  triggerEl: HTMLElement,
+  align: 'left' | 'right' = 'left'
+): void {
+  if (popover.parentNode !== document.body) {
+    document.body.appendChild(popover);
+  }
+  popover.classList.add('is-floating-popover');
+  popover.style.top = '0px';
+  popover.style.left = '0px';
+  popover.style.right = 'auto';
+  popover.style.bottom = 'auto';
+  popover.style.maxHeight = '';
+  popover.style.visibility = 'hidden';
+
+  const triggerRect = triggerEl.getBoundingClientRect();
+  const popRect = popover.getBoundingClientRect();
+  const margin = 12;
+  const gap = 6;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  let left = align === 'right' ? triggerRect.right - popRect.width : triggerRect.left;
+  left = Math.max(margin, Math.min(left, vw - popRect.width - margin));
+
+  const spaceBelow = vh - triggerRect.bottom - gap - margin;
+  const spaceAbove = triggerRect.top - gap - margin;
+  let top = triggerRect.bottom + gap;
+  let maxHeight: number | null = null;
+
+  if (popRect.height > spaceBelow && spaceAbove > spaceBelow) {
+    const fitHeight = Math.min(popRect.height, Math.max(180, spaceAbove));
+    top = Math.max(margin, triggerRect.top - gap - fitHeight);
+    if (popRect.height > spaceAbove) {
+      maxHeight = Math.max(180, spaceAbove);
+    }
+  } else if (popRect.height > spaceBelow) {
+    maxHeight = Math.max(180, spaceBelow);
+  }
+
+  popover.style.left = `${Math.round(left)}px`;
+  popover.style.top = `${Math.round(top)}px`;
+  if (maxHeight !== null) {
+    popover.style.maxHeight = `${Math.round(maxHeight)}px`;
+  }
+  popover.style.visibility = '';
+}
 
 function ensureMobileSheetHeader(popover: HTMLElement): void {
   let header = popover.querySelector<HTMLElement>(':scope > .mobile-sheet-header');
@@ -2482,17 +2574,36 @@ function ensureMobileSheetHeader(popover: HTMLElement): void {
   popover.insertBefore(header, popover.firstChild);
 }
 
-function mountPopoverForViewport(popover: HTMLElement): void {
-  if (!isMobilePopoverViewport()) return;
-  ensureMobileSheetHeader(popover);
-  if (popover.parentNode !== document.body) {
-    document.body.appendChild(popover);
+function mountPopoverForViewport(
+  popover: HTMLElement,
+  triggerEl?: HTMLElement | null,
+  align: 'left' | 'right' = 'left'
+): void {
+  activePopoverEl = popover;
+  activePopoverTrigger = triggerEl ?? null;
+  if (isMobilePopoverViewport()) {
+    ensureMobileSheetHeader(popover);
+    if (popover.parentNode !== document.body) {
+      document.body.appendChild(popover);
+    }
+    popover.classList.add('is-mobile-sheet');
+    popover.classList.remove('is-floating-popover');
+    return;
   }
-  popover.classList.add('is-mobile-sheet');
+  if (triggerEl) {
+    positionPopoverFixed(popover, triggerEl, align);
+  }
 }
 
 function restorePopoverHome(popover: HTMLElement): void {
   popover.classList.remove('is-mobile-sheet');
+  popover.classList.remove('is-floating-popover');
+  popover.style.top = '';
+  popover.style.left = '';
+  popover.style.right = '';
+  popover.style.bottom = '';
+  popover.style.maxHeight = '';
+  popover.style.visibility = '';
   const home = popoverHomeMap.get(popover);
   if (home && popover.parentNode === document.body) {
     home.parent.insertBefore(popover, home.nextSibling);
@@ -2505,19 +2616,28 @@ function syncMobilePopoverBackdrop(): void {
   popoverMobileBackdrop.classList.toggle('hidden', !anyOpen);
 }
 
-function closeAllToolbarPopovers(): void {
+function closeAllToolbarPopovers(returnFocus = false): void {
+  const triggerToFocus = returnFocus ? activePopoverTrigger : null;
+  activePopoverEl = null;
+  activePopoverTrigger = null;
   for (const popover of TOOLBAR_POPOVERS) {
     popover.classList.add('hidden');
     restorePopoverHome(popover);
   }
   btnToolsMenu?.setAttribute('aria-expanded', 'false');
   btnFormatMenu?.setAttribute('aria-expanded', 'false');
+  btnEditorMore?.setAttribute('aria-expanded', 'false');
   btnSampleMenu.setAttribute('aria-expanded', 'false');
   btnOutlineMenu?.setAttribute('aria-expanded', 'false');
   btnQuickStyles.setAttribute('aria-expanded', 'false');
+  btnFontPicker?.setAttribute('aria-expanded', 'false');
+  btnSizePicker?.setAttribute('aria-expanded', 'false');
   btnPageSetup.setAttribute('aria-expanded', 'false');
   btnMoreMenu.setAttribute('aria-expanded', 'false');
   syncMobilePopoverBackdrop();
+  if (triggerToFocus && typeof triggerToFocus.focus === 'function') {
+    triggerToFocus.focus();
+  }
 }
 
 if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -2560,10 +2680,10 @@ function toggleMorePopover(e: Event, forceOpen = false): void {
   e.stopPropagation();
   const willOpen = forceOpen ? true : moreMenuPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
-  if (willOpen) {
-    mountPopoverForViewport(moreMenuPopover);
-  }
   moreMenuPopover.classList.toggle('hidden', !willOpen);
+  if (willOpen) {
+    mountPopoverForViewport(moreMenuPopover, btnMoreMenu, 'right');
+  }
   btnMoreMenu.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
 }
@@ -2599,21 +2719,147 @@ optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async
   }
 });
 
-// Unified Tools ▾ Popover (Format + Find + Clear + Outline)
+// Unified Tools ▾ Popover (legacy fallback if present)
 if (btnToolsMenu && toolsMenuPopover) {
   btnToolsMenu.addEventListener('click', (e) => {
     e.stopPropagation();
     const willOpen = toolsMenuPopover.classList.contains('hidden');
     closeAllToolbarPopovers();
+    toolsMenuPopover.classList.toggle('hidden', !willOpen);
     if (willOpen) {
       renderOutline(textarea.value);
-      mountPopoverForViewport(toolsMenuPopover);
+      mountPopoverForViewport(toolsMenuPopover, btnToolsMenu, 'right');
     }
-    toolsMenuPopover.classList.toggle('hidden', !willOpen);
     btnToolsMenu.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
   });
   toolsMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+}
+
+// Editor tools ⋯ Popover (Find + Outline)
+if (btnEditorMore && editorMorePopover) {
+  btnEditorMore.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = editorMorePopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    editorMorePopover.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      renderOutline(textarea.value);
+      mountPopoverForViewport(editorMorePopover, btnEditorMore, 'right');
+    }
+    btnEditorMore.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  editorMorePopover.addEventListener('click', (e) => e.stopPropagation());
+}
+
+// Custom Styled Font & Size Capsule (synced with hidden #select-doc-font / #select-font-size)
+function wireListboxKeyboard(
+  triggerBtn: HTMLButtonElement,
+  popoverEl: HTMLElement,
+  optionSelector: string
+): void {
+  const getOptions = () => Array.from(popoverEl.querySelectorAll<HTMLButtonElement>(optionSelector));
+  const openAndFocusActive = () => {
+    if (popoverEl.classList.contains('hidden')) {
+      triggerBtn.click();
+    }
+    window.requestAnimationFrame(() => {
+      const options = getOptions();
+      const target = options.find((o) => o.classList.contains('is-active')) || options[0];
+      target?.focus();
+    });
+  };
+  triggerBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      openAndFocusActive();
+    }
+  });
+  popoverEl.addEventListener('keydown', (e) => {
+    const options = getOptions();
+    if (options.length === 0) return;
+    const idx = options.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      options[(idx + 1 + options.length) % options.length].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      options[(idx - 1 + options.length) % options.length].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      options[0].focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      options[options.length - 1].focus();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeAllToolbarPopovers(true);
+    }
+  });
+}
+
+if (btnFontPicker && fontPickerPopover) {
+  btnFontPicker.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = fontPickerPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    fontPickerPopover.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      syncFontAndSizeCapsuleUi();
+      mountPopoverForViewport(fontPickerPopover, btnFontPicker, 'left');
+      const activeOpt = fontPickerPopover.querySelector<HTMLButtonElement>('.font-option-item.is-active');
+      activeOpt?.scrollIntoView({ block: 'nearest' });
+    }
+    btnFontPicker.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  fontPickerPopover.addEventListener('click', (e) => e.stopPropagation());
+  fontPickerPopover.querySelectorAll<HTMLButtonElement>('.font-option-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const val = item.getAttribute('data-font-value') as DocFont | null;
+      if (!val || !OFFICE_FONTS[val]) return;
+      selectDocFont.value = val;
+      currentDocFont = val;
+      applyPreviewSettings();
+      void setStorageValue('docFont', currentDocFont);
+      scheduleAutoRefreshClipboard();
+      closeAllToolbarPopovers(true);
+    });
+  });
+  wireListboxKeyboard(btnFontPicker, fontPickerPopover, '.font-option-item');
+}
+
+if (btnSizePicker && sizePickerPopover) {
+  btnSizePicker.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = sizePickerPopover.classList.contains('hidden');
+    closeAllToolbarPopovers();
+    sizePickerPopover.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      syncFontAndSizeCapsuleUi();
+      mountPopoverForViewport(sizePickerPopover, btnSizePicker, 'right');
+      const activeOpt = sizePickerPopover.querySelector<HTMLButtonElement>('.size-option-item.is-active');
+      activeOpt?.scrollIntoView({ block: 'nearest' });
+    }
+    btnSizePicker.setAttribute('aria-expanded', String(willOpen));
+    syncMobilePopoverBackdrop();
+  });
+  sizePickerPopover.addEventListener('click', (e) => e.stopPropagation());
+  sizePickerPopover.querySelectorAll<HTMLButtonElement>('.size-option-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const num = Number(item.getAttribute('data-size-value'));
+      if (!Number.isFinite(num) || num <= 0) return;
+      selectFontSize.value = String(num);
+      currentFontSizePt = num as FontSizePt;
+      applyPreviewSettings();
+      void setStorageValue('fontSizePt', currentFontSizePt);
+      scheduleAutoRefreshClipboard();
+      closeAllToolbarPopovers(true);
+    });
+  });
+  wireListboxKeyboard(btnSizePicker, sizePickerPopover, '.size-option-item');
 }
 
 // Reset Formatting button inside More ▾
@@ -2669,27 +2915,27 @@ if (btnOutlineMenu && outlineMenuPopover) {
     e.stopPropagation();
     const willOpen = outlineMenuPopover.classList.contains('hidden');
     closeAllToolbarPopovers();
+    outlineMenuPopover.classList.toggle('hidden', !willOpen);
     if (willOpen) {
       renderOutline(textarea.value);
-      mountPopoverForViewport(outlineMenuPopover);
+      mountPopoverForViewport(outlineMenuPopover, btnOutlineMenu, 'right');
     }
-    outlineMenuPopover.classList.toggle('hidden', !willOpen);
     btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
   });
   outlineMenuPopover.addEventListener('click', (e) => e.stopPropagation());
 }
 
-// Format ▾ Popover (legacy direct trigger if present)
+// Format ▾ Popover
 if (btnFormatMenu && formatMenuPopover) {
   btnFormatMenu.addEventListener('click', (e) => {
     e.stopPropagation();
     const willOpen = formatMenuPopover.classList.contains('hidden');
     closeAllToolbarPopovers();
-    if (willOpen) {
-      mountPopoverForViewport(formatMenuPopover);
-    }
     formatMenuPopover.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      mountPopoverForViewport(formatMenuPopover, btnFormatMenu, 'left');
+    }
     btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
   });
@@ -2701,10 +2947,11 @@ btnQuickStyles.addEventListener('click', (e) => {
   e.stopPropagation();
   const willOpen = quickStylesPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
-  if (willOpen) {
-    mountPopoverForViewport(quickStylesPopover);
-  }
   quickStylesPopover.classList.toggle('hidden', !willOpen);
+  if (willOpen) {
+    syncFontAndSizeCapsuleUi();
+    mountPopoverForViewport(quickStylesPopover, btnQuickStyles, 'left');
+  }
   btnQuickStyles.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
 });
@@ -2745,10 +2992,11 @@ function togglePageSetupPopover(e: Event): void {
   e.stopPropagation();
   const willOpen = pageSetupPopover.classList.contains('hidden');
   closeAllToolbarPopovers();
-  if (willOpen) {
-    mountPopoverForViewport(pageSetupPopover);
-  }
   pageSetupPopover.classList.toggle('hidden', !willOpen);
+  if (willOpen) {
+    const anchor = e.currentTarget instanceof HTMLElement ? e.currentTarget : btnPageSetup;
+    mountPopoverForViewport(pageSetupPopover, anchor, 'right');
+  }
   btnPageSetup.setAttribute('aria-expanded', String(willOpen));
   syncMobilePopoverBackdrop();
 }
@@ -3239,7 +3487,7 @@ document.addEventListener('keydown', (e) => {
     if (!licenseModal.classList.contains('hidden')) closeLicenseModal();
     if (!mergeModal.classList.contains('hidden')) closeMergeModal();
     if (!localSetupModal.classList.contains('hidden')) closeLocalSetupModal();
-    closeAllToolbarPopovers();
+    closeAllToolbarPopovers(Boolean(activePopoverTrigger));
     if (!findBar.classList.contains('hidden')) {
       findBar.classList.add('hidden');
       textarea.focus();
@@ -3248,8 +3496,21 @@ document.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('resize', () => {
+  if (activePopoverEl && !isMobilePopoverViewport()) {
+    closeAllToolbarPopovers();
+  }
   applySheetAutoFit();
   renderPageBreakGuides();
 });
+
+window.addEventListener(
+  'scroll',
+  (e) => {
+    if (!activePopoverEl || isMobilePopoverViewport()) return;
+    if (e.target instanceof Node && activePopoverEl.contains(e.target)) return;
+    closeAllToolbarPopovers();
+  },
+  true
+);
 
 void init();

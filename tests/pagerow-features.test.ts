@@ -189,8 +189,13 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioHtml).toContain('#059669');
     expect(studioHtml).toContain('#1E293B');
     expect(studioHtml).toContain('Document Accent Colors');
-    expect(studioHtml).toContain('id="btn-tools-menu"');
-    expect(studioHtml).toContain('id="tools-menu-popover"');
+    expect(studioHtml).toContain('id="btn-format-menu"');
+    expect(studioHtml).toContain('id="format-menu-popover"');
+    expect(studioHtml).toContain('id="btn-clear"');
+    expect(studioHtml).toContain('id="btn-editor-more"');
+    expect(studioHtml).toContain('id="editor-more-popover"');
+    expect(studioHtml).toContain('id="btn-font-picker"');
+    expect(studioHtml).toContain('id="btn-size-picker"');
     expect(studioHtml).toContain('id="outline-list"');
     expect(studioHtml).toContain('id="sheet-stage"');
     expect(studioHtml).toContain('id="btn-zoom-out"');
@@ -221,7 +226,11 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(docsIndex).toContain('id="btn-download-pdf"');
     expect(docsIndex).toContain('id="btn-merge-files"');
     expect(docsIndex).toContain('id="btn-paste-ai"');
-    expect(docsIndex).toContain('id="btn-tools-menu"');
+    expect(docsIndex).toContain('id="btn-format-menu"');
+    expect(docsIndex).toContain('id="btn-clear"');
+    expect(docsIndex).toContain('id="btn-editor-more"');
+    expect(docsIndex).toContain('id="btn-font-picker"');
+    expect(docsIndex).toContain('id="btn-size-picker"');
     expect(docsIndex).toContain('id="outline-list"');
     expect(docsIndex).toContain('id="btn-zoom-auto"');
     expect(docsIndex).toContain('id="mermaid-zoom-modal"');

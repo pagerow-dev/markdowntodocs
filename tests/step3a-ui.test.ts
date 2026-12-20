@@ -19,7 +19,7 @@ describe('Step 3A Unified Light UI', () => {
     expect(indexHtml).toContain('class="hero-ai-row"');
   });
 
-  it('exposes unified 3-tier studio bar and lighter pane headers with preserved IDs', () => {
+  it('exposes unified 3-tier studio bar and polished pane headers with preserved IDs', () => {
     for (const rel of ['docs/index.html', 'studio.html']) {
       const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
       expect(html).toContain('id="btn-copy-rich"');
@@ -27,18 +27,46 @@ describe('Step 3A Unified Light UI', () => {
       expect(html).toContain('id="btn-download-docx"');
       expect(html).toContain('id="btn-download-pdf"');
       expect(html).toContain('id="btn-merge-files"');
-      expect(html).toContain('id="btn-quick-styles"');
-      expect(html).toContain('id="btn-page-setup"');
-      expect(html).toContain('id="page-setup-live-label"');
-      expect(html).toContain('id="btn-tools-menu"');
-      expect(html).toContain('id="tools-menu-popover"');
-      expect(html).toContain('id="btn-find"');
+      expect(html).toContain('id="btn-format-menu"');
+      expect(html).toContain('id="format-menu-popover"');
       expect(html).toContain('id="btn-clear"');
+      expect(html).toContain('id="btn-editor-more"');
+      expect(html).toContain('id="editor-more-popover"');
+      expect(html).toContain('id="btn-find"');
       expect(html).toContain('id="outline-list"');
       expect(html).toContain('id="chk-strip-source-links"');
       expect(html).toContain('id="sample-status-badge"');
+      expect(html).not.toContain('id="btn-tools-menu"');
+
+      // Right pane: Styles [PRO] ▾ with caret strictly after PRO
+      expect(html).toContain('id="btn-quick-styles"');
+      expect(html).toContain('PRO</span><span class="dropdown-caret" aria-hidden="true">▾</span>');
+      expect(html).toContain('class="quick-style-aa"');
+
+      // Paired font/size capsule synced with hidden selects
+      expect(html).toContain('class="font-size-capsule"');
+      expect(html).toContain('id="btn-font-picker"');
+      expect(html).toContain('id="font-picker-popover"');
+      expect(html).toContain('id="btn-size-picker"');
+      expect(html).toContain('id="size-picker-popover"');
       expect(html).toContain('id="select-doc-font"');
       expect(html).toContain('id="select-font-size"');
+
+      // 10 fonts grouped into Sans-Serif / Serif / Monospace with real font-family styles
+      expect(html).toContain('>Sans-Serif<');
+      expect(html).toContain('>Serif<');
+      expect(html).toContain('>Monospace<');
+      const fontOpts = [...html.matchAll(/data-font-value="([^"]+)"[^>]*style="font-family:[^"]+"/g)];
+      expect(fontOpts).toHaveLength(10);
+
+      // 10 sizes 10–24 pt
+      const sizeOpts = [...html.matchAll(/data-size-value="(\d+)"/g)].map((m) => Number(m[1]));
+      expect(sizeOpts).toEqual([10, 11, 12, 13, 14, 16, 18, 20, 22, 24]);
+
+      // Page ▾ & calm Sync with dot
+      expect(html).toContain('id="btn-page-setup"');
+      expect(html).toContain('id="btn-sync-scroll"');
+      expect(html).toContain('class="sync-dot"');
       expect(html).toContain('id="mobile-bottom-bar"');
       expect(html).not.toContain('href="#"');
     }

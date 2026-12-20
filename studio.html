@@ -260,36 +260,47 @@
                 </div>
               </div>
               <div class="popover-anchor">
-                <button id="btn-tools-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="dialog" title="Format, Find, Clear &amp; Outline"><span>Tools</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
-                <div id="tools-menu-popover" class="tools-menu-popover hidden" role="dialog" aria-label="Tools">
-                  <div class="popover-section-title">Format</div>
-                  <div class="tools-fmt-grid">
-                    <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
-                    <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
-                    <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
-                    <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
-                    <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
-                    <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
-                    <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
-                    <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
-                    <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
-                    <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
-                  </div>
+                <button id="btn-format-menu" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="dialog" title="Insert Markdown formatting"><span>Format</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
+                <div id="format-menu-popover" class="format-menu-popover hidden" role="dialog" aria-label="Format">
+                  <button class="fmt-btn" data-fmt="h1" type="button" role="menuitem" title="Heading 1">H1</button>
+                  <button class="fmt-btn" data-fmt="h2" type="button" role="menuitem" title="Heading 2">H2</button>
+                  <button class="fmt-btn" data-fmt="bold" type="button" role="menuitem" title="Bold">Bold</button>
+                  <button class="fmt-btn" data-fmt="italic" type="button" role="menuitem" title="Italic">Italic</button>
+                  <button class="fmt-btn" data-fmt="list" type="button" role="menuitem" title="Bullet list">List</button>
+                  <button class="fmt-btn" data-fmt="checklist" type="button" role="menuitem" title="Checklist">Checklist</button>
+                  <button class="fmt-btn" data-fmt="table" type="button" role="menuitem" title="Insert GFM table">Table</button>
+                  <button class="fmt-btn" data-fmt="code" type="button" role="menuitem" title="Code block">Code</button>
+                  <button class="fmt-btn" data-fmt="math" type="button" role="menuitem" title="Inline math formula">Math $x$</button>
+                  <button class="fmt-btn" data-fmt="quote" type="button" role="menuitem" title="Blockquote">Quote</button>
                   <label class="format-option-toggle" title="Strip external clickable source links when pasting AI chats">
                     <input id="chk-strip-source-links" type="checkbox" />
                     <span>Strip source links</span>
                   </label>
-                  <div class="popover-divider"></div>
-                  <div class="tools-action-row">
-                    <button id="btn-find" class="btn btn-sm btn-utility" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+                </div>
+              </div>
+              <button id="btn-clear" class="btn btn-sm btn-utility btn-clear-ctrl" type="button" title="Clear editor (Undo available)" aria-label="Clear editor">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span class="btn-clear-label">Clear</span>
+              </button>
+              <div class="popover-anchor">
+                <button id="btn-editor-more" class="btn btn-sm btn-utility btn-editor-more" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Editor tools" title="Outline &amp; Find">⋯</button>
+                <div id="editor-more-popover" class="editor-more-popover hidden" role="dialog" aria-label="Editor tools">
+                  <button id="btn-find" class="btn btn-sm btn-utility editor-more-find-btn" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
+                    <span class="editor-more-find-left">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                       </svg>
-                      <span>Find</span>
-                    </button>
-                    <button id="btn-clear" class="btn btn-sm btn-utility" type="button" title="Clear editor (with Undo)">Clear</button>
-                  </div>
+                      <span>Find in document</span>
+                    </span>
+                    <kbd class="shortcut-kbd">⌘F</kbd>
+                  </button>
                   <div class="popover-divider"></div>
                   <div class="outline-popover-title">Outline</div>
                   <nav id="outline-list" class="outline-list"></nav>
@@ -339,72 +350,125 @@
         </div>
       </section>
 
-      <!-- Right Column: Preview (3 clean controls: Styles PRO, A4 · Arial 11 pt ▾, Sync) -->
+      <!-- Right Column: Preview (4 balanced controls: Styles PRO ▾, [Aa Font ▾ | 11 pt ▾], Page ▾, Sync) -->
       <section class="pane preview-pane">
         <div class="pane-toolbar-stack">
           <div class="pane-header-bar">
             <span class="pane-title">Preview</span>
             <div class="preview-single-controls">
               <div class="popover-anchor">
-                <button id="btn-quick-styles" class="btn btn-sm" type="button" title="1-click typography and layout presets">
-                  <span>Styles</span><span class="dropdown-caret" aria-hidden="true">▾</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+                <button id="btn-quick-styles" class="btn btn-sm btn-utility btn-styles-ctrl" type="button" aria-expanded="false" aria-haspopup="menu" title="1-click typography and layout presets">
+                  <span>Styles</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span><span class="dropdown-caret" aria-hidden="true">▾</span>
                 </button>
                 <div id="quick-styles-popover" class="quick-styles-popover hidden" role="menu" aria-label="Styles">
                   <button class="quick-style-item" data-quick-style="clean-sans" type="button" role="menuitem">
-                    <span class="quick-style-title">Clean Sans (Modern Docs)</span>
-                    <span class="quick-style-sub">Arial · 11 pt · 1.15 Spacing · Portrait · Normal Margins</span>
+                    <span class="quick-style-aa" style="font-family: 'Arial', 'Helvetica Neue', sans-serif;" aria-hidden="true">Aa</span>
+                    <span class="quick-style-meta">
+                      <span class="quick-style-title">Clean Sans</span>
+                      <span class="quick-style-sub">Arial · 11 pt · Modern Docs</span>
+                    </span>
                   </button>
                   <button class="quick-style-item" data-quick-style="github-tech" type="button" role="menuitem">
-                    <span class="quick-style-title">Technical Spec &amp; Brief</span>
-                    <span class="quick-style-sub">Calibri · 11 pt · 1.15 Spacing · Portrait · Narrow Margins</span>
+                    <span class="quick-style-aa quick-style-aa-tech" style="font-family: 'Calibri', 'Carlito', 'Segoe UI', sans-serif;" aria-hidden="true">Aa</span>
+                    <span class="quick-style-meta">
+                      <span class="quick-style-title">Technical Spec</span>
+                      <span class="quick-style-sub">Calibri · 11 pt · Narrow margins</span>
+                    </span>
                   </button>
                   <button class="quick-style-item" data-quick-style="academic-serif" type="button" role="menuitem">
-                    <span class="quick-style-title">Academic &amp; Editorial Serif</span>
-                    <span class="quick-style-sub">Times New Roman · 12 pt · 1.5 Spacing · Portrait · Normal Margins</span>
+                    <span class="quick-style-aa quick-style-aa-serif" style="font-family: 'Times New Roman', 'Times', serif;" aria-hidden="true">Aa</span>
+                    <span class="quick-style-meta">
+                      <span class="quick-style-title">Academic Serif</span>
+                      <span class="quick-style-sub">Times New Roman · 12 pt · 1.5 spacing</span>
+                    </span>
                   </button>
                   <button class="quick-style-item" data-quick-style="wide-table" type="button" role="menuitem">
-                    <span class="quick-style-title">Wide Table (Landscape)</span>
-                    <span class="quick-style-sub">Arial · 10 pt · 1.0 Spacing · Landscape · Narrow Margins</span>
+                    <span class="quick-style-aa quick-style-aa-wide" style="font-family: 'Arial', 'Helvetica Neue', sans-serif;" aria-hidden="true">Aa</span>
+                    <span class="quick-style-meta">
+                      <span class="quick-style-title">Wide Table Landscape</span>
+                      <span class="quick-style-sub">Arial · 10 pt · Landscape · Compact</span>
+                    </span>
                   </button>
                 </div>
               </div>
-              <div class="popover-anchor">
-                <button id="btn-page-setup" class="btn btn-sm btn-live-sheet" type="button" aria-expanded="false" title="Font, size, paper format, PDF mode, margins, line spacing, headers &amp; accent"><span id="page-setup-live-label">A4 · Arial 11 pt</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
-                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page settings">
-                  <div class="popover-section-title">Typography</div>
-                  <div class="popover-two-col popover-font-row">
-                    <div class="popover-row">
-                      <label class="popover-label" for="select-doc-font">Font</label>
-                      <select id="select-doc-font" class="select-ctrl" aria-label="Document font" title="Office Font">
-                        <option value="arial" selected>Arial</option>
-                        <option value="calibri">Calibri</option>
-                        <option value="times">Times New Roman</option>
-                        <option value="georgia">Georgia</option>
-                        <option value="cambria">Cambria</option>
-                        <option value="garamond">Garamond</option>
-                        <option value="verdana">Verdana</option>
-                        <option value="tahoma">Tahoma</option>
-                        <option value="trebuchet">Trebuchet MS</option>
-                        <option value="courier">Courier New</option>
-                      </select>
-                    </div>
-                    <div class="popover-row">
-                      <label class="popover-label" for="select-font-size">Size</label>
-                      <select id="select-font-size" class="select-ctrl" aria-label="Font size" title="Font Size">
-                        <option value="10">10 pt</option>
-                        <option value="11" selected>11 pt</option>
-                        <option value="12">12 pt</option>
-                        <option value="13">13 pt</option>
-                        <option value="14">14 pt</option>
-                        <option value="16">16 pt</option>
-                        <option value="18">18 pt</option>
-                        <option value="20">20 pt</option>
-                        <option value="22">22 pt</option>
-                        <option value="24">24 pt</option>
-                      </select>
-                    </div>
+              <div class="font-size-capsule" role="group" aria-label="Font family and size">
+                <select id="select-doc-font" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="arial" selected>Arial</option>
+                  <option value="calibri">Calibri</option>
+                  <option value="times">Times New Roman</option>
+                  <option value="georgia">Georgia</option>
+                  <option value="cambria">Cambria</option>
+                  <option value="garamond">Garamond</option>
+                  <option value="verdana">Verdana</option>
+                  <option value="tahoma">Tahoma</option>
+                  <option value="trebuchet">Trebuchet MS</option>
+                  <option value="courier">Courier New</option>
+                </select>
+                <select id="select-font-size" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="10">10 pt</option>
+                  <option value="11" selected>11 pt</option>
+                  <option value="12">12 pt</option>
+                  <option value="13">13 pt</option>
+                  <option value="14">14 pt</option>
+                  <option value="16">16 pt</option>
+                  <option value="18">18 pt</option>
+                  <option value="20">20 pt</option>
+                  <option value="22">22 pt</option>
+                  <option value="24">24 pt</option>
+                </select>
+                <div class="popover-anchor capsule-anchor">
+                  <button id="btn-font-picker" class="capsule-btn capsule-font-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Document font">
+                    <span class="capsule-aa" aria-hidden="true">Aa</span>
+                    <span id="font-picker-label" class="capsule-font-label" style="font-family: 'Arial', 'Helvetica Neue', sans-serif;">Arial</span>
+                    <span class="dropdown-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <div id="font-picker-popover" class="font-picker-popover hidden" role="listbox" aria-label="Document font">
+                    <div class="font-group-label" role="presentation">Sans-Serif</div>
+                    <button class="font-option-item is-active" data-font-value="arial" type="button" role="option" aria-selected="true" style="font-family: 'Arial', 'Helvetica Neue', sans-serif;"><span>Arial</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="calibri" type="button" role="option" aria-selected="false" style="font-family: 'Calibri', 'Carlito', 'Segoe UI', 'Optima', sans-serif;"><span>Calibri</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="verdana" type="button" role="option" aria-selected="false" style="font-family: 'Verdana', 'Geneva', sans-serif;"><span>Verdana</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="tahoma" type="button" role="option" aria-selected="false" style="font-family: 'Tahoma', 'Geneva', sans-serif;"><span>Tahoma</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="trebuchet" type="button" role="option" aria-selected="false" style="font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;"><span>Trebuchet MS</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <div class="font-group-label" role="presentation">Serif</div>
+                    <button class="font-option-item" data-font-value="times" type="button" role="option" aria-selected="false" style="font-family: 'Times New Roman', 'Times', serif;"><span>Times New Roman</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="georgia" type="button" role="option" aria-selected="false" style="font-family: 'Georgia', 'Bitstream Charter', serif;"><span>Georgia</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="cambria" type="button" role="option" aria-selected="false" style="font-family: 'Cambria', 'Caladea', 'Palatino', 'Book Antiqua', serif;"><span>Cambria</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="font-option-item" data-font-value="garamond" type="button" role="option" aria-selected="false" style="font-family: 'Garamond', 'EB Garamond', 'Baskerville', serif;"><span>Garamond</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <div class="font-group-label" role="presentation">Monospace</div>
+                    <button class="font-option-item" data-font-value="courier" type="button" role="option" aria-selected="false" style="font-family: 'Courier New', 'Courier', monospace;"><span>Courier New</span><span class="option-check" aria-hidden="true">✓</span></button>
                   </div>
-                  <div class="popover-divider"></div>
+                </div>
+                <span class="capsule-divider" aria-hidden="true"></span>
+                <div class="popover-anchor capsule-anchor">
+                  <button id="btn-size-picker" class="capsule-btn capsule-size-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Font size (10–24 pt)">
+                    <span id="size-picker-label">11 pt</span>
+                    <span class="dropdown-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <div id="size-picker-popover" class="size-picker-popover hidden" role="listbox" aria-label="Font size">
+                    <button class="size-option-item" data-size-value="10" type="button" role="option" aria-selected="false"><span>10 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item is-active" data-size-value="11" type="button" role="option" aria-selected="true"><span>11 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="12" type="button" role="option" aria-selected="false"><span>12 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="13" type="button" role="option" aria-selected="false"><span>13 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="14" type="button" role="option" aria-selected="false"><span>14 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="16" type="button" role="option" aria-selected="false"><span>16 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="18" type="button" role="option" aria-selected="false"><span>18 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="20" type="button" role="option" aria-selected="false"><span>20 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="22" type="button" role="option" aria-selected="false"><span>22 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                    <button class="size-option-item" data-size-value="24" type="button" role="option" aria-selected="false"><span>24 pt</span><span class="option-check" aria-hidden="true">✓</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="popover-anchor">
+                <button id="btn-page-setup" class="btn btn-sm btn-utility btn-page-ctrl" type="button" aria-expanded="false" title="Paper size, margins &amp; PDF settings">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="9" y1="13" x2="15" y2="13"></line>
+                    <line x1="9" y1="17" x2="13" y2="17"></line>
+                  </svg>
+                  <span>Page</span><span class="dropdown-caret" aria-hidden="true">▾</span>
+                </button>
+                <div id="page-setup-popover" class="page-setup-popover hidden" role="dialog" aria-label="Page settings">
                   <div class="popover-section-title">Sheet &amp; PDF</div>
                   <div class="popover-row">
                     <label class="popover-label" for="select-page-size">Paper Format</label>
@@ -492,7 +556,7 @@
                   </div>
                 </div>
               </div>
-              <button id="btn-sync-scroll" class="btn btn-sm btn-toggle-active" type="button" title="Sync scrolling" aria-label="Sync scrolling">Sync</button>
+              <button id="btn-sync-scroll" class="btn btn-sm btn-sync-ctrl btn-toggle-active" type="button" aria-pressed="true" title="Sync scrolling" aria-label="Sync scrolling"><span class="sync-dot" aria-hidden="true"></span><span>Sync</span></button>
             </div>
           </div>
         </div>
