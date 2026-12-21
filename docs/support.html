@@ -8,9 +8,23 @@
   <title>Support &amp; Help Center — Local Setup | markdowntodocs.com</title>
   <meta name="description" content="Get help with local .md file auto-open in Chrome, Google Docs pasting, editable Word equations, PDF layout options, and multi-file Markdown merging." />
   <link rel="canonical" href="https://markdowntodocs.com/support.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Markdown to Docs" />
+  <meta property="og:title" content="Support &amp; Help Center — Local Setup | markdowntodocs.com" />
+  <meta property="og:description" content="Get help with local .md file auto-open in Chrome, Google Docs pasting, editable Word equations, PDF layout options, and multi-file Markdown merging." />
+  <meta property="og:url" content="https://markdowntodocs.com/support.html" />
+  <meta property="og:image" content="https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Before and After: raw AI Markdown turned into a clean document with a table and formula for Google Docs, Word, and PDF" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Support &amp; Help Center — Local Setup | markdowntodocs.com" />
+  <meta name="twitter:description" content="Get help with local .md file auto-open in Chrome, Google Docs pasting, editable Word equations, PDF layout options, and multi-file Markdown merging." />
+  <meta name="twitter:image" content="https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css?v=20261215a" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=20261221i" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,7 +99,7 @@
       <h2>Enable auto-open for local <code>.md</code> files (3 steps)</h2>
       <div class="surface-card">
         <p style="margin-top: 0;">
-          If opening a local <code>file:///.../README.md</code> file shows raw Markdown text in Chrome, turn on local file permission once:
+          If opening a local <code>file:///.../README.md</code> file shows raw Markdown text in Chrome, turn on local file permission once. The extension only auto-opens local <code>file:///*.{md,markdown,mdown,mkd}</code> files (opt-in) and <code>https://raw.githubusercontent.com/*</code> — it does not request access to all websites:
         </p>
         <ol style="margin: 0 0 16px; padding-left: 20px; color: var(--muted);">
           <li>Open <code>chrome://extensions</code> in a new Chrome tab.</li>
@@ -124,33 +138,33 @@
       <h2>Frequently asked questions</h2>
       <div class="faq-accordion">
         <details id="faq-google-docs" class="faq-item" open>
-          <summary>How do I paste wide tables cleanly into Google Docs?</summary>
+          <summary><h3>How do I paste wide tables cleanly into Google Docs?</h3></summary>
           <div class="faq-body">
-            Open <strong>Page &amp; PDF ▾</strong> in <strong>Live Studio</strong> and set Orientation to <strong>Landscape</strong> before clicking <strong>Copy for Google Docs / Word</strong>. Then set <em>File → Page setup → Landscape</em> in Google Docs before pressing <code>Cmd+V</code> / <code>Ctrl+V</code> so wide columns never squash or wrap mid-word.
+            Open <strong>Page ▾</strong> in <strong>Live Studio</strong> and set Orientation to <strong>Landscape</strong> before clicking <strong>Copy for Google Docs</strong>. Then set <em>File → Page setup → Landscape</em> in Google Docs before pressing <code>Cmd+V</code> / <code>Ctrl+V</code> so wide columns never squash or wrap mid-word.
           </div>
         </details>
         <details id="faq-word-math" class="faq-item">
-          <summary>Are equations in downloaded Word (.docx) files editable?</summary>
+          <summary><h3>Are equations in downloaded Word (.docx) files editable?</h3></summary>
           <div class="faq-body">
-            Yes. <strong>Download Word (.docx)</strong> creates genuine Microsoft Word documents locally in your browser. Inline and block math convert into native editable Word equations, and table column widths match your paper format and margins automatically.
+            Yes. <strong>Word (.docx)</strong> creates genuine Microsoft Word documents locally in your browser. Inline and block math convert into editable equations in Word, and table columns fit your chosen paper format and margins automatically.
           </div>
         </details>
         <details id="faq-pdf-merge" class="faq-item">
-          <summary>How do I export a continuous Single-Page PDF or combine multiple .md files?</summary>
+          <summary><h3>How do I export a continuous Single-Page PDF or combine multiple .md files?</h3></summary>
           <div class="faq-body">
-            Inside <strong>Page &amp; PDF ▾</strong>, switch PDF Mode from <strong>Multi-Page</strong> to <strong>Single-Page (No Breaks)</strong>, choose A4, Letter, Legal, A3, or A5 paper, adjust font and margins, and click <strong>Download PDF</strong> (all browser URL headers are stripped automatically). To merge several drafts or AI answers into one file, click <strong>Merge .md Files</strong>, order your files, and pick page breaks or dividers.
+            Inside <strong>Page ▾</strong>, switch PDF Mode from <strong>Multi-Page</strong> to <strong>Single-Page (No Breaks)</strong>, choose A4, Letter, Legal, A3, or A5 paper, pick from 10 office fonts in 10–24 pt (10 sizes), and click <strong>PDF</strong> (no website URLs in the corners). Turn <em>Background graphics</em> ON and <em>Headers and footers</em> OFF in Chrome Print. To merge several drafts or AI answers into one file, click <strong>Merge</strong>, order your files, and pick page breaks or dividers.
           </div>
         </details>
         <details class="faq-item">
-          <summary>How do I fix broken Mermaid diagrams from ChatGPT, Claude, or Mistral?</summary>
+          <summary><h3>How do I fix broken Mermaid diagrams from ChatGPT, Claude, or Mistral?</h3></summary>
           <div class="faq-body">
-            Click <strong>Paste AI</strong> to automatically repair unquoted parentheses, colons, and arrows in AI-generated Mermaid code. Hover any diagram to copy or download sharp 2x PNG (White or Transparent background), download vector SVG, or inspect with Pan &amp; Zoom.
+            Click <strong>Paste AI</strong> to automatically repair unquoted parentheses, colons, and arrows in AI-generated Mermaid code across 14+ AI platforms. Hover any diagram to copy or download sharp Standard (2x) PNG (White or Transparent background), download vector SVG, or inspect with Pan &amp; Zoom.
           </div>
         </details>
         <details class="faq-item">
-          <summary>How do I copy Markdown tables directly into Excel or Google Sheets?</summary>
+          <summary><h3>How do I copy Markdown tables directly into Excel or Google Sheets?</h3></summary>
           <div class="faq-body">
-            Hover any table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> to copy clean spreadsheet cells, or click <strong>CSV</strong> to download a UTF-8 CSV file that opens with accents and Cyrillic characters intact in Microsoft Excel.
+            Hover any table in <strong>Live Studio</strong> and click <strong>Copy for Sheets / Excel</strong> to copy clean spreadsheet cells (tip: format ID columns as <em>Plain text</em> first to keep leading zeros like <code>007</code>), or click <strong>CSV</strong> to download an Excel &amp; Sheets CSV file that keeps Cyrillic and accents intact.
           </div>
         </details>
       </div>
@@ -198,7 +212,7 @@
             <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
           </a>
           <p class="footer-brand-desc">
-            100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
+            Processed locally in your browser. Your text is never uploaded.
           </p>
           <div class="footer-chrome-wrap">
             <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="/#live-studio" title="Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.">

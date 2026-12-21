@@ -143,9 +143,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221h"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221h"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221h"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221i"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221i"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221i"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -175,7 +175,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const faqSchema = ldGraph.find((node) => node['@type'] === 'FAQPage') as {
       mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
     };
-    const visibleFaq = [...indexHtml.matchAll(/<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
+    const visibleFaq = [...indexHtml.matchAll(/<details class="faq-item"[^>]*>\s*<summary>(?:<h3>)?([\s\S]*?)(?:<\/h3>)?<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>\s*<\/details>/g)].map(
       (m) => ({
         q: m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
         a: m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
@@ -370,13 +370,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261215a');
+    expect(tablesPage).toContain('web-pages.css?v=20261221i');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
-      '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
+      'Processed locally in your browser. Your text is never uploaded.'
     );
     expect(tablesPage.match(/Try This Workflow in/g)?.length).toBe(1);
     const tablesHero = tablesPage.match(/<section class="page-hero">[\s\S]*?<\/section>/)?.[0] || '';

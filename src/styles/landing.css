@@ -1,6 +1,24 @@
 /* Editorial Paper & Ink Landing Stylesheet for markdowntodocs.com
    Loaded both as an external stylesheet on docs/index.html and bundled via web-studio-entry.ts */
 
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'],
+.dark,
+[data-theme='dark'] select,
+[data-theme='dark'] option {
+  color-scheme: dark;
+}
+
+[data-theme='dark'] select option,
+.dark select option {
+  background-color: #1C212A;
+  color: #F1F5F9;
+}
+
 /* Unified Site Top Header */
 .site-top-bar {
   width: 100%;
@@ -2223,7 +2241,114 @@ table.landing-cmp code {
   }
 }
 
+/* Apple-style Before -> After visual showcase directly under Live Studio */
+.ba-showcase-section {
+  padding-top: 32px;
+  padding-bottom: 12px;
+}
+
+.ba-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ba-card,
+.ba-card:visited {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color, #E4E1D8);
+  background-color: var(--bg-surface, #FFFFFF);
+  text-decoration: none;
+  color: var(--text-primary, #1C1C1B);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.ba-card:hover {
+  border-color: #C9C3B8;
+  box-shadow: 0 8px 24px rgba(28, 28, 27, 0.06);
+  transform: translateY(-2px);
+}
+
+.ba-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid #EAE7E0;
+  background-color: #FAF9F6;
+}
+
+.ba-card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary, #1C1C1B);
+  padding: 0 2px 2px;
+}
+
+.ba-card-arrow {
+  color: var(--text-muted, #6E6D68);
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.ba-card:hover .ba-card-arrow {
+  transform: translateX(3px);
+  color: #C62828;
+}
+
+[data-theme='dark'] .ba-card,
+[data-theme='dark'] .ba-card:visited {
+  background-color: #1C212A;
+  border-color: #323846;
+  color: #F3F4F6;
+}
+
+[data-theme='dark'] .ba-card:hover {
+  border-color: #EF4444;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme='dark'] .ba-card img {
+  border-color: #2E3646;
+  background-color: #14161B;
+}
+
+[data-theme='dark'] .ba-card-caption {
+  color: #F3F4F6;
+}
+
+[data-theme='dark'] .ba-card-arrow {
+  color: #9CA3AF;
+}
+
+/* Keep semantic <h3> inside FAQ <summary> visually compact */
+.faq-item summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
 @media (max-width: 900px) {
+  .ba-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
   .web-landing {
     padding: 16px 14px 0;
   }

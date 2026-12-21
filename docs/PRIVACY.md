@@ -1,22 +1,37 @@
 # Privacy Policy — Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-**Effective Date:** December 14, 2026  
+**Effective & Last Updated:** December 21, 2026 (`2026-12-21`)  
 **Publisher:** PageRow ([https://markdowntodocs.com/](https://markdowntodocs.com/))  
 **Support:** `support@markdowntodocs.com`
 
-## 100% Local Processing Guarantee
+## Processed Locally in Your Browser
 
-This Chrome Manifest V3 extension and web converter process all data strictly inside your local browser:
+Your text is never uploaded. Both the Chrome Manifest V3 extension and [markdowntodocs.com](https://markdowntodocs.com/) process Markdown, AI chats (14+ AI platforms), formulas, diagrams, and exports strictly inside local browser memory (10 office fonts, 10–24 pt / 10 sizes).
 
-- **Zero Server Uploads:** Document text, pasted AI assistant responses, and `.md` files are never transmitted to any server.
-- **Zero Google OAuth or Accounts:** Copying to Google Docs and Word uses the native browser `ClipboardItem` API (`text/html` + `text/plain`).
-- **Zero Analytics or Tracking:** No telemetry, cookies, fingerprinting, or third-party trackers are included.
-- **Minimal Permission:** Only `chrome.storage.local` (`storage` permission) is used to persist your theme, draft text, preview typography, zoom preference, dismissed `file://` hint banner, and optional local license key.
-- **Bundled MIT Libraries:** `marked`, `DOMPurify`, `KaTeX`, `Mermaid`, and `fflate` are packaged locally with zero external CDNs.
+- **Zero document uploads:** Documents, pasted AI answers, and `.md` files are never transmitted to any server.
+- **Zero Google Drive login:** Copying to Google Docs uses your local browser clipboard only.
+- **Zero analytics or trackers (v1.0):** Neither the Chrome extension nor markdowntodocs.com includes telemetry, analytics, cookies, or tracking scripts.
+- **Zero external CDNs:** All libraries (`marked`, `DOMPurify`, `KaTeX`, `Mermaid`, `fflate`) are bundled locally.
 
-## Support & Contact
+## Actual Chrome Permissions (`public/manifest.json`)
 
+- **`permissions`:** Strictly `["storage"]` (`chrome.storage.local`) to store your theme, preview font/size, zoom level, draft text, dismissed banners, and optional locally stored PRO activation key.
+- **`content_scripts`:** Auto-viewing of raw Markdown files runs **only** on:
+  - `file:///*.md`, `file:///*.markdown`, `file:///*.mdown`, `file:///*.mkd` (opt-in — requires enabling *Allow access to file URLs* in `chrome://extensions`)
+  - `https://raw.githubusercontent.com/*`
+- **No broad site access:** The extension does **not** request permission to run on all websites and does not use `externally_connectable`.
+
+## Voluntary Feedback Forms (No Document Text Sent)
+
+Opening either link below is strictly voluntary and never transmits your document text, file paths, or identifiers:
+
+- Support & Feedback Form: https://forms.gle/zqfSjAYLtBGDnu7j8
+- Uninstall Feedback Form: https://forms.gle/gJb8syKJEdGC7fV6A
+
+## Contact & Links
+
+- Publisher: PageRow
 - Home: https://markdowntodocs.com/
-- Support: https://markdowntodocs.com/support.html
+- Privacy Policy: https://markdowntodocs.com/privacy.html
+- Support Center: https://markdowntodocs.com/support.html
 - Email: support@markdowntodocs.com
-- Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8

@@ -8,9 +8,23 @@
   <title>Privacy Policy — 100% Local Studio | markdowntodocs.com</title>
   <meta name="description" content="Read how markdowntodocs.com and the Chrome extension process Markdown and AI chats 100% locally in your browser with zero uploads, tracking, or servers." />
   <link rel="canonical" href="https://markdowntodocs.com/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Markdown to Docs" />
+  <meta property="og:title" content="Privacy Policy — 100% Local Studio | markdowntodocs.com" />
+  <meta property="og:description" content="Read how markdowntodocs.com and the Chrome extension process Markdown and AI chats 100% locally in your browser with zero uploads, tracking, or servers." />
+  <meta property="og:url" content="https://markdowntodocs.com/privacy.html" />
+  <meta property="og:image" content="https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Before and After: raw AI Markdown turned into a clean document with a table and formula for Google Docs, Word, and PDF" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — 100% Local Studio | markdowntodocs.com" />
+  <meta name="twitter:description" content="Read how markdowntodocs.com and the Chrome extension process Markdown and AI chats 100% locally in your browser with zero uploads, tracking, or servers." />
+  <meta name="twitter:image" content="https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css?v=20261215a" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=20261221i" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,32 +88,52 @@
     </section>
 
     <div class="surface-card">
-      <p style="margin-top: 0;"><strong>Effective Date:</strong> December 14, 2026</p>
+      <p style="margin-top: 0;"><strong>Effective &amp; Last Updated:</strong> December 21, 2026 (2026-12-21)</p>
 
-      <h2>1. Zero data collection &amp; zero external servers</h2>
+      <h2>1. Local processing &amp; zero document uploads</h2>
       <p>
-        We do not collect, transmit, store, sell, or share your Markdown documents, pasted AI chat responses
-        (ChatGPT, Claude, Gemini, DeepSeek, Mistral, DeepL Write, Perplexity, Qwen, Copilot),
-        file paths, browsing history, or personal information. All parsing, KaTeX rendering, Mermaid diagramming,
-        Rich Text clipboard formatting, PDF printing, CSV/TSV exports, multi-file merging, and OOXML <code>.docx</code>
-        file creation run exclusively in your browser's local memory.
+        Processed locally in your browser. Your text is never uploaded, stored on external servers, sold, or shared.
+        All Markdown parsing, formula rendering, Mermaid diagramming, Google Docs copying, PDF printing, CSV downloads,
+        multi-file merging, and editable Word (<code>.docx</code>) file creation run strictly inside your browser memory —
+        supporting 14+ AI platforms, 10 office fonts, and 10–24 pt (10 sizes).
       </p>
 
-      <h2>2. Permissions explained</h2>
+      <h2>2. Actual Chrome extension permissions (manifest.json)</h2>
       <p>
-        The extension requests only the <code>storage</code> permission (<code>chrome.storage.local</code>) to save your
-        local preferences: Light/Dark theme, document preview typography, zoom level, current draft text, dismissed
-        onboarding banners, and optional locally stored PRO activation key. On the web at
+        The Chrome Manifest V3 extension requests only the <code>storage</code> permission (<code>chrome.storage.local</code>)
+        to remember your local preferences: Light/Dark/System theme, preview font and size, zoom level, current draft text,
+        dismissed onboarding banners, and an optional locally stored PRO activation key. On the web at
         <a href="https://markdowntodocs.com/">markdowntodocs.com</a>, preferences are stored only in your browser's <code>localStorage</code>.
       </p>
-
-      <h2>3. No Google OAuth, no analytics, no external CDNs</h2>
       <p>
-        All third-party libraries (<code>marked</code>, <code>DOMPurify</code>, <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>)
-        are bundled directly inside the extension and web app under MIT licenses. No remote scripts, fonts, or telemetry beacons are loaded.
+        Auto-viewing of raw Markdown files runs strictly on these two scopes:
+      </p>
+      <ul>
+        <li><strong>Local files (opt-in):</strong> <code>file:///*.md</code>, <code>file:///*.markdown</code>, <code>file:///*.mdown</code>, and <code>file:///*.mkd</code> — only after you manually enable <em>Allow access to file URLs</em> in <code>chrome://extensions</code>.</li>
+        <li><strong>Raw GitHub Markdown:</strong> <code>https://raw.githubusercontent.com/*</code> — so raw repository Markdown renders cleanly.</li>
+      </ul>
+      <p>
+        The extension does <strong>not</strong> request broad access to all websites, does not use <code>externally_connectable</code>, and does not request Google Drive login.
       </p>
 
-      <h2>4. Contact &amp; publisher</h2>
+      <h2>3. Zero analytics, zero trackers, zero external CDNs (v1.0)</h2>
+      <p>
+        Version 1.0 includes zero analytics, zero telemetry, zero cookies, and zero tracking scripts — both inside the Chrome extension
+        and on <a href="https://markdowntodocs.com/">markdowntodocs.com</a>. All third-party libraries (<code>marked</code>, <code>DOMPurify</code>,
+        <code>KaTeX</code>, <code>Mermaid</code>, <code>fflate</code>) are bundled directly inside the app with zero external CDNs or remote scripts.
+      </p>
+
+      <h2>4. Voluntary feedback &amp; uninstall forms</h2>
+      <p>
+        If you choose to message us or share uninstall feedback, we link to two separate voluntary Google Forms. Clicking either link never
+        attaches your document text, file paths, or personal identifiers:
+      </p>
+      <ul>
+        <li><strong>Support &amp; feedback form:</strong> <a href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">https://forms.gle/zqfSjAYLtBGDnu7j8</a></li>
+        <li><strong>Uninstall feedback form:</strong> <a href="https://forms.gle/gJb8syKJEdGC7fV6A" target="_blank" rel="noopener noreferrer">https://forms.gle/gJb8syKJEdGC7fV6A</a></li>
+      </ul>
+
+      <h2>5. Contact &amp; publisher</h2>
       <p>
         Publisher: <strong>PageRow</strong><br />
         Canonical URL: <a href="https://markdowntodocs.com/">markdowntodocs.com</a><br />
@@ -127,7 +161,7 @@
             <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
           </a>
           <p class="footer-brand-desc">
-            100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.
+            Processed locally in your browser. Your text is never uploaded.
           </p>
           <div class="footer-chrome-wrap">
             <a class="btn btn-sm btn-chrome" data-cws-cta="true" href="/#live-studio" title="Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.">
