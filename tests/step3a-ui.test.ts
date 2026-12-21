@@ -81,6 +81,8 @@ describe('Step 3A Unified Light UI', () => {
     expect(studioHtml).toContain('data-more-action="merge"');
     expect(studioHtml).toContain('data-more-action="styles"');
     expect(studioHtml).toContain('Normal · 25.4 mm');
+    expect(studioHtml).toContain('Reset Page Style');
+    expect(studioHtml).toContain('Default font, size &amp; margins — keeps your text');
     expect(studioHtml).not.toContain('<div class="studio-action-bar">');
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
@@ -89,7 +91,16 @@ describe('Step 3A Unified Light UI', () => {
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('class="studio-action-title"');
-    expect(indexHtml).toContain('?v=20261221b');
+    expect(indexHtml).toContain('?v=20261221c');
+    expect(indexHtml).toContain('Reset Page Style');
+    expect(indexHtml).toContain('Default font, size &amp; margins — keeps your text');
+    expect(indexHtml).toContain('data-more-action="merge"');
+    expect(indexHtml).toContain('data-more-action="styles"');
+    expect(indexHtml).toContain('Copilot');
+    expect(indexHtml).toContain('Qwen');
+    expect(indexHtml).not.toContain('3x Retina PNG');
+    expect(indexHtml).not.toContain('UTF-8 BOM');
+    expect(indexHtml).not.toMatch(/OOXML|OMML|ClipboardItem/);
   });
 
   it('syncs site copy with Step 2 (14+ AI, 10–24 pt, no jargon, collapsed license key, no modal dup)', () => {

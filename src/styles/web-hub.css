@@ -225,6 +225,9 @@ body.web-hub-page {
 }
 
 @media (max-width: 767px) {
+  .web-hub-page .studio-action-bar {
+    display: none !important;
+  }
   .web-hub-page #btn-view-mode,
   .web-hub-page .studio-action-bar .header-divider {
     display: none !important;

@@ -140,9 +140,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221b"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221b"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221b"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221c"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221c"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221c"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('Processed locally in your browser · No uploads · No sign-up');
     expect(indexHtml).toContain('class="header-actions"');
@@ -204,7 +204,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('guides-strip');
     expect(indexHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(indexHtml).toContain(
-      '100% local Markdown studio and AI chat formatter for Chrome and the web. Zero server uploads.'
+      'Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.'
     );
     expect(indexHtml).toContain('class="m-studio-badge"');
     expect(indexHtml).not.toContain('studio-live-dot');

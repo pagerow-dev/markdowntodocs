@@ -1860,7 +1860,8 @@ function initWebsiteCwsButtons(): void {
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
       btn.setAttribute('title', 'Install from Chrome Web Store');
-      btn.classList.remove('hidden');
+      btn.classList.remove('hidden', 'btn-chrome-soon');
+      btn.classList.add('btn-chrome');
       if (fullSpan) fullSpan.textContent = btn.hasAttribute('data-cws-header-cta') ? 'Add to Chrome' : 'Get Chrome Extension';
       if (shortSpan) shortSpan.textContent = 'Add';
     } else if (btn.hasAttribute('data-cws-header-cta')) {
@@ -1891,36 +1892,46 @@ interface WebDemoTemplate {
 const WEB_DEMO_TEMPLATES: Record<string, WebDemoTemplate> = {
   'google-docs': {
     label: 'AI Chat → Google Docs',
-    filename: 'ai-brief-for-docs.md',
+    filename: 'q4-business-report.md',
     orientation: 'portrait',
-    markdown: `# Quarterly Engineering Summary
+    markdown: `# Q4 Business & Revenue Report
 
-Prepared locally from ChatGPT, Claude, Gemini, DeepSeek & Mistral Le Chat outputs — zero cloud uploads.
+> [!TIP]
+> Processed locally in your browser — formatted for **Google Docs**, **Word (.docx)**, and **PDF**.
 
-- [x] Paste formatted Rich Text directly into **Google Docs** without \`#\` or \`**\`
-- [x] Equations render as sharp **3x Retina PNG** images
+## Executive Revenue Summary
 
-## Revenue & Throughput Comparison
+Strong enterprise renewals pushed Q4 recurring revenue to **$2.93M**, up **24.6%** year-over-year while keeping net retention at **118%**.
 
-| Region | Active Nodes | P95 Latency | Throughput | Notes |
-|---|---|---|---|---|
-| EU-Central (Frankfurt) | 24 | 11 ms | 14,200 req/s | GDPR local cluster |
-| US-East (Virginia) | 32 | 13 ms | 18,600 req/s | Primary burst pool |
-| AP-Tokyo | 16 | 14 ms | 11,900 req/s | Edge cache enabled |
+| Region | Q4 Revenue | Q4 Target | YoY Growth |
+|:---|---:|---:|---:|
+| **North America** | $1,420,000 | $1,300,000 | +26.4% |
+| **Europe** | $890,000 | $840,000 | +19.2% |
+| **Asia-Pacific** | $620,000 | $560,000 | +28.9% |
 
-## Latency Formula
+## Margin & Growth Model
+
+Operating margin expanded across all three cohorts:
 
 $$
-T_{total} = \\frac{N_{tokens}}{R_{parse}} + \\sum_{k=1}^{M} t_{render,k}
-$$`,
+\\text{Net Growth} = \\frac{R_{Q4} - R_{Q3}}{R_{Q3}} \\times 100\\% = +14.8\\%
+$$
+
+\`\`\`mermaid
+flowchart LR
+  A["AI Chat Output"] --> B["Clean & Format Locally"]
+  B --> C["Google Docs"]
+  B --> D["Word (.docx)"]
+  B --> E["Clean PDF"]
+\`\`\``,
   },
   word: {
     label: 'Markdown → Word (.docx)',
     filename: 'technical-report.md',
     orientation: 'portrait',
-    markdown: `# Numerical Analysis & Native Word OMML Export
+    markdown: `# Quarterly Analysis & Editable Word Export
 
-Click **Download Word (.docx)** to export editable Word equations (\`Cambria Math\`) and proportional DXA tables offline.
+Click **Word (.docx)** to download a clean Word document with formulas you can edit directly inside Word and tables that fit the page.
 
 ## Inline & Display Equations
 
@@ -1930,27 +1941,27 @@ Given step size \\(\\Delta t > 0\\) and stability factor \\(\\lambda = 0.85\\), 
 E(N) \\le C \\cdot \\frac{\\sqrt{\\Delta t}}{1 - \\lambda} + \\int_{0}^{T} \\alpha(s)\\, ds
 \\]
 
-## Export Fidelity Matrix
+## Export Checklist
 
 | Markdown Feature | Word (.docx) Output | Editable in Word |
 |---|---|---|
-| \`$$...$$\` & \`\\[...\\]\` | Native \`<m:oMathPara>\` equation | Yes |
-| \`$...$\` & \`\\(...\\)\` | Inline \`<m:oMath>\` equation | Yes |
-| GFM Tables | Fixed DXA widths (12%–40%) | Yes |`,
+| \`$$...$$\` & \`\\[...\\]\` | Real Word equation | Yes |
+| \`$...$\` & \`\\(...\\)\` | Inline Word equation | Yes |
+| Markdown Tables | Clean columns that fit the page | Yes |`,
   },
   mermaid: {
     label: 'Mermaid → 2x PNG & SVG',
     filename: 'architecture-diagram.md',
     orientation: 'portrait',
-    markdown: `# Architecture Diagram (2x Retina PNG & SVG)
+    markdown: `# Team Workflow Diagram (PNG & SVG)
 
-Hover over the diagram below to **Copy PNG**, download **PNG** (White or Transparent), download **SVG**, or inspect with **Zoom**.
+Hover over the diagram below to **Copy PNG**, download **PNG** (White or Transparent), save **SVG**, or inspect with **Zoom**.
 
 \`\`\`mermaid
 flowchart LR
-  A["AI Chat (ChatGPT / Mistral / Claude)"] --> B["Clean Citations & Auto-Repair"]
-  B --> C["Google Docs (Retina PNG)"]
-  B --> D["Word .docx (Native OMML)"]
+  A["AI Chat (ChatGPT / Mistral / Claude)"] --> B["Auto-Clean & Fix Labels"]
+  B --> C["Google Docs (Crisp Images)"]
+  B --> D["Word (.docx) Editable Math"]
   B --> E["Clean PDF / SVG"]
 \`\`\``,
   },
@@ -1960,7 +1971,7 @@ flowchart LR
     orientation: 'portrait',
     markdown: `# Sequence Flow & Vector SVG Export
 
-Hover the diagram to download a normalized scalable **SVG** or open the interactive **Pan & Zoom** modal.
+Hover the diagram to download a sharp vector **SVG** or open the interactive **Pan & Zoom** viewer.
 
 \`\`\`mermaid
 sequenceDiagram
@@ -1968,114 +1979,111 @@ sequenceDiagram
   participant Studio as Live Studio (Local)
   participant Clip as Clipboard / File
   User->>Studio: Paste AI or Open .md
-  Studio->>Studio: Sanitize + Render KaTeX & Mermaid
-  Studio->>Clip: Export Rich Text / DOCX / SVG / PDF
+  Studio->>Studio: Clean + Format Locally
+  Studio->>Clip: Export to Docs / Word / SVG / PDF
 \`\`\``,
   },
   tables: {
     label: 'Tables → Excel / CSV',
-    filename: 'benchmark-metrics.md',
+    filename: 'sales-summary-table.md',
     orientation: 'landscape',
-    markdown: `# Global Benchmark Table (Excel, Sheets & CSV)
+    markdown: `# Regional Sales Table (Excel, Sheets & CSV)
 
-Hover over the table below and click **Copy for Sheets / Excel** or **CSV** (UTF-8 BOM), or copy the full document to Google Docs in **Landscape**.
+Hover over the table below and click **Copy for Sheets / Excel** or **CSV** (keeps Cyrillic & accents), or copy the full document to Google Docs in **Landscape**.
 
-| Region | Service Tier | Median (P50) | Tail (P99) | Throughput | Cache Hit | Memory Footprint | Status |
+| Region | City | Q3 Sales | Q4 Sales | Target | Growth | Manager | Status |
 |---|---|---|---|---|---|---|---|
-| eu-central-1 | Core Parser | 3.8 ms | 11.2 ms | 14,200/s | 99.2% | 412 MB | Healthy |
-| eu-west-3 | OMML Builder | 4.5 ms | 13.4 ms | 11,850/s | 98.8% | 380 MB | Healthy |
-| us-east-1 | PNG Rasterizer | 5.1 ms | 14.9 ms | 16,400/s | 99.1% | 468 MB | Healthy |
-| ap-northeast-1 | Edge Studio | 4.9 ms | 14.1 ms | 12,100/s | 99.4% | 390 MB | Healthy |`,
+| Central Europe | München | €120,000 | €148,000 | €135,000 | +23.3% | Anna | On Track |
+| Slovenia | Celje | €84,000 | €96,500 | €90,000 | +14.9% | Luka | On Track |
+| North America | Toronto | €210,000 | €245,000 | €230,000 | +16.7% | Maya | Exceeded |
+| Eastern Europe | Київ | €72,000 | €88,000 | €80,000 | +22.2% | Olena | Exceeded |`,
   },
   pdf: {
     label: 'Long Single-Page PDF Report',
-    filename: 'q4-architecture-single-page-report.md',
+    filename: 'q4-single-page-report.md',
     orientation: 'portrait',
     paginationMode: 'single-page',
     toastMessage:
-      'Loaded Long Report in Single-Page Continuous PDF mode (zero page breaks) — click Download PDF to test!',
-    markdown: `# Q4 2026 Platform Architecture & Performance Report
+      'Loaded Long Report in Single-Page Continuous PDF mode (no page breaks) — click PDF to test!',
+    markdown: `# Q4 2026 Business & Operations Report
 
 > [!TIP]
-> **Single-Page Continuous PDF mode is active** — click **Download PDF** (or **Cmd/Ctrl+P**) to export this entire multi-section report as one continuous tall page with **zero page breaks** and zero browser URL headers.
+> **Single-Page Continuous PDF mode is active** — click **PDF** (or **Cmd/Ctrl+P**) to save this entire report as one continuous tall page with **no page breaks** and no website URLs in the corners.
 
 ## 1. Executive Summary
 
-During Q4 2026, our client-side rendering pipeline scaled to **18,600 requests/sec** peak throughput while keeping **100% of document parsing, KaTeX math, Mermaid diagrams, and OOXML packaging inside local browser memory**.
+During Q4 2026, revenue grew across every region while **your text stays in your browser and is never uploaded**.
 
-- **Zero Server Latency:** Parsing and DOCX/PDF framing execute locally on the client CPU with 0 bytes uploaded.
-- **Diagram Integrity:** Continuous Single-Page PDF preserves tall architecture graphs and multi-row benchmark tables without awkward page splits.
-- **Deterministic Typography:** Isolated \`@page\` print framing ensures symmetrical margins and crisp vector headings across Chrome, Edge, and Safari.
+- **Private by default:** Every edit and export runs locally in your browser.
+- **No broken charts:** Continuous Single-Page PDF keeps tall diagrams and tables intact without splitting them across pages.
+- **Consistent layout:** Choose your font, size, margins, and paper format once for clean PDF and Word exports.
 
-## 2. Local Processing Architecture
+## 2. Document Workflow
 
 \`\`\`mermaid
 flowchart LR
-  A["AI Chat / Local .md"] --> B["Citation & Syntax Cleaner"]
-  B --> C["GFM + KaTeX Parser"]
-  C --> D["Mermaid v12 Local SVG"]
-  D --> E["Single-Page Continuous PDF"]
-  D --> F["Native Word (.docx) OMML"]
+  A["AI Chat / Local .md"] --> B["Clean Citations"]
+  B --> C["Preview & Page Style"]
+  C --> D["Single-Page PDF"]
+  C --> E["Word (.docx) Editable Math"]
 \`\`\`
 
-## 3. Throughput & Latency Model
+## 3. Growth Model
 
-End-to-end local document assembly time $T_{\\text{doc}}$ combines linear Markdown tokenization $N_{\\text{tokens}} / R_{\\text{parse}}$ with bounded diagram rasterization overhead:
+Quarterly revenue growth combines renewal expansion with new customer bookings:
 
 $$
-T_{\\text{doc}} = \\frac{N_{\\text{tokens}}}{R_{\\text{parse}}} + \\sum_{k=1}^{M} \\left( t_{\\text{svg},k} + \\frac{W_k \\cdot H_k}{R_{\\text{canvas}}} \\right) \\le 120\\text{ ms}
+\\text{Net Growth} = \\frac{R_{Q4} - R_{Q3}}{R_{Q3}} \\times 100\\% = +14.8\\%
 $$
 
-## 4. Regional Performance Benchmark
+## 4. Regional Performance Summary
 
-| Region | Cluster Tier | P50 Latency | P95 Latency | Peak QPS | Cache Hit | Status |
+| Region | Office | Q3 Revenue | Q4 Revenue | Target | Retention | Status |
 |:---|:---|---:|---:|---:|---:|:---|
-| EU-Central (Frankfurt) | Primary GDPR Pool | 3.8 ms | 11.2 ms | 14,200/s | 99.2% | Healthy |
-| EU-West (Paris) | Edge Worker Node | 4.3 ms | 12.6 ms | 11,850/s | 98.9% | Healthy |
-| US-East (Virginia) | High-Throughput Core | 4.1 ms | 12.9 ms | 18,600/s | 99.4% | Healthy |
-| US-West (Oregon) | Burst Compute Pool | 4.7 ms | 13.8 ms | 13,400/s | 99.0% | Healthy |
-| AP-Northeast (Tokyo) | Low-Latency Edge | 4.5 ms | 13.1 ms | 12,100/s | 99.3% | Healthy |
-| AP-Southeast (Singapore) | Regional Replica | 5.2 ms | 14.7 ms | 9,800/s | 98.7% | Healthy |
+| Central Europe | München | €840k | €980k | €920k | 114% | On Track |
+| Slovenia | Celje | €310k | €365k | €340k | 112% | On Track |
+| North America | New York | €1.22M | €1.42M | €1.30M | 118% | Exceeded |
+| Asia-Pacific | Tokyo | €510k | €620k | €560k | 115% | Exceeded |
 
-## 5. Production Release Checklist
+## 5. Final Review Checklist
 
-- [x] Verify **Single-Page Continuous** PDF layout exports without cutting tables or Mermaid charts
-- [x] Confirm **0 bytes** uploaded to external servers (100% client-side execution)
-- [x] Validate proportional 7-column table wrapping without mid-word breaks
-- [ ] Run final QA sign-off on **Download PDF** in **Page & PDF ▾**
+- [x] Verify **Single-Page Continuous** PDF keeps tables and charts together
+- [x] Confirm documents stay inside your browser and are never uploaded
+- [x] Check that wide tables fit comfortably without awkward word breaks
+- [ ] Click **PDF** or adjust **Page ▾** above the preview
 
 > [!NOTE]
-> Switch between **Multi-Page** and **Single-Page Continuous** anytime inside **Page & PDF ▾** above the preview.`,
+> Switch between **Multi-Page** and **Single-Page Continuous** anytime inside **Page ▾** above the preview.`,
   },
   'rich-text': {
     label: 'Markdown → Rich Text',
     filename: 'gmail-notion-update.md',
     orientation: 'portrait',
-    markdown: `# Weekly Product Update
+    markdown: `# Weekly Team Update
 
-Copy with **Copy for Google Docs / Word** and paste directly into **Gmail**, **Notion**, **Confluence**, or **Slack** with clean formatting and zero dark chat backgrounds.
+Copy with **Copy for Google Docs** and paste cleanly into **Gmail**, **Notion**, **Confluence**, or **Slack** with no dark chat backgrounds.
 
 ## Highlights
 
-1. **Zero Server Uploads:** Every conversion runs inside browser memory.
-2. **Clean Lists & Quotes:** Nested bullets and blockquotes stay intact.
-3. **Inline Formatting:** Bold, *italics*, \`inline code\`, and links preserve native styles.`,
+1. **Private processing:** Your notes stay inside your browser.
+2. **Clean lists & quotes:** Nested bullets and blockquotes stay intact.
+3. **Clear formatting:** Bold, *italics*, \`code\`, and links look neat everywhere.`,
   },
   html: {
     label: 'Markdown → Clean HTML',
     filename: 'semantic-article.md',
     orientation: 'portrait',
-    markdown: `# Clean Semantic HTML Article
+    markdown: `# Clean HTML Article
 
-Preview sanitized HTML headings, proportional tables, and code blocks ready for documentation sites or blogs.
+Preview clean HTML headings, readable tables, and code blocks ready for documentation sites or blogs.
 
 ## Release Checklist
 
 | Step | Owner | Verification |
 |---|---|---|
-| Sanitize HTML | DOMPurify | Zero unsafe scripts |
-| Proportional Tables | Layout Engine | \`word-break: normal\` |
-| Vector Diagrams | Mermaid v12 | Inline normalized SVG |`,
+| Clean HTML | Browser | Ready to publish |
+| Readable Tables | Layout | Fits page cleanly |
+| Sharp Diagrams | SVG Export | Scales to any screen |`,
   },
 };
 
@@ -3078,7 +3086,7 @@ optEl<HTMLButtonElement>('btn-reset-formatting')?.addEventListener('click', () =
     previewZoom: 'auto',
   });
   closeAllToolbarPopovers();
-  showToast('Reset formatting to default');
+  showToast('Reset page style to default');
 });
 
 // Sticky mobile bottom action bar delegation
