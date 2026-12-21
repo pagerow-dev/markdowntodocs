@@ -11,8 +11,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221e" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261221e" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221f" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261221f" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -373,7 +373,7 @@
                   </svg>
                   <span>Paste AI</span>
                 </button>
-                <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
+                <button id="btn-upload" class="btn btn-sm btn-utility" type="button"><span>Open<span class="open-md-ext"> .md</span></span></button>
                 <div class="popover-anchor">
                   <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Try 5 ready-made templates: Business Report, University Paper, Math Homework, Meeting Notes &amp; Technical Spec"><span>Samples</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                   <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
@@ -1350,6 +1350,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
         <h2 id="license-modal-title" class="modal-title">PRO · Early Access</h2>
         <button id="btn-close-license" class="btn btn-sm" type="button">✕</button>
       </div>
+      <p class="modal-pro-note"><span class="pro-dot" aria-hidden="true"></span><span>PRO · Early Access — unlocked free during launch</span></p>
       <p id="early-access-copy" class="form-msg">
         Early Access: All PRO features are unlocked free during launch. License activation will only be required after Early Access ends.
       </p>
@@ -1379,13 +1380,14 @@ $$G = \frac{Q4 - Q3}{Q3}$$
         <h2 id="merge-modal-title" class="modal-title">Merge .md files</h2>
         <button id="btn-close-merge" class="btn btn-sm" type="button">✕</button>
       </div>
+      <p class="modal-pro-note"><span class="pro-dot" aria-hidden="true"></span><span>PRO · Early Access — unlocked free during launch</span></p>
       <p class="modal-subtitle">
         Combine multiple .md or .txt files into a single document with optional page breaks and headers.
       </p>
-      <div class="pane-controls">
+      <div class="merge-modal-actions">
         <button id="btn-merge-add-files" class="btn btn-sm btn-primary" type="button">+ Add .md Files</button>
         <button id="btn-merge-add-current" class="btn btn-sm" type="button">+ Include Current Draft</button>
-        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demo Chapters</button>
+        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demos</button>
         <input id="merge-file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
       </div>
       <div id="merge-file-list" class="merge-list"></div>
@@ -1520,6 +1522,6 @@ $$G = \frac{Q4 - Q3}{Q3}$$
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261221e" defer></script>
+  <script src="./assets/studio-web.js?v=20261221f" defer></script>
 </body>
 </html>

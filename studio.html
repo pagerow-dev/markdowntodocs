@@ -228,7 +228,7 @@
                 </svg>
                 <span>Paste AI</span>
               </button>
-              <button id="btn-upload" class="btn btn-sm btn-utility" type="button">Open .md</button>
+              <button id="btn-upload" class="btn btn-sm btn-utility" type="button"><span>Open<span class="open-md-ext"> .md</span></span></button>
               <div class="popover-anchor">
                 <button id="btn-sample" class="btn btn-sm btn-utility" type="button" aria-expanded="false" aria-haspopup="menu" title="Try 5 ready-made templates: Business Report, University Paper, Math Homework, Meeting Notes &amp; Technical Spec"><span>Samples</span><span class="dropdown-caret" aria-hidden="true">▾</span></button>
                 <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
@@ -612,6 +612,7 @@
         <h2 id="license-modal-title" class="modal-title">Free Forever vs PRO · Early Access</h2>
         <button id="btn-close-license" class="btn btn-sm" type="button">✕</button>
       </div>
+      <p class="modal-pro-note"><span class="pro-dot" aria-hidden="true"></span><span>PRO · Early Access — unlocked free during launch</span></p>
       <div class="plan-compare-grid">
         <section class="plan-card plan-card-free" aria-label="Free Forever plan">
           <div class="plan-card-head">
@@ -700,10 +701,10 @@
       <p class="modal-subtitle">
         Combine multiple .md or .txt files into a single document with optional page breaks and headers.
       </p>
-      <div class="pane-controls">
+      <div class="merge-modal-actions">
         <button id="btn-merge-add-files" class="btn btn-sm btn-primary" type="button">+ Add .md Files</button>
         <button id="btn-merge-add-current" class="btn btn-sm" type="button">+ Include Current Draft</button>
-        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demo Chapters</button>
+        <button id="btn-merge-demo" class="btn btn-sm" type="button">Load 2 Demos</button>
         <input id="merge-file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
       </div>
       <div id="merge-file-list" class="merge-list"></div>

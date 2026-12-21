@@ -727,8 +727,8 @@
 
 [data-theme='dark'] .plan-tier-badge-pro {
   background-color: #2A313E !important;
-  color: #FFFFFF !important;
-  border: 1px solid #DC2626 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #4B5565 !important;
 }
 
 /* Calm neutral outlined Chrome Extension badge before CWS publish */
@@ -1622,11 +1622,11 @@
 }
 
 .plan-tier-pro {
-  border: 1.5px solid #C62828;
+  border: 1px solid #C9C3B8;
 }
 
 [data-theme='dark'] .plan-tier-pro {
-  border: 1.5px solid #C62828;
+  border: 1px solid #4B5565;
 }
 
 .plan-tier-head {
@@ -1673,8 +1673,8 @@
 
 [data-theme='dark'] .plan-tier-badge-pro {
   background-color: #2A313E;
-  border: 1px solid #DC2626;
-  color: #FFFFFF;
+  border: 1px solid #4B5565;
+  color: #F1F5F9;
   font-weight: 700;
 }
 

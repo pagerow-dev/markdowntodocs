@@ -396,6 +396,7 @@ function refreshFileSchemeAccessStatus(): void {
 }
 
 function openLocalSetupModal(): void {
+  eaToastCtrl.dismiss();
   localSetupModal.classList.remove('hidden');
 }
 
@@ -1036,6 +1037,7 @@ function applyMermaidZoomTransform(): void {
 }
 
 function openMermaidZoomModal(svgMarkup: string, name: string): void {
+  eaToastCtrl.dismiss();
   mmdActiveSvg = svgMarkup;
   mmdActiveName = name;
   mmdZoomScale = 1;
@@ -1334,6 +1336,7 @@ function scheduleAutoRefreshClipboard(): void {
 }
 
 function openLicenseModal(): void {
+  eaToastCtrl.dismiss();
   licenseFeedback.classList.add('hidden');
   void getLicenseState().then((st) => {
     licenseKeyInput.value = st.key ?? '';
@@ -1363,7 +1366,7 @@ function renderMergeFileList(): void {
     const empty = document.createElement('p');
     empty.className = 'form-msg';
     empty.textContent =
-      'No files added yet. Click "+ Add .md Files", "+ Include Current Draft", or "Load 2 Demo Chapters".';
+      'No files added yet. Click "+ Add .md Files", "+ Include Current Draft", or "Load 2 Demos".';
     mergeFileListEl.appendChild(empty);
     return;
   }
@@ -1419,6 +1422,7 @@ function renderMergeFileList(): void {
 }
 
 function openMergeModal(): void {
+  eaToastCtrl.dismiss();
   renderMergeFileList();
   mergeModal.classList.remove('hidden');
 }
@@ -3480,9 +3484,6 @@ el<HTMLButtonElement>('btn-merge-files').addEventListener('click', async () => {
     return;
   }
   openMergeModal();
-  if (await shouldShowEarlyAccessCard()) {
-    showEarlyAccessCard(6000);
-  }
 });
 
 el<HTMLButtonElement>('btn-ea-toast-compare').addEventListener('click', () => {

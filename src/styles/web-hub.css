@@ -202,10 +202,26 @@ body.web-hub-page {
     white-space: nowrap;
   }
 
+  .mobile-pane-tab:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .mobile-pane-tab:focus-visible {
+    outline: 2px solid #64748B;
+    outline-offset: 1px;
+  }
+
   .mobile-pane-tab.is-active {
-    background-color: var(--bg-surface);
-    border-color: #C62828;
-    color: var(--text-primary);
+    background-color: #F1EFEA;
+    border-color: #C9C3B8;
+    color: #1C1C1B;
+    font-weight: 700;
+  }
+
+  [data-theme='dark'] .mobile-pane-tab.is-active {
+    background-color: #2E3746;
+    border-color: #4B5565;
+    color: #F8FAFC;
     font-weight: 700;
   }
 
@@ -249,6 +265,15 @@ body.web-hub-page {
   .web-hub-page #btn-view-mode,
   .web-hub-page .studio-action-bar .header-divider {
     display: none !important;
+  }
+}
+
+@media (max-width: 405px) {
+  .web-hub-page .web-studio-frame {
+    padding: 0 6px;
+  }
+  .web-hub-page .workspace {
+    padding: 8px 6px 10px;
   }
 }
 
