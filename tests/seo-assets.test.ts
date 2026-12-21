@@ -143,9 +143,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221i"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221i"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221i"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221j"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221j"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221j"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -237,8 +237,6 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('.hero-ai-row');
     expect(landingCss).toContain('.hero-ai-item');
     expect(landingCss).toContain('height: 54px;');
-    expect(landingCss).toContain('rgba(28, 28, 27, 0.25)');
-    expect(landingCss).toContain('#3A4150');
     expect(landingCss).toContain('@media (min-width: 1120px)');
     expect(landingCss).toContain('.header-actions');
     expect(landingCss).toContain('flex-shrink: 0;');
@@ -316,8 +314,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioCss).toContain('padding: 0 30px 0 10px;');
     expect(studioCss).toContain('min-width: 164px;');
     expect(studioCss).toContain('.dropdown-caret');
-    expect(studioCss).toContain('.scenario-bar');
-    expect(studioCss).toContain('.scenario-chip.is-active');
+    expect(studioCss).not.toContain('.scenario-bar');
+    expect(studioCss).not.toContain('.scenario-chip');
     expect(studioCss).toContain('#F4F3EF !important;');
     expect(studioCss).toContain('#232730 !important;');
 
@@ -370,7 +368,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261221i');
+    expect(tablesPage).toContain('web-pages.css?v=20261221j');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');

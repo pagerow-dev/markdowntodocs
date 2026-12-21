@@ -255,13 +255,13 @@ A: No. The .docx file is processed locally in your browser. Your text is never u
 
 ## Offline Markdown to PDF: Private Local .md Files, No Internet Needed
 URL: https://markdowntodocs.com/offline-markdown-to-pdf.html
-Summary: Keep confidential notes, contracts, and internal documentation strictly on your computer. The Chrome extension bundles every rendering library locally so you can open local .md files offline — with no internet connection, no account, and no cloud uploads — and save clean PDFs without website URLs in the corners.
+Summary: Keep confidential notes, contracts, and internal documentation strictly on your computer. The Chrome extension bundles every rendering library locally so you can open local .md files offline — with no internet connection, no account, and no uploads — and save clean PDFs without website URLs in the corners.
 
 Steps:
 1. Enable local file access once: Open chrome://extensions, click Details on the extension, and turn on Allow access to file URLs. Nothing else is requested — only local storage and opt-in file:// viewing.
 2. Open any local .md file offline: Double-click a .md, .markdown, .mdown, or .mkd file on your computer (or drop it into Live Studio). Rendering works even in airplane mode.
 3. Pick clean PDF output: Switch between Multi-Page and Single-Page Continuous PDF, choose Portrait or Landscape, and adjust font and margins in Page ▾.
-4. Save as PDF safely: Click PDF and pick Save as PDF in Chrome Print. Turn off Headers and footers and enable Background graphics for the cleanest result.
+4. Save as PDF safely: Click PDF and pick Save as PDF in Chrome Print. Turn off Headers and footers and enable Background graphics for the clearest result.
 
 FAQ:
 Q: How do I convert a private .md file to PDF without uploading it?

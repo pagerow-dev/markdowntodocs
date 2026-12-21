@@ -60,17 +60,23 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
     expect(ogBuf.length).toBeLessThanOrEqual(300 * 1024);
 
     const expectedImgs = [
-      'ai-markdown-before-after.png',
-      'google-docs-clean-table.png',
-      'word-editable-equations.png',
-      'clean-pdf-no-urls.png',
-      'merge-markdown-chapters.png',
+      'guide-markdown-to-google-docs.png',
+      'guide-markdown-to-word.png',
+      'guide-markdown-to-pdf.png',
+      'guide-offline-markdown-to-pdf.png',
+      'guide-mermaid-to-png.png',
+      'guide-mermaid-to-svg.png',
+      'guide-markdown-to-rich-text.png',
+      'guide-markdown-to-html.png',
+      'guide-tables-to-excel.png',
+      'guide-chatgpt-to-google-docs.png',
+      'guide-deepseek-kimi-to-word.png',
     ];
     for (const name of expectedImgs) {
       const p = path.join(DOCS, 'assets', 'img', name);
       expect(fs.existsSync(p)).toBe(true);
       const stat = fs.statSync(p);
-      expect(stat.size).toBeLessThanOrEqual(220 * 1024);
+      expect(stat.size).toBeLessThanOrEqual(180 * 1024);
     }
   });
 
@@ -111,7 +117,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       expect(html, `${rel} og:description`).toContain('property="og:description"');
       expect(html, `${rel} og:image`).toContain('https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png');
       expect(html, `${rel} twitter:card`).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html, `${rel} ?v=20261221i`).toContain('?v=20261221i');
+      expect(html, `${rel} ?v=20261221j`).toContain('?v=20261221j');
       expect(html, `${rel} no href="#"`).not.toContain('href="#"');
       expect(html, `${rel} no 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
       expect(html, `${rel} no 20+ AI`).not.toMatch(/20\+\s*AI/i);

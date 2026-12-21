@@ -892,6 +892,7 @@ function applyPreviewSettings(): void {
   syncPaginationButtons();
   selectMargin.value = currentPageMargin;
   selectLineSpacing.value = currentLineSpacing;
+  syncCustomPageSelects();
   chkHeaderTitle.checked = showDocTitleHeader;
   chkPageNumbers.checked = showPageNumbers;
 
@@ -1676,7 +1677,7 @@ async function performRichCopy(): Promise<void> {
     copyLandscapeHint.classList.toggle('hidden', currentOrientation !== 'landscape');
     showCopyNoticeCard();
     if (!isMobilePopoverViewport()) {
-      showToast('Copied Rich Text — paste into Google Docs, Word, or Notion', 5000);
+      showToast('Copied formatted text — paste into Google Docs, Word, or Notion', 5000);
     }
     await trackExportSuccess();
   } catch (err) {
@@ -2064,7 +2065,7 @@ $$
 > Switch between **Multi-Page** and **Single-Page Continuous** anytime inside **Page ▾** above the preview.`,
   },
   'rich-text': {
-    label: 'Markdown → Rich Text',
+    label: 'Markdown → Formatted Text',
     filename: 'gmail-notion-update.md',
     orientation: 'portrait',
     markdown: `# Weekly Team Update
@@ -2116,11 +2117,6 @@ function resetDocumentScrollToTop(): void {
 }
 
 function syncActiveSamplePresetUi(activeId: SamplePresetId | null): void {
-  document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]').forEach((chip) => {
-    const isMatch = activeId !== null && chip.getAttribute('data-sample-preset') === activeId;
-    chip.classList.toggle('is-active', isMatch);
-    chip.setAttribute('aria-pressed', String(isMatch));
-  });
   document.querySelectorAll<HTMLButtonElement>('.sample-preset-item[data-sample-preset]').forEach((item) => {
     const isMatch = activeId !== null && item.getAttribute('data-sample-preset') === activeId;
     item.classList.toggle('is-active', isMatch);
@@ -2356,13 +2352,6 @@ function loadSamplePreset(
   }
   showToast(options?.toastMessage || `Loaded "${preset.title}" sample`);
 }
-
-document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]').forEach((chip) => {
-  chip.addEventListener('click', () => {
-    const presetId = (chip.getAttribute('data-sample-preset') || 'business-report') as SamplePresetId;
-    loadSamplePreset(presetId);
-  });
-});
 
   if (sampleMenuPopover) {
     btnSampleMenu.addEventListener('click', (e) => {
@@ -2786,6 +2775,7 @@ function syncMobilePopoverBackdrop(): void {
 }
 
 function closeAllToolbarPopovers(returnFocus = false): void {
+  closeCustomSelectListbox(false);
   const triggerToFocus = returnFocus ? activePopoverTrigger : null;
   activePopoverEl = null;
   activePopoverTrigger = null;
@@ -3743,9 +3733,205 @@ if (liveStudioEl) {
   liveStudioEl.addEventListener('paste', triggerStudioAutoScrollOnce, { once: false });
 }
 
+// Custom Dark/Light Accessible Dropdown Controller for Page ▾ Selects
+let customSelectListboxEl: HTMLDivElement | null = null;
+let activeCustomSelectTrigger: HTMLButtonElement | null = null;
+let activeCustomSelectBacking: HTMLSelectElement | null = null;
+
+function ensureCustomSelectListbox(): HTMLDivElement {
+  if (customSelectListboxEl) return customSelectListboxEl;
+  const elBox = document.createElement('div');
+  elBox.id = 'custom-select-listbox';
+  elBox.className = 'custom-select-listbox hidden';
+  elBox.setAttribute('role', 'listbox');
+  elBox.addEventListener('click', (e) => e.stopPropagation());
+  elBox.addEventListener('keydown', (e) => {
+    const opts = Array.from(elBox.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+    if (opts.length === 0) return;
+    const activeIdx = opts.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeCustomSelectListbox(true);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      opts[(activeIdx + 1) % opts.length].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      opts[(activeIdx - 1 + opts.length) % opts.length].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      opts[0].focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      opts[opts.length - 1].focus();
+    } else if (e.key === 'Tab') {
+      closeCustomSelectListbox(false);
+    }
+  });
+  document.body.appendChild(elBox);
+  customSelectListboxEl = elBox;
+  return elBox;
+}
+
+function closeCustomSelectListbox(returnFocus = false): void {
+  if (!customSelectListboxEl || customSelectListboxEl.classList.contains('hidden')) return;
+  const prevTrigger = activeCustomSelectTrigger;
+  customSelectListboxEl.classList.add('hidden');
+  customSelectListboxEl.innerHTML = '';
+  if (prevTrigger) {
+    prevTrigger.setAttribute('aria-expanded', 'false');
+    if (returnFocus) prevTrigger.focus();
+  }
+  activeCustomSelectTrigger = null;
+  activeCustomSelectBacking = null;
+}
+
+function positionCustomSelectListbox(box: HTMLDivElement, trigger: HTMLButtonElement): void {
+  const rect = trigger.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const gap = 4;
+  const margin = 8;
+  const desiredWidth = Math.max(rect.width, 168);
+  const clampedWidth = Math.min(desiredWidth, vw - margin * 2);
+  box.style.width = `${Math.round(clampedWidth)}px`;
+  box.style.left = '0px';
+  box.style.top = '0px';
+  const boxHeight = Math.min(box.scrollHeight || 220, Math.min(260, vh - 32));
+  box.style.maxHeight = `${Math.round(Math.min(260, vh - 32))}px`;
+
+  let left = rect.left;
+  if (left + clampedWidth > vw - margin) {
+    left = Math.max(margin, vw - clampedWidth - margin);
+  }
+  if (left < margin) left = margin;
+
+  let top = rect.bottom + gap;
+  if (top + boxHeight > vh - margin && rect.top - gap - boxHeight >= margin) {
+    top = rect.top - gap - boxHeight;
+  } else if (top + boxHeight > vh - margin) {
+    top = Math.max(margin, vh - boxHeight - margin);
+  }
+
+  box.style.left = `${Math.round(left)}px`;
+  box.style.top = `${Math.round(top)}px`;
+}
+
+function openCustomSelectListbox(trigger: HTMLButtonElement, selectEl: HTMLSelectElement): void {
+  if (activeCustomSelectTrigger === trigger && customSelectListboxEl && !customSelectListboxEl.classList.contains('hidden')) {
+    closeCustomSelectListbox(true);
+    return;
+  }
+  closeCustomSelectListbox(false);
+  const box = ensureCustomSelectListbox();
+  box.setAttribute('aria-label', trigger.getAttribute('aria-label') || 'Options');
+  box.innerHTML = '';
+
+  activeCustomSelectTrigger = trigger;
+  activeCustomSelectBacking = selectEl;
+
+  let activeBtn: HTMLButtonElement | null = null;
+  Array.from(selectEl.options).forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'custom-select-option';
+    const isSelected = opt.value === selectEl.value;
+    btn.classList.toggle('is-active', isSelected);
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', String(isSelected));
+    btn.dataset.value = opt.value;
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'custom-select-option-label';
+    labelSpan.textContent = opt.textContent || opt.value;
+
+    const checkSpan = document.createElement('span');
+    checkSpan.className = 'custom-select-check';
+    checkSpan.setAttribute('aria-hidden', 'true');
+    checkSpan.textContent = isSelected ? '✓' : '';
+
+    btn.append(labelSpan, checkSpan);
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (activeCustomSelectBacking) {
+        activeCustomSelectBacking.value = opt.value;
+        activeCustomSelectBacking.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      syncCustomPageSelects();
+      closeCustomSelectListbox(true);
+    });
+    if (isSelected) activeBtn = btn;
+    box.appendChild(btn);
+  });
+
+  box.classList.remove('hidden');
+  trigger.setAttribute('aria-expanded', 'true');
+  positionCustomSelectListbox(box, trigger);
+  window.requestAnimationFrame(() => {
+    (activeBtn || box.querySelector<HTMLButtonElement>('[role="option"]'))?.focus();
+  });
+}
+
+function syncCustomPageSelects(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-custom-select-for]').forEach((trigger) => {
+    const targetId = trigger.getAttribute('data-custom-select-for');
+    if (!targetId) return;
+    const selectEl = document.getElementById(targetId) as HTMLSelectElement | null;
+    if (!selectEl) return;
+    const valEl = trigger.querySelector<HTMLSpanElement>('.custom-select-value');
+    const selectedOpt = selectEl.options[selectEl.selectedIndex];
+    if (valEl && selectedOpt) {
+      valEl.textContent = selectedOpt.textContent || selectedOpt.value;
+    }
+  });
+}
+
+function initCustomPageSelects(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-custom-select-for]').forEach((trigger) => {
+    const targetId = trigger.getAttribute('data-custom-select-for');
+    if (!targetId) return;
+    const selectEl = document.getElementById(targetId) as HTMLSelectElement | null;
+    if (!selectEl) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openCustomSelectListbox(trigger, selectEl);
+    });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        openCustomSelectListbox(trigger, selectEl);
+      } else if (e.key === 'Escape') {
+        if (activeCustomSelectTrigger === trigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCustomSelectListbox(true);
+        }
+      }
+    });
+    selectEl.addEventListener('change', syncCustomPageSelects);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!customSelectListboxEl || customSelectListboxEl.classList.contains('hidden')) return;
+    const target = e.target as Node | null;
+    if (target && (customSelectListboxEl.contains(target) || activeCustomSelectTrigger?.contains(target))) return;
+    closeCustomSelectListbox(false);
+  });
+
+  syncCustomPageSelects();
+}
+initCustomPageSelects();
+
 // Close modals, popovers & search on Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (customSelectListboxEl && !customSelectListboxEl.classList.contains('hidden')) {
+      closeCustomSelectListbox(true);
+      return;
+    }
     if (!mermaidZoomModal.classList.contains('hidden')) closeMermaidZoomModal();
     if (!licenseModal.classList.contains('hidden')) closeLicenseModal();
     if (!mergeModal.classList.contains('hidden')) closeMergeModal();
@@ -3759,6 +3945,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('resize', () => {
+  closeCustomSelectListbox(false);
   if (activePopoverEl && !isMobilePopoverViewport()) {
     closeAllToolbarPopovers();
   }
@@ -3770,6 +3957,10 @@ window.addEventListener('resize', () => {
 window.addEventListener(
   'scroll',
   (e) => {
+    if (customSelectListboxEl && !customSelectListboxEl.classList.contains('hidden')) {
+      if (e.target instanceof Node && customSelectListboxEl.contains(e.target)) return;
+      closeCustomSelectListbox(false);
+    }
     if (!activePopoverEl || isMobilePopoverViewport()) return;
     if (e.target instanceof Node && activePopoverEl.contains(e.target)) return;
     closeAllToolbarPopovers();

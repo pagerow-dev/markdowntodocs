@@ -1,0 +1,119 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { describe, it, expect } from 'vitest';
+
+const ROOT = path.resolve(__dirname, '..');
+const DOCS = path.join(ROOT, 'docs');
+
+const CONVERTER_IMG_PAIRS: Array<[string, string]> = [
+  ['markdown-to-google-docs/index.html', 'guide-markdown-to-google-docs.png'],
+  ['markdown-to-word/index.html', 'guide-markdown-to-word.png'],
+  ['markdown-to-pdf/index.html', 'guide-markdown-to-pdf.png'],
+  ['offline-markdown-to-pdf.html', 'guide-offline-markdown-to-pdf.png'],
+  ['mermaid-to-png/index.html', 'guide-mermaid-to-png.png'],
+  ['mermaid-to-svg/index.html', 'guide-mermaid-to-svg.png'],
+  ['markdown-to-rich-text/index.html', 'guide-markdown-to-rich-text.png'],
+  ['markdown-to-html/index.html', 'guide-markdown-to-html.png'],
+  ['markdown-tables-to-excel/index.html', 'guide-tables-to-excel.png'],
+  ['chatgpt-to-google-docs.html', 'guide-chatgpt-to-google-docs.png'],
+  ['deepseek-kimi-to-word.html', 'guide-deepseek-kimi-to-word.png'],
+];
+
+describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain copy & clean ZIP', () => {
+  it('replaces all 5 visible native <select> elements in Page ▾ with sr-only selects + accessible custom listbox triggers', () => {
+    const ids = ['select-page-size', 'select-orientation', 'select-pagination', 'select-margin', 'select-line-spacing'];
+    for (const rel of ['studio.html', 'docs/index.html', 'welcome.html']) {
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const selectTags = [...html.matchAll(/<select\b[^>]*>/gi)].map((m) => m[0]);
+      for (const tag of selectTags) {
+        expect(tag, `${rel} visible native select: ${tag}`).toContain('sr-only');
+        expect(tag, `${rel} missing aria-hidden: ${tag}`).toContain('aria-hidden="true"');
+      }
+      if (rel !== 'welcome.html') {
+        for (const id of ids) {
+          expect(html, `${rel} missing backing ${id}`).toContain(`id="${id}"`);
+          expect(html, `${rel} missing custom trigger for ${id}`).toContain(`data-custom-select-for="${id}"`);
+        }
+        expect(html).toContain('aria-haspopup="listbox"');
+      }
+    }
+
+    const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
+    expect(studioCss).toContain('.custom-select-listbox');
+    expect(studioCss).toContain("[data-theme='dark'] .custom-select-listbox");
+    expect(studioCss).toContain('background-color: #1C212A;');
+    expect(studioCss).not.toContain('.scenario-bar');
+    expect(studioCss).not.toContain('.scenario-chip');
+  });
+
+  it('has exactly 11 unique 1200x750 24-bit RGB guide visuals (<= 180 KB) mapped 1:1 with zero duplicates', () => {
+    const imgDir = path.join(DOCS, 'assets', 'img');
+    const actualFiles = fs.readdirSync(imgDir).filter((f) => f.endsWith('.png')).sort();
+    const expectedFiles = CONVERTER_IMG_PAIRS.map(([, f]) => f).sort();
+    expect(actualFiles).toEqual(expectedFiles);
+
+    for (const file of expectedFiles) {
+      const full = path.join(imgDir, file);
+      const buf = fs.readFileSync(full);
+      expect(buf.readUInt32BE(16), file).toBe(1200);
+      expect(buf.readUInt32BE(20), file).toBe(750);
+      expect(buf[24], file).toBe(8);
+      expect(buf[25], file).toBe(2);
+      expect(buf.length, file).toBeLessThanOrEqual(180 * 1024);
+    }
+
+    const usedOnPages = new Set<string>();
+    for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
+      const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+      expect(html, `${rel} must use ${expectedFile}`).toContain(`assets/img/${expectedFile}`);
+      expect(usedOnPages.has(expectedFile)).toBe(false);
+      usedOnPages.add(expectedFile);
+    }
+    expect(usedOnPages.size).toBe(11);
+
+    const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const cardImgs = [...indexHtml.matchAll(/class="tool-card-thumb"[^>]*src="\.\/assets\/img\/([^"]+)"/g)].map((m) => m[1]);
+    expect(cardImgs.length).toBe(11);
+    expect(new Set(cardImgs).size).toBe(11);
+    expect(indexHtml).toContain('More workflow guides');
+  });
+
+  it('removes leftover banned jargon across docs/ and studio UI', () => {
+    const docsFiles = [
+      'index.html',
+      '404.html',
+      'support.html',
+      'privacy.html',
+      'uninstall.html',
+      'PRIVACY.md',
+      'llms.txt',
+      'llms-full.txt',
+      ...CONVERTER_IMG_PAIRS.map(([rel]) => rel),
+    ];
+    for (const rel of docsFiles) {
+      const txt = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+      expect(txt, `${rel} Client-Side Processing`).not.toMatch(/Client-Side Processing/i);
+      expect(txt, `${rel} 3x Retina`).not.toMatch(/3x Retina/i);
+      expect(txt, `${rel} 2x Retina`).not.toMatch(/2x Retina/i);
+      expect(txt, `${rel} Zero Browser URLs`).not.toMatch(/Zero Browser URLs/i);
+      expect(txt, `${rel} zero cloud`).not.toMatch(/zero cloud/i);
+      expect(txt, `${rel} UTF-8 BOM`).not.toMatch(/UTF-8 BOM/i);
+      expect(txt, `${rel} 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
+      expect(txt, `${rel} 20+ AI`).not.toMatch(/20\+\s*AI/i);
+      expect(txt, `${rel} href="#"`).not.toContain('href="#"');
+    }
+  });
+
+  it('keeps release ZIP clean of docs images, OG cover, 404.html, generator script, and OS junk', () => {
+    const zipPath = path.join(ROOT, 'release', 'markdown-docs-pdf-studio.zip');
+    if (!fs.existsSync(zipPath)) return;
+    const listing = execSync(`unzip -l "${zipPath}"`, { encoding: 'utf8' });
+    expect(listing).toContain('manifest.json');
+    expect(listing).not.toContain('.DS_Store');
+    expect(listing).not.toContain('docs/assets/img/');
+    expect(listing).not.toContain('og-markdowntodocs-1200x630.png');
+    expect(listing).not.toContain('404.html');
+    expect(listing).not.toContain('generate-guide-visuals.mjs');
+  });
+});
