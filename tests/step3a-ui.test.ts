@@ -80,8 +80,11 @@ describe('Step 3A Unified Light UI', () => {
     expect(studioHtml).toContain('Local .md Auto-Open: Off');
     expect(studioHtml).not.toContain('id="btn-guide-tools"');
     expect(studioHtml).toContain('Copy Website Link');
-    expect(studioHtml).toContain('data-more-action="merge"');
-    expect(studioHtml).toContain('data-more-action="styles"');
+    expect(studioHtml).not.toContain('data-more-action="merge"');
+    expect(studioHtml).not.toContain('data-more-action="styles"');
+    expect(studioHtml).toContain('data-mobile-action="merge"');
+    expect(studioHtml).toContain('Open local .md files automatically');
+    expect(studioHtml).not.toContain('Early Access PRO Status &amp; License');
     expect(studioHtml).toContain('Normal · 25.4 mm');
     expect(studioHtml).toContain('Reset Page Style');
     expect(studioHtml).toContain('Default font, size &amp; margins — keeps your text');
@@ -95,13 +98,14 @@ describe('Step 3A Unified Light UI', () => {
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('class="studio-action-title"');
-    expect(indexHtml).toContain('id="btn-focus-studio"');
+    expect(indexHtml).not.toContain('id="btn-focus-studio"');
     expect(indexHtml).toContain('href="/favicon.ico"');
-    expect(indexHtml).toContain('?v=20261221d');
+    expect(indexHtml).toContain('?v=20261221e');
     expect(indexHtml).toContain('Reset Page Style');
     expect(indexHtml).toContain('Default font, size &amp; margins — keeps your text');
-    expect(indexHtml).toContain('data-more-action="merge"');
-    expect(indexHtml).toContain('data-more-action="styles"');
+    expect(indexHtml).not.toContain('data-more-action="merge"');
+    expect(indexHtml).not.toContain('data-more-action="styles"');
+    expect(indexHtml).toContain('data-mobile-action="merge"');
     expect(indexHtml).toContain('Copilot');
     expect(indexHtml).toContain('Qwen');
     expect(indexHtml).not.toContain('3x Retina PNG');

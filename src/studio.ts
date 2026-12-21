@@ -2093,10 +2093,12 @@ Preview clean HTML headings, readable tables, and code blocks ready for document
 
 function resetDocumentScrollToTop(): void {
   textarea.scrollTop = 0;
-  try {
-    textarea.setSelectionRange(0, 0);
-  } catch {
-    /* ignore selection errors on hidden mobile textarea */
+  if (document.activeElement === textarea) {
+    try {
+      textarea.setSelectionRange(0, 0);
+    } catch {
+      /* ignore selection errors on hidden mobile textarea */
+    }
   }
   previewScroll.scrollTop = 0;
   previewScroll.scrollLeft = 0;
@@ -3101,6 +3103,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-mobile-action]').forEach((bt
     if (action === 'copy') copyRichBtn.click();
     else if (action === 'word') optEl<HTMLButtonElement>('btn-download-docx')?.click();
     else if (action === 'pdf') optEl<HTMLButtonElement>('btn-download-pdf')?.click();
+    else if (action === 'merge') optEl<HTMLButtonElement>('btn-merge-files')?.click();
     else if (action === 'more') toggleMorePopover(e);
   });
 });
@@ -3698,59 +3701,34 @@ if (rateFeedbackLink) {
   });
 }
 
-// Web Hub Focus/Expand Mode & first-click smooth auto-scroll on desktop
+// Web Hub first-interaction smooth auto-scroll on desktop (>= 960px)
 const liveStudioEl = isWebHub ? document.getElementById('live-studio') : null;
-const btnFocusStudio = optEl<HTMLButtonElement>('btn-focus-studio');
-const focusStudioLabel = optEl<HTMLSpanElement>('focus-studio-label');
-let isStudioFullscreen = false;
 let hasAutoScrolledStudio = false;
 
-function setStudioFullscreen(next: boolean): void {
-  if (!liveStudioEl) return;
-  isStudioFullscreen = next;
-  liveStudioEl.classList.toggle('is-studio-fullscreen', next);
-  document.body.classList.toggle('studio-focus-open', next);
-  if (btnFocusStudio) btnFocusStudio.setAttribute('aria-pressed', String(next));
-  if (focusStudioLabel) focusStudioLabel.textContent = next ? 'Exit' : 'Expand';
-  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+function triggerStudioAutoScroll(): void {
+  if (hasAutoScrolledStudio || !liveStudioEl || window.innerWidth < 960) return;
+  const top = liveStudioEl.getBoundingClientRect().top;
+  if (top > 28) {
+    hasAutoScrolledStudio = true;
     window.requestAnimationFrame(() => {
-      applySheetAutoFit();
-      renderPageBreakGuides();
+      liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 }
 
-btnFocusStudio?.addEventListener('click', () => {
-  setStudioFullscreen(!isStudioFullscreen);
-});
-
 if (liveStudioEl) {
-  const autoScrollSelector =
-    'textarea, #btn-paste-ai, #btn-upload, #btn-sample, #btn-format-menu, #btn-copy-rich';
-  const maybeAutoScroll = (e: Event) => {
-    if (hasAutoScrolledStudio || isStudioFullscreen || window.innerWidth < 960) return;
-    const target = e.target as HTMLElement | null;
-    if (!target || !target.closest(autoScrollSelector)) return;
-    hasAutoScrolledStudio = true;
-    const top = liveStudioEl.getBoundingClientRect().top;
-    if (top > 40) {
-      liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-  liveStudioEl.addEventListener('click', maybeAutoScroll);
-  liveStudioEl.addEventListener('focusin', maybeAutoScroll);
+  textarea.addEventListener('pointerdown', triggerStudioAutoScroll, { once: false });
+  textarea.addEventListener('focus', triggerStudioAutoScroll, { once: false });
+  optEl<HTMLButtonElement>('btn-paste-ai')?.addEventListener('click', triggerStudioAutoScroll, { once: false });
+  optEl<HTMLButtonElement>('btn-upload')?.addEventListener('click', triggerStudioAutoScroll, { once: false });
+  btnSampleMenu.addEventListener('click', triggerStudioAutoScroll, { once: false });
+  btnFormatMenu?.addEventListener('click', triggerStudioAutoScroll, { once: false });
+  liveStudioEl.addEventListener('paste', triggerStudioAutoScroll, { once: false });
 }
 
 // Close modals, popovers & search on Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    const hadOverlay =
-      !mermaidZoomModal.classList.contains('hidden') ||
-      !licenseModal.classList.contains('hidden') ||
-      !mergeModal.classList.contains('hidden') ||
-      !localSetupModal.classList.contains('hidden') ||
-      Boolean(activePopoverEl) ||
-      !findBar.classList.contains('hidden');
     if (!mermaidZoomModal.classList.contains('hidden')) closeMermaidZoomModal();
     if (!licenseModal.classList.contains('hidden')) closeLicenseModal();
     if (!mergeModal.classList.contains('hidden')) closeMergeModal();
@@ -3759,9 +3737,6 @@ document.addEventListener('keydown', (e) => {
     if (!findBar.classList.contains('hidden')) {
       findBar.classList.add('hidden');
       textarea.focus();
-    }
-    if (!hadOverlay && isStudioFullscreen) {
-      setStudioFullscreen(false);
     }
   }
 });

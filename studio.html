@@ -77,17 +77,6 @@
           <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Studio Tools">
             <div class="popover-section-title">Workspace &amp; Plan</div>
             <div class="more-menu-actions">
-              <button class="btn btn-sm more-action-btn mobile-more-action" data-more-action="merge" type="button">
-                <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-                <span>Merge .md Files</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
-              </button>
-              <button class="btn btn-sm more-action-btn mobile-more-action" data-more-action="styles" type="button">
-                <span>Styles</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
-              </button>
               <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
                 <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
@@ -96,12 +85,13 @@
                 </svg>
                 <span>Quick Guide</span>
               </button>
-              <button id="btn-plan-badge" class="btn btn-sm more-action-btn" type="button" title="Early Access PRO Status &amp; License">
+              <button id="btn-plan-badge" class="btn btn-sm more-action-btn" type="button" title="Compare Free and PRO features">
                 <span class="pro-dot" aria-hidden="true"></span>
                 <span id="plan-badge-label">Free vs PRO · Early Access</span>
               </button>
-              <button id="btn-local-setup" class="btn btn-sm more-action-btn" type="button" title="How to open local .md files automatically on double-click">
+              <button id="btn-local-setup" class="btn btn-sm more-action-btn more-action-stacked" type="button">
                 <span>Local .md Auto-Open Setup</span>
+                <span class="more-action-sub">Open local .md files automatically</span>
               </button>
             </div>
             <div class="popover-divider"></div>
@@ -823,30 +813,42 @@
 
   <div id="popover-mobile-backdrop" class="popover-mobile-backdrop hidden" aria-hidden="true"></div>
   <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick export actions">
-    <button class="btn btn-primary mobile-bar-primary" type="button" data-mobile-action="copy">
+    <button class="btn btn-primary mobile-bar-primary" type="button" data-mobile-action="copy" aria-label="Copy for Google Docs">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
-      <span class="mobile-copy-full">Copy for Google Docs</span>
-      <span class="mobile-copy-med">Copy for Docs</span>
+      <span class="mobile-copy-full">Copy Docs</span>
       <span class="mobile-copy-short">Copy</span>
     </button>
-    <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-        <polyline points="14 2 14 8 20 8"></polyline>
-      </svg>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="word" aria-label="Download Word (.docx) PRO">
+      <span class="mobile-bar-btn-top">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+      </span>
       <span>Word</span>
-      <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
     </button>
-    <button class="btn mobile-bar-btn" type="button" data-mobile-action="pdf">
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="pdf" aria-label="Export PDF">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="6 9 6 2 18 2 18 9"></polyline>
         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
         <rect x="6" y="14" width="12" height="8"></rect>
       </svg>
       <span>PDF</span>
+    </button>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="merge" aria-label="Merge .md Files PRO">
+      <span class="mobile-bar-btn-top">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+      </span>
+      <span>Merge</span>
     </button>
     <button class="btn mobile-bar-more" type="button" data-mobile-action="more" aria-label="More actions">⋯</button>
   </nav>

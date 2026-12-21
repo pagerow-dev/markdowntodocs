@@ -3,7 +3,7 @@ html[data-web-hub] {
   scroll-behavior: smooth;
   height: auto;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
 }
 
@@ -12,7 +12,7 @@ body.web-hub-page {
   min-height: 100vh;
   max-width: 100%;
   display: block;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
   background-color: var(--bg-app);
 }
@@ -32,8 +32,8 @@ body.web-hub-page {
 }
 
 .studio-frame-inner {
-  height: clamp(520px, 66vh, 740px);
-  min-height: 520px;
+  height: clamp(540px, 66vh, 740px);
+  min-height: 540px;
   max-height: 740px;
   border-radius: 16px;
   border: 1px solid var(--border-strong);
@@ -44,33 +44,20 @@ body.web-hub-page {
   overflow: visible;
 }
 
-.web-studio-frame.is-studio-fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  max-width: none;
-  padding: 0;
-  margin: 0;
-  height: 100vh;
-  height: 100dvh;
-  background-color: var(--bg-app);
+@media (min-width: 1024px) and (orientation: landscape) {
+  .studio-frame-inner {
+    height: clamp(620px, calc(100vh - 175px), 860px);
+    min-height: 620px;
+    max-height: 860px;
+  }
 }
 
-.web-studio-frame.is-studio-fullscreen .studio-frame-inner {
-  height: 100%;
-  max-height: none;
-  min-height: 0;
-  border-radius: 0;
-  border: none;
-  box-shadow: none;
-}
-
-.web-studio-frame.is-studio-fullscreen .studio-action-bar {
-  border-radius: 0;
-}
-
-body.studio-focus-open {
-  overflow: hidden;
+@media (min-width: 768px) and (orientation: portrait) {
+  .studio-frame-inner {
+    height: clamp(540px, 56vh, 700px);
+    min-height: 540px;
+    max-height: 700px;
+  }
 }
 
 [data-theme='dark'] .studio-frame-inner {
@@ -90,46 +77,6 @@ body.studio-focus-open {
   border-bottom: 1px solid var(--border-toolbar);
   border-radius: 15px 15px 0 0;
   flex-shrink: 0;
-}
-
-.studio-action-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-focus-studio {
-  height: 26px;
-  padding: 0 8px;
-  gap: 5px;
-  font-size: 11.5px;
-  font-weight: 600;
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-surface);
-  color: var(--text-secondary);
-}
-
-.btn-focus-studio:hover {
-  color: var(--text-primary);
-  border-color: #B91C1C;
-}
-
-.btn-focus-studio[aria-pressed='true'] {
-  background-color: #F3F0EA;
-  border-color: #B91C1C;
-  color: #1C1C1B;
-}
-
-[data-theme='dark'] .btn-focus-studio {
-  background-color: #232730;
-  border-color: #383F4E;
-  color: #CBD5E1;
-}
-
-[data-theme='dark'] .btn-focus-studio[aria-pressed='true'] {
-  background-color: #262D38;
-  border-color: #DC2626;
-  color: #FFFFFF;
 }
 
 .studio-action-title {

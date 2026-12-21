@@ -141,9 +141,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221d"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221d"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221d"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221e"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221e"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221e"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
