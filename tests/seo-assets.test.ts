@@ -143,9 +143,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221k"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221k"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221k"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221l"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221l"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221l"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -368,7 +368,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261221k');
+    expect(tablesPage).toContain('web-pages.css?v=20261221l');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');

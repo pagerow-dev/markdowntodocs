@@ -652,6 +652,10 @@ code {
   margin-bottom: 8px;
 }
 
+[data-theme='dark'] .seo-demo-label {
+  color: #CBD5E1;
+}
+
 .seo-demo-src pre {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -660,6 +664,10 @@ code {
   color: var(--text);
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+[data-theme='dark'] .seo-demo-src pre {
+  color: #F1F5F9;
 }
 
 /* Realistic UI Output Mockups */
@@ -697,8 +705,8 @@ code {
 }
 
 [data-theme='dark'] .mock-chrome-top {
-  border-bottom-color: #323846;
-  color: #D1D5DB;
+  border-bottom-color: #384152;
+  color: #CBD5E1;
 }
 
 .mock-pill,
@@ -715,9 +723,9 @@ code {
 
 [data-theme='dark'] .mock-pill,
 [data-theme='dark'] .mock-pill-ruby {
-  background-color: #252932;
-  border-color: #363C4A;
-  color: #F3F4F6;
+  background-color: #262E3B;
+  border-color: #475569;
+  color: #F1F5F9;
 }
 
 .mock-h2 {
@@ -737,7 +745,7 @@ code {
 }
 
 [data-theme='dark'] .mock-subtext {
-  color: #9CA3AF;
+  color: #CBD5E1;
 }
 
 .mock-divider-bottom {
@@ -757,8 +765,8 @@ code {
 
 [data-theme='dark'] .mock-divider-bottom,
 [data-theme='dark'] .mock-divider-top {
-  color: #9CA3AF;
-  border-color: #323846;
+  color: #CBD5E1;
+  border-color: #384152;
 }
 
 .mock-check-line {
@@ -1100,6 +1108,26 @@ table.cmp tr:last-child td {
   border-color: #C62828;
 }
 
+.tool-card:focus {
+  outline: none;
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid #8C857B;
+  outline-offset: 2px;
+  border-color: #B8B0A0;
+}
+
+[data-theme='dark'] .tool-card:hover {
+  border-color: #DC2626;
+}
+
+[data-theme='dark'] .tool-card:focus-visible {
+  outline: 2px solid #64748B;
+  outline-offset: 2px;
+  border-color: #64748B;
+}
+
 .tool-icon {
   width: 36px;
   height: 36px;
@@ -1149,11 +1177,25 @@ table.cmp tr:last-child td {
   color: #C62828;
 }
 
+[data-theme='dark'] .tool-card-top strong,
+[data-theme='dark'] .tool-card:hover .tool-card-top strong,
+[data-theme='dark'] .tool-card:focus-visible .tool-card-top strong {
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tool-card:hover .tool-arrow {
+  color: #EF4444;
+}
+
 .tool-card-body span {
   display: block;
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--muted);
+}
+
+[data-theme='dark'] .tool-card-body span {
+  color: #CBD5E1;
 }
 
 /* Interactive Support & Uninstall Feedback Card + Chrome Mockup */
@@ -1697,8 +1739,8 @@ table.cmp tr:last-child td {
 }
 
 [data-theme='dark'] .visual-shot-card img {
-  border-color: #303644;
-  filter: brightness(0.94);
+  border-color: #384152;
+  filter: brightness(0.95);
 }
 
 .visual-shot-card figcaption {

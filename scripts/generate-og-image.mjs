@@ -146,13 +146,13 @@ const html = `<!DOCTYPE html>
       min-width: 0;
     }
     .card-before {
-      background: #181C24;
-      border: 2px solid #2D3545;
-      color: #F1F5F9;
+      background: #E6E0D5;
+      border: 1.5px solid #C9C1B2;
+      color: #1C1C1B;
     }
     .card-after {
       background: #FFFFFF;
-      border: 2px solid #DEDBD3;
+      border: 1.5px solid #DED9CF;
       color: #1C1C1B;
     }
     .kicker {
@@ -161,25 +161,26 @@ const html = `<!DOCTYPE html>
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .kicker-before { color: #94A3B8; }
-    .kicker-after { color: #047857; }
+    .kicker-before { color: #4A4640; }
+    .kicker-after { color: #4A4640; }
     .raw-box {
-      background: #11151C;
-      border: 1px solid #283040;
+      background: #EFEBE2;
+      border: 1px solid #D2CBBF;
       border-radius: 12px;
       padding: 20px 22px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
       font-size: 19px;
       line-height: 1.62;
-      color: #E2E8F0;
+      color: #1C1C1B;
+      font-weight: 500;
       margin: 14px 0 auto;
     }
-    .raw-tok { color: #EF4444; font-weight: 700; }
-    .raw-dim { color: #94A3B8; }
+    .raw-tok { color: #991B1B; font-weight: 700; }
+    .raw-dim { color: #6B655D; }
     .card-note {
       font-size: 15px;
       font-weight: 600;
-      color: #94A3B8;
+      color: #3F3B35;
     }
     .arrow-badge {
       width: 68px;
@@ -227,7 +228,7 @@ const html = `<!DOCTYPE html>
     .doc-table tr:last-child td { border-bottom: none; }
     .doc-table th.num,
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .gain { color: #047857; }
+    .gain { color: #1C1C1B; }
     .math-box {
       margin-top: 14px;
       padding: 12px 16px;

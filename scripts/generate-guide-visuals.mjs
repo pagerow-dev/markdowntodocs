@@ -151,13 +151,13 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       min-width: 0;
     }
     .card-dark {
-      background: #181A20;
-      border: 2px solid #2C313E;
-      color: #F1F5F9;
+      background: #E6E0D5;
+      border: 1px solid #C9C1B2;
+      color: #1C1C1B;
     }
     .card-light {
       background: #FFFFFF;
-      border: 2px solid #E4E1DA;
+      border: 1px solid #DED9CF;
       color: #1C1C1B;
     }
     .kicker {
@@ -167,8 +167,8 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .kicker-dark { color: #94A3B8; }
-    .kicker-light { color: #047857; }
+    .kicker-dark { color: #4A4640; }
+    .kicker-light { color: #4A4640; }
     .body {
       flex: 1;
       display: flex;
@@ -179,17 +179,17 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
     .foot {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid #282E3A;
+      border-top: 1px solid #CFC8BA;
       font-size: 15px;
       font-weight: 600;
-      color: #94A3B8;
+      color: #3F3B35;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .foot-light {
       border-top-color: #ECEAE3;
-      color: #57534E;
+      color: #4A4640;
     }
     .arrow-col {
       width: 96px;
@@ -220,37 +220,38 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       line-height: 1.25;
     }
     .raw-box {
-      background: #111318;
-      border: 1px solid #2A303D;
+      background: #EFEBE2;
+      border: 1px solid #D2CBBF;
       border-radius: 12px;
       padding: 20px 22px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
       font-size: 18px;
       line-height: 1.62;
-      color: #E2E8F0;
+      color: #1C1C1B;
+      font-weight: 500;
       white-space: pre-wrap;
     }
-    .tok { color: #EF4444; font-weight: 700; }
-    .dim { color: #94A3B8; }
+    .tok { color: #991B1B; font-weight: 700; }
+    .dim { color: #6B655D; }
     .ok-tag {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 6px;
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      color: #065F46;
+      background: #F1EFEA;
+      border: 1px solid #CFC8BA;
+      color: #1C1C1B;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .warn-tag {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 6px;
-      background: #252A34;
-      border: 1px solid #3B4352;
-      color: #E2E8F0;
+      background: #D9D2C5;
+      border: 1px solid #B8B0A0;
+      color: #1C1C1B;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .doc-h {
       font-size: 28px;
@@ -304,8 +305,8 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       color: #1C1C1B;
     }
     .math-card-edit {
-      background: #F1F5F9;
-      border: 2px solid #2563EB;
+      background: #FAF9F6;
+      border: 1.5px solid #3F3D39;
       position: relative;
     }
     .edit-pill {
@@ -313,10 +314,10 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       margin-top: 10px;
       padding: 4px 10px;
       border-radius: 6px;
-      background: #2563EB;
+      background: #1C1C1B;
       color: #FFFFFF;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .math-card .katex-display { margin: 0; }
     .pill-row { display: flex; gap: 8px; }
@@ -324,9 +325,9 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       padding: 5px 12px;
       border-radius: 7px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       background: #F1EFEA;
-      border: 1px solid #D9D6CE;
+      border: 1px solid #CFC8BA;
       color: #1C1C1B;
     }
     .pill-red { background: #C62828; border-color: #C62828; color: #FFFFFF; }
@@ -357,8 +358,8 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       text-align: center;
       font-weight: 700;
     }
-    .excel-grid .hdr { background: #ECFDF5; font-weight: 700; color: #065F46; }
-    .excel-grid .hl { background: #FEF9C3; font-weight: 700; }
+    .excel-grid .hdr { background: #F1EFEA; font-weight: 700; color: #1C1C1B; }
+    .excel-grid .hl { background: #F5F1E8; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -466,8 +467,8 @@ const GUIDES = [
     <thead><tr><th>Region</th><th class="num">Sales</th></tr></thead>
     <tbody><tr><td>Europe</td><td class="num">€890K</td></tr></tbody>
   </table>
-  <div style="margin:12px 0;border-top:2px dashed #EF4444;text-align:center;">
-    <span style="display:inline-block;margin-top:-12px;background:#DC2626;color:#FFF;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;">TABLE CUT AT PAGE BREAK</span>
+  <div style="margin:12px 0;border-top:2px dashed #991B1B;text-align:center;">
+    <span style="display:inline-block;margin-top:-12px;background:#991B1B;color:#FFF;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;">TABLE CUT AT PAGE BREAK</span>
   </div>
   <table class="doc-table" style="font-size:15px;">
     <tbody><tr><td>APAC</td><td class="num">€630K</td></tr></tbody>
@@ -481,14 +482,14 @@ const GUIDES = [
   <table class="doc-table">
     <thead><tr><th>Region</th><th class="num">Sales</th><th class="num">Growth</th></tr></thead>
     <tbody>
-      <tr><td>Europe</td><td class="num">€890K</td><td class="num" style="color:#047857;">+19%</td></tr>
-      <tr><td>APAC</td><td class="num">€630K</td><td class="num" style="color:#047857;">+31%</td></tr>
-      <tr><td>Americas</td><td class="num">€1,420K</td><td class="num" style="color:#047857;">+24%</td></tr>
+      <tr><td>Europe</td><td class="num">€890K</td><td class="num" style="color:#1C1C1B;">+19%</td></tr>
+      <tr><td>APAC</td><td class="num">€630K</td><td class="num" style="color:#1C1C1B;">+31%</td></tr>
+      <tr><td>Americas</td><td class="num">€1,420K</td><td class="num" style="color:#1C1C1B;">+24%</td></tr>
     </tbody>
   </table>
   <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#FFFFFF;border:1px solid #E4E1DA;border-radius:8px;">
     <span style="font-weight:700;font-size:17px;">Total Revenue</span>
-    <span style="font-weight:800;font-size:19px;color:#047857;">€2,940K</span>
+    <span style="font-weight:800;font-size:19px;color:#1C1C1B;">€2,940K</span>
   </div>
 </div>`,
     rightFoot: `<div class="pill-row"><span class="pill pill-red">A4 / Letter</span><span class="pill">Single-Page</span></div><span class="ok-tag">No Corner URLs</span>`,
@@ -500,16 +501,16 @@ const GUIDES = [
     arrowLabel: 'Save<br>Locally',
     leftKicker: 'Before · Local File on Disk',
     leftBody: `<div style="display:flex;flex-direction:column;gap:14px;">
-  <div style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:12px;background:#111318;border:1px solid #2A303D;">
+  <div style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:12px;background:#EFEBE2;border:1px solid #D2CBBF;">
     <div style="width:58px;height:68px;border-radius:10px;background:#C62828;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:20px;font-weight:800;flex-shrink:0;">.MD</div>
     <div>
-      <div style="font-size:22px;font-weight:800;color:#F8FAFC;">confidential-notes.md</div>
-      <div style="font-size:15px;color:#94A3B8;margin-top:4px;font-family:monospace;">file:///Users/me/notes.md</div>
+      <div style="font-size:22px;font-weight:800;color:#1C1C1B;">confidential-notes.md</div>
+      <div style="font-size:15px;color:#4A4640;margin-top:4px;font-family:monospace;">file:///Users/me/notes.md</div>
     </div>
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <span style="padding:8px 14px;border-radius:8px;background:#232834;border:1px solid #3A4352;color:#E2E8F0;font-size:15px;font-weight:600;">No Wi-Fi needed</span>
-    <span style="padding:8px 14px;border-radius:8px;background:#232834;border:1px solid #3A4352;color:#E2E8F0;font-size:15px;font-weight:600;">No cloud upload</span>
+    <span style="padding:8px 14px;border-radius:8px;background:#D9D2C5;border:1px solid #B8B0A0;color:#1C1C1B;font-size:15px;font-weight:600;">No Wi-Fi needed</span>
+    <span style="padding:8px 14px;border-radius:8px;background:#D9D2C5;border:1px solid #B8B0A0;color:#1C1C1B;font-size:15px;font-weight:600;">No cloud upload</span>
   </div>
 </div>`,
     leftFoot: `<span>Private file stays on disk</span><span class="warn-tag">Local file only</span>`,
@@ -523,13 +524,13 @@ const GUIDES = [
   <table class="doc-table" style="font-size:16px;">
     <thead><tr><th>Check</th><th class="num">Status</th></tr></thead>
     <tbody>
-      <tr><td>Cloud upload</td><td class="num" style="color:#047857;">None</td></tr>
-      <tr><td>Account required</td><td class="num" style="color:#047857;">None</td></tr>
-      <tr><td>Trackers</td><td class="num" style="color:#047857;">0</td></tr>
+      <tr><td>Cloud upload</td><td class="num" style="color:#1C1C1B;font-weight:700;">None</td></tr>
+      <tr><td>Account required</td><td class="num" style="color:#1C1C1B;font-weight:700;">None</td></tr>
+      <tr><td>Trackers</td><td class="num" style="color:#1C1C1B;font-weight:700;">0</td></tr>
     </tbody>
   </table>
 </div>`,
-    rightFoot: `<span style="font-weight:700;color:#047857;">Saved locally · No upload</span><span class="pill">Chrome Ext</span>`,
+    rightFoot: `<span style="font-weight:700;color:#1C1C1B;">Saved locally · No upload</span><span class="pill">Chrome Ext</span>`,
   },
   {
     file: 'guide-mermaid-to-png.png',
@@ -597,7 +598,7 @@ const GUIDES = [
     <rect x="224" y="20" width="124" height="70" rx="16" fill="#C62828"/>
     <text x="286" y="63" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SVG</text>
   </svg>
-  <div style="font-size:15px;font-weight:700;color:#047857;margin-top:8px;">No blur at any zoom</div>
+  <div style="font-size:15px;font-weight:700;color:#3F3B35;margin-top:8px;">No blur at any zoom</div>
 </div>`,
     rightFoot: `<div class="pill-row"><span class="pill">Figma</span><span class="pill">Web Docs</span><span class="pill pill-red">.SVG</span></div><span class="ok-tag">Pan &amp; Zoom</span>`,
   },
@@ -622,8 +623,8 @@ Read [Guide](https://markdowntodocs.com)</div>`,
   <div class="doc-h" style="margin-bottom:10px;">Weekly Update</div>
   <div class="doc-p"><strong>Status:</strong> On track for launch</div>
   <div style="display:flex;flex-direction:column;gap:8px;font-size:18px;margin:14px 0;">
-    <div><span style="color:#047857;font-weight:800;">☑</span> Tables fixed</div>
-    <div><span style="color:#047857;font-weight:800;">☑</span> Equations sharp</div>
+    <div><span style="color:#991B1B;font-weight:800;">☑</span> Tables fixed</div>
+    <div><span style="color:#991B1B;font-weight:800;">☑</span> Equations sharp</div>
     <div><span style="color:#64748B;font-weight:800;">☐</span> Share with team</div>
   </div>
   <div style="font-size:17px;">Read <span style="color:#C62828;font-weight:700;text-decoration:underline;">Guide</span></div>

@@ -825,8 +825,8 @@ html[data-theme='dark'],
 }
 
 [data-theme='dark'] .mock-chrome-top {
-  border-bottom-color: #323846;
-  color: #D1D5DB;
+  border-bottom-color: #384152;
+  color: #CBD5E1;
 }
 
 .mock-pill,
@@ -843,9 +843,9 @@ html[data-theme='dark'],
 
 [data-theme='dark'] .mock-pill,
 [data-theme='dark'] .mock-pill-ruby {
-  background-color: #252932;
-  border-color: #363C4A;
-  color: #F3F4F6;
+  background-color: #262E3B;
+  border-color: #475569;
+  color: #F1F5F9;
 }
 
 .mock-h2 {
@@ -1869,6 +1869,26 @@ table.landing-cmp code {
   text-decoration: none;
 }
 
+.tool-card:focus {
+  outline: none;
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid #8C857B;
+  outline-offset: 2px;
+  border-color: #B8B0A0;
+}
+
+[data-theme='dark'] .tool-card:hover {
+  border-color: #DC2626;
+}
+
+[data-theme='dark'] .tool-card:focus-visible {
+  outline: 2px solid #64748B;
+  outline-offset: 2px;
+  border-color: #64748B;
+}
+
 .tool-icon {
   width: 36px;
   height: 36px;
@@ -1920,11 +1940,25 @@ table.landing-cmp code {
   color: #C62828;
 }
 
+[data-theme='dark'] .tool-card-top strong,
+[data-theme='dark'] .tool-card:hover .tool-card-top strong,
+[data-theme='dark'] .tool-card:focus-visible .tool-card-top strong {
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .tool-card:hover .tool-arrow {
+  color: #EF4444;
+}
+
 .tool-card-body span {
   display: block;
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-secondary, #4A4945);
+}
+
+[data-theme='dark'] .tool-card-body span {
+  color: #CBD5E1;
 }
 
 /* 8 Main Converter Cards (4x2 desktop grid) + 3 Workflow Guides row with unique 16:10 thumbnails */
@@ -1969,9 +2003,9 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .tool-card-thumb {
-  border-color: #303644;
+  border-color: #384152;
   background-color: #14161B;
-  filter: brightness(0.94);
+  filter: brightness(0.95);
 }
 
 .tool-card-visual .tool-card-body {
@@ -2018,9 +2052,25 @@ table.landing-cmp code {
   border-color: #EF4444;
 }
 
+.ba-hero-showcase:focus {
+  outline: none;
+}
+
+.ba-hero-showcase:focus-visible {
+  outline: 2px solid #8C857B;
+  outline-offset: 2px;
+  border-color: #B8B0A0;
+}
+
+[data-theme='dark'] .ba-hero-showcase:focus-visible {
+  outline: 2px solid #64748B;
+  outline-offset: 2px;
+  border-color: #64748B;
+}
+
 [data-theme='dark'] .ba-hero-showcase img {
-  border-color: #303644;
-  filter: brightness(0.94);
+  border-color: #384152;
+  filter: brightness(0.95);
 }
 
 @media (max-width: 1120px) {
@@ -2225,6 +2275,22 @@ table.landing-cmp code {
   border-color: #C9C3B8;
   box-shadow: 0 8px 24px rgba(28, 28, 27, 0.06);
   transform: translateY(-2px);
+}
+
+.ba-card:focus {
+  outline: none;
+}
+
+.ba-card:focus-visible {
+  outline: 2px solid #8C857B;
+  outline-offset: 2px;
+  border-color: #B8B0A0;
+}
+
+[data-theme='dark'] .ba-card:focus-visible {
+  outline: 2px solid #64748B;
+  outline-offset: 2px;
+  border-color: #64748B;
 }
 
 .ba-card img {
