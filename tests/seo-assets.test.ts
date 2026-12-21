@@ -143,9 +143,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221j"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221j"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221j"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221k"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221k"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221k"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -368,13 +368,13 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261221j');
+    expect(tablesPage).toContain('web-pages.css?v=20261221k');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');
     expect(tablesPage).not.toMatch(/href="(\.\.?\/)?index\.html/i);
     expect(tablesPage).toContain(
-      'Processed locally in your browser. Your text is never uploaded.'
+      'Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.'
     );
     expect(tablesPage.match(/Try This Workflow in/g)?.length).toBe(1);
     const tablesHero = tablesPage.match(/<section class="page-hero">[\s\S]*?<\/section>/)?.[0] || '';

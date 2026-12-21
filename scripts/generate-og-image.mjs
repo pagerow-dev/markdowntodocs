@@ -162,7 +162,7 @@ const html = `<!DOCTYPE html>
       text-transform: uppercase;
     }
     .kicker-before { color: #94A3B8; }
-    .kicker-after { color: #15803D; }
+    .kicker-after { color: #047857; }
     .raw-box {
       background: #11151C;
       border: 1px solid #283040;
@@ -227,7 +227,7 @@ const html = `<!DOCTYPE html>
     .doc-table tr:last-child td { border-bottom: none; }
     .doc-table th.num,
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .gain { color: #15803D; }
+    .gain { color: #047857; }
     .math-box {
       margin-top: 14px;
       padding: 12px 16px;

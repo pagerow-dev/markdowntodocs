@@ -116,4 +116,67 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(listing).not.toContain('404.html');
     expect(listing).not.toContain('generate-guide-visuals.mjs');
   });
+
+  it('Step 3D: preserves PRO badge on Single-Page Continuous, removes visible dates & unifies footers', () => {
+    for (const rel of ['studio.html', 'docs/index.html']) {
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      expect(html, `${rel} single-page option`).toContain(
+        '<option value="single-page" data-pro="true" data-short-label="Single-Page">Single-Page Continuous</option>'
+      );
+    }
+
+    const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
+    expect(studioCss).toContain('min-width: 235px;');
+    expect(studioCss).toContain('max-width: min(320px, calc(100vw - 24px));');
+
+    const visualScript = fs.readFileSync(path.join(ROOT, 'scripts', 'generate-guide-visuals.mjs'), 'utf8');
+    expect(visualScript).not.toContain('#3B181C');
+    expect(visualScript).not.toContain('#DCFCE7');
+    expect(visualScript).not.toContain('#15803D');
+    expect(visualScript).not.toContain('Opt-In file://');
+    expect(visualScript).not.toContain('Dark Bubble');
+    expect(visualScript).not.toContain('Zero pixels · Scales infinitely');
+    expect(visualScript).not.toContain('zero external requests');
+
+    const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    expect(indexHtml).not.toContain('Bracket math to editable Word equations');
+    expect(indexHtml).not.toContain('keeping Cyrillic, accents &amp; 007');
+    expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
+    expect(indexHtml).toContain('Clean rows &amp; columns (keeps Cyrillic &amp; accents)');
+
+    const allHtml = [
+      'index.html',
+      '404.html',
+      'support.html',
+      'privacy.html',
+      'uninstall.html',
+      ...CONVERTER_IMG_PAIRS.map(([rel]) => rel),
+    ];
+    for (const rel of allHtml) {
+      const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+      const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
+      expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');
+      expect(visible, `${rel} raw 2026-12-21 in visible body`).not.toContain('(2026-12-21)');
+      const footer = html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0] || '';
+      expect(footer, `${rel} missing btn-chrome-soon in footer`).toContain('btn-chrome-soon');
+      expect(footer, `${rel} missing unified footer desc`).toContain(
+        'Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.'
+      );
+      expect(footer, `${rel} missing unified footer bottom`).toContain(
+        '© 2026 PageRow · markdowntodocs.com · Processed locally in your browser'
+      );
+    }
+
+    const landingCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), 'utf8');
+    const webCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), 'utf8');
+    expect(landingCss).toContain('filter: brightness(0.94);');
+    expect(webCss).toContain('.btn-chrome-soon');
+    expect(webCss).toContain('filter: brightness(0.94);');
+
+    const mermaidSvgPage = fs.readFileSync(path.join(DOCS, 'mermaid-to-svg', 'index.html'), 'utf8');
+    expect(mermaidSvgPage).toContain('A[User] --&gt;|Click| B[Studio]');
+    const offlinePdfPage = fs.readFileSync(path.join(DOCS, 'offline-markdown-to-pdf.html'), 'utf8');
+    expect(offlinePdfPage).toContain('Private Meeting Notes');
+    expect(offlinePdfPage).not.toContain('Quarterly Architecture Review');
+  });
 });

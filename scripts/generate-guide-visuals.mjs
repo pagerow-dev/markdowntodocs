@@ -118,7 +118,7 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       border-radius: 7px;
       background: #F1EFEA;
       border: 1px solid #D9D6CE;
-      color: #991B1B;
+      color: #4A4945;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -168,7 +168,7 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       margin-bottom: 14px;
     }
     .kicker-dark { color: #94A3B8; }
-    .kicker-light { color: #15803D; }
+    .kicker-light { color: #047857; }
     .body {
       flex: 1;
       display: flex;
@@ -236,8 +236,9 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       display: inline-block;
       padding: 3px 10px;
       border-radius: 6px;
-      background: #DCFCE7;
-      color: #166534;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
       font-size: 13px;
       font-weight: 700;
     }
@@ -245,9 +246,9 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       display: inline-block;
       padding: 3px 10px;
       border-radius: 6px;
-      background: #3B181C;
-      border: 1px solid #EF4444;
-      color: #FFFFFF;
+      background: #252A34;
+      border: 1px solid #3B4352;
+      color: #E2E8F0;
       font-size: 13px;
       font-weight: 700;
     }
@@ -356,7 +357,7 @@ function renderFrame({ rubric, title, arrowLabel, leftKicker, leftBody, leftFoot
       text-align: center;
       font-weight: 700;
     }
-    .excel-grid .hdr { background: #DCFCE7; font-weight: 700; color: #166534; }
+    .excel-grid .hdr { background: #ECFDF5; font-weight: 700; color: #065F46; }
     .excel-grid .hl { background: #FEF9C3; font-weight: 700; }
   </style>
 </head>
@@ -480,14 +481,14 @@ const GUIDES = [
   <table class="doc-table">
     <thead><tr><th>Region</th><th class="num">Sales</th><th class="num">Growth</th></tr></thead>
     <tbody>
-      <tr><td>Europe</td><td class="num">€890K</td><td class="num" style="color:#15803D;">+19%</td></tr>
-      <tr><td>APAC</td><td class="num">€630K</td><td class="num" style="color:#15803D;">+31%</td></tr>
-      <tr><td>Americas</td><td class="num">€1,420K</td><td class="num" style="color:#15803D;">+24%</td></tr>
+      <tr><td>Europe</td><td class="num">€890K</td><td class="num" style="color:#047857;">+19%</td></tr>
+      <tr><td>APAC</td><td class="num">€630K</td><td class="num" style="color:#047857;">+31%</td></tr>
+      <tr><td>Americas</td><td class="num">€1,420K</td><td class="num" style="color:#047857;">+24%</td></tr>
     </tbody>
   </table>
   <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#FFFFFF;border:1px solid #E4E1DA;border-radius:8px;">
     <span style="font-weight:700;font-size:17px;">Total Revenue</span>
-    <span style="font-weight:800;font-size:19px;color:#15803D;">€2,940K</span>
+    <span style="font-weight:800;font-size:19px;color:#047857;">€2,940K</span>
   </div>
 </div>`,
     rightFoot: `<div class="pill-row"><span class="pill pill-red">A4 / Letter</span><span class="pill">Single-Page</span></div><span class="ok-tag">No Corner URLs</span>`,
@@ -511,24 +512,24 @@ const GUIDES = [
     <span style="padding:8px 14px;border-radius:8px;background:#232834;border:1px solid #3A4352;color:#E2E8F0;font-size:15px;font-weight:600;">No cloud upload</span>
   </div>
 </div>`,
-    leftFoot: `<span>Private file stays on disk</span><span class="warn-tag">Opt-In file://</span>`,
+    leftFoot: `<span>Private file stays on disk</span><span class="warn-tag">Local file only</span>`,
     rightKicker: 'After · Saved Locally as PDF',
     rightBody: `<div style="padding:22px 24px;border-radius:12px;background:#FAF9F6;border:1px solid #DEDBD3;">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
     <strong style="font-size:22px;">confidential-notes.pdf</strong>
     <span class="ok-tag">Offline</span>
   </div>
-  <div class="doc-p" style="font-size:17px;">Internal audit draft formatted directly inside Chrome with zero external requests.</div>
+  <div class="doc-p" style="font-size:17px;">Internal audit draft formatted directly inside Chrome — nothing is uploaded.</div>
   <table class="doc-table" style="font-size:16px;">
     <thead><tr><th>Check</th><th class="num">Status</th></tr></thead>
     <tbody>
-      <tr><td>Cloud upload</td><td class="num" style="color:#15803D;">None</td></tr>
-      <tr><td>Account required</td><td class="num" style="color:#15803D;">None</td></tr>
-      <tr><td>Trackers</td><td class="num" style="color:#15803D;">0</td></tr>
+      <tr><td>Cloud upload</td><td class="num" style="color:#047857;">None</td></tr>
+      <tr><td>Account required</td><td class="num" style="color:#047857;">None</td></tr>
+      <tr><td>Trackers</td><td class="num" style="color:#047857;">0</td></tr>
     </tbody>
   </table>
 </div>`,
-    rightFoot: `<span style="font-weight:700;color:#15803D;">Saved locally · No upload</span><span class="pill">Chrome Ext</span>`,
+    rightFoot: `<span style="font-weight:700;color:#047857;">Saved locally · No upload</span><span class="pill">Chrome Ext</span>`,
   },
   {
     file: 'guide-mermaid-to-png.png',
@@ -596,7 +597,7 @@ const GUIDES = [
     <rect x="224" y="20" width="124" height="70" rx="16" fill="#C62828"/>
     <text x="286" y="63" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SVG</text>
   </svg>
-  <div style="font-size:15px;font-weight:700;color:#15803D;margin-top:8px;">Zero pixels · Scales infinitely</div>
+  <div style="font-size:15px;font-weight:700;color:#047857;margin-top:8px;">No blur at any zoom</div>
 </div>`,
     rightFoot: `<div class="pill-row"><span class="pill">Figma</span><span class="pill">Web Docs</span><span class="pill pill-red">.SVG</span></div><span class="ok-tag">Pan &amp; Zoom</span>`,
   },
@@ -615,14 +616,14 @@ const GUIDES = [
 <span class="tok">- [ ]</span> Share with team
 
 Read [Guide](https://markdowntodocs.com)</div>`,
-    leftFoot: `<span>Stray ##, ** and brackets</span><span class="warn-tag">Dark Bubble</span>`,
+    leftFoot: `<span>Stray ##, ** and brackets</span><span class="warn-tag">Dark Chat BG</span>`,
     rightKicker: 'After · Gmail / Notion / Slack',
     rightBody: `<div style="padding:22px 24px;border-radius:12px;background:#FAF9F6;border:1px solid #DEDBD3;">
   <div class="doc-h" style="margin-bottom:10px;">Weekly Update</div>
   <div class="doc-p"><strong>Status:</strong> On track for launch</div>
   <div style="display:flex;flex-direction:column;gap:8px;font-size:18px;margin:14px 0;">
-    <div><span style="color:#15803D;font-weight:800;">☑</span> Tables fixed</div>
-    <div><span style="color:#15803D;font-weight:800;">☑</span> Equations sharp</div>
+    <div><span style="color:#047857;font-weight:800;">☑</span> Tables fixed</div>
+    <div><span style="color:#047857;font-weight:800;">☑</span> Equations sharp</div>
     <div><span style="color:#64748B;font-weight:800;">☐</span> Share with team</div>
   </div>
   <div style="font-size:17px;">Read <span style="color:#C62828;font-weight:700;text-decoration:underline;">Guide</span></div>

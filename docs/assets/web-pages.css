@@ -1391,6 +1391,44 @@ table.cmp tr:last-child td {
   margin-bottom: 0;
 }
 
+/* Calm neutral outlined Chrome Extension badge before CWS publish (matches docs/index.html) */
+.btn-chrome-soon,
+.btn-chrome-soon:link,
+.btn-chrome-soon:visited {
+  background: #FFFFFF;
+  color: #1C1C1B;
+  border: 1px solid #D6D3CB;
+  font-weight: 600;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-chrome-soon:hover {
+  background: #F3F1EC;
+  border-color: #C8C3B8;
+  color: #1C1C1B;
+}
+
+[data-theme='dark'] .btn-chrome-soon,
+[data-theme='dark'] .btn-chrome-soon:link,
+[data-theme='dark'] .btn-chrome-soon:visited {
+  background: #1C212A;
+  color: #F1F5F9;
+  border: 1px solid #3A4352;
+}
+
+[data-theme='dark'] .btn-chrome-soon:hover {
+  background: #2A3342;
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
 .footer-col .footer-col-title,
 .footer-col h4 {
   margin: 0 0 12px;
@@ -1656,6 +1694,11 @@ table.cmp tr:last-child td {
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .visual-shot-card img {
+  border-color: #303644;
+  filter: brightness(0.94);
 }
 
 .visual-shot-card figcaption {

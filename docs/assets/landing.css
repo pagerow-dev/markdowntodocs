@@ -614,7 +614,7 @@ html[data-theme='dark'],
 .btn-chrome-soon:link,
 .btn-chrome-soon:visited {
   background: #FFFFFF;
-  color: #4A4945;
+  color: #1C1C1B;
   border: 1px solid #D6D3CB;
   font-weight: 600;
   border-radius: 8px;
@@ -624,6 +624,7 @@ html[data-theme='dark'],
   white-space: nowrap;
   flex-shrink: 0;
   text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .btn-chrome-soon:hover {
@@ -635,14 +636,14 @@ html[data-theme='dark'],
 [data-theme='dark'] .btn-chrome-soon,
 [data-theme='dark'] .btn-chrome-soon:link,
 [data-theme='dark'] .btn-chrome-soon:visited {
-  background: #232730;
-  color: #CBD5E1;
-  border: 1px solid #383F4E;
+  background: #1C212A;
+  color: #F1F5F9;
+  border: 1px solid #3A4352;
 }
 
 [data-theme='dark'] .btn-chrome-soon:hover {
-  background: #2E3646;
-  border-color: #4B5568;
+  background: #2A3342;
+  border-color: #EF4444;
   color: #FFFFFF;
 }
 
@@ -1968,8 +1969,9 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .tool-card-thumb {
-  border-color: #2E3646;
+  border-color: #303644;
   background-color: #14161B;
+  filter: brightness(0.94);
 }
 
 .tool-card-visual .tool-card-body {
@@ -2017,7 +2019,8 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .ba-hero-showcase img {
-  border-color: #2E3646;
+  border-color: #303644;
+  filter: brightness(0.94);
 }
 
 @media (max-width: 1120px) {

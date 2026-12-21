@@ -1904,11 +1904,21 @@ body {
 }
 
 .custom-select-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.custom-select-value-text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
-  text-align: left;
 }
 
 [data-theme='dark'] .custom-select-trigger {
@@ -1933,9 +1943,11 @@ body {
 .custom-select-listbox {
   position: fixed;
   z-index: 25000;
-  min-width: 150px;
+  min-width: 235px;
+  max-width: min(320px, calc(100vw - 24px));
   max-height: 260px;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   padding: 5px;
   border-radius: 9px;
@@ -1965,6 +1977,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  white-space: nowrap;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.12s ease, background-color 0.12s ease;
@@ -1983,11 +1996,16 @@ body {
   font-weight: 600;
 }
 
-.custom-select-option-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.custom-select-option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
   min-width: 0;
+}
+
+.custom-select-option-label {
+  white-space: nowrap;
 }
 
 .custom-select-check {

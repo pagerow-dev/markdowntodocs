@@ -24,8 +24,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221j" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261221j" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221k" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261221k" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -676,7 +676,7 @@
                         <div class="custom-select-wrap">
                           <select id="select-pagination" class="sr-only" tabindex="-1" aria-hidden="true">
                             <option value="multi-page" selected>Multi-Page</option>
-                            <option value="single-page">Single-Page Continuous · PRO</option>
+                            <option value="single-page" data-pro="true" data-short-label="Single-Page">Single-Page Continuous</option>
                           </select>
                           <button id="btn-custom-pagination" class="custom-select-trigger" type="button" data-custom-select-for="select-pagination" aria-haspopup="listbox" aria-expanded="false" aria-label="PDF pagination mode">
                             <span class="custom-select-value">Multi-Page</span>
@@ -1291,7 +1291,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
           <img class="tool-card-thumb" src="./assets/img/guide-tables-to-excel.png" width="1200" height="750" loading="lazy" alt="Before and after: Markdown pipe table pasted into Excel and Sheets preserving 007 and umlauts" />
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div>
-            <span>Real cells keeping Cyrillic, accents &amp; 007</span>
+            <span>Clean rows &amp; columns (keeps Cyrillic &amp; accents)</span>
           </div>
         </a>
       </div>
@@ -1309,7 +1309,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
           <img class="tool-card-thumb" src="./assets/img/guide-deepseek-kimi-to-word.png" width="1200" height="750" loading="lazy" alt="Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx" />
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>DeepSeek &amp; Kimi to Word</strong><span class="tool-arrow">→</span></div>
-            <span>Bracket math to editable Word equations</span>
+            <span>DeepSeek &amp; Kimi formulas in Word</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./offline-markdown-to-pdf.html" aria-label="Private offline Markdown to PDF guide">
@@ -1586,6 +1586,6 @@ $$G = \frac{Q4 - Q3}{Q3}$$
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261221j" defer></script>
+  <script src="./assets/studio-web.js?v=20261221k" defer></script>
 </body>
 </html>

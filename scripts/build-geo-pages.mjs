@@ -27,7 +27,7 @@ const CWS_COMING_SOON_MSG =
   (extConfigSrc.match(/export const CWS_COMING_SOON_MESSAGE =\s*'([^']*)';/) || [])[1] ??
   'Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.';
 const TODAY = '2026-12-21';
-const ASSET_VER = '20261221j';
+const ASSET_VER = '20261221k';
 
 const MINI_STUDIO_BADGE_HTML = `<span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>`;
 
@@ -150,6 +150,13 @@ const THREE_STATE_THEME_SCRIPT = `(function(){
       }
     })();`;
 
+function renderFooterChromeCta() {
+  if (CWS_URL) {
+    return `<a class="btn btn-sm btn-chrome-soon" data-cws-cta="true" href="${escAttr(CWS_URL)}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">Add to Chrome</span></a>`;
+  }
+  return `<a class="btn btn-sm btn-chrome-soon" data-cws-cta="true" href="/#live-studio" title="Chrome Extension is in final Chrome Web Store review">${CHROME_ICON_SVG}<span class="chrome-cta-full">Chrome Extension · Coming Soon</span></a>`;
+}
+
 function renderSiteFooter(prefix) {
   return `<footer class="site-footer">
     <div class="site-footer-inner">
@@ -164,10 +171,10 @@ function renderSiteFooter(prefix) {
             <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
           </a>
           <p class="footer-brand-desc">
-            Processed locally in your browser. Your text is never uploaded.
+            Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.
           </p>
           <div class="footer-chrome-wrap">
-            ${renderChromeCta(false)}
+            ${renderFooterChromeCta()}
           </div>
         </div>
 
@@ -185,7 +192,7 @@ function renderSiteFooter(prefix) {
         <div class="footer-col">
           <p class="footer-col-title">Diagrams &amp; Tables</p>
           <ul>
-            <li><a href="${prefix}mermaid-to-png/">Mermaid to Standard (2x) PNG</a></li>
+            <li><a href="${prefix}mermaid-to-png/">Mermaid to 2x PNG</a></li>
             <li><a href="${prefix}mermaid-to-svg/">Mermaid to Vector SVG</a></li>
             <li><a href="${prefix}markdown-tables-to-excel/">Tables to Excel &amp; Sheets</a></li>
             <li><a href="/#live-studio">Batch Merge .md Files</a></li>
@@ -197,7 +204,7 @@ function renderSiteFooter(prefix) {
           <ul>
             <li><a href="/#live-studio">Live Studio</a></li>
             <li><a href="/#how-it-works">How It Works</a></li>
-            <li><a href="${prefix}offline-markdown-to-pdf.html">Offline .md to PDF</a></li>
+            <li><a href="/#local-setup">Local .md Auto-Open Setup</a></li>
             <li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
           </ul>
         </div>
@@ -215,7 +222,7 @@ function renderSiteFooter(prefix) {
       </div>
 
       <div class="footer-bottom-bar">
-        <span>© 2026 PageRow · markdowntodocs.com · Updated ${TODAY}</span>
+        <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
         <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">System</span>
@@ -285,6 +292,40 @@ function renderVisualPreview(previewType) {
               </tbody>
             </table>
             <div class="mock-divider-top">Page 1 / 2</div>
+          </div>`;
+    case 'offline-pdf':
+      return `<div class="ui-mock-sheet" aria-label="Offline private PDF preview">
+            <div class="mock-chrome-top">
+              <span>Local File · Offline PDF</span>
+              <span class="mock-pill mock-pill-ruby">Nothing uploaded</span>
+            </div>
+            <p class="mock-h2">Private Meeting Notes</p>
+            <table class="mock-table">
+              <thead><tr><th>Privacy check</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Internet needed</td><td>No (works offline)</td></tr>
+                <tr><td>Cloud upload</td><td>None</td></tr>
+              </tbody>
+            </table>
+            <div class="mock-divider-top">Saved locally · Page 1 / 1</div>
+          </div>`;
+    case 'mermaid-svg':
+      return `<div class="ui-mock-sheet" aria-label="Scalable vector SVG diagram preview">
+            <div class="mock-mermaid-wrap">
+              <div class="mock-float-bar">Zoom · SVG</div>
+              <svg viewBox="0 0 260 66" width="100%" height="58" role="img" aria-label="Mermaid to vector SVG preview">
+                <rect class="mock-mmd-node-ruby" x="4" y="16" width="66" height="32" rx="7" fill="#FFFFFF" stroke="#C62828" stroke-width="1.7"/>
+                <text class="mock-mmd-text" x="37" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">User</text>
+                <path class="mock-mmd-arrow" d="M70 32 H94" stroke="#64748B" stroke-width="1.7"/>
+                <polygon class="mock-mmd-arrowhead" points="92,28 99,32 92,36" fill="#64748B"/>
+                <rect class="mock-mmd-node-mid" x="100" y="16" width="66" height="32" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+                <text class="mock-mmd-text" x="133" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1C1B" font-family="sans-serif">Studio</text>
+                <path class="mock-mmd-arrow" d="M166 32 H190" stroke="#64748B" stroke-width="1.7"/>
+                <polygon class="mock-mmd-arrowhead" points="188,28 195,32 188,36" fill="#64748B"/>
+                <rect x="196" y="16" width="60" height="32" rx="7" fill="#C62828"/>
+                <text x="226" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" font-family="sans-serif">SVG</text>
+              </svg>
+            </div>
           </div>`;
     case 'mermaid':
       return `<div class="ui-mock-sheet" aria-label="Rendered Mermaid diagram preview">
@@ -465,7 +506,7 @@ const ROOT_PAGES = [
     slug: 'offline-markdown-to-pdf.html',
     name: 'Offline Markdown to PDF',
     demoKey: 'pdf',
-    previewType: 'pdf',
+    previewType: 'offline-pdf',
     seoTitle: 'Offline Markdown to PDF — No Upload | markdowntodocs.com',
     title: 'Offline Markdown to PDF: Private Local .md Files, No Internet Needed',
     desc: 'Convert confidential local .md files to PDF offline inside Chrome with no uploads, bundled local libraries, and no website URLs in corners.',
@@ -700,7 +741,7 @@ const LANDING_PAGES = [
     path: 'mermaid-to-svg/',
     name: 'Mermaid to SVG',
     demoKey: 'mermaid-svg',
-    previewType: 'mermaid',
+    previewType: 'mermaid-svg',
     seoTitle: 'Mermaid to SVG + Pan & Zoom Viewer | markdowntodocs.com',
     title: 'Mermaid to SVG Vector Converter + Pan & Zoom Viewer',
     desc: 'Render Mermaid diagrams locally, inspect large graphs in a Pan & Zoom modal, and download clean scalable vector SVG files in one click.',
@@ -710,7 +751,7 @@ const LANDING_PAGES = [
       ['guide-mermaid-to-svg.png', 'Before and after: Mermaid diagram exported as crisp vector SVG at 400 percent zoom', '400% Zoom — Crisp Vector SVG'],
     ],
     beforeTitle: 'Mermaid Flowchart Source',
-    beforeCode: 'flowchart LR\n  A[Step (v2)] --> B[Parse]\n  B --> C[Export SVG]',
+    beforeCode: 'flowchart LR\n  A[User] -->|Click| B[Studio]\n  B -->|Export| C[SVG]',
     steps: [
       ['Paste any Mermaid diagram', 'Supports flowcharts, sequence, class, state, ER, Gantt, and pie charts copied from 14+ AI platforms.'],
       ['Open Pan & Zoom', 'Hover the diagram and click Zoom to inspect complex connections smoothly with scroll-wheel zoom and drag panning.'],
@@ -998,7 +1039,6 @@ function renderPage(p, isNestedDir) {
     <section class="page-hero">
       <h1>${p.h1}</h1>
       <p style="margin-bottom: 0;">${esc(p.answer)}</p>
-      <p class="page-meta-updated">Updated ${TODAY} · Processed locally in your browser · No sign-up</p>
       ${crossLinkHtml}
     </section>
 

@@ -110,7 +110,7 @@ describe('Step 3A Unified Light UI', () => {
     expect(indexHtml).toContain('id="btn-studio-scroll-top"');
     expect(indexHtml).not.toContain('id="btn-focus-studio"');
     expect(indexHtml).toContain('href="/favicon.ico"');
-    expect(indexHtml).toContain('?v=20261221j');
+    expect(indexHtml).toContain('?v=20261221k');
     expect(indexHtml).toContain('class="merge-modal-actions"');
     expect(studioCss).not.toMatch(/\.editor-pane\s+\.btn-key-paste\s+svg\s*\{[^}]*display:\s*none/);
     expect(studioCss).toContain("[data-theme='dark'] .more-action-btn:hover:not(:disabled)");

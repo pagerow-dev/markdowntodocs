@@ -3792,12 +3792,16 @@ function positionCustomSelectListbox(box: HTMLDivElement, trigger: HTMLButtonEle
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const gap = 4;
-  const margin = 8;
-  const desiredWidth = Math.max(rect.width, 168);
-  const clampedWidth = Math.min(desiredWidth, vw - margin * 2);
-  box.style.width = `${Math.round(clampedWidth)}px`;
+  const margin = 12;
+  const maxWidth = Math.min(320, vw - margin * 2);
+  box.style.width = 'max-content';
+  box.style.minWidth = `${Math.round(Math.min(Math.max(rect.width, 235), maxWidth))}px`;
+  box.style.maxWidth = `${Math.round(maxWidth)}px`;
   box.style.left = '0px';
   box.style.top = '0px';
+  const measuredWidth = Math.ceil(box.getBoundingClientRect().width || box.scrollWidth || 235);
+  const clampedWidth = Math.min(Math.max(measuredWidth, Math.min(Math.max(rect.width, 235), maxWidth)), maxWidth);
+  box.style.width = `${Math.round(clampedWidth)}px`;
   const boxHeight = Math.min(box.scrollHeight || 220, Math.min(260, vh - 32));
   box.style.maxHeight = `${Math.round(Math.min(260, vh - 32))}px`;
 
@@ -3816,6 +3820,14 @@ function positionCustomSelectListbox(box: HTMLDivElement, trigger: HTMLButtonEle
 
   box.style.left = `${Math.round(left)}px`;
   box.style.top = `${Math.round(top)}px`;
+}
+
+function createCustomProBadge(): HTMLSpanElement {
+  const badge = document.createElement('span');
+  badge.className = 'pro-tag pro-tag-mini pro-badge';
+  badge.title = 'Free during Early Access';
+  badge.textContent = 'PRO';
+  return badge;
 }
 
 function openCustomSelectListbox(trigger: HTMLButtonElement, selectEl: HTMLSelectElement): void {
@@ -3842,16 +3854,24 @@ function openCustomSelectListbox(trigger: HTMLButtonElement, selectEl: HTMLSelec
     btn.setAttribute('aria-selected', String(isSelected));
     btn.dataset.value = opt.value;
 
+    const mainSpan = document.createElement('span');
+    mainSpan.className = 'custom-select-option-main';
+
     const labelSpan = document.createElement('span');
     labelSpan.className = 'custom-select-option-label';
     labelSpan.textContent = opt.textContent || opt.value;
+    mainSpan.appendChild(labelSpan);
+
+    if (opt.dataset.pro === 'true') {
+      mainSpan.appendChild(createCustomProBadge());
+    }
 
     const checkSpan = document.createElement('span');
     checkSpan.className = 'custom-select-check';
     checkSpan.setAttribute('aria-hidden', 'true');
     checkSpan.textContent = isSelected ? '✓' : '';
 
-    btn.append(labelSpan, checkSpan);
+    btn.append(mainSpan, checkSpan);
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
       if (activeCustomSelectBacking) {
@@ -3882,7 +3902,14 @@ function syncCustomPageSelects(): void {
     const valEl = trigger.querySelector<HTMLSpanElement>('.custom-select-value');
     const selectedOpt = selectEl.options[selectEl.selectedIndex];
     if (valEl && selectedOpt) {
-      valEl.textContent = selectedOpt.textContent || selectedOpt.value;
+      valEl.innerHTML = '';
+      const textSpan = document.createElement('span');
+      textSpan.className = 'custom-select-value-text';
+      textSpan.textContent = selectedOpt.dataset.shortLabel || selectedOpt.textContent || selectedOpt.value;
+      valEl.appendChild(textSpan);
+      if (selectedOpt.dataset.pro === 'true') {
+        valEl.appendChild(createCustomProBadge());
+      }
     }
   });
 }
