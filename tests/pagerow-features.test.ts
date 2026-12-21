@@ -188,7 +188,7 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioHtml).toContain('#4F46E5');
     expect(studioHtml).toContain('#059669');
     expect(studioHtml).toContain('#1E293B');
-    expect(studioHtml).toContain('Document Accent Colors');
+    expect(studioHtml).toContain('Styles, Document Accent &amp; High-res (3x)');
     expect(studioHtml).toContain('id="btn-format-menu"');
     expect(studioHtml).toContain('id="format-menu-popover"');
     expect(studioHtml).toContain('id="btn-clear"');

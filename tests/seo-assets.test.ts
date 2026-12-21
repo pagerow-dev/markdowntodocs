@@ -113,7 +113,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('UNLOCKED FREE NOW');
     expect(indexHtml).toContain('INCLUDED · $0');
     expect(indexHtml).toContain('Mermaid Charts &amp; Excel/CSV Export');
-    expect(indexHtml).toContain('Document Accent Colors &amp; Quick Styles');
+    expect(indexHtml).toContain('Clean copy for Google Docs');
+    expect(indexHtml).toContain('Standard (2x) formulas');
+    expect(indexHtml).toContain('Styles, Document Accent &amp; High-res (3x)');
     expect(indexHtml).toContain('License Key (Optional during Early Access)');
     expect(indexHtml).not.toContain('LemonSqueezy');
     expect(indexHtml).toContain('Start Free in');
@@ -141,9 +143,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221f"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221f"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221f"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221g"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221g"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221g"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -442,7 +444,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioHtml).toContain('pro-badge');
     expect(studioHtml).toContain('INCLUDED · $0');
     expect(studioHtml).toContain('Mermaid Charts &amp; Excel/CSV Export');
-    expect(studioHtml).toContain('Document Accent Colors &amp; Quick Styles');
+    expect(studioHtml).toContain('Clean copy for Google Docs');
+    expect(studioHtml).toContain('Standard (2x) formulas');
+    expect(studioHtml).toContain('Styles, Document Accent &amp; High-res (3x)');
     expect(studioHtml).toContain('License Key (Optional during Early Access)');
     expect(studioHtml).not.toContain('LemonSqueezy');
     expect(studioHtml).toContain('id="sample-menu-popover"');

@@ -725,10 +725,11 @@
   border: 1px solid #D9D6CE !important;
 }
 
-[data-theme='dark'] .plan-tier-badge-pro {
-  background-color: #2A313E !important;
-  color: #F1F5F9 !important;
-  border: 1px solid #4B5565 !important;
+[data-theme='dark'] .plan-tier-badge-pro,
+[data-theme='dark'] .plan-tier-badge-pro.pro-badge {
+  background-color: #C62828 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #C62828 !important;
 }
 
 /* Calm neutral outlined Chrome Extension badge before CWS publish */
@@ -1626,7 +1627,8 @@
 }
 
 [data-theme='dark'] .plan-tier-pro {
-  border: 1px solid #4B5565;
+  background-color: #1E242E;
+  border: 1px solid #B91C1C;
 }
 
 .plan-tier-head {
@@ -1671,10 +1673,11 @@
   color: #F3F4F6;
 }
 
-[data-theme='dark'] .plan-tier-badge-pro {
-  background-color: #2A313E;
-  border: 1px solid #4B5565;
-  color: #F1F5F9;
+[data-theme='dark'] .plan-tier-badge-pro,
+[data-theme='dark'] .plan-tier-badge-pro.pro-badge {
+  background-color: #C62828 !important;
+  border: 1px solid #C62828 !important;
+  color: #FFFFFF !important;
   font-weight: 700;
 }
 

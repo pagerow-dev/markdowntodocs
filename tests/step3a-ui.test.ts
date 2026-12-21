@@ -85,7 +85,7 @@ describe('Step 3A Unified Light UI', () => {
     expect(studioHtml).toContain('data-mobile-action="merge"');
     expect(studioHtml).toContain('class="merge-modal-actions"');
     expect(studioHtml).toContain('Load 2 Demos');
-    expect(studioHtml).toContain('PRO · Early Access — unlocked free during launch');
+    expect(studioHtml).toContain('<strong class="modal-pro-word">PRO</strong> · Early Access — unlocked free during launch');
     expect(studioHtml).toContain('Open local .md files automatically');
     expect(studioHtml).not.toContain('Early Access PRO Status &amp; License');
     expect(studioHtml).toContain('Normal · 25.4 mm');
@@ -98,6 +98,9 @@ describe('Step 3A Unified Light UI', () => {
     expect(studioCss).not.toContain('rgba(239, 83, 80,');
     expect(studioCss).toContain('background-color: #F1EFEA;');
     expect(studioCss).toContain('border: 1px solid #D9D6CE;');
+    expect(studioCss).toContain('color: #EF4444;');
+    expect(studioCss).toContain('background-color: #1A1F28;');
+    expect(studioCss).toContain('border: 1px solid #B91C1C;');
     expect(studioCss).toContain('background: #C62828 !important;');
     expect(studioCss).toContain('background: #2A313E !important;');
     expect(studioCss).toContain('z-index: 21000;');
@@ -106,10 +109,10 @@ describe('Step 3A Unified Light UI', () => {
     expect(indexHtml).toContain('class="studio-action-title"');
     expect(indexHtml).not.toContain('id="btn-focus-studio"');
     expect(indexHtml).toContain('href="/favicon.ico"');
-    expect(indexHtml).toContain('?v=20261221f');
+    expect(indexHtml).toContain('?v=20261221g');
     expect(indexHtml).toContain('class="merge-modal-actions"');
     expect(indexHtml).toContain('Load 2 Demos');
-    expect(indexHtml).toContain('PRO · Early Access — unlocked free during launch');
+    expect(indexHtml).toContain('<strong class="modal-pro-word">PRO</strong> · Early Access — unlocked free during launch');
     expect(indexHtml).toContain('Reset Page Style');
     expect(indexHtml).toContain('Default font, size &amp; margins — keeps your text');
     expect(indexHtml).not.toContain('data-more-action="merge"');
