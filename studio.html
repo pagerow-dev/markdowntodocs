@@ -77,6 +77,17 @@
           <div id="more-menu-popover" class="more-menu-popover hidden" role="dialog" aria-label="More Options, PRO, Share and Studio Tools">
             <div class="popover-section-title">Workspace &amp; Plan</div>
             <div class="more-menu-actions">
+              <button class="btn btn-sm more-action-btn mobile-more-action" data-more-action="merge" type="button">
+                <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>Merge .md Files</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+              </button>
+              <button class="btn btn-sm more-action-btn mobile-more-action" data-more-action="styles" type="button">
+                <span>Styles</span><span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+              </button>
               <button id="btn-help" class="btn btn-sm more-action-btn" type="button">
                 <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
@@ -97,8 +108,8 @@
               </button>
             </div>
             <div class="popover-divider"></div>
-            <div class="popover-section-title">Share Extension</div>
-            <button id="btn-copy-share-link" class="btn btn-sm btn-primary share-copy-btn" type="button">Copy Chrome Web Store Link</button>
+            <div class="popover-section-title">Share</div>
+            <button id="btn-copy-share-link" class="btn btn-sm btn-share-neutral share-copy-btn" type="button" data-default-label="Copy Website Link">Copy Website Link</button>
             <div class="share-social-grid">
               <a id="share-telegram" class="btn btn-xs" href="https://t.me/share/url?url=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">Telegram</a>
               <a id="share-whatsapp" class="btn btn-xs" href="https://wa.me/?text=https%3A%2F%2Fmarkdowntodocs.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -135,12 +146,14 @@
       </div>
     </header>
 
-    <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status">
-      <span id="copy-notice-text">✓ Document copied with formatting &amp; equations! Open Google Docs and press Cmd+V / Ctrl+V</span>
-      <div class="banner-actions">
-        <span id="copy-landscape-hint" class="copy-landscape-hint hidden">Landscape active: set File → Page setup → Landscape before pasting</span>
-        <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs (docs.new) ↗</a>
-        <button id="btn-dismiss-copy-notice" class="btn btn-sm" type="button" aria-label="Close copy notification">✕</button>
+    <div id="copy-notice-bar" class="copy-notice-bar hidden" role="status" aria-live="polite">
+      <div class="copy-notice-row">
+        <span id="copy-notice-text">Copied! Paste with Ctrl+V / Cmd+V</span>
+        <button id="btn-dismiss-copy-notice" class="btn btn-xs" type="button" aria-label="Close copy notification">✕</button>
+      </div>
+      <div class="copy-notice-actions">
+        <span id="copy-landscape-hint" class="copy-landscape-hint hidden">Landscape: set File → Page setup → Landscape</span>
+        <a class="btn btn-sm btn-primary" href="https://docs.new" target="_blank" rel="noopener noreferrer">Open Google Docs ↗</a>
       </div>
     </div>
 
@@ -158,7 +171,6 @@
         <span class="quick-guide-title">Quick Guide</span>
         <div class="banner-actions">
           <button id="btn-guide-share" class="btn btn-xs" type="button">Share</button>
-          <button id="btn-guide-tools" class="btn btn-xs" type="button">More Tools</button>
           <button id="btn-open-welcome" class="btn btn-xs" type="button">Full Onboarding ↗</button>
           <button id="btn-close-quick-guide" class="btn btn-xs" type="button" aria-label="Close Quick Guide">✕</button>
         </div>
@@ -334,9 +346,9 @@
               </svg>
               <span>100% Local</span>
             </span>
-            <button id="btn-file-access-status" class="file-access-badge file-access-setup" type="button" title="Local .md Auto-Open: Setup" aria-label="Local .md Auto-Open: Setup">
+            <button id="btn-file-access-status" class="file-access-badge file-access-setup" type="button" title="Local .md Auto-Open: Off — click for 2-step setup" aria-label="Local .md Auto-Open: Off — click for 2-step setup">
               <span class="file-access-dot" aria-hidden="true"></span>
-              <span class="file-access-label">Auto-Open</span>
+              <span class="file-access-label">Auto-Open: Off</span>
             </button>
             <span class="footer-sep" aria-hidden="true">·</span>
             <span id="filename-indicator">q4-business-report.md</span>
@@ -503,14 +515,14 @@
                   </div>
                   <div class="popover-divider"></div>
                   <div class="popover-section-title">Margins &amp; Spacing</div>
-                  <div class="popover-two-col">
+                  <div class="popover-two-col popover-margins-row">
                     <div class="popover-row">
                       <label class="popover-label" for="select-margin">Margins</label>
                       <select id="select-margin" class="select-ctrl" aria-label="Page margin">
-                        <option value="none">None (0 mm)</option>
-                        <option value="narrow">Narrow (12.7 mm)</option>
-                        <option value="normal" selected>Normal (25.4 mm)</option>
-                        <option value="wide">Wide (25 / 51 mm)</option>
+                        <option value="none">None · 0 mm</option>
+                        <option value="narrow">Narrow · 12.7 mm</option>
+                        <option value="normal" selected>Normal · 25.4 mm</option>
+                        <option value="wide">Wide · 25/51 mm</option>
                       </select>
                     </div>
                     <div class="popover-row">
@@ -790,9 +802,29 @@
 
   <div id="popover-mobile-backdrop" class="popover-mobile-backdrop hidden" aria-hidden="true"></div>
   <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Quick export actions">
-    <button class="btn btn-primary mobile-bar-primary" type="button" data-mobile-action="copy">Copy for Google Docs</button>
-    <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">Word</button>
-    <button class="btn mobile-bar-btn" type="button" data-mobile-action="pdf">PDF</button>
+    <button class="btn btn-primary mobile-bar-primary" type="button" data-mobile-action="copy">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span><span class="mobile-bar-copy-prefix">Copy for </span>Google Docs</span>
+    </button>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+      </svg>
+      <span>Word</span>
+      <span class="pro-tag pro-tag-mini pro-badge" title="Free during Early Access">PRO</span>
+    </button>
+    <button class="btn mobile-bar-btn" type="button" data-mobile-action="pdf">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>PDF</span>
+    </button>
     <button class="btn mobile-bar-more" type="button" data-mobile-action="more" aria-label="More actions">⋯</button>
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>

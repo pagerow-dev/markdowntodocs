@@ -74,9 +74,18 @@ describe('Step 3A Unified Light UI', () => {
     }
 
     const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
-    expect(studioHtml).toContain('Auto-Open');
-    expect(studioHtml).toContain('title="Local .md Auto-Open: Setup"');
+    expect(studioHtml).toContain('Auto-Open: Off');
+    expect(studioHtml).toContain('Local .md Auto-Open: Off');
+    expect(studioHtml).not.toContain('id="btn-guide-tools"');
+    expect(studioHtml).toContain('Copy Website Link');
+    expect(studioHtml).toContain('data-more-action="merge"');
+    expect(studioHtml).toContain('data-more-action="styles"');
+    expect(studioHtml).toContain('Normal · 25.4 mm');
     expect(studioHtml).not.toContain('<div class="studio-action-bar">');
+
+    const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
+    expect(studioCss).not.toContain('#2A2226');
+    expect(studioCss).not.toContain('rgba(239, 83, 80,');
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('class="studio-action-title"');

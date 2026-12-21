@@ -365,14 +365,14 @@ function applyFileSchemeAccessState(allowed: boolean): void {
   if (!fileAccessStatusBtn) return;
   const fullLabel = allowed
     ? 'Local .md Auto-Open: Active'
-    : 'Local .md Auto-Open: Setup — click for instructions';
+    : 'Local .md Auto-Open: Off — click for 2-step setup';
   fileAccessStatusBtn.textContent = '';
   const dot = document.createElement('span');
   dot.className = 'file-access-dot';
   dot.setAttribute('aria-hidden', 'true');
   const label = document.createElement('span');
   label.className = 'file-access-label';
-  label.textContent = 'Auto-Open';
+  label.textContent = allowed ? 'Auto-Open' : 'Auto-Open: Off';
   fileAccessStatusBtn.append(dot, label);
   fileAccessStatusBtn.title = fullLabel;
   fileAccessStatusBtn.setAttribute('aria-label', fullLabel);
@@ -1580,6 +1580,72 @@ function downloadBlobText(content: string, filename: string, mimeType: string): 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+let copyNoticeHideTimer: number | null = null;
+
+function positionCopyNoticeCard(): void {
+  if (copyNoticeBar.classList.contains('hidden')) return;
+  if (isMobilePopoverViewport()) {
+    copyNoticeBar.style.top = '';
+    copyNoticeBar.style.left = '';
+    copyNoticeBar.style.right = '';
+    copyNoticeBar.style.bottom = '';
+    return;
+  }
+  const rect = copyRichBtn.getBoundingClientRect();
+  copyNoticeBar.style.visibility = 'hidden';
+  copyNoticeBar.style.top = '0px';
+  copyNoticeBar.style.left = '0px';
+  copyNoticeBar.style.right = 'auto';
+  copyNoticeBar.style.bottom = 'auto';
+  const cardRect = copyNoticeBar.getBoundingClientRect();
+  const margin = 12;
+  const top = Math.min(window.innerHeight - cardRect.height - margin, rect.bottom + 8);
+  const left = Math.max(margin, Math.min(rect.left, window.innerWidth - cardRect.width - margin));
+  copyNoticeBar.style.top = `${Math.round(Math.max(margin, top))}px`;
+  copyNoticeBar.style.left = `${Math.round(left)}px`;
+  copyNoticeBar.style.visibility = '';
+}
+
+function scheduleCopyNoticeAutoHide(delayMs = 7000): void {
+  if (copyNoticeHideTimer !== null) {
+    window.clearTimeout(copyNoticeHideTimer);
+  }
+  copyNoticeHideTimer = window.setTimeout(() => {
+    hideCopyNoticeCard();
+  }, delayMs);
+}
+
+function showCopyNoticeCard(): void {
+  copyNoticeBar.classList.remove('hidden');
+  positionCopyNoticeCard();
+  scheduleCopyNoticeAutoHide(7000);
+}
+
+function hideCopyNoticeCard(): void {
+  if (copyNoticeHideTimer !== null) {
+    window.clearTimeout(copyNoticeHideTimer);
+    copyNoticeHideTimer = null;
+  }
+  copyNoticeBar.classList.add('hidden');
+  copyNoticeBar.style.top = '';
+  copyNoticeBar.style.left = '';
+  copyNoticeBar.style.right = '';
+  copyNoticeBar.style.bottom = '';
+  copyNoticeBar.style.visibility = '';
+}
+
+copyNoticeBar.addEventListener('mouseenter', () => {
+  if (copyNoticeHideTimer !== null) {
+    window.clearTimeout(copyNoticeHideTimer);
+    copyNoticeHideTimer = null;
+  }
+});
+copyNoticeBar.addEventListener('mouseleave', () => {
+  if (!copyNoticeBar.classList.contains('hidden')) {
+    scheduleCopyNoticeAutoHide(4000);
+  }
+});
+
 async function performRichCopy(): Promise<void> {
   try {
     const raw = textarea.value;
@@ -1602,11 +1668,12 @@ async function performRichCopy(): Promise<void> {
       copyLabelEl.textContent = 'Copy for Google Docs';
     }, 4000);
 
-    const summary = formatActionSummary('copy', raw, cleaned);
-    copyNoticeText.textContent = `✓ ${summary} — open Google Docs & press Cmd+V / Ctrl+V`;
+    copyNoticeText.textContent = 'Copied! Paste with Ctrl+V / Cmd+V';
     copyLandscapeHint.classList.toggle('hidden', currentOrientation !== 'landscape');
-    copyNoticeBar.classList.remove('hidden');
-    showToast('Copied Rich Text — paste into Google Docs, Word, or Notion', 6000);
+    showCopyNoticeCard();
+    if (!isMobilePopoverViewport()) {
+      showToast('Copied Rich Text — paste into Google Docs, Word, or Notion', 5000);
+    }
     await trackExportSuccess();
   } catch (err) {
     showToast(`Copy failed: ${err instanceof Error ? err.message : 'Clipboard unavailable'}`);
@@ -2286,7 +2353,8 @@ document.querySelectorAll<HTMLButtonElement>('.scenario-chip[data-sample-preset]
       closeAllToolbarPopovers();
       sampleMenuPopover.classList.toggle('hidden', !willOpen);
       if (willOpen) {
-        mountPopoverForViewport(sampleMenuPopover, btnSampleMenu, 'left');
+        const editorBounds = document.querySelector<HTMLElement>('.editor-pane');
+        mountPopoverForViewport(sampleMenuPopover, btnSampleMenu, 'right', editorBounds);
       }
       btnSampleMenu.setAttribute('aria-expanded', String(willOpen));
       syncMobilePopoverBackdrop();
@@ -2570,7 +2638,8 @@ function syncFontAndSizeCapsuleUi(): void {
 function positionPopoverFixed(
   popover: HTMLElement,
   triggerEl: HTMLElement,
-  align: 'left' | 'right' = 'left'
+  align: 'left' | 'right' = 'left',
+  boundsEl?: HTMLElement | null
 ): void {
   if (popover.parentNode !== document.body) {
     document.body.appendChild(popover);
@@ -2591,7 +2660,17 @@ function positionPopoverFixed(
   const vh = window.innerHeight;
 
   let left = align === 'right' ? triggerRect.right - popRect.width : triggerRect.left;
-  left = Math.max(margin, Math.min(left, vw - popRect.width - margin));
+  let minLeft = margin;
+  let maxLeft = vw - popRect.width - margin;
+
+  if (boundsEl) {
+    const boundsRect = boundsEl.getBoundingClientRect();
+    const edgePad = 8;
+    minLeft = Math.max(margin, boundsRect.left + edgePad);
+    maxLeft = Math.min(vw - popRect.width - margin, boundsRect.right - popRect.width - edgePad);
+  }
+
+  left = maxLeft >= minLeft ? Math.max(minLeft, Math.min(left, maxLeft)) : minLeft;
 
   const spaceBelow = vh - triggerRect.bottom - gap - margin;
   const spaceAbove = triggerRect.top - gap - margin;
@@ -2648,7 +2727,8 @@ function ensureMobileSheetHeader(popover: HTMLElement): void {
 function mountPopoverForViewport(
   popover: HTMLElement,
   triggerEl?: HTMLElement | null,
-  align: 'left' | 'right' = 'left'
+  align: 'left' | 'right' = 'left',
+  boundsEl?: HTMLElement | null
 ): void {
   activePopoverEl = popover;
   activePopoverTrigger = triggerEl ?? null;
@@ -2662,7 +2742,7 @@ function mountPopoverForViewport(
     return;
   }
   if (triggerEl) {
-    positionPopoverFixed(popover, triggerEl, align);
+    positionPopoverFixed(popover, triggerEl, align, boundsEl);
   }
 }
 
@@ -2761,7 +2841,6 @@ function toggleMorePopover(e: Event, forceOpen = false): void {
 
 btnMoreMenu.addEventListener('click', (e) => toggleMorePopover(e));
 optEl<HTMLButtonElement>('btn-guide-share')?.addEventListener('click', (e) => toggleMorePopover(e, true));
-optEl<HTMLButtonElement>('btn-guide-tools')?.addEventListener('click', (e) => toggleMorePopover(e, true));
 moreMenuPopover.addEventListener('click', (e) => {
   const target = e.target as HTMLElement | null;
   if (target?.closest('a[href^="#"]')) {
@@ -2771,17 +2850,49 @@ moreMenuPopover.addEventListener('click', (e) => {
   e.stopPropagation();
 });
 
+document.querySelectorAll<HTMLButtonElement>('[data-more-action]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const action = btn.getAttribute('data-more-action');
+    closeAllToolbarPopovers();
+    if (action === 'merge') {
+      optEl<HTMLButtonElement>('btn-merge-files')?.click();
+    } else if (action === 'styles') {
+      syncFontAndSizeCapsuleUi();
+      quickStylesPopover.classList.remove('hidden');
+      mountPopoverForViewport(quickStylesPopover, btnQuickStyles, 'left');
+      btnQuickStyles.setAttribute('aria-expanded', 'true');
+      syncMobilePopoverBackdrop();
+    }
+  });
+});
+
+function initShareCopyButton(): void {
+  const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
+  if (!copyBtn) return;
+  const hasCws = Boolean((CWS_EXTENSION_URL as string).trim());
+  const useCws = hasCws && !isWebHub;
+  const label = useCws ? 'Copy Chrome Web Store Link' : 'Copy Website Link';
+  copyBtn.dataset.defaultLabel = label;
+  copyBtn.textContent = label;
+  copyBtn.classList.toggle('btn-primary', useCws);
+  copyBtn.classList.toggle('btn-share-neutral', !useCws);
+}
+initShareCopyButton();
+
 optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async () => {
   const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
   if (!copyBtn) return;
-  const shareUrl = isWebHub ? 'https://markdowntodocs.com/' : getShareUrl();
+  const hasCws = Boolean((CWS_EXTENSION_URL as string).trim());
+  const useCws = hasCws && !isWebHub;
+  const shareUrl = useCws ? getShareUrl() : 'https://markdowntodocs.com/';
   const defaultLabel =
     copyBtn.dataset.defaultLabel ||
-    (isWebHub ? 'Copy Website Link' : 'Copy Chrome Web Store Link');
+    (useCws ? 'Copy Chrome Web Store Link' : 'Copy Website Link');
   try {
     await navigator.clipboard.writeText(shareUrl);
-    copyBtn.textContent = isWebHub ? '✓ Copied!' : '✓ Link Copied!';
-    showToast(isWebHub ? 'Copied https://markdowntodocs.com/' : 'Copied Chrome Web Store link');
+    copyBtn.textContent = useCws ? '✓ Link Copied!' : '✓ Copied!';
+    showToast(useCws ? 'Copied Chrome Web Store link' : 'Copied https://markdowntodocs.com/');
     window.setTimeout(() => {
       copyBtn.textContent = defaultLabel;
     }, 2200);
@@ -2816,7 +2927,8 @@ if (btnEditorMore && editorMorePopover) {
     editorMorePopover.classList.toggle('hidden', !willOpen);
     if (willOpen) {
       renderOutline(textarea.value);
-      mountPopoverForViewport(editorMorePopover, btnEditorMore, 'right');
+      const editorBounds = document.querySelector<HTMLElement>('.editor-pane');
+      mountPopoverForViewport(editorMorePopover, btnEditorMore, 'right', editorBounds);
     }
     btnEditorMore.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
@@ -2971,12 +3083,13 @@ optEl<HTMLButtonElement>('btn-reset-formatting')?.addEventListener('click', () =
 
 // Sticky mobile bottom action bar delegation
 document.querySelectorAll<HTMLButtonElement>('[data-mobile-action]').forEach((btn) => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
     const action = btn.getAttribute('data-mobile-action');
     if (action === 'copy') copyRichBtn.click();
     else if (action === 'word') optEl<HTMLButtonElement>('btn-download-docx')?.click();
     else if (action === 'pdf') optEl<HTMLButtonElement>('btn-download-pdf')?.click();
-    else if (action === 'more') btnMoreMenu.click();
+    else if (action === 'more') toggleMorePopover(e);
   });
 });
 
@@ -3005,7 +3118,8 @@ if (btnFormatMenu && formatMenuPopover) {
     closeAllToolbarPopovers();
     formatMenuPopover.classList.toggle('hidden', !willOpen);
     if (willOpen) {
-      mountPopoverForViewport(formatMenuPopover, btnFormatMenu, 'left');
+      const editorBounds = document.querySelector<HTMLElement>('.editor-pane');
+      mountPopoverForViewport(formatMenuPopover, btnFormatMenu, 'right', editorBounds);
     }
     btnFormatMenu.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
@@ -3271,7 +3385,7 @@ copyRichBtn.addEventListener('click', () => {
   void performRichCopy();
 });
 el<HTMLButtonElement>('btn-dismiss-copy-notice').addEventListener('click', () => {
-  copyNoticeBar.classList.add('hidden');
+  hideCopyNoticeCard();
 });
 
 el<HTMLButtonElement>('btn-download-pdf').addEventListener('click', async () => {
@@ -3570,6 +3684,7 @@ window.addEventListener('resize', () => {
   if (activePopoverEl && !isMobilePopoverViewport()) {
     closeAllToolbarPopovers();
   }
+  positionCopyNoticeCard();
   applySheetAutoFit();
   renderPageBreakGuides();
 });

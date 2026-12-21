@@ -412,7 +412,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(privacyHtml).not.toMatch(/href="(\.\.?\/)?index\.html/i);
 
     const welcomeHtml = fs.readFileSync(path.join(ROOT, 'welcome.html'), 'utf8');
-    expect(welcomeHtml).toContain('Live Studio →');
+    expect(welcomeHtml).toContain('Studio →');
+    expect(welcomeHtml).not.toContain('3x Retina PNG');
+    expect(welcomeHtml).not.toContain('OOXML');
+    expect(welcomeHtml).not.toContain('OMML');
+    expect(welcomeHtml).not.toContain('Copy for Google Docs / Word');
+    expect(welcomeHtml).not.toContain('Zero Accounts · Zero Cloud Uploads');
     expect(welcomeHtml).toContain('m-studio-badge');
     expect(welcomeHtml).toContain('Allow access to file URLs');
     expect(welcomeHtml).toContain('What Is Included');
