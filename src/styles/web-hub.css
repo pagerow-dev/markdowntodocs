@@ -88,6 +88,25 @@ body.web-hub-page {
   gap: 8px;
 }
 
+button.studio-action-title {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+button.studio-action-title:hover {
+  background-color: #F1EFEA;
+}
+
+[data-theme='dark'] button.studio-action-title:hover {
+  background-color: #2A3342;
+}
+
 .m-studio-badge {
   width: 18px;
   height: 18px;

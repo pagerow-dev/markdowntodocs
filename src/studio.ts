@@ -3702,29 +3702,45 @@ if (rateFeedbackLink) {
   });
 }
 
-// Web Hub first-interaction smooth auto-scroll on desktop (>= 960px)
+// Web Hub clickable Live Studio title & calibrated smooth auto-scroll on desktop (>= 960px)
 const liveStudioEl = isWebHub ? document.getElementById('live-studio') : null;
+const btnStudioScrollTop = isWebHub ? optEl<HTMLButtonElement>('btn-studio-scroll-top') : null;
 let hasAutoScrolledStudio = false;
 
-function triggerStudioAutoScroll(): void {
+function scrollLiveStudioToTop(): void {
+  if (!liveStudioEl) return;
+  window.requestAnimationFrame(() => {
+    liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function triggerStudioAutoScrollOnce(): void {
   if (hasAutoScrolledStudio || !liveStudioEl || window.innerWidth < 960) return;
   const top = liveStudioEl.getBoundingClientRect().top;
   if (top > 28) {
     hasAutoScrolledStudio = true;
-    window.requestAnimationFrame(() => {
-      liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    scrollLiveStudioToTop();
+  }
+}
+
+function triggerStudioScrollIfOffscreen(): void {
+  if (!liveStudioEl || window.innerWidth < 960) return;
+  const top = liveStudioEl.getBoundingClientRect().top;
+  if (top > 40 || top < -60) {
+    hasAutoScrolledStudio = true;
+    scrollLiveStudioToTop();
   }
 }
 
 if (liveStudioEl) {
-  textarea.addEventListener('pointerdown', triggerStudioAutoScroll, { once: false });
-  textarea.addEventListener('focus', triggerStudioAutoScroll, { once: false });
-  optEl<HTMLButtonElement>('btn-paste-ai')?.addEventListener('click', triggerStudioAutoScroll, { once: false });
-  optEl<HTMLButtonElement>('btn-upload')?.addEventListener('click', triggerStudioAutoScroll, { once: false });
-  btnSampleMenu.addEventListener('click', triggerStudioAutoScroll, { once: false });
-  btnFormatMenu?.addEventListener('click', triggerStudioAutoScroll, { once: false });
-  liveStudioEl.addEventListener('paste', triggerStudioAutoScroll, { once: false });
+  btnStudioScrollTop?.addEventListener('click', scrollLiveStudioToTop);
+  textarea.addEventListener('pointerdown', triggerStudioAutoScrollOnce, { once: false });
+  textarea.addEventListener('focus', triggerStudioAutoScrollOnce, { once: false });
+  optEl<HTMLButtonElement>('btn-paste-ai')?.addEventListener('click', triggerStudioScrollIfOffscreen, { once: false });
+  optEl<HTMLButtonElement>('btn-upload')?.addEventListener('click', triggerStudioScrollIfOffscreen, { once: false });
+  btnSampleMenu.addEventListener('click', triggerStudioAutoScrollOnce, { once: false });
+  btnFormatMenu?.addEventListener('click', triggerStudioAutoScrollOnce, { once: false });
+  liveStudioEl.addEventListener('paste', triggerStudioAutoScrollOnce, { once: false });
 }
 
 // Close modals, popovers & search on Escape

@@ -107,10 +107,16 @@ describe('Step 3A Unified Light UI', () => {
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('class="studio-action-title"');
+    expect(indexHtml).toContain('id="btn-studio-scroll-top"');
     expect(indexHtml).not.toContain('id="btn-focus-studio"');
     expect(indexHtml).toContain('href="/favicon.ico"');
-    expect(indexHtml).toContain('?v=20261221g');
+    expect(indexHtml).toContain('?v=20261221h');
     expect(indexHtml).toContain('class="merge-modal-actions"');
+    expect(studioCss).not.toMatch(/\.editor-pane\s+\.btn-key-paste\s+svg\s*\{[^}]*display:\s*none/);
+    expect(studioCss).toContain("[data-theme='dark'] .more-action-btn:hover:not(:disabled)");
+    expect(studioCss).toContain("[data-theme='dark'] .btn-share-neutral:hover:not(:disabled)");
+    expect(studioCss).toContain("[data-theme='dark'] .more-menu-popover .share-social-grid a:hover");
+    expect(studioCss).toContain("[data-theme='dark'] .studio-tool-item:hover");
     expect(indexHtml).toContain('Load 2 Demos');
     expect(indexHtml).toContain('<strong class="modal-pro-word">PRO</strong> · Early Access — unlocked free during launch');
     expect(indexHtml).toContain('Reset Page Style');
