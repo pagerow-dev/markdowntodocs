@@ -30,10 +30,12 @@ describe('Step 3A Unified Light UI', () => {
       expect(html).toContain('id="btn-format-menu"');
       expect(html).toContain('id="format-menu-popover"');
       expect(html).toContain('id="btn-clear"');
-      expect(html).toContain('id="btn-editor-more"');
-      expect(html).toContain('id="editor-more-popover"');
+      expect(html).toContain('id="btn-outline-menu"');
+      expect(html).toContain('id="outline-menu-popover"');
       expect(html).toContain('id="btn-find"');
       expect(html).toContain('id="outline-list"');
+      expect(html).toContain('class="sample-preset-badge"');
+      expect(html).not.toContain('LaTeX matrices');
       expect(html).toContain('id="chk-strip-source-links"');
       expect(html).not.toContain('id="sample-status-badge"');
       expect(html).not.toContain('id="btn-tools-menu"');
@@ -88,10 +90,14 @@ describe('Step 3A Unified Light UI', () => {
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
     expect(studioCss).not.toContain('#2A2226');
     expect(studioCss).not.toContain('rgba(239, 83, 80,');
+    expect(studioCss).toContain('background-color: #F1EFEA;');
+    expect(studioCss).toContain('border: 1px solid #D9D6CE;');
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
     expect(indexHtml).toContain('class="studio-action-title"');
-    expect(indexHtml).toContain('?v=20261221c');
+    expect(indexHtml).toContain('id="btn-focus-studio"');
+    expect(indexHtml).toContain('href="/favicon.ico"');
+    expect(indexHtml).toContain('?v=20261221d');
     expect(indexHtml).toContain('Reset Page Style');
     expect(indexHtml).toContain('Default font, size &amp; margins — keeps your text');
     expect(indexHtml).toContain('data-more-action="merge"');
@@ -99,6 +105,11 @@ describe('Step 3A Unified Light UI', () => {
     expect(indexHtml).toContain('Copilot');
     expect(indexHtml).toContain('Qwen');
     expect(indexHtml).not.toContain('3x Retina PNG');
+    expect(indexHtml).not.toContain('Zero cloud roundtrips');
+    expect(indexHtml).not.toContain('Marked + DOMPurify');
+    expect(indexHtml).not.toContain('P95 Latency');
+    expect(indexHtml).not.toContain('Primary burst pool');
+    expect(indexHtml).not.toContain('OMML equations');
     expect(indexHtml).not.toContain('UTF-8 BOM');
     expect(indexHtml).not.toMatch(/OOXML|OMML|ClipboardItem/);
   });

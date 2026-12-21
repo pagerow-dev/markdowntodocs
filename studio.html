@@ -244,24 +244,39 @@
                 <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
                   <div class="sample-menu-header">Try a ready-made template by task:</div>
                   <button class="sample-preset-item" data-sample-preset="business-report" type="button" role="menuitem">
-                    <span class="sample-preset-title">Business Report</span>
-                    <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                    <span class="sample-preset-badge" aria-hidden="true">Q4</span>
+                    <span class="sample-preset-meta">
+                      <span class="sample-preset-title">Business Report</span>
+                      <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                    </span>
                   </button>
                   <button class="sample-preset-item" data-sample-preset="university-paper" type="button" role="menuitem">
-                    <span class="sample-preset-title">University Paper</span>
-                    <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                    <span class="sample-preset-badge" aria-hidden="true">A+</span>
+                    <span class="sample-preset-meta">
+                      <span class="sample-preset-title">University Paper</span>
+                      <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                    </span>
                   </button>
                   <button class="sample-preset-item" data-sample-preset="math-homework" type="button" role="menuitem">
-                    <span class="sample-preset-title">Math Homework</span>
-                    <span class="sample-preset-sub">Calculus integrals, statistics &amp; LaTeX matrices</span>
+                    <span class="sample-preset-badge" aria-hidden="true">∑</span>
+                    <span class="sample-preset-meta">
+                      <span class="sample-preset-title">Math Homework</span>
+                      <span class="sample-preset-sub">Calculus integrals, statistics &amp; step-by-step equations &amp; matrices</span>
+                    </span>
                   </button>
                   <button class="sample-preset-item" data-sample-preset="meeting-notes" type="button" role="menuitem">
-                    <span class="sample-preset-title">Meeting Notes</span>
-                    <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                    <span class="sample-preset-badge" aria-hidden="true">✓</span>
+                    <span class="sample-preset-meta">
+                      <span class="sample-preset-title">Meeting Notes</span>
+                      <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                    </span>
                   </button>
                   <button class="sample-preset-item" data-sample-preset="technical-spec" type="button" role="menuitem">
-                    <span class="sample-preset-title">Technical Spec</span>
-                    <span class="sample-preset-sub">API rate limiter design, code &amp; Mermaid flow</span>
+                    <span class="sample-preset-badge" aria-hidden="true">{}</span>
+                    <span class="sample-preset-meta">
+                      <span class="sample-preset-title">Technical Spec</span>
+                      <span class="sample-preset-sub">Product plan, code block &amp; flowchart</span>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -295,23 +310,27 @@
                 <span class="btn-clear-label">Clear</span>
               </button>
               <div class="popover-anchor">
-                <button id="btn-editor-more" class="btn btn-sm btn-utility btn-editor-more" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Editor tools" title="Outline &amp; Find">⋯</button>
-                <div id="editor-more-popover" class="editor-more-popover hidden" role="dialog" aria-label="Editor tools">
-                  <button id="btn-find" class="btn btn-sm btn-utility editor-more-find-btn" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
-                    <span class="editor-more-find-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                      </svg>
-                      <span>Find in document</span>
-                    </span>
-                    <kbd class="shortcut-kbd">⌘F</kbd>
-                  </button>
-                  <div class="popover-divider"></div>
+                <button id="btn-outline-menu" class="btn btn-sm btn-utility btn-pane-icon" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Document outline" title="Document outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                </button>
+                <div id="outline-menu-popover" class="outline-menu-popover hidden" role="dialog" aria-label="Document outline">
                   <div class="outline-popover-title">Outline</div>
                   <nav id="outline-list" class="outline-list"></nav>
                 </div>
               </div>
+              <button id="btn-find" class="btn btn-sm btn-utility btn-pane-icon" type="button" aria-label="Find in text" title="Find in text (Cmd+F / Ctrl+F)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
               <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
             </div>
           </div>
@@ -809,7 +828,9 @@
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
-      <span><span class="mobile-bar-copy-prefix">Copy for </span>Google Docs</span>
+      <span class="mobile-copy-full">Copy for Google Docs</span>
+      <span class="mobile-copy-med">Copy for Docs</span>
+      <span class="mobile-copy-short">Copy</span>
     </button>
     <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

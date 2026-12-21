@@ -25,25 +25,25 @@ export const DEMO_MERGE_CHAPTERS: MergeFileItem[] = [
   {
     id: 'demo-chapter-1',
     name: '01-executive-summary.md',
-    content: `# Executive Overview
+    content: `# Executive Summary
 
 > [!NOTE]
-> This chapter was combined locally using **Merge .md Files** with zero external uploads.
+> Combined locally in your browser using **Merge .md Files** — your documents are never uploaded.
 
-- ==Zero cloud roundtrips== for sensitive technical reports
-- Native Word OMML equations: $E = mc^2$ and $\\alpha + \\beta = \\gamma$`,
+- Clear quarterly revenue highlights ready for Google Docs, Word, or PDF
+- Editable Word equations when exported: $E = mc^2$ and $\\alpha + \\beta = \\gamma$`,
   },
   {
     id: 'demo-chapter-2',
-    name: '02-architecture-specs.md',
-    content: `# System Architecture & Throughput
+    name: '02-budget-overview.md',
+    content: `# Budget & Margin Overview
 
-| Layer | Technology | Latency |
-|:---|:---:|---:|
-| Parser | Marked + DOMPurify | < 4 ms |
-| Equations | KaTeX + Native OMML | < 2 ms |
+| Department | Q3 Spend | Q4 Budget | Status |
+|:---|---:|---:|:---:|
+| Marketing | €42,000 | €48,000 | On Track |
+| Operations | €68,500 | €65,000 | Saved |
 
-$$T = \\frac{N}{t_{\\text{parse}} + t_{\\text{sanitize}}} \\approx 1.4 \\times 10^5 \\text{ tokens/s}$$`,
+$$\\text{Margin} = \\frac{\\text{Revenue} - \\text{Costs}}{\\text{Revenue}} \\times 100\\% = 24.5\\%$$`,
   },
 ];
 

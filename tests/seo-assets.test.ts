@@ -123,7 +123,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Load Word (.docx) + Math Sample ↑');
     expect(indexHtml).toContain('Load Long Single-Page PDF Report ↑');
     expect(indexHtml).toContain('Load Mermaid Diagram Sample ↑');
-    expect(indexHtml).toContain('Load Wide Benchmark Table Sample ↑');
+    expect(indexHtml).toContain('Load Wide Sales Table Sample ↑');
     expect(indexHtml).toContain('btn-sample-load');
     expect(indexHtml).not.toContain('<code>Arial</code>');
     expect(indexHtml).not.toContain('<code>A4</code>');
@@ -131,7 +131,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('Copy for Google Docs');
     expect(indexHtml).toContain('id="btn-format-menu"');
     expect(indexHtml).toContain('id="btn-clear"');
-    expect(indexHtml).toContain('id="btn-editor-more"');
+    expect(indexHtml).toContain('id="btn-outline-menu"');
+    expect(indexHtml).toContain('id="btn-find"');
     expect(indexHtml).toContain('id="btn-font-picker"');
     expect(indexHtml).toContain('id="btn-size-picker"');
     expect(indexHtml).toContain('id="btn-page-setup"');
@@ -140,11 +141,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221c"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221c"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221c"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261221d"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261221d"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261221d"');
     expect(indexHtml).toContain('class="hero-ai-row"');
-    expect(indexHtml).toContain('Processed locally in your browser · No uploads · No sign-up');
+    expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
     expect(indexHtml).toContain('class="site-top-nav header-nav"');
     expect(indexHtml).toContain('class="chrome-cta-short"');
@@ -241,8 +242,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(landingCss).toContain('flex-shrink: 0;');
     expect(landingCss).toContain('--border-subtle');
     expect(landingCss).toContain('text-overflow: clip;');
-    expect(landingCss).toContain('@media (min-width: 1140px)');
-    expect(landingCss).toContain('@media (min-width: 640px) and (max-width: 1139px)');
+    expect(landingCss).toContain('@media (min-width: 980px)');
+    expect(landingCss).toContain('@media (min-width: 640px) and (max-width: 979px)');
     expect(landingCss).toContain('@media (max-width: 639px)');
     expect(landingCss).toContain('width: 36px;');
     expect(landingCss).toContain('white-space: nowrap;');
@@ -280,7 +281,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(webPagesCss).not.toMatch(forbiddenPinkRegex);
 
     const studioCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'studio.css'), 'utf8');
-    expect(studioCss).toContain('background: #C62828 !important;');
+    expect(studioCss).toContain('background: #F1EFEA !important;');
+    expect(studioCss).toContain('background: #2A313E !important;');
     expect(studioCss).toContain('.select-size-ctrl {\n  width: 86px;\n  min-width: 86px;\n}');
     expect(studioCss).toContain("[data-theme='dark'] .mermaid-block,\n[data-theme='dark'] .mermaid-block.mermaid-ready,\n[data-theme='dark'] .mermaid-card {\n  background-color: #1A1D24;");
     expect(studioCss).toContain('#252A34');
@@ -323,7 +325,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(webPagesCss).toContain('#232730 !important;');
 
     const webHubCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-hub.css'), 'utf8');
-    expect(webHubCss).toContain('scroll-margin-top: 12px;');
+    expect(webHubCss).toContain('scroll-margin-top: 8px;');
     expect(indexHtml).toContain('Mistral');
     expect(indexHtml).toContain('DeepL');
     expect(indexHtml).toContain('DeepSeek');
@@ -454,7 +456,8 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(studioHtml).toContain('class="dropdown-caret"');
     expect(studioHtml).toContain('id="btn-format-menu"');
     expect(studioHtml).toContain('id="btn-clear"');
-    expect(studioHtml).toContain('id="btn-editor-more"');
+    expect(studioHtml).toContain('id="btn-outline-menu"');
+    expect(studioHtml).toContain('id="btn-find"');
     expect(studioHtml).toContain('id="btn-font-picker"');
     expect(studioHtml).toContain('id="btn-size-picker"');
     expect(studioHtml).toContain('id="btn-page-setup"');

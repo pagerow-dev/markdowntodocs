@@ -1806,6 +1806,7 @@ async function init(): Promise<void> {
         !resolved.isMerged &&
         (!resolved.filename ||
           resolved.filename === 'sample-ai-brief.md' ||
+          resolved.filename === 'quarterly-engineering-summary.md' ||
           resolved.filename === 'q4-business-report.md');
       let restoredMarkdown = resolved.markdown;
       let restoredFilename = resolved.filename;
@@ -1813,6 +1814,9 @@ async function init(): Promise<void> {
         isSampleFile &&
         (restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0') ||
           restoredMarkdown.includes('Quarterly Product Brief') ||
+          restoredMarkdown.includes('Quarterly Engineering Summary') ||
+          restoredMarkdown.includes('3x Retina PNG') ||
+          restoredMarkdown.includes('P95 Latency') ||
           restoredMarkdown.includes('Native OOXML'))
       ) {
         restoredMarkdown = SAMPLE_AI_DOC;
@@ -1843,7 +1847,7 @@ async function init(): Promise<void> {
   }
 
   initWebsiteCwsButtons();
-  const matchedPreset = SAMPLE_PRESETS.find((p) => p.markdown === textarea.value);
+  const matchedPreset = SAMPLE_PRESETS.find((p) => p.markdown.trim() === textarea.value.trim());
   syncActiveSamplePresetUi(matchedPreset?.id ?? null);
   renderPreview();
   resetDocumentScrollToTop();
@@ -3101,7 +3105,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-mobile-action]').forEach((bt
   });
 });
 
-// Outline ▾ Popover in Markdown Input toolbar (legacy direct trigger if present)
+// Outline ▾ Popover in Markdown Input toolbar
 if (btnOutlineMenu && outlineMenuPopover) {
   btnOutlineMenu.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -3110,7 +3114,8 @@ if (btnOutlineMenu && outlineMenuPopover) {
     outlineMenuPopover.classList.toggle('hidden', !willOpen);
     if (willOpen) {
       renderOutline(textarea.value);
-      mountPopoverForViewport(outlineMenuPopover, btnOutlineMenu, 'right');
+      const editorBounds = document.querySelector<HTMLElement>('.editor-pane');
+      mountPopoverForViewport(outlineMenuPopover, btnOutlineMenu, 'right', editorBounds);
     }
     btnOutlineMenu.setAttribute('aria-expanded', String(willOpen));
     syncMobilePopoverBackdrop();
@@ -3364,6 +3369,17 @@ optEl<HTMLButtonElement>('btn-footer-theme-cycle')?.addEventListener('click', cy
 const mobileEditorTab = optEl<HTMLButtonElement>('btn-mobile-editor');
 const mobilePreviewTab = optEl<HTMLButtonElement>('btn-mobile-preview');
 function setMobilePane(pane: 'editor' | 'preview'): void {
+  const prevPane = workspaceEl.getAttribute('data-mobile-pane');
+  let scrollRatio: number | null = null;
+  if (prevPane && prevPane !== pane) {
+    if (prevPane === 'editor') {
+      const maxEd = textarea.scrollHeight - textarea.clientHeight;
+      scrollRatio = maxEd > 0 ? textarea.scrollTop / maxEd : 0;
+    } else if (prevPane === 'preview') {
+      const maxPr = previewScroll.scrollHeight - previewScroll.clientHeight;
+      scrollRatio = maxPr > 0 ? previewScroll.scrollTop / maxPr : 0;
+    }
+  }
   workspaceEl.setAttribute('data-mobile-pane', pane);
   if (mobileEditorTab) {
     const active = pane === 'editor';
@@ -3375,10 +3391,19 @@ function setMobilePane(pane: 'editor' | 'preview'): void {
     mobilePreviewTab.classList.toggle('is-active', active);
     mobilePreviewTab.setAttribute('aria-selected', String(active));
   }
-  if (pane === 'preview' && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
-      applySheetAutoFit();
-      renderPageBreakGuides();
+      if (pane === 'preview') {
+        applySheetAutoFit();
+        renderPageBreakGuides();
+        if (scrollRatio !== null) {
+          const maxPr = Math.max(0, previewScroll.scrollHeight - previewScroll.clientHeight);
+          previewScroll.scrollTop = Math.round(scrollRatio * maxPr);
+        }
+      } else if (scrollRatio !== null) {
+        const maxEd = Math.max(0, textarea.scrollHeight - textarea.clientHeight);
+        textarea.scrollTop = Math.round(scrollRatio * maxEd);
+      }
     });
   }
 }
@@ -3600,7 +3625,7 @@ mergeAddCurrentBtn.addEventListener('click', () => {
 el<HTMLButtonElement>('btn-merge-demo').addEventListener('click', () => {
   mergeFiles = DEMO_MERGE_CHAPTERS.map((ch) => ({ ...ch }));
   if (!mergeDocTitle.value.trim()) {
-    mergeDocTitle.value = 'Combined Architecture Brief';
+    mergeDocTitle.value = 'Combined Quarterly Report';
   }
   renderMergeFileList();
   showToast('Loaded 2 demo chapters');
@@ -3673,9 +3698,59 @@ if (rateFeedbackLink) {
   });
 }
 
+// Web Hub Focus/Expand Mode & first-click smooth auto-scroll on desktop
+const liveStudioEl = isWebHub ? document.getElementById('live-studio') : null;
+const btnFocusStudio = optEl<HTMLButtonElement>('btn-focus-studio');
+const focusStudioLabel = optEl<HTMLSpanElement>('focus-studio-label');
+let isStudioFullscreen = false;
+let hasAutoScrolledStudio = false;
+
+function setStudioFullscreen(next: boolean): void {
+  if (!liveStudioEl) return;
+  isStudioFullscreen = next;
+  liveStudioEl.classList.toggle('is-studio-fullscreen', next);
+  document.body.classList.toggle('studio-focus-open', next);
+  if (btnFocusStudio) btnFocusStudio.setAttribute('aria-pressed', String(next));
+  if (focusStudioLabel) focusStudioLabel.textContent = next ? 'Exit' : 'Expand';
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      applySheetAutoFit();
+      renderPageBreakGuides();
+    });
+  }
+}
+
+btnFocusStudio?.addEventListener('click', () => {
+  setStudioFullscreen(!isStudioFullscreen);
+});
+
+if (liveStudioEl) {
+  const autoScrollSelector =
+    'textarea, #btn-paste-ai, #btn-upload, #btn-sample, #btn-format-menu, #btn-copy-rich';
+  const maybeAutoScroll = (e: Event) => {
+    if (hasAutoScrolledStudio || isStudioFullscreen || window.innerWidth < 960) return;
+    const target = e.target as HTMLElement | null;
+    if (!target || !target.closest(autoScrollSelector)) return;
+    hasAutoScrolledStudio = true;
+    const top = liveStudioEl.getBoundingClientRect().top;
+    if (top > 40) {
+      liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+  liveStudioEl.addEventListener('click', maybeAutoScroll);
+  liveStudioEl.addEventListener('focusin', maybeAutoScroll);
+}
+
 // Close modals, popovers & search on Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    const hadOverlay =
+      !mermaidZoomModal.classList.contains('hidden') ||
+      !licenseModal.classList.contains('hidden') ||
+      !mergeModal.classList.contains('hidden') ||
+      !localSetupModal.classList.contains('hidden') ||
+      Boolean(activePopoverEl) ||
+      !findBar.classList.contains('hidden');
     if (!mermaidZoomModal.classList.contains('hidden')) closeMermaidZoomModal();
     if (!licenseModal.classList.contains('hidden')) closeLicenseModal();
     if (!mergeModal.classList.contains('hidden')) closeMergeModal();
@@ -3684,6 +3759,9 @@ document.addEventListener('keydown', (e) => {
     if (!findBar.classList.contains('hidden')) {
       findBar.classList.add('hidden');
       textarea.focus();
+    }
+    if (!hadOverlay && isStudioFullscreen) {
+      setStudioFullscreen(false);
     }
   }
 });

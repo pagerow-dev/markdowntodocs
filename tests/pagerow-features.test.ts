@@ -192,8 +192,9 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(studioHtml).toContain('id="btn-format-menu"');
     expect(studioHtml).toContain('id="format-menu-popover"');
     expect(studioHtml).toContain('id="btn-clear"');
-    expect(studioHtml).toContain('id="btn-editor-more"');
-    expect(studioHtml).toContain('id="editor-more-popover"');
+    expect(studioHtml).toContain('id="btn-outline-menu"');
+    expect(studioHtml).toContain('id="outline-menu-popover"');
+    expect(studioHtml).toContain('id="btn-find"');
     expect(studioHtml).toContain('id="btn-font-picker"');
     expect(studioHtml).toContain('id="btn-size-picker"');
     expect(studioHtml).toContain('id="outline-list"');
@@ -228,7 +229,8 @@ describe('Studio Polish, Smart Tables, Preserved Dark Mode & markdowntodocs.com 
     expect(docsIndex).toContain('id="btn-paste-ai"');
     expect(docsIndex).toContain('id="btn-format-menu"');
     expect(docsIndex).toContain('id="btn-clear"');
-    expect(docsIndex).toContain('id="btn-editor-more"');
+    expect(docsIndex).toContain('id="btn-outline-menu"');
+    expect(docsIndex).toContain('id="btn-find"');
     expect(docsIndex).toContain('id="btn-font-picker"');
     expect(docsIndex).toContain('id="btn-size-picker"');
     expect(docsIndex).toContain('id="outline-list"');

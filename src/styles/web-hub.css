@@ -19,7 +19,7 @@ body.web-hub-page {
 
 /* Full-Width Elevated Live Studio Frame (#live-studio wraps action bar + both panes) */
 .web-hub-page .web-studio-frame {
-  scroll-margin-top: 12px;
+  scroll-margin-top: 8px;
   width: 100%;
   max-width: 1800px;
   margin: 0 auto;
@@ -32,8 +32,9 @@ body.web-hub-page {
 }
 
 .studio-frame-inner {
-  height: calc(100vh - 24px);
-  min-height: 680px;
+  height: clamp(520px, 66vh, 740px);
+  min-height: 520px;
+  max-height: 740px;
   border-radius: 16px;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-app);
@@ -41,6 +42,35 @@ body.web-hub-page {
   display: flex;
   flex-direction: column;
   overflow: visible;
+}
+
+.web-studio-frame.is-studio-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-app);
+}
+
+.web-studio-frame.is-studio-fullscreen .studio-frame-inner {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.web-studio-frame.is-studio-fullscreen .studio-action-bar {
+  border-radius: 0;
+}
+
+body.studio-focus-open {
+  overflow: hidden;
 }
 
 [data-theme='dark'] .studio-frame-inner {
@@ -60,6 +90,46 @@ body.web-hub-page {
   border-bottom: 1px solid var(--border-toolbar);
   border-radius: 15px 15px 0 0;
   flex-shrink: 0;
+}
+
+.studio-action-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-focus-studio {
+  height: 26px;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.btn-focus-studio:hover {
+  color: var(--text-primary);
+  border-color: #B91C1C;
+}
+
+.btn-focus-studio[aria-pressed='true'] {
+  background-color: #F3F0EA;
+  border-color: #B91C1C;
+  color: #1C1C1B;
+}
+
+[data-theme='dark'] .btn-focus-studio {
+  background-color: #232730;
+  border-color: #383F4E;
+  color: #CBD5E1;
+}
+
+[data-theme='dark'] .btn-focus-studio[aria-pressed='true'] {
+  background-color: #262D38;
+  border-color: #DC2626;
+  color: #FFFFFF;
 }
 
 .studio-action-title {
@@ -130,11 +200,12 @@ body.web-hub-page {
 
 @media (max-width: 1023px) {
   .web-hero {
-    padding: 18px 16px 16px;
+    padding: 10px 14px 10px;
   }
 
-  .web-hub-page #btn-view-mode {
-    display: none;
+  .web-hub-page #btn-view-mode,
+  .web-hub-page #btn-sync-scroll {
+    display: none !important;
   }
 
   .web-hub-page .web-studio-frame {

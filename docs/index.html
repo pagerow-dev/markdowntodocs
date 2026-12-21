@@ -8,10 +8,11 @@
   <title>Markdown to Google Docs, Word &amp; PDF | markdowntodocs.com</title>
   <meta name="description" content="Convert AI chats and Markdown into clean Google Docs, editable Word (.docx) with equations, and PDF — 100% locally in your browser with zero uploads." />
   <link rel="canonical" href="https://markdowntodocs.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221c" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261221c" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261221d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -177,7 +178,7 @@
     <section class="web-hero web-hero-light" aria-label="Product overview">
       <div class="web-hero-center">
         <h1>Turn AI chats &amp; Markdown into clean Google Docs, Word, and PDF</h1>
-        <p class="web-hero-sub">Processed locally in your browser · No uploads · No sign-up</p>
+        <p class="web-hero-sub"><span class="nowrap">Processed locally in your browser</span> · <span class="nowrap">No uploads</span> · <span class="nowrap">No sign-up</span></p>
         <div class="hero-ai-row" aria-label="Supported AI assistants">
           <span class="hero-ai-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>ChatGPT</span>
           <span class="hero-ai-sep" aria-hidden="true">·</span>
@@ -203,16 +204,27 @@
   <section id="live-studio" class="studio-shell web-studio-frame" aria-label="Live Studio Workspace">
     <div class="studio-frame-inner">
       <div class="studio-action-bar">
-        <span class="studio-action-title">
-          <span class="m-studio-badge" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-              <rect width="128" height="128" rx="26" fill="#C62828"/>
-              <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
-              <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
-            </svg>
+        <div class="studio-action-left">
+          <span class="studio-action-title">
+            <span class="m-studio-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                <rect width="128" height="128" rx="26" fill="#C62828"/>
+                <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+                <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <span>Live Studio</span>
           </span>
-          <span>Live Studio</span>
-        </span>
+          <button id="btn-focus-studio" class="btn btn-sm btn-utility btn-focus-studio" type="button" aria-pressed="false" title="Expand studio to full screen (Esc to exit)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span id="focus-studio-label">Expand</span>
+          </button>
+        </div>
         <div class="actions-group">
           <button id="btn-copy-rich" class="btn btn-primary btn-copy-hero" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">
             <span class="btn-primary-main">Copy for Google Docs</span>
@@ -389,24 +401,39 @@
                   <div id="sample-menu-popover" class="sample-menu-popover hidden" role="menu" aria-label="Sample documents">
                     <div class="sample-menu-header">Try a ready-made template by task:</div>
                     <button class="sample-preset-item" data-sample-preset="business-report" type="button" role="menuitem">
-                      <span class="sample-preset-title">Business Report</span>
-                      <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                      <span class="sample-preset-badge" aria-hidden="true">Q4</span>
+                      <span class="sample-preset-meta">
+                        <span class="sample-preset-title">Business Report</span>
+                        <span class="sample-preset-sub">Q4 revenue table, margin formula &amp; flowchart</span>
+                      </span>
                     </button>
                     <button class="sample-preset-item" data-sample-preset="university-paper" type="button" role="menuitem">
-                      <span class="sample-preset-title">University Paper</span>
-                      <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                      <span class="sample-preset-badge" aria-hidden="true">A+</span>
+                      <span class="sample-preset-meta">
+                        <span class="sample-preset-title">University Paper</span>
+                        <span class="sample-preset-sub">Academic paper with blockquotes &amp; source links</span>
+                      </span>
                     </button>
                     <button class="sample-preset-item" data-sample-preset="math-homework" type="button" role="menuitem">
-                      <span class="sample-preset-title">Math Homework</span>
-                      <span class="sample-preset-sub">Calculus integrals, statistics &amp; LaTeX matrices</span>
+                      <span class="sample-preset-badge" aria-hidden="true">∑</span>
+                      <span class="sample-preset-meta">
+                        <span class="sample-preset-title">Math Homework</span>
+                        <span class="sample-preset-sub">Calculus integrals, statistics &amp; step-by-step equations &amp; matrices</span>
+                      </span>
                     </button>
                     <button class="sample-preset-item" data-sample-preset="meeting-notes" type="button" role="menuitem">
-                      <span class="sample-preset-title">Meeting Notes</span>
-                      <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                      <span class="sample-preset-badge" aria-hidden="true">✓</span>
+                      <span class="sample-preset-meta">
+                        <span class="sample-preset-title">Meeting Notes</span>
+                        <span class="sample-preset-sub">Weekly sync decisions &amp; owner action items</span>
+                      </span>
                     </button>
                     <button class="sample-preset-item" data-sample-preset="technical-spec" type="button" role="menuitem">
-                      <span class="sample-preset-title">Technical Spec</span>
-                      <span class="sample-preset-sub">API rate limiter design, code &amp; Mermaid flow</span>
+                      <span class="sample-preset-badge" aria-hidden="true">{}</span>
+                      <span class="sample-preset-meta">
+                        <span class="sample-preset-title">Technical Spec</span>
+                        <span class="sample-preset-sub">Product plan, code block &amp; flowchart</span>
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -440,23 +467,27 @@
                   <span class="btn-clear-label">Clear</span>
                 </button>
                 <div class="popover-anchor">
-                  <button id="btn-editor-more" class="btn btn-sm btn-utility btn-editor-more" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Editor tools" title="Outline &amp; Find">⋯</button>
-                  <div id="editor-more-popover" class="editor-more-popover hidden" role="dialog" aria-label="Editor tools">
-                    <button id="btn-find" class="btn btn-sm btn-utility editor-more-find-btn" type="button" aria-label="Find" title="Find in Markdown (Cmd+F / Ctrl+F)">
-                      <span class="editor-more-find-left">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <circle cx="11" cy="11" r="8"></circle>
-                          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                        <span>Find in document</span>
-                      </span>
-                      <kbd class="shortcut-kbd">⌘F</kbd>
-                    </button>
-                    <div class="popover-divider"></div>
+                  <button id="btn-outline-menu" class="btn btn-sm btn-utility btn-pane-icon" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Document outline" title="Document outline">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="8" y1="6" x2="21" y2="6"></line>
+                      <line x1="8" y1="12" x2="21" y2="12"></line>
+                      <line x1="8" y1="18" x2="21" y2="18"></line>
+                      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                  </button>
+                  <div id="outline-menu-popover" class="outline-menu-popover hidden" role="dialog" aria-label="Document outline">
                     <div class="outline-popover-title">Outline</div>
                     <nav id="outline-list" class="outline-list"></nav>
                   </div>
                 </div>
+                <button id="btn-find" class="btn btn-sm btn-utility btn-pane-icon" type="button" aria-label="Find in text" title="Find in text (Cmd+F / Ctrl+F)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </button>
                 <input id="file-input" type="file" accept=".md,.markdown,.mdown,.mkd,.txt" multiple class="hidden" />
               </div>
             </div>
@@ -771,23 +802,23 @@
             <div class="ui-preview-split">
               <div class="ui-src-pane">
                 <span class="ui-pane-kicker">Raw AI Input</span>
-                <pre>## Latency :chatgpt-content-reference{index="1"}
-[Spec](sandbox:/mnt/data/spec.pdf)
-$$T = \frac{N}{R_{parse}}$$
-| Cluster | P95 | QPS |
+                <pre>## Q4 Revenue :chatgpt-content-reference{index="1"}
+[Report](sandbox:/mnt/data/report.pdf)
+$$G = \frac{Q4 - Q3}{Q3}$$
+| Region | Q4 Sales | Growth |
 |---|---|---|
-| EU-Central | 11ms | 14.2k |</pre>
+| Europe | €890k | +19.2% |</pre>
               </div>
               <div class="ui-mock-sheet" aria-label="Google Docs rendered preview mockup">
                 <div class="mock-chrome-top">
                   <span>Google Docs · Untitled</span>
-                  <span class="mock-pill mock-pill-ruby">Clean Rich Text</span>
+                  <span class="mock-pill mock-pill-ruby">Clean Formatted Paste</span>
                 </div>
-                <p class="mock-h2">Latency Summary</p>
-                <div class="mock-math-box"><em>T</em> = <em>N</em> / <em>R</em><sub>parse</sub></div>
+                <p class="mock-h2">Q4 Revenue Summary</p>
+                <div class="mock-math-box"><em>G</em> = (<em>Q4</em> − <em>Q3</em>) / <em>Q3</em></div>
                 <table class="mock-table">
-                  <thead><tr><th>Cluster</th><th>P95</th><th>QPS</th></tr></thead>
-                  <tbody><tr><td>EU-Central</td><td>11 ms</td><td>14.2k</td></tr></tbody>
+                  <thead><tr><th>Region</th><th>Q4 Sales</th><th>Growth</th></tr></thead>
+                  <tbody><tr><td>Europe</td><td>€890k</td><td>+19.2%</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -970,7 +1001,7 @@ $$T = \frac{N}{R_{parse}}$$
             <div class="feature-actions">
               <button class="btn btn-sample-load" type="button" data-load-demo="tables">
                 <span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>
-                <span>Load Wide Benchmark Table Sample ↑</span>
+                <span>Load Wide Sales Table Sample ↑</span>
               </button>
             </div>
           </div>
@@ -1009,8 +1040,8 @@ $$T = \frac{N}{R_{parse}}$$
               <table class="mock-excel-grid">
                 <thead><tr><th class="mock-excel-rowhead"></th><th>A</th><th>B</th><th>C</th></tr></thead>
                 <tbody>
-                  <tr><td class="mock-excel-rowhead">1</td><td class="mock-excel-active"><strong>Region</strong></td><td><strong>P95</strong></td><td><strong>Status</strong></td></tr>
-                  <tr><td class="mock-excel-rowhead">2</td><td>EU-Central</td><td>11 ms</td><td>Healthy</td></tr>
+                  <tr><td class="mock-excel-rowhead">1</td><td class="mock-excel-active"><strong>Region</strong></td><td><strong>Q4 Sales</strong></td><td><strong>Status</strong></td></tr>
+                  <tr><td class="mock-excel-rowhead">2</td><td>Europe</td><td>€890k</td><td>On Track</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1475,7 +1506,9 @@ $$T = \frac{N}{R_{parse}}$$
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
-      <span><span class="mobile-bar-copy-prefix">Copy for </span>Google Docs</span>
+      <span class="mobile-copy-full">Copy for Google Docs</span>
+      <span class="mobile-copy-med">Copy for Docs</span>
+      <span class="mobile-copy-short">Copy</span>
     </button>
     <button class="btn mobile-bar-btn" type="button" data-mobile-action="word">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1497,6 +1530,6 @@ $$T = \frac{N}{R_{parse}}$$
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script src="./assets/studio-web.js?v=20261221c" defer></script>
+  <script src="./assets/studio-web.js?v=20261221d" defer></script>
 </body>
 </html>

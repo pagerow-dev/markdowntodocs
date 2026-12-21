@@ -212,7 +212,7 @@ describe('DOCX OOXML Export, Word OMML Math & Multi-File Merge', () => {
     expect(merged.fileCount).toBe(2);
     expect(merged.markdown).toContain('# Master Spec');
     expect(merged.markdown).toContain('## 01-executive-summary');
-    expect(merged.markdown).toContain('## 02-architecture-specs');
+    expect(merged.markdown).toContain('## 02-budget-overview');
     expect(merged.markdown).toContain('<!-- pagebreak -->');
   });
 
