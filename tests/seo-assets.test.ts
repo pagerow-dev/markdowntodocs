@@ -21,6 +21,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       { file: 'screenshot-3-1280x800.png', w: 1280, h: 800 },
       { file: 'screenshot-4-1280x800.png', w: 1280, h: 800 },
       { file: 'screenshot-5-1280x800.png', w: 1280, h: 800 },
+      { file: 'promo-marquee-1400x560.png', w: 1400, h: 560 },
     ];
 
     const actualPngs = fs

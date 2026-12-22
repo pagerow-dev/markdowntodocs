@@ -7,7 +7,7 @@ Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 Local .md viewer & editor. Convert Markdown & AI chats to Google Docs, Word, DOCX, PDF or clean Rich Text in 1 click.
 
 ## Full Description
-Turn raw .md notes plus AI replies from ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, & Kimi (14+ AI platforms) into clean documents inside Chrome. Built for writers, engineers, analysts, & students, this markdown viewer chrome extension pairs a fast chrome markdown viewer and markdown reader with a split-screen markdown editor plus offline markdown converter — running locally without uploads.
+Turn raw .md notes plus AI replies from ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, & Kimi (14+ AI platforms) into clean documents inside Chrome. Built for writers, engineers, analysts, & students, this markdown viewer chrome extension pairs a fast chrome markdown viewer and markdown reader with a split-screen markdown editor plus offline markdown converter — running locally with no sign-up or uploads.
 
 📄 Core Workspace & Export Tools
 • Google Docs & Rich Text Bridge — Use our markdown to rich text workflow when you convert markdown to google docs. One click copies styled headings, lists, checklists, links, tables, sharp formulas & Mermaid charts so you can paste markdown into google docs, Gmail, Notion, or Slack without stray asterisks. Built for reliable google docs markdown formatting plus quick google docs paste markdown tasks.
@@ -51,6 +51,6 @@ Turn raw .md notes plus AI replies from ChatGPT, Claude, Gemini, DeepSeek, Mistr
 — Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4467 chars (target: 4,100–4,500)
-- Total segmented words: 644
-- Max single-word density: `markdown` (18 occurrences, 2.80% < 2.80%)
+- Length: 4478 chars (target: 4,100–4,500)
+- Total segmented words: 647
+- Max single-word density: `markdown` (18 occurrences, 2.78% < 2.80%)

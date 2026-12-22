@@ -16,7 +16,7 @@ const BANNED_CONTENT_PATTERNS: Array<[RegExp, string]> = [
   [/http\(s\):\/\/\*/i, 'stale http(s)://* wildcard claim'],
   [/5cNPYt1mq9QMNvqy5/i, 'foreign Google Form ID'],
   [/Rated 4\.9/i, 'unverified rating claim'],
-  [/\bTODO\b|\bTBD\b|\bPLACEHOLDER\b/i, 'placeholder marker'],
+  [/\b(TODO|TBD|PLACEHOLDER)\b/, 'placeholder marker'],
   [/LemonSqueezy/i, 'internal billing vendor name'],
   [/OOXML/i, 'low-level jargon OOXML'],
   [/OMML/i, 'low-level jargon OMML'],
@@ -129,19 +129,65 @@ describe('Step 4: CWS 54 store listings, promo script & clean release ZIP', () =
     }
   });
 
-  it('includes a clean 25-second promo video script outside docs/', () => {
-    const scriptPath = path.join(ROOT, 'store-assets', 'promo-video-script-25s.md');
+  it('includes a clean 28-30 second promo video script outside docs/', () => {
+    const oldScriptPath = path.join(ROOT, 'store-assets', 'promo-video-script-25s.md');
+    const scriptPath = path.join(ROOT, 'store-assets', 'promo-video-script-28s.md');
+    expect(fs.existsSync(oldScriptPath)).toBe(false);
     expect(fs.existsSync(scriptPath)).toBe(true);
     const txt = fs.readFileSync(scriptPath, 'utf8');
-    expect(txt).toContain('0:00–0:05');
-    expect(txt).toContain('0:21–0:25');
+    expect(txt).toContain('0:00–0:03');
+    expect(txt).toContain('0:25–0:30');
+    expect(txt).toContain('Q4 → Q5');
     expect(txt).toContain('markdowntodocs.com');
+    expect(txt).toContain('Add to Chrome');
     expect(txt).toContain('007');
     expect(txt).toContain('München');
     expect(txt).toContain('1280');
     expect(txt).toContain('1920');
     expect(txt).not.toMatch(/\bfree\b/i);
-    expect(fs.existsSync(path.join(ROOT, 'docs', 'promo-video-script-25s.md'))).toBe(false);
+    expect(fs.existsSync(path.join(ROOT, 'docs', 'promo-video-script-28s.md'))).toBe(false);
+  });
+
+  it('verifies all 7 regenerated CWS store-assets PNGs are 24-bit RGB and generator is clean of banned strings', () => {
+    const expected = [
+      { file: 'promo-440x280.png', w: 440, h: 280 },
+      { file: 'screenshot-1-1280x800.png', w: 1280, h: 800 },
+      { file: 'screenshot-2-1280x800.png', w: 1280, h: 800 },
+      { file: 'screenshot-3-1280x800.png', w: 1280, h: 800 },
+      { file: 'screenshot-4-1280x800.png', w: 1280, h: 800 },
+      { file: 'screenshot-5-1280x800.png', w: 1280, h: 800 },
+      { file: 'promo-marquee-1400x560.png', w: 1400, h: 560 },
+    ];
+    for (const item of expected) {
+      const full = path.join(ROOT, 'store-assets', item.file);
+      expect(fs.existsSync(full), item.file).toBe(true);
+      const buf = fs.readFileSync(full);
+      expect(buf.readUInt32BE(16), item.file).toBe(item.w);
+      expect(buf.readUInt32BE(20), item.file).toBe(item.h);
+      expect(buf[24], item.file).toBe(8);
+      expect(buf[25], item.file).toBe(2);
+    }
+
+    const genSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'generate-store-assets.mjs'), 'utf8');
+    for (const banned of [
+      'OMML',
+      'OOXML',
+      'Retina',
+      'Microsoft',
+      'Variance',
+      'LATAM',
+      'Zero OAuth',
+      'Zero Cloud Uploads',
+      'Zero Browser URLs',
+      'unlimited',
+      'Double-click any Markdown file',
+      '#DCFCE7',
+      '#10B981',
+      '#ECFDF5',
+    ]) {
+      expect(genSrc, `generate-store-assets.mjs banned string: ${banned}`).not.toContain(banned);
+    }
+    expect(genSrc).not.toMatch(/\bfree\b/i);
   });
 
   it('keeps release ZIP free of store-listings/, store-assets/, .DS_Store, docs/assets/img/ and promo scripts', () => {
