@@ -9,3 +9,7 @@ release/
 *credentials*.json
 *secret*.json
 *token*.json
+*.mp4
+*.mov
+*.webm
+store-assets/video-sources/
