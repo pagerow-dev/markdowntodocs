@@ -170,6 +170,7 @@ function buildPromo440Html() {
       border-radius: 7px; padding: 9px 9px;
     }
     .tok { color: #FF7A7A; font-weight: 700; }
+    .dim { color: #94A3B8; font-weight: 500; }
     .bridge-col { position: relative; height: 100%; width: 24px; }
     .arrow-box {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -322,6 +323,7 @@ function renderScreenshotShell({ pill, headline, subtitle, leftHeader, leftBody,
       font: inherit; color: inherit; font-variant-ligatures: none;
     }
     .tok { color: #FF7A7A; font-weight: 700; }
+    .dim { color: #94A3B8; font-weight: 500; }
     .dim { color: #94A3B8; font-weight: 500; }
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
@@ -557,9 +559,9 @@ function buildScreenshot4() {
   <div style="margin-top:12px;background:#FFFFFF;border:1px solid #DDD7CC;border-radius:8px;padding:10px 12px;">
     ${MERMAID_FLOW_SVG('Publish')}
   </div>
-  <div style="margin-top:10px;background:#18202C;color:#FFFFFF;border:1px solid #2D3748;border-radius:8px;padding:7px 12px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;">
-    Dark Mode · 10 Office Fonts (10–24 pt)
-  </div>
+</div>
+<div style="margin-top:10px;background:#18202C;color:#FFFFFF;border:1px solid #2D3748;border-radius:8px;padding:7px 12px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;">
+  Dark Mode · 10 Office Fonts (10–24 pt)
 </div>`,
     rightFooter: `<span class="pill pill-dark">Single-Page / A4</span><span class="pill">No Corner URLs</span><span class="pill">PNG &amp; SVG</span>`,
   });
@@ -575,7 +577,7 @@ function buildScreenshot5() {
   ${[
     ['01-Summary.md', 'Executive goals & key metrics'],
     ['02-Data.md', 'Regional table · €630K & €890K'],
-    ['03-Diagram.md', 'Mermaid flowchart & launch steps'],
+    ['03-Checklist.md', 'Launch steps & export checklist'],
   ]
     .map(
       ([name, sub]) => `<div style="background:#1E293B;border:1px solid #334155;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;">
@@ -690,6 +692,7 @@ function buildMarquee1400Html() {
       width: 100%; background: #1E293B; border: 1px solid #334155; border-radius: 8px; padding: 12px 10px;
     }
     .tok { color: #FF7A7A; font-weight: 700; }
+    .dim { color: #94A3B8; font-weight: 500; }
     .bridge-col { position: relative; height: 100%; width: 36px; }
     .arrow-box {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -742,6 +745,7 @@ function buildMarquee1400Html() {
           <div class="card-body">
             <pre class="code-inner"><span class="tok">###</span> Q4 Summary
 <span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span> Sales <span class="tok">|</span>
+<span class="dim">|---------|------|-------|</span>
 <span class="tok">|</span> Celje   <span class="tok">|</span> 007  <span class="tok">|</span> €630K <span class="tok">|</span>
 <span class="tok">|</span> München <span class="tok">|</span> 042  <span class="tok">|</span> €890K <span class="tok">|</span>
 <span class="tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="tok">$$</span>
@@ -793,11 +797,13 @@ const JOBS = [
   { file: 'promo-marquee-1400x560.png', w: 1400, h: 560, html: buildMarquee1400Html() },
 ];
 
+const onlyFilter = process.argv.slice(2);
+const SELECTED_JOBS = onlyFilter.length > 0 ? JOBS.filter((j) => onlyFilter.includes(j.file)) : JOBS;
 const executablePath = findChromeExecutable();
 const browser = await chromium.launch({ executablePath, headless: true });
 
 try {
-  for (const job of JOBS) {
+  for (const job of SELECTED_JOBS) {
     const page = await browser.newPage({
       viewport: { width: job.w, height: job.h },
       deviceScaleFactor: 2,
