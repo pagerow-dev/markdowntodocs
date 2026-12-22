@@ -70,16 +70,16 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
       const expectedLightFile = expectedFile.replace(/\.png$/, '-light.png');
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222d`);
-      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222d`);
+      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222f`);
+      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222f`);
       expect(usedOnPages.has(expectedFile)).toBe(false);
       usedOnPages.add(expectedFile);
     }
     expect(usedOnPages.size).toBe(11);
 
     const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222d"/g)].map((m) => m[1]);
-    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222d"/g)].map((m) => m[1]);
+    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222f"/g)].map((m) => m[1]);
+    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222f"/g)].map((m) => m[1]);
     expect(darkThumbs.length).toBe(11);
     expect(lightThumbs.length).toBe(11);
     expect(new Set(darkThumbs).size).toBe(11);
@@ -122,7 +122,7 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(listing).not.toContain('docs/assets/img/');
     expect(listing).not.toContain('og-markdowntodocs-1200x630.png');
     expect(listing).not.toContain('404.html');
-    expect(listing).not.toContain('generate-guide-visuals.mjs');
+    expect(listing).not.toContain('generate-');
   });
 
   it('Step 3D: preserves PRO badge on Single-Page Continuous, removes visible dates & unifies footers', () => {
@@ -152,8 +152,8 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
     expect(indexHtml).toContain('Clean rows keeping Cyrillic &amp; accents');
     expect(indexHtml).toContain('Paste cleanly into Gmail, Notion &amp; Slack');
-    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222d');
-    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222d');
+    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222f');
+    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222f');
 
     const allHtml = [
       'index.html',
@@ -168,7 +168,7 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       const localImgs = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
       for (const src of localImgs) {
         if (src.startsWith('http') || src.startsWith('data:')) continue;
-        expect(src, `${rel} img missing ?v=20261222d: ${src}`).toContain('?v=20261222d');
+        expect(src, `${rel} img missing ?v=20261222f: ${src}`).toContain('?v=20261222f');
       }
       const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
       expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');
@@ -267,6 +267,21 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
 
     const mermaidSvgPage = fs.readFileSync(path.join(DOCS, 'mermaid-to-svg', 'index.html'), 'utf8');
     expect(mermaidSvgPage).toContain('A[User] --&gt;|Click| B[Studio]');
+    const excelPage = fs.readFileSync(path.join(DOCS, 'markdown-tables-to-excel', 'index.html'), 'utf8');
+    const buildGeoScript = fs.readFileSync(path.join(ROOT, 'scripts', 'build-geo-pages.mjs'), 'utf8');
+    expect(excelPage).not.toContain('Real spreadsheet cells keeping 007');
+    expect(buildGeoScript).not.toContain('Real spreadsheet cells keeping 007');
+    expect(excelPage).toContain('Clean spreadsheet rows keeping Cyrillic &amp; accents');
+    expect(buildGeoScript).toContain('Clean spreadsheet rows keeping Cyrillic & accents');
+    expect(visualScript).toContain("diagMidFill: '#F5F1E9'");
+    expect(visualScript).toContain("diagMidFill: '#F1F5F9'");
+    expect(visualScript).toContain('.compare-grid');
+    expect(visualScript).toContain('.bridge-col');
+    expect(visualScript).toContain('.arrow-box');
+    expect(visualScript).toContain('A[User] <span class="tok">--&gt;|</span>Click<span class="tok">|</span> B[Studio]');
+    expect(ogScript).toContain('.compare-grid');
+    expect(ogScript).toContain('.bridge-col');
+    expect(ogScript).toContain('.arrow-box');
     const offlinePdfPage = fs.readFileSync(path.join(DOCS, 'offline-markdown-to-pdf.html'), 'utf8');
     expect(offlinePdfPage).toContain('Private Meeting Notes');
     expect(offlinePdfPage).not.toContain('Quarterly Architecture Review');

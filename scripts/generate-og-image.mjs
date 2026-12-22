@@ -38,6 +38,11 @@ function findChromeExecutable() {
 
 function saveRgba2xToRgb24Png(rgba2xBuffer, targetWidth, targetHeight, outPath) {
   const src = PNG.sync.read(rgba2xBuffer);
+  if (src.width !== targetWidth * 2 || src.height !== targetHeight * 2) {
+    throw new Error(
+      `Expected ${targetWidth * 2}x${targetHeight * 2} 2x screenshot for ${path.basename(outPath)}, got ${src.width}x${src.height}`
+    );
+  }
   const rgbPng = new PNG({
     width: targetWidth,
     height: targetHeight,
@@ -165,7 +170,7 @@ function renderOg(v) {
     .canvas {
       width: ${WIDTH}px;
       height: ${HEIGHT}px;
-      padding: 36px 46px 28px;
+      padding: 32px 46px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -188,29 +193,57 @@ function renderOg(v) {
       line-height: 1.08;
       color: ${v.headline};
     }
-    .stage {
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 20px;
-      margin: 24px 0 20px;
+    .compare-grid {
       flex: 1;
       min-height: 0;
+      margin: 20px 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 92px 1fr;
+      column-gap: 20px;
+      align-items: stretch;
     }
     .card {
-      flex: 1;
       border-radius: 18px;
-      padding: 24px 28px;
+      padding: 26px 28px 20px;
       display: flex;
       flex-direction: column;
       min-width: 0;
+      min-height: 0;
+    }
+    .card-header {
+      height: 34px;
+      flex: 0 0 34px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
     .card-body {
       flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      min-height: 0;
+    }
+    .after-stack {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-footer {
+      height: 40px;
+      flex: 0 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
     .card-before {
       background: ${v.beforeBg};
@@ -221,16 +254,6 @@ function renderOg(v) {
       background: ${v.afterBg};
       border: ${v.afterBorder};
       color: ${v.afterText};
-    }
-    .kicker {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 16px;
     }
     .kicker-before { color: ${v.kickerBefore}; font-weight: ${v.kickerBeforeWeight}; }
     .kicker-after { color: ${v.kickerAfter}; }
@@ -269,15 +292,16 @@ function renderOg(v) {
     }
     .raw-tok { color: ${v.rawTok}; font-weight: 700; }
     .raw-dim { color: ${v.rawDim}; font-weight: 600; }
-    .arrow-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-shrink: 0;
+    .bridge-col {
+      position: relative;
+      height: 100%;
+      width: 92px;
     }
-    .arrow-badge {
+    .arrow-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       width: 68px;
       height: 68px;
       border-radius: 18px;
@@ -287,9 +311,14 @@ function renderOg(v) {
       justify-content: center;
     }
     .arrow-lbl {
+      position: absolute;
+      top: calc(50% + 44px);
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 15px;
       font-weight: 800;
       color: ${v.headline};
+      white-space: nowrap;
     }
     .doc-title {
       font-size: 28px;
@@ -330,8 +359,8 @@ function renderOg(v) {
     .doc-table th.num,
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
     .math-box {
-      margin-top: 14px;
-      padding: 12px 16px;
+      margin-top: 12px;
+      padding: 10px 16px;
       background: ${v.mathBg};
       border: ${v.mathBorder};
       border-radius: 10px;
@@ -342,13 +371,6 @@ function renderOg(v) {
       justify-content: center;
     }
     .math-box .katex-display { margin: 0; }
-    .doc-pills {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 14px;
-    }
     .pill {
       padding: 6px 14px;
       border-radius: 8px;
@@ -391,9 +413,9 @@ function renderOg(v) {
       <div class="headline">Markdown to Google Docs, Word &amp; PDF</div>
     </div>
 
-    <div class="stage">
+    <div class="compare-grid">
       <div class="card card-before">
-        <div class="kicker kicker-before">Before · Raw AI Markdown</div>
+        <div class="card-header kicker-before">Before · Raw AI Markdown</div>
         <div class="card-body">
           <div class="raw-box"><pre class="code-inner"><span class="raw-tok">##</span> Q4 Summary
 <span class="raw-tok">**</span>Total:<span class="raw-tok">**</span> €1,520K
@@ -403,30 +425,33 @@ function renderOg(v) {
 | APAC   | €630K |
 <span class="raw-tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="raw-tok">$$</span></pre></div>
         </div>
+        <div class="card-footer" aria-hidden="true"></div>
       </div>
 
-      <div class="arrow-col" aria-hidden="true">
-        <div class="arrow-badge">${ARROW_SVG}</div>
+      <div class="bridge-col" aria-hidden="true">
+        <div class="arrow-box">${ARROW_SVG}</div>
         <div class="arrow-lbl">Convert</div>
       </div>
 
       <div class="card card-after">
-        <div class="kicker kicker-after"><span class="ruby-dot"></span><span>After · Clean Document</span></div>
+        <div class="card-header kicker-after"><span class="ruby-dot"></span><span>After · Clean Document</span></div>
         <div class="card-body">
-          <div class="doc-title">Q4 Summary</div>
-          <div class="doc-sub"><strong>Total:</strong> €1,520K</div>
-          <table class="doc-table">
-            <thead>
-              <tr><th>Region</th><th class="num">Sales</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Europe</td><td class="num">€890K</td></tr>
-              <tr><td>APAC</td><td class="num">€630K</td></tr>
-            </tbody>
-          </table>
-          <div class="math-box">${formulaHtml}</div>
+          <div class="after-stack">
+            <div class="doc-title">Q4 Summary</div>
+            <div class="doc-sub"><strong>Total:</strong> €1,520K</div>
+            <table class="doc-table">
+              <thead>
+                <tr><th>Region</th><th class="num">Sales</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Europe</td><td class="num">€890K</td></tr>
+                <tr><td>APAC</td><td class="num">€630K</td></tr>
+              </tbody>
+            </table>
+            <div class="math-box">${formulaHtml}</div>
+          </div>
         </div>
-        <div class="doc-pills">
+        <div class="card-footer">
           <span class="pill pill-dark">Google Docs</span>
           <span class="pill">Word (.docx)</span>
           <span class="pill">PDF</span>
@@ -477,13 +502,61 @@ try {
       await document.fonts.ready;
     });
     await page.waitForTimeout(120);
-    const rawBuf = await page.screenshot({ type: 'png', fullPage: false, timeout: 15000 });
+    const metrics = await page.evaluate(() => {
+      const beforeBody = document.querySelector('.card-before .card-body').getBoundingClientRect();
+      const afterBody = document.querySelector('.card-after .card-body').getBoundingClientRect();
+      const beforeContent = document.querySelector('.card-before .card-body > :first-child').getBoundingClientRect();
+      const afterContent = document.querySelector('.card-after .card-body > :first-child').getBoundingClientRect();
+      const arrow = document.querySelector('.arrow-box').getBoundingClientRect();
+
+      const beforeCenterY = (beforeContent.top + beforeContent.bottom) / 2;
+      const afterCenterY = (afterContent.top + afterContent.bottom) / 2;
+      const beforeBodyCenterY = (beforeBody.top + beforeBody.bottom) / 2;
+      const afterBodyCenterY = (afterBody.top + afterBody.bottom) / 2;
+      const arrowCenterY = (arrow.top + arrow.bottom) / 2;
+
+      const overflows = [];
+      for (const sel of ['.headline', '.arrow-lbl', '.card-body', '.raw-box', '.code-inner']) {
+        const el = document.querySelector(sel);
+        if (el && el.scrollWidth > el.clientWidth + 1) {
+          overflows.push(`${sel}: ${el.scrollWidth}>${el.clientWidth}`);
+        }
+      }
+
+      const rb = document.querySelector('.raw-box').getBoundingClientRect();
+      const ci = document.querySelector('.raw-box .code-inner').getBoundingClientRect();
+      const minSidePad = Math.min(ci.left - rb.left, rb.right - ci.right);
+
+      return {
+        dLeftArrow: Math.abs(beforeCenterY - arrowCenterY),
+        dRightArrow: Math.abs(afterCenterY - arrowCenterY),
+        dLeftRight: Math.abs(beforeCenterY - afterCenterY),
+        dBodyLeftArrow: Math.abs(beforeBodyCenterY - arrowCenterY),
+        dBodyRightArrow: Math.abs(afterBodyCenterY - arrowCenterY),
+        overflows,
+        minSidePad,
+      };
+    });
+    if (metrics.dLeftArrow > 2 || metrics.dRightArrow > 2 || metrics.dLeftRight > 2) {
+      throw new Error(
+        `Geometry drift on ${v.file}: L-A=${metrics.dLeftArrow.toFixed(2)}px, R-A=${metrics.dRightArrow.toFixed(2)}px, L-R=${metrics.dLeftRight.toFixed(2)}px (body L-A=${metrics.dBodyLeftArrow.toFixed(2)}, R-A=${metrics.dBodyRightArrow.toFixed(2)})`
+      );
+    }
+    if (metrics.overflows.length > 0) {
+      throw new Error(`Overflow on ${v.file}: ${metrics.overflows.join(', ')}`);
+    }
+    if (metrics.minSidePad < 18) {
+      throw new Error(`Insufficient code side padding on ${v.file}: ${metrics.minSidePad.toFixed(1)}px (< 18px)`);
+    }
+    const rawBuf = await page.screenshot({ type: 'png', fullPage: false, scale: 'device', timeout: 15000 });
     await page.close();
 
     const outPath = path.join(ROOT, v.file);
     const bytes = saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, outPath);
     const kb = (bytes / 1024).toFixed(2);
-    console.log(`Generated ${v.file}: ${WIDTH}x${HEIGHT}, 24-bit RGB PNG, ${kb} KB (${bytes} bytes)`);
+    console.log(
+      `Generated ${v.file}: ${kb} KB | Δy L-A=${metrics.dLeftArrow.toFixed(2)}px R-A=${metrics.dRightArrow.toFixed(2)}px L-R=${metrics.dLeftRight.toFixed(2)}px | sidePad=${metrics.minSidePad.toFixed(1)}px`
+    );
     if (bytes > 180 * 1024) {
       throw new Error(`${v.file} exceeds 180 KB (${kb} KB)`);
     }

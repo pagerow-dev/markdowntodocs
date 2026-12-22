@@ -43,6 +43,11 @@ function findChromeExecutable() {
 
 function saveRgba2xToRgb24Png(rgba2xBuffer, targetWidth, targetHeight, outPath) {
   const src = PNG.sync.read(rgba2xBuffer);
+  if (src.width !== targetWidth * 2 || src.height !== targetHeight * 2) {
+    throw new Error(
+      `Expected ${targetWidth * 2}x${targetHeight * 2} 2x screenshot for ${path.basename(outPath)}, got ${src.width}x${src.height}`
+    );
+  }
   const rgbPng = new PNG({
     width: targetWidth,
     height: targetHeight,
@@ -129,6 +134,9 @@ const THEMES = {
     noteTitle: '#FFFFFF',
     noteSub: '#CBD5E1',
     diagStroke: '#0F172A',
+    diagMidFill: '#F1F5F9',
+    diagMidStroke: '#334155',
+    diagMidText: '#0F172A',
     diagNodeStrokeWidth: '2.5',
     diagArrowWidth: '3',
     diagZoomNodeStrokeWidth: '3',
@@ -197,6 +205,9 @@ const THEMES = {
     noteTitle: '#111111',
     noteSub: '#27272A',
     diagStroke: '#4A4640',
+    diagMidFill: '#F5F1E9',
+    diagMidStroke: '#4A4640',
+    diagMidText: '#111111',
     diagNodeStrokeWidth: '1.5',
     diagArrowWidth: '2',
     diagZoomNodeStrokeWidth: '2',
@@ -282,20 +293,21 @@ function renderFrame(guide, mode) {
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .stage {
+    .compare-grid {
       flex: 1;
-      display: flex;
-      align-items: stretch;
-      gap: 18px;
       min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 92px 1fr;
+      column-gap: 18px;
+      align-items: stretch;
     }
     .card {
-      flex: 1;
       border-radius: 18px;
-      padding: 24px 28px;
+      padding: 26px 28px 20px;
       display: flex;
       flex-direction: column;
       min-width: 0;
+      min-height: 0;
     }
     .card-before {
       background: ${th.beforeBg};
@@ -307,12 +319,13 @@ function renderFrame(guide, mode) {
       border: ${th.afterBorder};
       color: ${th.afterText};
     }
-    .kicker {
+    .card-header {
+      height: 34px;
+      flex: 0 0 34px;
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -333,16 +346,24 @@ function renderFrame(guide, mode) {
       display: inline-block;
       flex-shrink: 0;
     }
-    .body {
+    .card-body {
       flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      min-height: 0;
     }
-    .foot-after {
-      margin-top: auto;
-      padding-top: 14px;
+    .after-stack {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-footer {
+      height: 40px;
+      flex: 0 0 40px;
       border-top: none;
       display: flex;
       align-items: center;
@@ -350,16 +371,16 @@ function renderFrame(guide, mode) {
       gap: 10px;
       flex-wrap: nowrap;
     }
-    .arrow-col {
+    .bridge-col {
+      position: relative;
+      height: 100%;
       width: 92px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-shrink: 0;
     }
-    .arrow-btn {
+    .arrow-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       width: 68px;
       height: 68px;
       border-radius: 18px;
@@ -369,6 +390,10 @@ function renderFrame(guide, mode) {
       justify-content: center;
     }
     .arrow-label {
+      position: absolute;
+      top: calc(50% + 44px);
+      left: 50%;
+      transform: translateX(-50%);
       font-size: ${th.arrowLblSize}px;
       font-weight: 800;
       color: ${th.arrowLblColor};
@@ -480,7 +505,7 @@ function renderFrame(guide, mode) {
       color: ${th.pillColor};
       white-space: nowrap;
     }
-    .foot-after .pill:first-child {
+    .card-footer .pill:first-child {
       background: ${th.firstPillBg};
       border: ${th.firstPillBorder};
       color: ${th.firstPillColor};
@@ -542,19 +567,20 @@ function renderFrame(guide, mode) {
       </div>
       <span class="rubric">${guide.rubric}</span>
     </div>
-    <div class="stage">
+    <div class="compare-grid">
       <div class="card card-before">
-        <div class="kicker kicker-before">${guide.leftKicker}</div>
-        <div class="body">${leftBody}</div>
+        <div class="card-header kicker-before">${guide.leftKicker}</div>
+        <div class="card-body">${leftBody}</div>
+        <div class="card-footer" aria-hidden="true"></div>
       </div>
-      <div class="arrow-col">
-        <div class="arrow-btn">${ARROW_SVG}</div>
+      <div class="bridge-col">
+        <div class="arrow-box">${ARROW_SVG}</div>
         <div class="arrow-label">${guide.arrowLabel}</div>
       </div>
       <div class="card card-after">
-        <div class="kicker kicker-after"><span class="ruby-dot"></span><span>${guide.rightKicker}</span></div>
-        <div class="body">${rightBody}</div>
-        <div class="foot-after">${guide.rightFoot}</div>
+        <div class="card-header kicker-after"><span class="ruby-dot"></span><span>${guide.rightKicker}</span></div>
+        <div class="card-body"><div class="after-stack">${rightBody}</div></div>
+        <div class="card-footer">${guide.rightFoot}</div>
       </div>
     </div>
   </div>
@@ -595,7 +621,7 @@ const GUIDES = [
     title: 'Editable Math in Word',
     arrowLabel: 'Export',
     leftKicker: 'Before · LaTeX Formula',
-    leftBody: `<div class="raw-box" style="font-size:17.5px;letter-spacing:-0.015em;padding:24px 22px;line-height:1.62;"><pre class="code-inner"><span class="tok">##</span> Std Dev
+    leftBody: `<div class="raw-box" style="font-size:17px;letter-spacing:-0.015em;padding:24px 22px;line-height:1.62;"><pre class="code-inner"><span class="tok">##</span> Std Dev
 
 <span class="tok">$$</span>\\sigma = \\sqrt{\\frac{\\Sigma}{N}}<span class="tok">$$</span>
 
@@ -605,7 +631,7 @@ const GUIDES = [
     rightKicker: 'After · Word (.docx)',
     rightBody: `<div class="doc-h">Std Dev</div>
 <div class="math-box math-box-edit">${mathTex('\\sigma = \\sqrt{\\frac{\\Sigma}{N}}')}</div>
-<div style="display:flex;justify-content:center;align-self:center;margin:10px auto 14px;"><span class="pill-dark">✓ Editable in Word</span></div>
+<div style="display:flex;justify-content:center;align-self:center;margin:10px auto 12px;"><span class="pill-dark">✓ Editable in Word</span></div>
 <table class="doc-table">
   <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
   <tbody>
@@ -620,7 +646,7 @@ const GUIDES = [
     title: 'Clean PDF Without URLs',
     arrowLabel: 'Save PDF',
     leftKicker: 'Before · Browser Print',
-    leftBody: (th) => `<div style="background:#FFFFFF;border-radius:12px;padding:18px 20px;color:${th.afterText};border:${th.printSheetBorder};">
+    leftBody: (th) => `<div style="width:100%;background:#FFFFFF;border-radius:12px;padding:18px 20px;color:${th.afterText};border:${th.printSheetBorder};">
   <div style="font-size:14.5px;font-weight:700;color:#C62828;font-family:'SF Mono',Menlo,monospace;margin-bottom:10px;">https://chatgpt.com/c/9a8b</div>
   <div style="font-size:24px;font-weight:800;margin-bottom:8px;">Q4 Revenue</div>
   <table class="doc-table" style="font-size:18px;">
@@ -638,7 +664,7 @@ const GUIDES = [
   </table>
 </div>`,
     rightKicker: 'After · Clean PDF',
-    rightBody: (th) => `<div style="background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:22px 24px;">
+    rightBody: (th) => `<div style="width:100%;background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:22px 24px;">
   <div class="doc-h" style="margin-bottom:14px;">Q4 Revenue</div>
   <table class="doc-table">
     <thead><tr><th>Region</th><th class="num">Sales</th></tr></thead>
@@ -680,7 +706,7 @@ const GUIDES = [
   A[Draft] <span class="tok">--&gt;</span> B[Review]
   B <span class="tok">--&gt;</span> C[Publish]</pre></div>`,
     rightKicker: 'After · Crisp PNG',
-    rightBody: (th) => `<div style="background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:30px 14px;">
+    rightBody: (th) => `<div style="width:100%;background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:30px 14px;">
   <svg viewBox="0 0 470 124" width="100%" height="124" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="arrPng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${th.diagStroke}"/></marker></defs>
     <line x1="118" y1="74" x2="174" y2="74" stroke="${th.diagStroke}" stroke-width="${th.diagArrowWidth}" marker-end="url(#arrPng)"/>
@@ -691,8 +717,8 @@ const GUIDES = [
     <text x="326" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="${th.diagLblColor}" font-family="sans-serif">OK</text>
     <rect x="6" y="44" width="110" height="60" rx="12" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="${th.diagNodeStrokeWidth}"/>
     <text x="61" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Draft</text>
-    <rect x="178" y="44" width="116" height="60" rx="12" fill="${th.diagMidFill}" stroke="${th.diagStroke}" stroke-width="${th.diagNodeStrokeWidth}"/>
-    <text x="236" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Review</text>
+    <rect x="178" y="44" width="116" height="60" rx="12" fill="${th.diagMidFill}" stroke="${th.diagMidStroke}" stroke-width="1.5"/>
+    <text x="236" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="${th.diagMidText}" font-family="sans-serif">Review</text>
     <rect x="356" y="44" width="108" height="60" rx="12" fill="#C62828"/>
     <text x="410" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF" font-family="sans-serif">Publish</text>
   </svg>
@@ -705,21 +731,21 @@ const GUIDES = [
     title: 'Sharp SVG at 400% Zoom',
     arrowLabel: 'Export',
     leftKicker: 'Before · Mermaid Code',
-    leftBody: `<div class="raw-box" style="font-size:20px;"><pre class="code-inner"><span class="tok">flowchart LR</span>
-  A[User]<span class="tok">--&gt;|</span>Click<span class="tok">|</span>B[Studio]
-  B<span class="tok">--&gt;|</span>Export<span class="tok">|</span>C[SVG]</pre></div>`,
+    leftBody: `<div class="raw-box" style="font-size:18.5px;padding:24px 22px;"><pre class="code-inner"><span class="tok">flowchart LR</span>
+  A[User] <span class="tok">--&gt;|</span>Click<span class="tok">|</span> B[Studio]
+  B <span class="tok">--&gt;|</span>Export<span class="tok">|</span> C[SVG]</pre></div>`,
     rightKicker: 'After · 400% Zoom SVG',
-    rightBody: (th) => `<div style="border:${th.svgZoomBorder};border-radius:14px;background:${th.innerSheetBg};padding:24px 20px;text-align:center;">
+    rightBody: (th) => `<div style="width:100%;border:${th.svgZoomBorder};border-radius:14px;background:${th.innerSheetBg};padding:24px 20px;text-align:center;">
   <div style="margin-bottom:14px;"><span class="pill-dark">400% ZOOM</span></div>
-  <svg viewBox="0 0 360 116" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 420 108" width="100%" height="108" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="arrSvg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${th.diagStroke}"/></marker></defs>
-    <rect x="142" y="6" width="76" height="30" rx="7" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="${th.diagLblStrokeWidth}"/>
-    <text x="180" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="${th.diagLblColor}" font-family="sans-serif">Export</text>
-    <line x1="142" y1="68" x2="210" y2="68" stroke="${th.diagStroke}" stroke-width="${th.diagZoomArrowWidth}" marker-end="url(#arrSvg)"/>
-    <rect x="6" y="34" width="134" height="68" rx="14" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="${th.diagZoomNodeStrokeWidth}"/>
-    <text x="73" y="77" text-anchor="middle" font-size="25" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Studio</text>
-    <rect x="218" y="34" width="136" height="68" rx="14" fill="#C62828"/>
-    <text x="286" y="77" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SVG</text>
+    <line x1="140" y1="54" x2="270" y2="54" stroke="${th.diagStroke}" stroke-width="${th.diagZoomArrowWidth}" marker-end="url(#arrSvg)"/>
+    <rect x="164" y="39" width="74" height="30" rx="7" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="${th.diagLblStrokeWidth}"/>
+    <text x="201" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="${th.diagLblColor}" font-family="sans-serif">Export</text>
+    <rect x="6" y="22" width="134" height="64" rx="14" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="${th.diagZoomNodeStrokeWidth}"/>
+    <text x="73" y="63" text-anchor="middle" font-size="24" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Studio</text>
+    <rect x="280" y="22" width="134" height="64" rx="14" fill="#C62828"/>
+    <text x="347" y="63" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SVG</text>
   </svg>
   <div style="font-size:20px;font-weight:700;color:${th.afterText};margin-top:12px;">No blur at any zoom</div>
 </div>`,
@@ -736,7 +762,7 @@ const GUIDES = [
 <span class="tok">- [x]</span> Clean table
 <span class="tok">- [x]</span> Sharp math</pre></div>`,
     rightKicker: 'After · Gmail / Notion',
-    rightBody: (th) => `<div style="background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:24px 26px;">
+    rightBody: (th) => `<div style="width:100%;background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:24px 26px;">
   <div class="doc-h">Update</div>
   <div class="doc-p"><strong>Ready</strong> for launch</div>
   <div style="display:flex;flex-direction:column;gap:12px;font-size:22px;font-weight:700;color:${th.afterText};margin-top:8px;">
@@ -814,7 +840,7 @@ Visit [Docs](url)
     titleSize: 36,
     arrowLabel: 'Export',
     leftKicker: 'Before · Bracket Math',
-    leftBody: `<div class="raw-box" style="font-size:21px;padding:24px 26px;"><pre class="code-inner"><span class="tok">##</span> Error Bound
+    leftBody: `<div class="raw-box" style="font-size:20px;padding:24px 24px;"><pre class="code-inner"><span class="tok">##</span> Error Bound
 
 <span class="tok">\\[</span>
 E = \\sum_{k=1}^{M} \\alpha_k
@@ -822,7 +848,7 @@ E = \\sum_{k=1}^{M} \\alpha_k
     rightKicker: 'After · Word (.docx)',
     rightBody: `<div class="doc-h">Error Bound</div>
 <div class="math-box math-box-edit">${mathTex('E = \\sum_{k=1}^{M} \\alpha_k')}</div>
-<div style="display:flex;justify-content:center;align-self:center;margin:10px auto 14px;"><span class="pill-dark">✓ Editable in Word</span></div>`,
+<div style="display:flex;justify-content:center;align-self:center;margin:12px auto 0;"><span class="pill-dark">✓ Editable in Word</span></div>`,
     rightFoot: `<span class="pill">Word (.docx)</span><span class="pill">DeepSeek · Kimi</span>`,
   },
 ];
@@ -865,13 +891,67 @@ try {
         await document.fonts.ready;
       });
       await page.waitForTimeout(100);
-      const rawBuf = await page.screenshot({ type: 'png', fullPage: false, timeout: 15000 });
+      const metrics = await page.evaluate(() => {
+        const beforeBody = document.querySelector('.card-before .card-body').getBoundingClientRect();
+        const afterBody = document.querySelector('.card-after .card-body').getBoundingClientRect();
+        const beforeContent = document.querySelector('.card-before .card-body > :first-child').getBoundingClientRect();
+        const afterContent = document.querySelector('.card-after .card-body > :first-child').getBoundingClientRect();
+        const arrow = document.querySelector('.arrow-box').getBoundingClientRect();
+
+        const beforeCenterY = (beforeContent.top + beforeContent.bottom) / 2;
+        const afterCenterY = (afterContent.top + afterContent.bottom) / 2;
+        const beforeBodyCenterY = (beforeBody.top + beforeBody.bottom) / 2;
+        const afterBodyCenterY = (afterBody.top + afterBody.bottom) / 2;
+        const arrowCenterY = (arrow.top + arrow.bottom) / 2;
+
+        const overflows = [];
+        for (const sel of ['.title', '.arrow-label', '.card-body', '.raw-box', '.code-inner']) {
+          const el = document.querySelector(sel);
+          if (el && el.scrollWidth > el.clientWidth + 1) {
+            overflows.push(`${sel}: ${el.scrollWidth}>${el.clientWidth}`);
+          }
+        }
+
+        let minSidePad = null;
+        const rawBox = document.querySelector('.raw-box');
+        const codeInner = document.querySelector('.raw-box .code-inner');
+        if (rawBox && codeInner) {
+          const rb = rawBox.getBoundingClientRect();
+          const ci = codeInner.getBoundingClientRect();
+          minSidePad = Math.min(ci.left - rb.left, rb.right - ci.right);
+        }
+
+        return {
+          dLeftArrow: Math.abs(beforeCenterY - arrowCenterY),
+          dRightArrow: Math.abs(afterCenterY - arrowCenterY),
+          dLeftRight: Math.abs(beforeCenterY - afterCenterY),
+          dBodyLeftArrow: Math.abs(beforeBodyCenterY - arrowCenterY),
+          dBodyRightArrow: Math.abs(afterBodyCenterY - arrowCenterY),
+          overflows,
+          minSidePad,
+        };
+      });
+      if (metrics.dLeftArrow > 2 || metrics.dRightArrow > 2 || metrics.dLeftRight > 2) {
+        throw new Error(
+          `Geometry drift on ${outFile}: L-A=${metrics.dLeftArrow.toFixed(2)}px, R-A=${metrics.dRightArrow.toFixed(2)}px, L-R=${metrics.dLeftRight.toFixed(2)}px (body L-A=${metrics.dBodyLeftArrow.toFixed(2)}, R-A=${metrics.dBodyRightArrow.toFixed(2)})`
+        );
+      }
+      if (metrics.overflows.length > 0) {
+        throw new Error(`Overflow on ${outFile}: ${metrics.overflows.join(', ')}`);
+      }
+      if (metrics.minSidePad !== null && metrics.minSidePad < 18) {
+        throw new Error(`Insufficient code side padding on ${outFile}: ${metrics.minSidePad.toFixed(1)}px (< 18px)`);
+      }
+      const rawBuf = await page.screenshot({ type: 'png', fullPage: false, scale: 'device', timeout: 15000 });
       await page.close();
 
       const outPath = path.join(OUT_DIR, outFile);
       const bytes = saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, outPath);
       const kb = (bytes / 1024).toFixed(1);
-      console.log(`Generated ${outFile}: ${WIDTH}x${HEIGHT} 24-bit RGB PNG, ${kb} KB`);
+      const padStr = metrics.minSidePad !== null ? `${metrics.minSidePad.toFixed(1)}px` : 'n/a';
+      console.log(
+        `Generated ${outFile}: ${kb} KB | Δy L-A=${metrics.dLeftArrow.toFixed(2)}px R-A=${metrics.dRightArrow.toFixed(2)}px L-R=${metrics.dLeftRight.toFixed(2)}px | sidePad=${padStr}`
+      );
       if (bytes > MAX_BYTES) {
         throw new Error(`${outFile} exceeds 180 KB (${kb} KB)`);
       }

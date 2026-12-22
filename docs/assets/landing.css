@@ -445,7 +445,11 @@ html[data-theme='dark'],
   max-width: 680px;
   font-size: 14px;
   line-height: 1.48;
-  color: var(--text-muted, #6E6D68);
+  color: #4A4945;
+}
+
+[data-theme='dark'] .web-hero-sub {
+  color: var(--text-muted, #94A3B8);
 }
 
 .web-hero-sub code {
@@ -543,7 +547,7 @@ html[data-theme='dark'],
   gap: 4px 10px;
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--text-muted, #6E6D68);
+  color: #4A4945;
   line-height: 1.4;
 }
 
