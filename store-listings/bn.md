@@ -7,11 +7,11 @@ Markdown ভিউয়ার ও এডিটর: Google Docs, Word ও PDF �
 লোকাল .md ভিউয়ার ও এডিটর। ১ ক্লিকে Markdown এবং AI উত্তর Google Docs, Word DOCX বা PDF-এ রূপান্তর করুন।
 
 ## Full Description
-কাঁচা .md নোট ও ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI প্ল্যাটফর্ম)-এর উত্তর Chrome-এ পরিপাটি নথিতে রূপান্তর করুন। লেখক, প্রকৌশলী, বিশ্লেষক, শিক্ষার্থীদের জন্য তৈরি এই Markdown ভিউয়ার, স্প্লিট-স্ক্রিন এডিটর, অফলাইন কনভার্টার সম্পূর্ণ আপনার ব্রাউজারে চলে — আপলোড বা নিবন্ধন ছাড়াই।
+কাঁচা .md নোট ও ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI প্ল্যাটফর্ম)-এর উত্তর Chrome-এ পরিপাটি নথিতে রূপান্তর করুন। লেখক, প্রকৌশলী, বিশ্লেষক, শিক্ষার্থীদের জন্য তৈরি এই Markdown ভিউয়ার (markdown viewer), স্প্লিট-স্ক্রিন এডিটর (markdown editor), অফলাইন কনভার্টার সম্পূর্ণ আপনার ব্রাউজারে চলে — আপলোড বা নিবন্ধন ছাড়াই।
 
 📄 মূল ওয়ার্কস্পেস ও এক্সপোর্ট টুল
 • Google Docs ও Rich Text ব্রিজ — এক ক্লিকে স্টাইল করা হেডিং, তালিকা, চেকলিস্ট, লিংক, টেবিল, তীক্ষ্ণ সমীকরণ, Mermaid ডায়াগ্রাম কপি করে Google Docs, Gmail, Notion বা Slack-এ পেস্ট করুন। অযথা স্টার চিহ্ন বা কালো চ্যাট ব্যাকগ্রাউন্ড নেই।
-• পরিষ্কার PDF প্রিন্টিং — মাল্টি-পেজ অথবা Single-Page Continuous লেআউট (পোর্ট্রেট / ল্যান্ডস্কেপ, 5 কাগজের আকার: A4, Letter, Legal, A3, A5)-এ রিপোর্ট সংরক্ষণ করুন; কোণায় কোনো ওয়েবসাইট URL ছাপে না।
+• পরিষ্কার PDF প্রিন্টিং (markdown to pdf) — মাল্টি-পেজ অথবা Single-Page Continuous লেআউট (পোর্ট্রেট / ল্যান্ডস্কেপ, 5 কাগজের আকার: A4, Letter, Legal, A3, A5)-এ রিপোর্ট সংরক্ষণ করুন; কোণায় কোনো ওয়েবসাইট URL ছাপে না।
 • এডিটেবল Word (.docx) এক্সপোর্ট — লোকাল কনভার্টার ক্লিকযোগ্য এডিটেবল Word সমীকরণ, এমবেড করা Mermaid চিত্র, চেকলিস্ট, শেডেড কোড ব্লক, পৃষ্ঠার মাপে টেবিল সহ .docx ফাইল তৈরি করে।
 • AI পরিষ্কার ও ফাইল মার্জ — Paste AI বোতাম 14+ AI প্ল্যাটফর্মের সাইটেশন ট্যাগ, অচল স্যান্ডবক্স লিংক স্বয়ংক্রিয়ভাবে বাদ দেয়। একাধিক .md ফাইল পেজ ব্রেক, হেডার, ফুটার সহ একটি রিপোর্টে জুড়ুন।
 • স্প্রেডশিট ও নিরাপদ HTML — যেকোনো টেবিলে মাউস রেখে Excel / Sheets-এ সারি কপি করুন কিংবা বাংলা, সিরিলিক, এক্সেন্ট ঠিক রেখে CSV নামান। ক্ষতিকর স্ক্রিপ্ট বাদ দিয়ে পরিচ্ছন্ন HTML রপ্তানি করুন।
@@ -59,6 +59,6 @@ Markdown ভিউয়ার ও এডিটর: Google Docs, Word ও PDF �
 — ইমেইল: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4343 chars (target: 4,100–4,500)
-- Total segmented words: 633
-- Max single-word density: `ও` (13 occurrences, 2.05% < 2.80%)
+- Length: 4397 chars (target: 4,100–4,500)
+- Total segmented words: 640
+- Max single-word density: `ও` (13 occurrences, 2.03% < 2.80%)

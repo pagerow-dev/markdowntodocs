@@ -7,11 +7,11 @@ Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word
 ലോക്കൽ .md വ്യൂവറും എഡിറ്ററും. Markdown, AI മറുപടികൾ എന്നിവ 1 ക്ലിക്കിൽ Google Docs, Word DOCX, PDF ആക്കി മാറ്റൂ.
 
 ## Full Description
-അസംസ്കൃത .md കുറിപ്പ്, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI പ്ലാറ്റ്‌ഫോം) മറുപടികൾ Chrome-ൽ വൃത്തിയുള്ള രേഖയാക്കൂ. എഴുത്തുകാർ, എഞ്ചിനീയർമാർ, വിദ്യാർത്ഥികൾക്കുള്ള ഈ Markdown വ്യൂവർ, എഡിറ്റർ, കൺവെർട്ടർ പൂർണമായും ബ്രൗസറിൽ ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും — അപ്‌ലോഡ്, രജിസ്ട്രേഷൻ ഇല്ല.
+അസംസ്കൃത .md കുറിപ്പ്, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI പ്ലാറ്റ്‌ഫോം) മറുപടികൾ Chrome-ൽ വൃത്തിയുള്ള രേഖയാക്കൂ. എഴുത്തുകാർ, എഞ്ചിനീയർമാർ, വിദ്യാർത്ഥികൾക്കുള്ള ഈ Markdown വ്യൂവർ (markdown viewer), എഡിറ്റർ (markdown editor), കൺവെർട്ടർ പൂർണമായും ബ്രൗസറിൽ ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും — അപ്‌ലോഡ്, രജിസ്ട്രേഷൻ ഇല്ല.
 
 📄 വർക്ക്‌സ്പേസ്, എക്സ്പോർട്ട്
 • Google Docs, Rich Text — ഒറ്റ ക്ലിക്കിൽ തലക്കെട്ട്, ലിസ്റ്റ്, ചെക്ക്‌ലിസ്റ്റ്, ലിങ്ക്, പട്ടിക, സൂത്രവാക്യം, Mermaid ചാർട്ട് Google Docs, Gmail, Notion, Slack-ൽ ഒട്ടിക്കൂ. അധിക നക്ഷത്രചിഹ്നം, ഇരുണ്ട പശ്ചാത്തലമില്ല.
-• PDF പ്രിന്റിംഗ് — മൾട്ടി-പേജ് / Single-Page Continuous (പോർട്രെയ്റ്റ് / ലാൻഡ്‌സ്‌കേപ്പ്, 5 പേപ്പർ: A4, Letter, Legal, A3, A5); മൂലകളിൽ URL പതിയില്ല.
+• PDF പ്രിന്റിംഗ് (markdown to pdf) — മൾട്ടി-പേജ് / Single-Page Continuous (പോർട്രെയ്റ്റ് / ലാൻഡ്‌സ്‌കേപ്പ്, 5 പേപ്പർ: A4, Letter, Legal, A3, A5); മൂലകളിൽ URL പതിയില്ല.
 • Word (.docx) — തിരുത്താവുന്ന Word സമവാക്യം, Mermaid ചിത്രം, ചെക്ക്‌ലിസ്റ്റ്, ഷേഡ് കോഡ്, പേജിനൊത്ത പട്ടികകൾ സഹിതം .docx നിർമ്മിക്കുന്നു.
 • AI ശുചീകരണം, മെർജ് — Paste AI 14+ AI പ്ലാറ്റ്‌ഫോമുകളിലെ സൈറ്റേഷൻ, സാൻഡ്‌ബോക്സ് ലിങ്കുകൾ നീക്കും. പല .md ഫയലുകളും ഹെഡർ, ഫുട്ടർ സഹിതം ചേർക്കൂ.
 • സ്പ്രെഡ്‌ഷീറ്റ്, HTML — പട്ടികയിൽ Excel / Sheets വരി പകർത്തുക, മലയാളം, സിറിലിക് നിലനിർത്തി CSV നേടുക. സുരക്ഷിത HTML എക്സ്പോർട്ട്.
@@ -71,6 +71,6 @@ Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word
 — ഇമെയിൽ: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4386 chars (target: 4,100–4,500)
-- Total segmented words: 515
-- Max single-word density: `ൽ` (10 occurrences, 1.94% < 2.80%)
+- Length: 4440 chars (target: 4,100–4,500)
+- Total segmented words: 522
+- Max single-word density: `ൽ` (10 occurrences, 1.92% < 2.80%)

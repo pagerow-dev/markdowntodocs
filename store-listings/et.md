@@ -7,11 +7,11 @@ Markdown Vaatur ja Redaktor: Teisenda Docs, Word ja PDF kujule
 Kohalik .md vaatur ja redaktor. Teisenda Markdown ja AI vastused Google Docs, Word DOCX või PDF vormingusse ühe klikiga.
 
 ## Full Description
-Muuda toored .md-märkmed, tehisintellekti vastused platvormidelt ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI-platvormi) puhasteks dokumentideks Chrome’is. Kirjutajatele, inseneridele, analüütikutele, õppuritele loodud laiendus ühendab kiire Markdown-vaaturi, lugemisrežiimi, poolitatud redaktori, kohaliku konverteri — töötlus püsib arvutis ilma üleslaadimisteta.
+Muuda toored .md-märkmed, tehisintellekti vastused platvormidelt ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI-platvormi) puhasteks dokumentideks Chrome’is. Kirjutajatele, inseneridele, analüütikutele, õppuritele loodud laiendus ühendab kiire vaaturi (markdown viewer), lugemisrežiimi, poolitatud redaktori (markdown editor), kohaliku konverteri — töötlus püsib arvutis ilma üleslaadimisteta.
 
 📄 Põhitööruum & eksport
 • Google Docs & Rich Text sild — Kopeeri ühe klõpsuga pealkirjad, loendid, kontrollnimekirjad, lingid, tabelid, teravad valemid, Mermaid-diagrammid otse Google Docsi, Gmaili, Notioni või Slacki — liigsed tärnid, trellid, tumedad vestlustaustad on kadunud.
-• Puhas PDF-printimine — Ekspordi aruanded PDF-i mitmelehelise / katkematu Single-Page Continuous paigutusega (püst- / rõhtpaigutus, 5 paberisuurust: A4, Letter, Legal, A3, A5) ilma nurkade veebiaadressideta.
+• Puhas PDF-printimine (markdown to pdf) — Ekspordi aruanded PDF-i mitmelehelise / katkematu Single-Page Continuous paigutusega (püst- / rõhtpaigutus, 5 paberisuurust: A4, Letter, Legal, A3, A5) ilma nurkade veebiaadressideta.
 • Muudetav Word (.docx) eksport — Loob kohapeal .docx-failid klõpsatavate, muudetavate Word-valemite, manustatud Mermaid-diagrammide, kontrollnimekirjade, varjutatud koodi, lehele mahtuvate tabelitega.
 • AI puhastus & failide liitmine — Paste AI eemaldab automaatselt tsitaadimärgendid, katkised liivakastilingid 14+ platvormilt. Ühenda mitu .md-faili aruandeks lehevahetuste, päiste, jalustega.
 • Tabelid & turvaline HTML — Kopeeri Excel / Sheets ridu tabelilt või laadi alla CSV, säilitades kirillitsa, täpitähed. Ekspordi puhas HTML ilma ohtlike skriptideta.
@@ -53,6 +53,6 @@ Muuda toored .md-märkmed, tehisintellekti vastused platvormidelt ChatGPT, Claud
 — E-post: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4280 chars (target: 4,100–4,500)
-- Total segmented words: 488
-- Max single-word density: `pdf` (6 occurrences, 1.23% < 2.80%)
+- Length: 4325 chars (target: 4,100–4,500)
+- Total segmented words: 494
+- Max single-word density: `pdf` (7 occurrences, 1.42% < 2.80%)

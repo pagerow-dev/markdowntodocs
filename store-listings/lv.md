@@ -7,11 +7,11 @@ Markdown Skatītājs un Redaktors: Pārvērst Docs, Word un PDF
 Lokāls .md skatītājs un redaktors. Pārvērtiet Markdown un AI atbildes uz Google Docs, Word DOCX vai PDF ar 1 klikšķi.
 
 ## Full Description
-Pārvērtiet neapstrādātas .md piezīmes, mākslīgā intelekta atbildes no ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformas) sakārtotos dokumentos Chrome pārlūkā. Rakstniekiem, inženieriem, analītiķiem, studentiem radītais paplašinājums apvieno ātru Markdown skatītāju, lasītāju, dalītā ekrāna redaktoru, lokālo pārveidotāju — apstrāde notiek datorā bez augšupielādēm.
+Pārvērtiet neapstrādātas .md piezīmes, mākslīgā intelekta atbildes no ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformas) sakārtotos dokumentos Chrome pārlūkā. Rakstniekiem, inženieriem, analītiķiem, studentiem radītais paplašinājums apvieno ātru skatītāju (markdown viewer), lasītāju, dalītā ekrāna redaktoru (markdown editor), lokālo pārveidotāju — apstrāde notiek datorā bez augšupielādēm.
 
 📄 Darba telpa & eksports
 • Google Docs & Rich Text tilts — Vienā klikšķī kopējiet virsrakstus, sarakstus, kontrolsarakstus, saites, tabulas, formulas, Mermaid shēmas uz Google Docs, Gmail, Notion / Slack bez zvaigznītēm vai tumša fona.
-• Tīra PDF druka — Eksportējiet atskaites PDF formātā vairāklappušu / nepārtrauktā Single-Page Continuous izkārtojumā (portreta / ainavas, 5 papīra izmēri: A4, Letter, Legal, A3, A5) bez tīmekļa adresēm stūros.
+• Tīra PDF druka (markdown to pdf) — Eksportējiet atskaites PDF formātā vairāklappušu / nepārtrauktā Single-Page Continuous izkārtojumā (portreta / ainavas, 5 papīra izmēri: A4, Letter, Legal, A3, A5) bez tīmekļa adresēm stūros.
 • Rediģējams Word (.docx) eksports — Veido lokālus .docx failus, iekļaujot klikšķināmus, rediģējamus Word vienādojumus, iegultas Mermaid diagrammas, kontrolsarakstus, iekrāsotu kodu, lapā ietilpstošas tabulas.
 • AI attīrīšana & apvienošana — Paste AI noņem citātu atzīmes, nederīgas smilškastes saites no 14+ platformām. Apvienojiet .md failus vienā pārskatā ar pārtraukumiem, galvenēm, kājenēm.
 • Tabulas & drošs HTML — Kopējiet rindas Excel / Sheets lietotnēm; lejupielādējiet CSV, saglabājot kirilicu, diakritiskās zīmes. Eksportējiet tīru HTML bez nedrošiem skriptiem.
@@ -53,6 +53,6 @@ Pārvērtiet neapstrādātas .md piezīmes, mākslīgā intelekta atbildes no Ch
 — E-pasts: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4178 chars (target: 4,100–4,500)
-- Total segmented words: 489
-- Max single-word density: `bez` (7 occurrences, 1.43% < 2.80%)
+- Length: 4223 chars (target: 4,100–4,500)
+- Total segmented words: 495
+- Max single-word density: `bez` (7 occurrences, 1.41% < 2.80%)

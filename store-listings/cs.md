@@ -7,11 +7,11 @@ Prohlížeč, Editor a Převodník Markdown: Google Docs, Word a PDF
 Lokální prohlížeč a editor .md. Převeďte Markdown a AI odpovědi do Google Docs, Word DOCX nebo PDF na 1 kliknutí.
 
 ## Full Description
-Proměňte syrové poznámky .md i odpovědi z platforem ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI služeb) na čisté dokumenty přímo v prohlížeči Chrome. Rychlý prohlížeč Markdown, dvoupanelový editor, lokální převodník pro autory, vývojáře, analytiky, studenty — běží offline, bez odesílání textů na cizí servery.
+Proměňte syrové poznámky .md i odpovědi z platforem ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI služeb) na čisté dokumenty přímo v prohlížeči Chrome. Rychlý markdown prohlížeč (markdown viewer), dvoupanelový editor (markdown editor), lokální převodník pro autory, vývojáře, analytiky, studenty — běží offline, bez odesílání textů na cizí servery.
 
 📄 Klíčové nástroje, formáty exportu
 • Přenos Google Docs, Rich Text — jediným kliknutím zkopírujete formátované nadpisy, seznamy, úkolovníky, odkazy, přehledné tabulky, ostré vzorce, diagramy Mermaid. Vložíte je rovnou do Google Docs, Gmail, Notion nebo Slack bez hvězdiček, mřížek, tmavého pozadí chatu.
-• Čistý tisk PDF — ukládejte poznámky, obsáhlé AI konverzace jako PDF sestavy: vícestránkový či souvislý režim (Single-Page Continuous), výška / šířka, 5 formátů papíru (A4, Letter, Legal, A3, A5), okraje, řádkování — bez webových adres v rozích.
+• Čistý tisk PDF — převeďte markdown do pdf (markdown to pdf): vícestránkový či souvislý režim (Single-Page Continuous), výška / šířka, 5 formátů papíru (A4, Letter, Legal, A3, A5), okraje, řádkování — bez webových adres v rozích.
 • Upravitelný export Word (.docx) — lokální převodník tvoří .docx soubory s klikatelnými, upravitelnými rovnicemi Word, vloženými grafy Mermaid, zaškrtávacími poli, zvýrazněným kódem, tabulkami přizpůsobenými šířce stránky.
 • Úklid AI odpovědí, slučování souborů — tlačítko Paste AI automaticky odstraní citační značky, nefunkční odkazy sandbox z 14+ AI platforem. Spojte více konceptů .md do jediného dokumentu s konci stránek, záhlavím, zápatím.
 • Tabulky Excel / Sheets, CSV, bezpečný HTML — najeďte myší na tabulku, zkopírujte řádky do Excel / Sheets či stáhněte CSV se správnou češtinou, cyrilicí. Exportujte čisté HTML bez rizikových skriptů.
@@ -51,6 +51,6 @@ Proměňte syrové poznámky .md i odpovědi z platforem ChatGPT, Claude, Gemini
 — E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4282 chars (target: 4,100–4,500)
-- Total segmented words: 562
-- Max single-word density: `pro` (9 occurrences, 1.60% < 2.80%)
+- Length: 4302 chars (target: 4,100–4,500)
+- Total segmented words: 565
+- Max single-word density: `pro` (9 occurrences, 1.59% < 2.80%)

@@ -7,11 +7,11 @@ Markdown వ్యూయర్ & ఎడిటర్: Google Docs, Word, PDF క�
 లోకల్ .md వ్యూయర్ & ఎడిటర్. Markdown మరియు AI సమాధానాలను 1 క్లిక్‌లో Google Docs, Word DOCX, PDF గా మార్చండి.
 
 ## Full Description
-ముడి .md గమనికలు, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI వేదికలు) సమాధానాలను Chrome లో చక్కటి పత్రాలుగా మార్చండి. రచయితలు, ఇంజనీర్లు, విద్యార్థుల కోసం రూపొందించిన Markdown వ్యూయర్, స్ప్లిట్-స్క్రీన్ ఎడిటర్, ఆఫ్‌లైన్ కన్వర్టర్ మీ బ్రౌజర్‌లోనే నడుస్తుంది — అప్‌లోడ్, సైన్-అప్ లేకుండా.
+ముడి .md గమనికలు, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI వేదికలు) సమాధానాలను Chrome లో చక్కటి పత్రాలుగా మార్చండి. రచయితలు, ఇంజనీర్లు, విద్యార్థుల కోసం రూపొందించిన Markdown వ్యూయర్ (markdown viewer), స్ప్లిట్-స్క్రీన్ ఎడిటర్ (markdown editor), ఆఫ్‌లైన్ కన్వర్టర్ మీ బ్రౌజర్‌లోనే నడుస్తుంది — అప్‌లోడ్, సైన్-అప్ లేకుండా.
 
 📄 ప్రధాన వర్క్‌స్పేస్, ఎగుమతి
 • Google Docs, Rich Text — ఒకే క్లిక్‌తో శీర్షికలు, జాబితా, చెక్‌లిస్ట్, లింక్, పట్టిక, సూత్రం, Mermaid చిత్రాలను Google Docs, Gmail, Notion, Slack లో అతికించండి. అనవసర నక్షత్రాలు, నల్ల నేపథ్యం రావు.
-• శుభ్ర PDF ముద్రణ — మల్టీ-పేజ్ / Single-Page Continuous (పోర్ట్రెయిట్ / ల్యాండ్‌స్కేప్, 5 కాగితం పరిమాణాలు: A4, Letter, Legal, A3, A5); మూలల్లో URL రాదు.
+• శుభ్ర PDF ముద్రణ (markdown to pdf) — మల్టీ-పేజ్ / Single-Page Continuous (పోర్ట్రెయిట్ / ల్యాండ్‌స్కేప్, 5 కాగితం పరిమాణాలు: A4, Letter, Legal, A3, A5); మూలల్లో URL రాదు.
 • Word (.docx) ఎగుమతి — మార్చదగిన Word సమీకరణాలు, Mermaid చిత్రాలు, చెక్‌లిస్ట్, షేడ్ కోడ్, పేజీకి సరిపోయే పట్టికలతో .docx తయారుచేస్తుంది.
 • AI శుభ్రత, విలీనం — Paste AI 14+ AI వేదికల సైటేషన్ ట్యాగ్, శాండ్‌బాక్స్ లింకులను తొలగిస్తుంది. అనేక .md ఫైళ్లను హెడర్, ఫుటర్‌తో కలపండి.
 • స్ప్రెడ్‌షీట్, HTML — పట్టికలో Excel / Sheets వరుస కాపీ, తెలుగు, సిరిలిక్ కాపాడే CSV. సురక్షిత HTML ఎగుమతి.
@@ -71,6 +71,6 @@ Markdown వ్యూయర్ & ఎడిటర్: Google Docs, Word, PDF క�
 — ఇమెయిల్: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4274 chars (target: 4,100–4,500)
-- Total segmented words: 542
-- Max single-word density: `లో` (10 occurrences, 1.85% < 2.80%)
+- Length: 4328 chars (target: 4,100–4,500)
+- Total segmented words: 549
+- Max single-word density: `లో` (10 occurrences, 1.82% < 2.80%)

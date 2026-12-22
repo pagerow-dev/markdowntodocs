@@ -7,11 +7,11 @@ Pemapar & Editor Markdown: Tukar ke Google Docs, Word & PDF
 Pemapar dan editor .md tempatan. Tukar Markdown dan respons AI ke Google Docs, Word DOCX atau PDF dengan 1 klik.
 
 ## Full Description
-Tukar nota .md mentah bersama balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, mahupun Kimi (14+ platform AI) kepada dokumen kemas dalam Chrome. Dibina bagi penulis, jurutera, penganalisis, pelajar — menyatukan pemapar pantas, penyunting skrin berpecah, penukar luar talian setempat tanpa muat naik pelayan.
+Tukar nota .md mentah bersama balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, mahupun Kimi (14+ platform AI) kepada dokumen kemas dalam Chrome. Dibina bagi penulis, jurutera, penganalisis, pelajar — menyatukan Markdown viewer pantas, Markdown editor skrin berpecah, penukar luar talian setempat tanpa muat naik pelayan.
 
 📄 Ruang Kerja Teras & Eksport
 • Jambatan Google Docs & Rich Text — Satu klik menyalin tajuk bergaya, senarai, kotak semak, pautan, jadual jelas, formula tajam, carta Mermaid ke Google Docs, Gmail, Notion, atau Slack tanpa asterisk liar.
-• Cetakan PDF Bersih — Simpan laporan mod Berbilang Halaman atau Satu Halaman Berterusan (Single-Page Continuous), orientasi Potret / Landskap, 5 saiz kertas (A4, Letter, Legal, A3, A5) tanpa alamat web penjuru.
+• Cetakan PDF Bersih (Markdown to PDF) — Simpan laporan mod Berbilang Halaman atau Satu Halaman Berterusan (Single-Page Continuous), orientasi Potret / Landskap, 5 saiz kertas (A4, Letter, Legal, A3, A5) tanpa alamat web penjuru.
 • Eksport Word (.docx) Boleh Disunting — Fail .docx tempatan memuatkan persamaan Word klik-sunting, rajah Mermaid terbenam, senarai semak, blok kod berlorek, jadual muat halaman.
 • Pembersihan AI & Cantuman Fail — Paste AI membuang tag petikan bersama pautan sandbox rosak merentas 14+ platform AI; gabung banyak fail .md jadi satu laporan lengkap berserta pemisah halaman, pengepala, pengaki.
 • Hamparan & HTML Selamat — Tuding jadual bagi menyalin baris ke Excel / Sheets atau muat turun CSV yang mengekalkan aksara Cyril dan tanda diakritik. Turut menyokong eksport HTML bersih tanpa skrip berbahaya.
@@ -54,6 +54,6 @@ Tukar nota .md mentah bersama balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral
 — E-mel: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4314 chars (target: 4,100–4,500)
-- Total segmented words: 582
-- Max single-word density: `atau` (9 occurrences, 1.55% < 2.80%)
+- Length: 4345 chars (target: 4,100–4,500)
+- Total segmented words: 587
+- Max single-word density: `atau` (9 occurrences, 1.53% < 2.80%)

@@ -7,11 +7,11 @@ Vizualizator și Editor Markdown: Conversie Docs, Word și PDF
 Vizualizator și editor .md local. Convertește Markdown și răspunsuri AI în Google Docs, Word DOCX sau PDF cu 1 clic.
 
 ## Full Description
-Transformă notițele brute .md împreună cu răspunsurile de la ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ platforme AI) în documente îngrijite direct în Chrome. Gândit pentru autori, ingineri, analiști, studenți, acest instrument combină vizualizator Markdown rapid, editor cu ecran împărțit, convertor local — totul rulează offline, fără încărcări pe servere.
+Transformă notițele .md și răspunsurile ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ platforme AI) în documente îngrijite direct în Chrome. Vizualizator Markdown rapid (markdown viewer), editor divizat (markdown editor), convertor local — offline, fără încărcări.
 
 📄 Instrumente esențiale, formate export
 • Punte Google Docs, Rich Text — un singur clic copiază titluri stilizate, liste, liste verificare, linkuri, tabele curate, formule clare, diagrame Mermaid. Lipești direct în Google Docs, Gmail, Notion ori Slack fără asteriscuri rătăcite, diezuri, fundal închis din chat.
-• Tipărire PDF curată — salvează notele, rapoartele AI lungi ca PDF: mod multipagină sau continuu (Single-Page Continuous), portret / peisaj, 5 dimensiuni hârtie (A4, Letter, Legal, A3, A5), margini, spațiere linii — fără adrese web în colțuri.
+• Tipărire PDF curată — salvează markdown în pdf (markdown to pdf): multipagină sau continuu (Single-Page Continuous), portret / peisaj, 5 formate (A4, Letter, Legal, A3, A5), margini, interlinie — fără adrese web în colțuri.
 • Export Word (.docx) editabil — convertorul local generează fișiere .docx cu ecuații Word clicabile, editabile, grafice Mermaid integrate, casete bifare, cod evidențiat, tabele potrivite exact pe lățimea paginii.
 • Curățare AI, îmbinare fișiere — butonul Paste AI elimină automat etichetele citare, linkurile sandbox moarte de la 14+ platforme AI. Combină mai multe ciorne .md într-un singur raport cu întreruperi pagină, anteturi, subsoluri.
 • Foi Excel / Sheets, CSV, HTML sigur — plasează cursorul peste tabel, copiază rânduri pentru Excel / Sheets ori descarcă CSV păstrând diacriticele, chirilica. Exportă HTML curat fără scripturi nesigure.
@@ -51,6 +51,6 @@ Transformă notițele brute .md împreună cu răspunsurile de la ChatGPT, Claud
 — E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4400 chars (target: 4,100–4,500)
-- Total segmented words: 581
-- Max single-word density: `în` (11 occurrences, 1.89% < 2.80%)
+- Length: 4284 chars (target: 4,100–4,500)
+- Total segmented words: 563
+- Max single-word density: `în` (12 occurrences, 2.13% < 2.80%)

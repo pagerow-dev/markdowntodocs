@@ -7,12 +7,12 @@ Visualizador, Editor e Conversor Markdown: Google Docs, Word e PDF
 Visualizador e editor .md local. Converta Markdown e chats de IA para Google Docs, Word DOCX ou PDF em 1 clique.
 
 ## Full Description
-Transforme notas .md brutas junto a respostas IA do ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ plataformas IA) em documentos organizados direto pelo navegador Chrome. Criada para redatores, engenheiros, analistas, estudantes, reúne visualizador veloz, editor lado a lado, conversor offline — operação inteiramente local, sem envios externos, sem cadastro obrigatório.
+Transforme notas .md brutas junto a respostas IA do ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ plataformas IA) em documentos organizados direto pelo navegador Chrome. Criada para redatores, engenheiros, analistas, estudantes, reúne visualizador markdown veloz, editor markdown lado a lado, conversor offline — operação inteiramente local, sem envios externos, sem cadastro obrigatório.
 
 📄 Recursos principais & exportação
-• Ponte Google Docs / Rich Text — Um clique copia títulos estilizados, listas, tarefas, links, tabelas, fórmulas nítidas, gráficos Mermaid direto ao Google Docs, Gmail, Notion, Slack. Adeus asteriscos soltos, cerquilhas ou fundos escuros copiados dos chats IA.
-• Impressão PDF limpa — Exporte relatórios ou longas conversas IA em modo multipágina ou contínuo (Single-Page Continuous), retrato / paisagem, 5 tamanhos (A4, Letter, Legal, A3, A5), sem URLs indesejados nos cantos.
-• Word (.docx) editável — Gere localmente arquivos .docx contendo equações editáveis clicáveis no Word desktop, diagramas Mermaid embutidos, listas, código sombreado, tabelas ajustadas perfeitamente sem cortes.
+• Ponte Google Docs / Rich Text — Um clique copia títulos estilizados, listas, tarefas, links, tabelas, fórmulas nítidas, gráficos Mermaid direto ao Google Docs, Gmail, Notion, Slack — fluxo markdown google docs e ChatGPT para Google Docs sem asteriscos soltos, cerquilhas ou fundos escuros.
+• Impressão PDF limpa — Exporte markdown para pdf, md para pdf (markdown to pdf) em relatórios multipágina ou contínuos (Single-Page Continuous), retrato / paisagem, 5 tamanhos (A4, Letter, Legal, A3, A5), sem URLs nos cantos.
+• Word (.docx) editável — Converta markdown para word (.docx) localmente com equações editáveis clicáveis no Word desktop, diagramas Mermaid embutidos, listas, código sombreado, tabelas ajustadas sem cortes.
 • Limpeza IA & mesclagem — Paste AI remove tags de citação além de links sandbox quebrados vindos de 14+ plataformas IA; junte vários arquivos .md num único relatório com quebras, cabeçalhos, rodapés.
 • Planilhas & HTML seguro — Passe o mouse sobre qualquer tabela para copiar linhas ao Excel / Sheets ou baixar CSV preservando cirílico, acentos. Exporte HTML limpo sem scripts perigosos.
 • Abertura automática .md local — Veja notas file:// (ativando «Permitir acesso a URLs de arquivo») ou https://raw.githubusercontent.com/* pelo controle [Rendered | Raw].
@@ -51,6 +51,6 @@ Transforme notas .md brutas junto a respostas IA do ChatGPT, Claude, Gemini, Dee
 — E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4245 chars (target: 4,100–4,500)
-- Total segmented words: 568
-- Max single-word density: `ou` (13 occurrences, 2.29% < 2.80%)
+- Length: 4301 chars (target: 4,100–4,500)
+- Total segmented words: 579
+- Max single-word density: `ou` (12 occurrences, 2.07% < 2.80%)

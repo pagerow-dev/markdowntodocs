@@ -7,11 +7,11 @@ Visualizzatore, Editor e Convertitore Markdown: Google Docs, Word, PDF
 Visualizzatore ed editor .md locale. Converti Markdown e chat IA in Google Docs, Word DOCX, PDF o Rich Text.
 
 ## Full Description
-Trasforma note .md grezze insieme alle risposte IA da ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ piattaforme IA) in documenti curati dentro Chrome. Realizzata per scrittori, ingegneri, analisti, studenti, unisce visualizzatore rapido, editor a schermo diviso, convertitore offline — elaborazione completamente locale senza caricamenti né registrazioni.
+Trasforma note .md grezze insieme alle risposte IA da ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ piattaforme IA) in documenti curati dentro Chrome. Realizzata per scrittori, ingegneri, analisti, studenti, unisce visualizzatore Markdown, editor Markdown a schermo diviso e convertitore offline — elaborazione completamente locale senza caricamenti né registrazioni.
 
 📄 Funzioni chiave & esportazione
-• Ponte Google Docs / Rich Text — Un clic copia titoli formattati, elenchi, caselle, collegamenti, tabelle, formule nitide, grafici Mermaid verso Google Docs, Gmail, Notion, Slack. Addio asterischi sparsi oppure sfondi scuri copiati dalle chat IA.
-• Stampa PDF pulita — Esporta report o lunghe chat IA in modalità multipagina oppure continua (Single-Page Continuous), verticale / orizzontale, 5 formati (A4, Letter, Legal, A3, A5), zero indirizzi web agli angoli.
+• Ponte Markdown Google Docs / Rich Text — Un clic copia titoli formattati, elenchi, caselle, link, tabelle, formule e grafici Mermaid verso Google Docs, Gmail, Notion o Slack senza asterischi né sfondi scuri.
+• Stampa MD in PDF (Markdown to PDF) — Esporta report o chat IA in modalità multipagina o continua (Single-Page Continuous), verticale / orizzontale, 5 formati (A4, Letter, Legal, A3, A5), zero indirizzi web agli angoli.
 • Esportazione Word (.docx) modificabile — Crea localmente file .docx con equazioni Word cliccabili, modificabili, diagrammi Mermaid integrati, checklist, codice ombreggiato, tabelle adattate alla pagina.
 • Pulizia IA & unione file — Paste AI rimuove tag di citazione più link sandbox inattivi da 14+ piattaforme IA; unisci diversi file .md in un unico report con interruzioni, intestazioni, piè di pagina.
 • Fogli di calcolo & HTML sicuro — Passa sopra ogni tabella per copiare righe verso Excel / Sheets oppure scaricare CSV mantenendo cirillico, accenti. Esporta HTML pulito senza script rischiosi.
@@ -38,10 +38,10 @@ Trasforma note .md grezze insieme alle risposte IA da ChatGPT, Claude, Gemini, D
 1. Come aprire file Markdown locali dentro Chrome?
 — Apri chrome://extensions, clicca Dettagli sull'estensione, abilita «Consenti l'accesso agli URL dei file». I file file:// appariranno con [Rendered | Raw].
 
-2. Come portare formule verso Word modificabile?
+2. Come convertire Markdown in Word mantenendo formule e tabelle?
 — Premi Copy for Google Docs per testo formattato oppure scegli Word (.docx) con equazioni Word modificabili più tabelle adatte.
 
-3. Come salvare PDF senza tabelle tagliate?
+3. Come convertire Markdown in PDF senza tabelle tagliate?
 — Clicca PDF, abilita Grafica di sfondo, disattiva Intestazioni e piè di pagina, imposta Orizzontale o Single-Page Continuous.
 
 🔗 Collegamenti & supporto
@@ -51,6 +51,6 @@ Trasforma note .md grezze insieme alle risposte IA da ChatGPT, Claude, Gemini, D
 — Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4206 chars (target: 4,100–4,500)
-- Total segmented words: 554
-- Max single-word density: `file` (10 occurrences, 1.81% < 2.80%)
+- Length: 4217 chars (target: 4,100–4,500)
+- Total segmented words: 561
+- Max single-word density: `in` (10 occurrences, 1.78% < 2.80%)

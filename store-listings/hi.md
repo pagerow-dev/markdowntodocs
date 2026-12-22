@@ -7,12 +7,12 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 लोकल .md व्यूअर और एडिटर। Markdown और AI उत्तर को 1 क्लिक में Google Docs, Word DOCX और PDF में बदलें।
 
 ## Full Description
-कच्चे .md नोट्स एवं ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI प्लेटफ़ॉर्म) के उत्तरों को Chrome में सुथरे दस्तावेज़ों में बदलें। लेखकों, इंजीनियरों, विश्लेषकों, छात्रों के लिए तैयार यह Markdown व्यूअर, स्प्लिट-स्क्रीन एडिटर, ऑफ़लाइन कन्वर्टर पूरी तरह आपके डिवाइस पर काम करता है — बिना अपलोड या साइन-अप के।
+कच्चे .md नोट्स व ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI प्लेटफ़ॉर्म) उत्तरों को Chrome में सुथरे दस्तावेज़ बनाएं। यह Markdown व्यूअर, markdown editor व ऑफ़लाइन कन्वर्टर लेखकों, इंजीनियरों, छात्रों हेतु सीधे डिवाइस पर चलता है — बिना अपलोड या साइन-अप के।
 
 📄 मुख्य वर्कस्पेस और एक्सपोर्ट टूल
-• Google Docs व Rich Text ब्रिज — एक क्लिक में स्टाइल किए गए हेडिंग, सूची, चेकलिस्ट, लिंक, टेबल, शार्प फ़ॉर्मूले, Mermaid आरेख कॉपी करके Google Docs, Gmail, Notion या Slack में पेस्ट करें। न बिखरे तारे, न डार्क चैट बैकग्राउंड।
-• साफ़ PDF प्रिंटिंग — मल्टी-पेज अथवा Single-Page Continuous लेआउट (पोर्ट्रेट / लैंडस्केप, 5 पेपर आकार: A4, Letter, Legal, A3, A5) में रिपोर्ट प्रिंट करें; कोनों पर कोई वेबसाइट URL नहीं आता।
-• संपादन योग्य Word (.docx) एक्सपोर्ट — लोकल कन्वर्टर क्लिक करने लायक संपादन योग्य Word समीकरण, एम्बेड Mermaid चित्र, चेकलिस्ट, शेडेड कोड ब्लॉक, पेज-फ़िट टेबल सहित .docx फ़ाइलें बनाता है।
+• Google Docs ब्रिज (markdown to google docs) — एक क्लिक से हेडिंग, सूची, चेकलिस्ट, लिंक, टेबल, फ़ॉर्मूले, Mermaid आरेख Google Docs, Gmail, Notion, Slack में पेस्ट करें। न बिखरे तारे, न डार्क चैट बैकग्राउंड।
+• साफ़ PDF प्रिंटिंग (markdown to pdf) — मल्टी-पेज / Single-Page Continuous लेआउट (पोर्ट्रेट / लैंडस्केप, 5 पेपर आकार: A4, Letter, Legal, A3, A5) में रिपोर्ट प्रिंट करें; कोनों पर कोई वेबसाइट URL नहीं आता।
+• संपादन योग्य Word एक्सपोर्ट (md to docx, md to word) — लोकल कन्वर्टर संपादन योग्य Word समीकरण, Mermaid चित्र, चेकलिस्ट, शेडेड कोड व पेज-फ़िट टेबल सहित .docx फ़ाइलें बनाता है।
 • AI सफ़ाई तथा फ़ाइल मर्ज — Paste AI बटन 14+ AI प्लेटफ़ॉर्म के साइटेशन टैग, बेकार सैंडबॉक्स लिंक स्वतः हटाता है। कई .md फ़ाइलों को पेज ब्रेक, हेडर, फ़ुटर सहित एक रिपोर्ट में जोड़ें।
 • स्प्रेडशीट, सुरक्षित HTML — किसी टेबल पर होवर कर Excel / Sheets हेतु पंक्ति कॉपी करें या देवनागरी, सिरिलिक, एक्सेंट सुरक्षित रखते हुए CSV डाउनलोड करें। खतरनाक स्क्रिप्ट रहित स्वच्छ HTML निर्यात करें।
 • लोकल .md ऑटो-ओपन — लोकल file:// नोट्स ("फ़ाइल URL तक पहुंच की अनुमति दें" चालू करने पर) या https://raw.githubusercontent.com/* पृष्ठों को कॉम्पैक्ट [Rendered | Raw] टॉगल संग देखें।
@@ -43,14 +43,14 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 1. Chrome में .md फ़ाइल कैसे खोलें?
 — chrome://extensions खोलें, इस एक्सटेंशन पर विवरण दबाएं, फिर "फ़ाइल URL तक पहुंच की अनुमति दें" चालू करें। लोकल file:// नोट्स स्वतः [Rendered | Raw] संग खुलेंगे।
 
-2. Markdown को संपादन योग्य Word (.docx) में कैसे बदलें?
+2. Markdown को Word (.docx) में कैसे बदलें (markdown to word)?
 — रिच टेक्स्ट पेस्ट हेतु Google Docs कॉपी चुनें, अथवा संपादन योग्य समीकरण व टेबल पाने के लिए Word (.docx) चुनें।
 
 3. बिना कटे टेबल वाली PDF कैसे सहेजें?
 — PDF दबाएं, बैकग्राउंड ग्राफ़िक्स चालू करें, ब्राउज़र हेडर-फ़ुटर बंद करें, फिर लैंडस्केप या Single-Page Continuous चुनें।
 
 4. क्या मेरी गोपनीय चैट किसी सर्वर पर भेजी जाती है?
-— बिल्कुल नहीं। सारी रूपांतरण प्रक्रिया आपके अपने ब्राउज़र में संपन्न होती है।
+— बिल्कुल नहीं। संपूर्ण रूपांतरण आपके ब्राउज़र में ही होता है।
 
 🔗 लिंक व सहायता
 — वेबसाइट: https://markdowntodocs.com/
@@ -59,6 +59,6 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 — ईमेल: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4405 chars (target: 4,100–4,500)
-- Total segmented words: 691
-- Max single-word density: `में` (17 occurrences, 2.46% < 2.80%)
+- Length: 4331 chars (target: 4,100–4,500)
+- Total segmented words: 679
+- Max single-word density: `में` (15 occurrences, 2.21% < 2.80%)

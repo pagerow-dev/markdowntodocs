@@ -18,6 +18,11 @@ const BANNED_CONTENT_PATTERNS: Array<[RegExp, string]> = [
   [/Rated 4\.9/i, 'unverified rating claim'],
   [/\b(TODO|TBD|PLACEHOLDER)\b/, 'placeholder marker'],
   [/LemonSqueezy/i, 'internal billing vendor name'],
+  [/DataDoc Lab/i, 'old brand DataDoc Lab'],
+  [/WebUtilityStudio/i, 'old brand WebUtilityStudio'],
+  [/ZoroNext/i, 'old brand ZoroNext'],
+  [/Zero OAuth/i, 'banned phrase Zero OAuth'],
+  [/Zero Cloud Uploads/i, 'banned phrase Zero Cloud Uploads'],
   [/OOXML/i, 'low-level jargon OOXML'],
   [/OMML/i, 'low-level jargon OMML'],
   [/ClipboardItem/i, 'low-level jargon ClipboardItem'],
@@ -27,6 +32,8 @@ const BANNED_CONTENT_PATTERNS: Array<[RegExp, string]> = [
   [/zero cloud roundtrips/i, 'jargon zero cloud roundtrips'],
   [/#1\b/i, 'superlative #1'],
   [/\bbest\b/i, 'superlative best'],
+  [/\brecommended\b/i, 'superlative recommended'],
+  [/\bpremium\b/i, 'banned word premium'],
   [/microsoft/i, 'trademark microsoft'],
   [/free/i, 'promo word free'],
 ];
@@ -105,6 +112,29 @@ describe('Step 4: CWS 54 store listings, promo script & clean release ZIP', () =
         }
       }
     }
+  });
+
+  it('preserves all Semrush keywords across all 54 listings and natural Spanish "todo" in es_419.md', () => {
+    const genSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'generate-locales.mjs'), 'utf8');
+    const m1 = genSrc.match(/const LOCALE_META = (\{[\s\S]*?\n\});/);
+    const m2 = genSrc.match(/const SEMRUSH_EXTRA_KEYWORDS = (\{[\s\S]*?\n\});/);
+    expect(m1, 'LOCALE_META not found').toBeTruthy();
+    expect(m2, 'SEMRUSH_EXTRA_KEYWORDS not found').toBeTruthy();
+    const localeMeta = Function(`return ${m1![1]}`)() as Record<string, { localKeywords: string[] }>;
+    const extraKeywords = Function(`return ${m2![1]}`)() as Record<string, string[]>;
+
+    for (const loc of CWS_54_LOCALES) {
+      const kws = [...new Set([...(localeMeta[loc]?.localKeywords || []), ...(extraKeywords[loc] || [])])];
+      const md = fs.readFileSync(path.join(LISTINGS_DIR, `${loc}.md`), 'utf8');
+      const lower = md.toLowerCase();
+      for (const kw of kws) {
+        expect(lower, `${loc}.md missing Semrush keyword "${kw}"`).toContain(kw.toLowerCase());
+      }
+    }
+
+    const es419 = extractFullDescriptionFromMd(fs.readFileSync(path.join(LISTINGS_DIR, 'es_419.md'), 'utf8'));
+    expect(es419, 'es_419.md should use natural Spanish lowercase "todo"').toMatch(/\btodo\b/);
+    expect(es419, 'es_419.md must not contain uppercase placeholder TODO').not.toMatch(/\bTODO\b/);
   });
 
   it('keeps ru.md fully translated into natural Cyrillic without бесплатн* or English paragraphs', () => {

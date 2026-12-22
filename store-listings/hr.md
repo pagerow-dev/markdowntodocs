@@ -7,11 +7,11 @@ Markdown Preglednik i Uređivač: Pretvori u Docs, Word i PDF
 Lokalni .md preglednik i uređivač. Pretvorite Markdown i AI odgovore u Google Docs, Word DOCX ili PDF jednim klikom.
 
 ## Full Description
-Pretvorite sirove bilješke .md uz odgovore alata ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platformi) u uredne dokumente unutar preglednika Chrome. Brzi preglednik Markdown, podijeljeni uređivač, lokalni pretvarač za pisce, inženjere, analitičare, studente — obrada radi potpuno offline, bez slanja teksta na poslužitelje.
+Pretvorite sirove bilješke .md uz odgovore alata ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platformi) u uredne dokumente unutar preglednika Chrome. Brzi preglednik Markdown (markdown viewer), podijeljeni uređivač (markdown editor), lokalni pretvarač za pisce, inženjere, analitičare, studente — obrada radi potpuno offline, bez slanja teksta na poslužitelje.
 
 📄 Glavni alati, oblici izvoza
 • Most Google Docs, Rich Text — jedan klik kopira oblikovane naslove, popise, kontrolne liste, poveznice, pregledne tablice, oštre formule, dijagrame Mermaid. Zalijepite ravno u Google Docs, Gmail, Notion ili Slack bez suvišnih zvjezdica, ljestava, tamne pozadine.
-• Čisti ispis PDF — spremajte bilješke, dugačke AI razgovore kao PDF: višestranični ili kontinuirani prikaz (Single-Page Continuous), uspravno / vodoravno, 5 formata papira (A4, Letter, Legal, A3, A5), margine, prored — bez web adresa po kutovima.
+• Čisti ispis PDF — spremajte bilješke, dugačke AI razgovore kao PDF (markdown to pdf): višestranični ili kontinuirani prikaz (Single-Page Continuous), uspravno / vodoravno, 5 formata papira (A4, Letter, Legal, A3, A5), margine, prored — bez web adresa po kutovima.
 • Uredljivi izvoz Word (.docx) — lokalni pretvarač stvara .docx datoteke s klikabilnim, uredljivim jednadžbama Word, ugrađenim grafikonima Mermaid, potvrdnim okvirima, istaknutim kodom, tablicama prilagođenim širini stranice.
 • Čišćenje AI odgovora, spajanje datoteka — tipka Paste AI automatski uklanja citate, mrtve poveznice sa 14+ AI platformi. Spojite više nacrta .md u jedno izvješće uz prijelome stranica, zaglavlja, podnožja.
 • Tablice Excel / Sheets, CSV, siguran HTML — prijeđite mišem preko tablice, kopirajte retke za Excel / Sheets ili preuzmite CSV uz ispravnu latinicu, dijakritiku, ćirilicu. Izvezite čisti HTML bez rizičnih skripti.
@@ -51,6 +51,6 @@ Pretvorite sirove bilješke .md uz odgovore alata ChatGPT, Claude, Gemini, DeepS
 — E-pošta: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4336 chars (target: 4,100–4,500)
-- Total segmented words: 554
-- Max single-word density: `u` (10 occurrences, 1.81% < 2.80%)
+- Length: 4390 chars (target: 4,100–4,500)
+- Total segmented words: 561
+- Max single-word density: `u` (10 occurrences, 1.78% < 2.80%)

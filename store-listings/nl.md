@@ -7,12 +7,12 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 Lokale .md viewer en editor. Zet Markdown en AI-antwoorden lokaal om naar Google Docs, Word DOCX of PDF.
 
 ## Full Description
-Zet ruwe .md-notities plus AI-antwoorden uit ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-platformen) rechtstreeks binnen Chrome om naar strakke documenten. Ontwikkeld voor schrijvers, engineers, analisten, studenten: snelle viewer, split-screen editor, offline converter in één — volledig lokaal zonder uploads, zonder account.
+Zet ruwe .md-notities plus AI-antwoorden uit ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-platformen) rechtstreeks binnen Chrome om naar strakke documenten. Ontwikkeld voor schrijvers, engineers, analisten, studenten: snelle Markdown Viewer, split-screen Markdown Editor en offline Markdown Converter in één — volledig lokaal zonder uploads, zonder account.
 
 📄 Kernfuncties & export
-• Google Docs / Rich Text-brug — Kopieer met één klik koppen, lijsten, checklists, links, tabellen, scherpe formules, Mermaid-diagrammen rechtstreeks naar Google Docs, Gmail, Notion, Slack. Geen losse sterretjes of donkere chatachtergronden meer.
-• Strakke PDF-afdruk — Exporteer rapporten of lange AI-gesprekken meerpagina of doorlopend (Single-Page Continuous), staand / liggend, 5 papierformaten (A4, Letter, Legal, A3, A5), zonder hoek-URL's.
-• Bewerkbare Word (.docx)-export — Maak lokaal .docx-bestanden met klikbare, bewerkbare Word-vergelijkingen, ingesloten Mermaid-schema's, checklists, geschaduwde codeblokken, passend gemaakte tabellen.
+• Markdown Google Docs / Rich Text-brug — Kopieer met één klik koppen, lijsten, checklists, links, tabellen, formules en Mermaid-diagrammen naar Google Docs, Gmail, Notion of Slack zonder losse sterretjes.
+• Markdown naar PDF (MD naar PDF) — Exporteer rapporten of lange AI-gesprekken meerpagina of doorlopend (Single-Page Continuous), staand / liggend, 5 papierformaten (A4, Letter, Legal, A3, A5), zonder hoek-URL's.
+• Markdown naar Word (.docx)-export — Maak lokaal bewerkbare .docx-bestanden met klikbare vergelijkingen, ingesloten Mermaid-schema's, checklists, geschaduwde codeblokken en passende tabellen.
 • AI-opschoning & samenvoegen — Paste AI verwijdert citaatlabels plus dode sandbox-links van 14+ AI-platformen automatisch; voeg meerdere .md-bestanden samen tot één verslag met pagina-einden, kop-, voetteksten.
 • Spreadsheets & veilige HTML — Beweeg over elke tabel om rijen naar Excel / Sheets te kopiëren of CSV te downloaden met behoud van Cyrillisch, accenten. Exporteer schone HTML zonder onveilige scripts.
 • Lokale .md auto-openen — Bekijk lokale file://-bestanden (na inschakelen van 'Toegang tot bestands-URL's toestaan') of https://raw.githubusercontent.com/* via [Rendered | Raw].
@@ -41,7 +41,7 @@ Zet ruwe .md-notities plus AI-antwoorden uit ChatGPT, Claude, Gemini, DeepSeek, 
 2. Hoe converteer ik formules naar bewerkbaar Word?
 — Gebruik Copy for Google Docs voor Rich Text of kies Word (.docx) voor bewerkbare Word-vergelijkingen plus tabellen.
 
-3. Hoe print ik PDF zonder afgesneden tabellen?
+3. Hoe print ik Markdown to PDF zonder afgesneden tabellen?
 — Klik PDF, zet Achtergrondafbeeldingen aan, zet Kop- en voetteksten uit, kies Liggend of Single-Page Continuous.
 
 🔗 Links & ondersteuning
@@ -51,6 +51,6 @@ Zet ruwe .md-notities plus AI-antwoorden uit ChatGPT, Claude, Gemini, DeepSeek, 
 — E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4223 chars (target: 4,100–4,500)
-- Total segmented words: 548
-- Max single-word density: `of` (11 occurrences, 2.01% < 2.80%)
+- Length: 4227 chars (target: 4,100–4,500)
+- Total segmented words: 554
+- Max single-word density: `of` (11 occurrences, 1.99% < 2.80%)

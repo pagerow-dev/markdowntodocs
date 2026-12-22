@@ -7,11 +7,11 @@ Markdown વ્યૂઅર અને એડિટર: Google Docs, Word અન�
 લોકલ .md વ્યૂઅર અને એડિટર. 1 ક્લિકમાં Markdown અને AI જવાબોને Google Docs, Word DOCX કે PDF માં ફેરવો.
 
 ## Full Description
-કાચી .md નોંધો તથા ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI પ્લેટફોર્મ) ના જવાબોને Chrome માં સુઘડ દસ્તાવેજોમાં ફેરવો. લેખકો, એન્જિનિયરો, વિશ્લેષકો, વિદ્યાર્થીઓ માટે બનેલું આ Markdown વ્યૂઅર, સ્પ્લિટ-સ્ક્રીન એડિટર, ઓફલાઇન કન્વર્ટર સંપૂર્ણપણે તમારા બ્રાઉઝરમાં ચાલે છે — અપલોડ કે સાઇન-અપ વિના.
+કાચી .md નોંધો તથા ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI પ્લેટફોર્મ) ના જવાબોને Chrome માં સુઘડ દસ્તાવેજોમાં ફેરવો. લેખકો, એન્જિનિયરો, વિશ્લેષકો, વિદ્યાર્થીઓ માટે બનેલું આ Markdown વ્યૂઅર (markdown viewer), સ્પ્લિટ-સ્ક્રીન એડિટર (markdown editor), ઓફલાઇન કન્વર્ટર સંપૂર્ણપણે તમારા બ્રાઉઝરમાં ચાલે છે — અપલોડ કે સાઇન-અપ વિના.
 
 📄 મુખ્ય વર્કસ્પેસ અને એક્સપોર્ટ ટૂલ્સ
 • Google Docs અને Rich Text બ્રિજ — એક ક્લિકથી સ્ટાઇલ કરેલા હેડિંગ, યાદી, ચેકલિસ્ટ, લિંક, ટેબલ, સ્પષ્ટ સૂત્રો, Mermaid આકૃતિઓ કોપી કરી Google Docs, Gmail, Notion કે Slack માં પેસ્ટ કરો. વધારાના તારા કે ડાર્ક બેકગ્રાઉન્ડ વગર.
-• સ્વચ્છ PDF પ્રિન્ટિંગ — મલ્ટી-પેજ અથવા Single-Page Continuous લેઆઉટ (પોર્ટ્રેટ / લેન્ડસ્કેપ, 5 કાગળના માપ: A4, Letter, Legal, A3, A5) માં રિપોર્ટ સાચવો; ખૂણામાં કોઈ વેબસાઇટ URL છપાતું નથી.
+• સ્વચ્છ PDF પ્રિન્ટિંગ (markdown to pdf) — મલ્ટી-પેજ અથવા Single-Page Continuous લેઆઉટ (પોર્ટ્રેટ / લેન્ડસ્કેપ, 5 કાગળના માપ: A4, Letter, Legal, A3, A5) માં રિપોર્ટ સાચવો; ખૂણામાં કોઈ વેબસાઇટ URL છપાતું નથી.
 • એડિટેબલ Word (.docx) એક્સપોર્ટ — લોકલ કન્વર્ટર ક્લિક કરીને સુધારી શકાય તેવા Word સમીકરણો, એમ્બેડ Mermaid ચિત્રો, ચેકલિસ્ટ, શેડેડ કોડ, પેજમાં બેસે તેવા ટેબલ સાથે .docx ફાઇલો બનાવે છે.
 • AI સફાઈ તથા ફાઇલ મર્જ — Paste AI બટન 14+ AI પ્લેટફોર્મના સાઇટેશન ટેગ, બિનઉપયોગી સેન્ડબોક્સ લિંક આપોઆપ દૂર કરે છે. અનેક .md ફાઇલોને પેજ બ્રેક, હેડર, ફુટર સાથે એક રિપોર્ટમાં જોડો.
 • સ્પ્રેડશીટ અને સુરક્ષિત HTML — કોઈપણ ટેબલ પર હોવર કરીને Excel / Sheets માટે હરોળ કોપી કરો અથવા ગુજરાતી, સિરિલિક, ઉચ્ચારચિહ્નો જાળવી CSV ડાઉનલોડ કરો. અસુરક્ષિત સ્ક્રિપ્ટ વગર શુદ્ધ HTML નિકાસ કરો.
@@ -59,6 +59,6 @@ Markdown વ્યૂઅર અને એડિટર: Google Docs, Word અન�
 — ઇમેઇલ: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4303 chars (target: 4,100–4,500)
-- Total segmented words: 644
-- Max single-word density: `છે` (12 occurrences, 1.86% < 2.80%)
+- Length: 4357 chars (target: 4,100–4,500)
+- Total segmented words: 651
+- Max single-word density: `છે` (12 occurrences, 1.84% < 2.80%)

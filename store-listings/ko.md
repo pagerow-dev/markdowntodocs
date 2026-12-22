@@ -7,11 +7,11 @@
 로컬 .md 뷰어 및 편집기. 마크다운과 AI 답변을 클릭 한 번으로 Google 문서, Word DOCX, PDF로 변환하세요.
 
 ## Full Description
-원본 .md 메모와 ChatGPT·Claude·Gemini·DeepSeek·Mistral·Perplexity·Copilot·Qwen·Kimi 등 14+ AI 플랫폼 응답을 Chrome 안에서 깔끔한 문서로 완성하는 로컬 스튜디오입니다. 작가·개발자·분석가·학생용으로 설계된 빠른 뷰어·분할 편집기·오프라인 변환기 결합형이며, 업로드나 가입 없이 바로 작동합니다.
+원본 .md 메모와 ChatGPT·Claude·Gemini·DeepSeek·Mistral·Perplexity·Copilot·Qwen·Kimi 등 14+ AI 플랫폼 응답을 Chrome 안에서 깔끔한 문서로 완성하는 로컬 스튜디오입니다. 작가·개발자·분석가·학생용으로 설계된 빠른 마크다운 뷰어(Markdown Viewer)·분할 마크다운 에디터(Markdown Editor)·오프라인 변환기 결합형이며, 업로드나 가입 없이 바로 작동합니다.
 
 📄 핵심 작업 공간 및 내보내기
 • Google 문서 및 서식 텍스트 브리지 — 클릭 한 번으로 제목·목록·체크리스트·링크·깔끔한 표·선명한 수식·Mermaid 도표를 서식 그대로 복사합니다. Google Docs·Gmail·Notion·Slack 붙여넣기 시 별표·해시 기호·어두운 배경이 남지 않습니다.
-• 깔끔한 PDF 인쇄 — 다중 페이지 모드와 단일 페이지 연속 모드(Single-Page Continuous) 지원. 5가지 용지 규격(A4, Letter, Legal, A3, A5), 세로/가로 방향, 여백·줄 간격 조정이 가능하며 모서리에 불필요한 웹 주소가 찍히지 않습니다.
+• 깔끔한 PDF 인쇄(Markdown to PDF) — 다중 페이지 모드와 단일 페이지 연속 모드(Single-Page Continuous) 지원. 5가지 용지 규격(A4, Letter, Legal, A3, A5), 세로/가로 방향, 여백·줄 간격 조정이 가능하며 모서리에 불필요한 웹 주소가 찍히지 않습니다.
 • 편집형 Word(.docx) 변환 — 로컬 생성 .docx 파일에는 데스크톱 Word에서 클릭 수정되는 편집형 수식, 삽입형 Mermaid 도표, 체크리스트, 음영 코드 블록, 페이지 맞춤 표가 담깁니다.
 • AI 정리 및 파일 병합 — Paste AI는 14+ AI 플랫폼 인용 태그·깨진 샌드박스 링크·불필요한 장식을 자동 제거합니다. 여러 .md 초안을 페이지 나누기·머리글·바닥글과 함께 단일 보고서로 합칠 수 있습니다.
 • 스프레드시트 및 안전 HTML — 표에 마우스를 올리면 Excel / Sheets 행 복사 또는 키릴 문자·악센트가 보존되는 CSV 다운로드가 가능합니다. 위험 스크립트를 제거한 HTML 내보내기도 지원합니다.
@@ -52,10 +52,10 @@
 1. Chrome에서 로컬 .md 파일을 여는 법은?
 — chrome://extensions 접속 → ‘세부정보’ → ‘파일 URL에 대한 액세스 허용’ 활성화. 이후 file:// 메모가 [Rendered | Raw]로 자동 표시됩니다.
 
-2. Markdown을 Word(.docx)·Google 문서로 옮기려면?
+2. 마크다운 워드 변환이나 Google 문서 이동은 어떻게 하나요?
 — 웹 붙여넣기는 Google Docs 복사, 수식·표 직접 수정은 Word(.docx) 내보내기를 고르세요.
 
-3. PDF 표 잘림·모서리 주소 해결법은?
+3. 마크다운 PDF 변환(Markdown PDF 변환) 시 표 잘림·모서리 주소 해결법은?
 — 인쇄 창에서 ‘배경 그래픽’ 켜기, ‘머리글 및 바닥글’ 끄기 후 가로 방향이나 Single-Page Continuous를 선택하세요.
 
 4. 007 코드가 Excel / Sheets에서 7로 바뀐다면?
@@ -86,6 +86,6 @@
 — 이메일: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4176 chars (target: 4,100–4,500)
-- Total segmented words: 884
-- Max single-word density: `로` (13 occurrences, 1.47% < 2.80%)
+- Length: 4261 chars (target: 4,100–4,500)
+- Total segmented words: 900
+- Max single-word density: `로` (13 occurrences, 1.44% < 2.80%)

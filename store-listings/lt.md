@@ -7,11 +7,11 @@ Markdown Peržiūra ir Redaktorius: Į Google Docs, Word ir PDF
 Vietinė .md peržiūra ir redaktorius. Konvertuokite Markdown ir AI atsakymus į Google Docs, Word DOCX ar PDF vienu paspaudimu.
 
 ## Full Description
-Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformų) tvarkingais dokumentais Chrome naršyklėje. Rašytojams, inžinieriams, analitikams, studentams skirtas plėtinys jungia greitą Markdown peržiūrą, skaityklę, dvilangį redaktorių bei vietinį konverterį — viskas vyksta kompiuteryje be įkėlimų.
+Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformų) tvarkingais dokumentais Chrome naršyklėje. Rašytojams, inžinieriams, analitikams, studentams skirtas plėtinys jungia greitą peržiūrą (markdown viewer), skaityklę, dvilangį redaktorių (markdown editor) bei vietinį konverterį — viskas vyksta kompiuteryje be įkėlimų.
 
 📄 Darbo erdvė & eksportas
 • Google Docs & Rich Text tiltas — Vienu paspaudimu nukopijuokite antraštes, sąrašus, kontrolinius sąrašus, nuorodas, lenteles, formules, Mermaid schemas tiesiai Google Docs, Gmail, Notion / Slack aplinkai be žvaigždučių ar tamsaus fono.
-• Tvarkingas PDF spausdinimas — Eksportuokite ataskaitas PDF formatu kelių puslapių ar ištisiniu Single-Page Continuous maketu (stačias / gulsčias, 5 popieriaus dydžiai: A4, Letter, Legal, A3, A5) be adresų kampuose.
+• Tvarkingas PDF spausdinimas (markdown to pdf) — Eksportuokite ataskaitas PDF formatu kelių puslapių ar ištisiniu Single-Page Continuous maketu (stačias / gulsčias, 5 popieriaus dydžiai: A4, Letter, Legal, A3, A5) be adresų kampuose.
 • Redaguojamas Word (.docx) eksportas — Kuria vietinius .docx failus su redaguojamomis Word lygtimis, įterptomis Mermaid diagramomis, kontroliniais sąrašais, paryškintu kodu, lape telpančiomis lentelėmis.
 • AI valymas & failų jungimas — Paste AI pašalina citatų žymas, negyvas smėliadėžės nuorodas iš 14+ platformų. Sujunkite kelis .md failus ataskaitai su puslapių lūžiais, antraštėmis, poraštėmis.
 • Lentelės & saugus HTML — Kopijuokite eilutes Excel / Sheets programoms; atsisiųskite CSV išsaugant kirilicą, diakritinius ženklus. Eksportuokite švarų HTML be nesaugių scenarijų.
@@ -53,6 +53,6 @@ Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT,
 — El. paštas: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4300 chars (target: 4,100–4,500)
-- Total segmented words: 501
-- Max single-word density: `be` (7 occurrences, 1.40% < 2.80%)
+- Length: 4345 chars (target: 4,100–4,500)
+- Total segmented words: 507
+- Max single-word density: `be` (7 occurrences, 1.38% < 2.80%)

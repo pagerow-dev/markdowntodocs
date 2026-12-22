@@ -7,11 +7,11 @@ Markdown-katselu & Editori: Muunna Docs-, Word- & PDF-muotoon
 Paikallinen .md-katselin ja editori. Muunna Markdown ja AI-vastaukset Google Docs-, Word DOCX- tai PDF-tiedostoksi.
 
 ## Full Description
-Muunna raa’at .md-muistiinpanot sekä tekoälyvastaukset palveluista ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ tekoälyalustaa) siisteiksi asiakirjoiksi Chromessa. Kirjoittajille, kehittäjille, analyytikoille, opiskelijoille tehty laajennus yhdistää nopean Markdown-katseluohjelman, lukunäkymän, jaetun ruudun muokkaimen ynnä paikallisen muuntimen — toimii täysin selaimessa ilman pilvilatauksia.
+Muunna raa’at .md-muistiinpanot sekä tekoälyvastaukset palveluista ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ tekoälyalustaa) siisteiksi asiakirjoiksi Chromessa. Kirjoittajille, kehittäjille, analyytikoille, opiskelijoille tehty laajennus yhdistää nopean Markdown-katseluohjelman (markdown viewer), lukunäkymän, jaetun muokkaimen (markdown editor) ynnä paikallisen muuntimen — toimii täysin selaimessa ilman pilvilatauksia.
 
 📄 Työtila & vientityökalut
 • Google Docs- & Rich Text -silta — Kopioi otsikot, luettelot, tarkistuslistat, linkit, taulukot, kaavat, Mermaid-kaaviot yhdellä napsautuksella Google Docsiin, Gmailiin, Notioniin tai Slackiin ilman tähtiä, risuaitoja, tummia taustoja.
-• Siisti PDF-tulostus — Tallenna raportit PDF-muodossa monisivuisena tai jatkuvana Single-Page Continuous -asetteluna (pysty / vaaka, 5 paperikokoa: A4, Letter, Legal, A3, A5) ilman nurkkien osoitteita.
+• Siisti PDF-tulostus — Tallenna raportit PDF-muodossa (markdown to pdf) monisivuisena tai jatkuvana Single-Page Continuous -asetteluna (pysty / vaaka, 5 paperikokoa: A4, Letter, Legal, A3, A5) ilman nurkkien osoitteita.
 • Muokattava Word (.docx) -vienti — Tuottaa paikallisesti .docx-tiedostoja napsautettavilla, muokattavilla yhtälöillä, upotetuilla Mermaid-kaavioilla, tarkistuslistoilla, sävytetyllä koodilla, sivun leveyteen sopivilla taulukoilla.
 • Tekoälysiivous & yhdistäminen — Paste AI poistaa viitemerkinnät, kuolleet hiekkalaatikkolinkit 14+ alustalta. Yhdistä useita .md-tiedostoja yhdeksi raportiksi sivunvaihdoilla, ylä-/alatunnisteilla.
 • Taulukot & turvallinen HTML — Kopioi Excel / Sheets -rivejä suoraan taulukosta; lataa CSV kyrilliset merkit, tarkkeet säilyttäen. Vie puhdas HTML ilman haitallisia komentosarjoja.
@@ -53,6 +53,6 @@ Muunna raa’at .md-muistiinpanot sekä tekoälyvastaukset palveluista ChatGPT, 
 — Sähköposti: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4311 chars (target: 4,100–4,500)
-- Total segmented words: 465
-- Max single-word density: `ilman` (7 occurrences, 1.51% < 2.80%)
+- Length: 4358 chars (target: 4,100–4,500)
+- Total segmented words: 471
+- Max single-word density: `ilman` (7 occurrences, 1.49% < 2.80%)

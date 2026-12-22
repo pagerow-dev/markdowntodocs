@@ -7,11 +7,11 @@ Markdown ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ: Google Docs, Wor
 ಸ್ಥಳೀಯ .md ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ. Markdown ಮತ್ತು AI ಪಠ್ಯವನ್ನು 1 ಕ್ಲಿಕ್‌ನಲ್ಲಿ Google Docs, Word DOCX, PDF ಆಗಿ ಬದಲಿಸಿ.
 
 ## Full Description
-ಕಚ್ಚಾ .md ಟಿಪ್ಪಣಿ, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI ವೇದಿಕೆಗಳು) ಉತ್ತರಗಳನ್ನು Chrome ನಲ್ಲಿ ಅಚ್ಚುಕಟ್ಟಾದ ದಾಖಲೆಗಳಾಗಿಸಿ. ಬರಹಗಾರರು, ಎಂಜಿನಿಯರ್‌ಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ರೂಪಿಸಿದ Markdown ವೀಕ್ಷಕ, ಸ್ಪ್ಲಿಟ್-ಸ್ಕ್ರೀನ್ ಸಂಪಾದಕ, ಆಫ್‌ಲೈನ್ ಪರಿವರ್ತಕ ಪೂರ್ಣವಾಗಿ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ — ಅಪ್‌ಲೋಡ್, ನೋಂದಣಿ ಇಲ್ಲದೆ.
+ಕಚ್ಚಾ .md ಟಿಪ್ಪಣಿ, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI ವೇದಿಕೆಗಳು) ಉತ್ತರಗಳನ್ನು Chrome ನಲ್ಲಿ ಅಚ್ಚುಕಟ್ಟಾದ ದಾಖಲೆಗಳಾಗಿಸಿ. ಬರಹಗಾರರು, ಎಂಜಿನಿಯರ್‌ಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ರೂಪಿಸಿದ Markdown ವೀಕ್ಷಕ (markdown viewer), ಸ್ಪ್ಲಿಟ್-ಸ್ಕ್ರೀನ್ ಸಂಪಾದಕ (markdown editor), ಆಫ್‌ಲೈನ್ ಪರಿವರ್ತಕ ಪೂರ್ಣವಾಗಿ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ — ಅಪ್‌ಲೋಡ್, ನೋಂದಣಿ ಇಲ್ಲದೆ.
 
 📄 ಕಾರ್ಯಸ್ಥಳ, ರಫ್ತು ಸಾಧನಗಳು
 • Google Docs, Rich Text — ಒಂದೇ ಕ್ಲಿಕ್‌ನಲ್ಲಿ ಶೀರ್ಷಿಕೆ, ಪಟ್ಟಿ, ಚೆಕ್‌ಲಿಸ್ಟ್, ಲಿಂಕ್, ಕೋಷ್ಟಕ, ಸೂತ್ರ, Mermaid ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಿ Google Docs, Gmail, Notion, Slack ಗೆ ಅಂಟಿಸಿ; ನಕ್ಷತ್ರ ಚಿಹ್ನೆ, ಗಾಢ ಹಿನ್ನೆಲೆ ಇರುವುದಿಲ್ಲ.
-• ಶುದ್ಧ PDF ಮುದ್ರಣ — ಬಹು-ಪುಟ ಅಥವಾ Single-Page Continuous (ಪೋರ್ಟ್ರೇಟ್ / ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್, 5 ಕಾಗದ ಗಾತ್ರ: A4, Letter, Legal, A3, A5); ಮೂಲೆಗಳಲ್ಲಿ URL ಬರುವುದಿಲ್ಲ.
+• ಶುದ್ಧ PDF ಮುದ್ರಣ (markdown to pdf) — ಬಹು-ಪುಟ ಅಥವಾ Single-Page Continuous (ಪೋರ್ಟ್ರೇಟ್ / ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್, 5 ಕಾಗದ ಗಾತ್ರ: A4, Letter, Legal, A3, A5); ಮೂಲೆಗಳಲ್ಲಿ URL ಬರುವುದಿಲ್ಲ.
 • ಸಂಪಾದಿಸಬಹುದಾದ Word (.docx) — ಸ್ಥಳೀಯ ಪರಿವರ್ತಕವು ತಿದ್ದುಪಡಿ ಮಾಡಬಹುದಾದ Word ಸಮೀಕರಣ, Mermaid ಚಿತ್ರ, ಚೆಕ್‌ಲಿಸ್ಟ್, ಶೇಡ್ ಕೋಡ್, ಹೊಂದಿಕೊಳ್ಳುವ ಕೋಷ್ಟಕಗಳ .docx ಕಡತ ಸೃಷ್ಟಿಸುತ್ತದೆ.
 • AI ಸ್ವಚ್ಛತೆ, ವಿಲೀನ — Paste AI 14+ AI ವೇದಿಕೆಗಳ ಉಲ್ಲೇಖ ಟ್ಯಾಗ್, ನಿಷ್ಕ್ರಿಯ ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಲಿಂಕ್ ತೆಗೆಯುತ್ತದೆ. ಹಲವು .md ಕಡತಗಳನ್ನು ಪುಟ ವಿಭಜನೆ, ಶಿರೋಲೇಖ, ಅಡಿಲೇಖದೊಂದಿಗೆ ಒಗ್ಗೂಡಿಸಿ.
 • ಸ್ಪ್ರೆಡ್‌ಶೀಟ್, HTML — ಕೋಷ್ಟಕದ ಮೇಲೆ ಹೋವರ್ ಮಾಡಿ Excel / Sheets ಗೆ ಸಾಲು ನಕಲಿಸಿ ಅಥವಾ ಕನ್ನಡ, ಸಿರಿಲಿಕ್ ಉಳಿಸಿ CSV ಪಡೆಯಿರಿ. ಅಸುರಕ್ಷಿತ ಸ್ಕ್ರಿಪ್ಟ್ ಇಲ್ಲದ HTML ರಫ್ತು.
@@ -65,6 +65,6 @@ Markdown ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ: Google Docs, Wor
 — ಇಮೇಲ್: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4299 chars (target: 4,100–4,500)
-- Total segmented words: 532
-- Max single-word density: `word` (8 occurrences, 1.50% < 2.80%)
+- Length: 4353 chars (target: 4,100–4,500)
+- Total segmented words: 539
+- Max single-word density: `word` (8 occurrences, 1.48% < 2.80%)

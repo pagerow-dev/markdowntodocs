@@ -7,11 +7,11 @@ Markdown Viewer, Editor at Converter sa Google Docs, Word at PDF
 Lokal na .md viewer at editor. I-convert ang Markdown at AI chat sa Google Docs, Word DOCX, PDF o Rich Text sa 1 click.
 
 ## Full Description
-Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform). Para ito sa manunulat, engineer, analyst, estudyante — pinagsasama fast viewer, split-screen editor, offline converter. Lokal lahat ng proseso, walang upload sa server.
+Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform). Para ito sa manunulat, engineer, analyst, estudyante — pinagsasama ang Markdown viewer, split-screen Markdown editor, offline converter. Lokal lahat ng proseso, walang upload sa server.
 
 📄 Workspace & Export Tools
 • Google Docs & Rich Text Bridge — Isang click para kopyahin styled heading, list, checklist, link, table, formula, Mermaid chart patungong Google Docs, Gmail, Notion, Slack nang walang ligaw asterisk.
-• Malinis PDF Printing — Mag-save ulat gamit Multi-Page o Single-Page Continuous layout (Portrait / Landscape, 5 sukat papel: A4, Letter, Legal, A3, A5) nang walang website URL sulok.
+• Malinis PDF Printing (Markdown to PDF) — Mag-save ulat gamit Multi-Page o Single-Page Continuous layout (Portrait / Landscape, 5 sukat papel: A4, Letter, Legal, A3, A5) nang walang website URL sulok.
 • Editable Word (.docx) Export — Lumilikha lokal converter ng .docx file na may clickable editable Word equation, Mermaid chart, checklist, shaded code block, table sakto pahina.
 • AI Cleanup & File Merge — Kusang tinatanggal ni Paste AI citation tag pati sirang sandbox link mula 14+ AI platform; pagsamahin maraming .md draft tungo iisang ulat (page break, header, footer).
 • Spreadsheet & Ligtas HTML — Itapat cursor ibabaw table para row copy Excel / Sheets o CSV download nananatiling buo Cyrillic plus accent marks. May safe HTML export din nang walang delikado script.
@@ -60,6 +60,6 @@ Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, 
 — Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4314 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `lokal` (8 occurrences, 1.32% < 2.80%)
+- Length: 4349 chars (target: 4,100–4,500)
+- Total segmented words: 610
+- Max single-word density: `lokal` (8 occurrences, 1.31% < 2.80%)

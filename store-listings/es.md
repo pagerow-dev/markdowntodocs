@@ -7,15 +7,15 @@ Visor, Editor y Conversor Markdown a Google Docs, Word y PDF
 Visor y editor .md local. Convierte Markdown y chats de IA a Google Docs, Word DOCX, PDF o texto enriquecido.
 
 ## Full Description
-Convierte notas .md sin formato junto a respuestas IA de ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ plataformas IA) en documentos limpios dentro del navegador Chrome. Pensada para redactores, ingenieros, analistas, estudiantes, combina visor ágil, editor dividido, conversor offline — procesamiento totalmente local sin subidas ni registros.
+Convierte notas .md sin formato junto a respuestas IA de ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ plataformas IA) en documentos limpios dentro del navegador Chrome. Pensada para redactores, ingenieros, analistas, estudiantes, combina visor Markdown, editor Markdown dividido y conversor offline — procesamiento totalmente local sin subidas ni registros.
 
 📄 Funciones principales & exportación
-• Puente Google Docs / Rich Text — Un clic copia encabezados estilizados, listas, tareas, enlaces, tablas, fórmulas nítidas, gráficos Mermaid hacia Google Docs, Gmail, Notion, Slack. Olvídate del fondo oscuro del chat o asteriscos sueltos al pegar.
-• Impresión PDF impecable — Exporta informes o extensos chats IA en modo multipágina o continuo (Single-Page Continuous), vertical / horizontal, 5 tamaños (A4, Letter, Legal, A3, A5), sin direcciones web en las esquinas.
-• Word (.docx) editable — Genera localmente archivos .docx con ecuaciones Word editables al clic, diagramas Mermaid incrustados, casillas, bloques de código sombreados, tablas ajustadas al ancho del papel.
+• Puente Markdown Google Docs / Rich Text — Ideal para pasar ChatGPT a Google Docs: un clic copia encabezados, listas, tareas, enlaces, tablas, fórmulas y gráficos Mermaid hacia Google Docs, Gmail, Notion o Slack sin asteriscos ni fondos oscuros.
+• Impresión Markdown a PDF (MD a PDF) — Exporta informes o chats IA en modo multipágina o continuo (Single-Page Continuous), vertical / horizontal, 5 tamaños (A4, Letter, Legal, A3, A5), sin URLs en las esquinas.
+• Markdown a Word (.docx) editable — Genera archivos .docx locales con ecuaciones editables al clic, diagramas Mermaid, casillas, código sombreado y tablas ajustadas al ancho del papel.
 • Limpieza IA & fusión — Paste AI elimina citas residuales más enlaces sandbox rotos desde 14+ plataformas IA; combina varios archivos .md creando un único informe con saltos, encabezados, pies.
 • Hojas de cálculo & HTML seguro — Pasa el cursor sobre cualquier tabla para copiar filas hacia Excel / Sheets o bajar CSV conservando cirílico, tildes. Exporta HTML limpio sin scripts peligrosos.
-• Apertura automática de .md locales — Visualiza archivos file:// (tras activar «Permitir acceso a URL de archivo») o páginas https://raw.githubusercontent.com/* con el selector [Rendered | Raw].
+• Abrir archivo MD local — Visualiza file:// (tras activar «Permitir acceso a URL de archivo») o páginas https://raw.githubusercontent.com/* con el selector [Rendered | Raw].
 
 ⚡ Flujo local en cuatro pasos
 1. Pulsa el icono rojo M↓ en la barra superior para abrir una pestaña limpia.
@@ -38,10 +38,10 @@ Convierte notas .md sin formato junto a respuestas IA de ChatGPT, Claude, Gemini
 1. ¿Cómo abrir un archivo Markdown local en Chrome?
 — Abre chrome://extensions, entra en Detalles de esta extensión, activa «Permitir acceso a URL de archivo». Los .md locales file:// se abrirán usando [Rendered | Raw].
 
-2. ¿Cómo pasar fórmulas a Word editable sin romper tablas?
+2. ¿Cómo convertir Markdown a Word sin romper fórmulas ni tablas?
 — Pulsa Copy for Google Docs para texto enriquecido o elige Word (.docx) obteniendo ecuaciones editables más tablas ajustadas.
 
-3. ¿Cómo exportar PDF sin cortar tablas anchas?
+3. ¿Cómo convertir Markdown a PDF (markdown to pdf) sin cortar tablas anchas?
 — Pulsa PDF, activa Gráficos de fondo, desactiva Encabezados y pies, elige Horizontal o Single-Page Continuous.
 
 🔗 Enlaces & soporte
@@ -52,5 +52,5 @@ Convierte notas .md sin formato junto a respuestas IA de ChatGPT, Claude, Gemini
 
 ## SEO Metrics
 - Length: 4250 chars (target: 4,100–4,500)
-- Total segmented words: 576
-- Max single-word density: `de` (12 occurrences, 2.08% < 2.80%)
+- Total segmented words: 585
+- Max single-word density: `en` (12 occurrences, 2.05% < 2.80%)

@@ -7,11 +7,11 @@ Penampil & Editor Markdown: Konversi ke Docs, Word & PDF
 Penampil dan editor .md lokal. Ubah Markdown dan teks AI ke Google Docs, Word DOCX, PDF, atau Rich Text dalam 1 klik.
 
 ## Full Description
-Ubah catatan .md mentah plus balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, maupun Kimi (14+ platform AI) menjadi dokumen rapi dalam Chrome. Dirancang bagi penulis, insinyur, analis, serta pelajar — memadukan penampil cepat, editor layar terpisah, dan konverter luring secara lokal tanpa unggahan server.
+Ubah catatan .md mentah plus balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, maupun Kimi (14+ platform AI) menjadi dokumen rapi dalam Chrome. Dirancang bagi penulis, insinyur, analis, serta pelajar — memadukan Markdown viewer cepat, Markdown editor layar terpisah, dan konverter luring secara lokal tanpa unggahan server.
 
 📄 Ruang Kerja Utama & Fitur Ekspor
 • Jembatan Google Docs & Rich Text — Satu klik menyalin judul berformat, daftar, kotak centang, tautan, tabel bersih, rumus tajam, hingga bagan Mermaid ke Google Docs, Gmail, Notion, ataupun Slack tanpa tanda bintang liar.
-• Cetak PDF Bersih — Simpan laporan mode Banyak Halaman atau Satu Halaman Berkelanjutan (Single-Page Continuous), orientasi Potret / Lanskap, plus 5 ukuran kertas (A4, Letter, Legal, A3, A5) tanpa URL sudut halaman.
+• Cetak PDF Bersih (Markdown to PDF) — Simpan laporan mode Banyak Halaman atau Satu Halaman Berkelanjutan (Single-Page Continuous), orientasi Potret / Lanskap, plus 5 ukuran kertas (A4, Letter, Legal, A3, A5) tanpa URL sudut halaman.
 • Ekspor Word (.docx) Dapat Diedit — Berkas .docx lokal menghadirkan persamaan Word klik-sunting, diagram Mermaid tertanam, daftar periksa, blok kode berlatar lembut, plus tabel pas halaman.
 • Pembersih AI & Penggabung Berkas — Paste AI otomatis menghapus penanda sitasi beserta tautan sandbox rusak dari 14+ platform AI; gabungkan banyak berkas .md menjadi satu dokumen lengkap dengan pemisah halaman, header, footer.
 • Spreadsheet & HTML Aman — Arahkan kursor pada tabel untuk menyalin baris ke Excel / Sheets atau unduh CSV yang menjaga huruf Kiril dan aksen. Tersedia ekspor HTML bersih tanpa skrip berbahaya.
@@ -38,10 +38,10 @@ Ubah catatan .md mentah plus balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral,
 1. Bagaimana membuka berkas .md lokal di Chrome?
 — Buka chrome://extensions, pilih Detail ekstensi ini, aktifkan "Izinkan akses ke URL file". Catatan file:// otomatis tampil lewat [Rendered | Raw].
 
-2. Cara mengubah Markdown jadi Word (.docx) rapi?
+2. Cara mengubah Markdown to Word (.docx) atau ekspor ChatGPT ke Word yang rapi?
 — Klik Salin untuk Google Docs bagi tempel Rich Text, atau ekspor Word (.docx) untuk persamaan Word yang dapat disunting.
 
-3. Cara menyimpan PDF tanpa tabel terpotong atau URL sudut?
+3. Cara ekspor Markdown ke PDF tanpa tabel terpotong atau URL sudut?
 — Klik PDF, aktifkan Grafik latar belakang, matikan Header dan footer, pilih Lanskap atau Single-Page Continuous.
 
 4. Apakah dapat dipakai offline tanpa koneksi internet?
@@ -54,6 +54,6 @@ Ubah catatan .md mentah plus balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral,
 — Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4309 chars (target: 4,100–4,500)
-- Total segmented words: 590
-- Max single-word density: `lokal` (8 occurrences, 1.36% < 2.80%)
+- Length: 4383 chars (target: 4,100–4,500)
+- Total segmented words: 603
+- Max single-word density: `word` (9 occurrences, 1.49% < 2.80%)

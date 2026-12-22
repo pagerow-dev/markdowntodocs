@@ -7,11 +7,11 @@ Markdown Nézegető és Szerkesztő: Docs, Word és PDF Export
 Helyi .md nézegető és szerkesztő. Alakítsa át a Markdown és AI válaszokat Google Docs, Word DOCX vagy PDF formátumra.
 
 ## Full Description
-Alakítsd nyers .md jegyzeteidet, valamint ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) válaszaidat tiszta dokumentumokká Chrome böngészőben. Íróknak, mérnököknek, elemzőknek, diákoknak készült: gyors Markdown nézegető, osztott szerkesztő, helyi konvertáló offline munkafelületen — feltöltés nélkül.
+Alakítsd nyers .md jegyzeteidet, valamint ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) válaszaidat tiszta dokumentumokká Chrome böngészőben. Íróknak, mérnököknek, elemzőknek, diákoknak készült: gyors Markdown nézegető (markdown viewer), osztott szerkesztő (markdown editor), helyi konvertáló offline munkafelületen — feltöltés nélkül.
 
 📄 Alapvető eszközök, exportformátumok
 • Google Docs, Rich Text híd — egy kattintás másolja formázott címsoraidat, listáidat, jelölőnégyzeteidet, linkjeidet, táblázataidat, éles képleteidet, Mermaid ábráidat. Illeszd közvetlenül Google Docs, Gmail, Notion vagy Slack felületre csillagok, kettőskeresztek, sötét háttér nélkül.
-• Tiszta PDF nyomtatás — ments jegyzeteket, hosszú AI beszélgetéseket PDF-ként: többoldalas vagy folyamatos elrendezés (Single-Page Continuous), álló / fekvő, 5 papírméret (A4, Letter, Legal, A3, A5), margók, sorköz — webcímek nélkül a sarkokban.
+• Tiszta PDF nyomtatás — ments jegyzeteket, hosszú AI beszélgetéseket PDF-ként (markdown to pdf): többoldalas vagy folyamatos elrendezés (Single-Page Continuous), álló / fekvő, 5 papírméret (A4, Letter, Legal, A3, A5), margók, sorköz — webcímek nélkül a sarkokban.
 • Szerkeszthető Word (.docx) export — helyi konvertáló készíti el azokat a .docx fájlokat, amelyekben asztali Word alatt valódi szerkeszthető egyenletek, Mermaid ábrák, jelölőnégyzetek, árnyalt kód, oldalhoz igazított táblák jelennek meg.
 • AI tisztítás, összefűzés — Paste AI automatikusan eltávolítja a hivatkozásokat, halott sandbox linkeket 14+ AI platformról. Fűzz össze több .md vázlatot egyetlen jelentésbe oldaltörésekkel, élőfejjel, élőlábbal.
 • Excel / Sheets táblák, CSV, HTML — vidd kurzorod táblára, másolj sorokat Excel / Sheets felé vagy tölts le CSV-t ékezeteket, cirill betűket őrizve. Exportálj biztonságos HTML-t veszélyes szkriptek nélkül.
@@ -51,6 +51,6 @@ Alakítsd nyers .md jegyzeteidet, valamint ChatGPT, Claude, Gemini, DeepSeek, Mi
 — E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4257 chars (target: 4,100–4,500)
-- Total segmented words: 512
-- Max single-word density: `vagy` (8 occurrences, 1.56% < 2.80%)
+- Length: 4311 chars (target: 4,100–4,500)
+- Total segmented words: 519
+- Max single-word density: `vagy` (8 occurrences, 1.54% < 2.80%)

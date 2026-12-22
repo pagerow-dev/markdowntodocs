@@ -7,11 +7,11 @@ Markdown 檢視器、編輯器與轉換器：轉 Google Docs、Word 與 PDF
 100% 本機 .md 工具，一鍵將 DeepSeek、Kimi、Qwen、ChatGPT 回覆轉為 Google Docs、Word DOCX 與 PDF。
 
 ## Full Description
-將原始 .md 筆記以及來自 ChatGPT、Claude、Gemini、DeepSeek、Mistral、Perplexity、Copilot、Qwen、Kimi 等 14+ 人工智慧平台回覆內容，直接於 Chrome 瀏覽器內部轉換成整潔專業文件。專為寫作者、工程師、分析師、學生族群打造，整合高速檢視器、分割畫面編輯器、離線轉換器，全程本機運算處理，不須上傳雲端或註冊帳號。
+將原始 .md 筆記以及來自 ChatGPT、Claude、Gemini、DeepSeek、Mistral、Perplexity、Copilot、Qwen、Kimi 等 14+ 人工智慧平台回覆內容，直接於 Chrome 瀏覽器內部轉換成整潔專業文件。專為寫作者、工程師、分析師、學生族群打造，整合高速檢視器（Markdown Viewer）、Markdown 閱讀器、分割畫面 Markdown 編輯器與離線轉換器，全程本機運算處理，不須上傳雲端或註冊帳號。
 
 📄 核心工作區・匯出功能
 • Google Docs 富文字橋接 — 一鍵複製含樣式標題、清單、核取方塊、超連結、清晰表格、銳利公式及 Mermaid 圖表，貼上 Google Docs、Gmail、Notion、Slack 後不再殘留多餘星號、井字號或深色聊天底色。
-• 純淨 PDF 列印匯出 — 支援多頁分頁模式及單頁連續模式（Single-Page Continuous），內建 5 種常用紙張（A4, Letter, Legal, A3, A5），可調直向／橫向版面、邊界、行距，四角不再印出多餘網址。
+• 純淨 PDF 列印匯出（Markdown to PDF） — 支援多頁分頁模式及單頁連續模式（Single-Page Continuous），內建 5 種常用紙張（A4, Letter, Legal, A3, A5），可調直向／橫向版面、邊界、行距，四角不再印出多餘網址。
 • 可編輯 Word（.docx）匯出 — 本機產出 .docx 檔案，內含可於桌面版 Word 直接點選修訂的正式公式、內嵌 Mermaid 圖表、任務方塊、淺底程式碼區塊以及自動符合頁寬表格，便於後續編修。
 • AI 文字清理・多檔合併 — Paste AI 按鈕會自動移除 14+ 平台產生之引用標記、失效沙箱連結、贅餘裝飾符號；亦能合併多份 .md 草稿，附加分頁符號、頁首、頁尾，迅速編撰單一完整報告。
 • 試算表連動・安全 HTML — 滑鼠移至任意表格即可複製列資料至 Excel / Sheets，或下載保留西里爾字母及重音符號之 CSV 檔。同時提供剔除風險指令碼後的乾淨 HTML 匯出選項。
@@ -32,7 +32,7 @@ Markdown 檢視器、編輯器與轉換器：轉 Google Docs、Word 與 PDF
 
 💼 實用角色・工作情境
 ✓ 軟體工程師・技術團隊 — 迅速整理 API 規格、README 手冊、事故檢討紀錄，將含循序圖的技術文件轉成可編修 Word（.docx）或橫向 PDF 分享同事審查。
-✓ 研究人員・大專學生 — 透過 DeepSeek、Claude、Gemini 彙整公式推導及報告草稿，一鍵把 LaTeX 公式寫入 .docx，免去手動重新輸入。
+✓ 研究人員・大專學生 — 透過 DeepSeek 轉 Word 流程與 Claude、Gemini 彙整公式推導及報告草稿，一鍵把 LaTeX 公式寫入 .docx，免去手動重新輸入。
 ✓ 數據分析・商務企劃 — 將指標比較表、季度總結排版於 A4 橫向或 A3 紙張，懸停擷取單表數據即可移至 Excel / Sheets 繼續試算。
 ✓ 編輯人員・產品經理 — 運用 Merge 功能統合多位成員撰寫之 .md 章節，統一字型大小、邊界、頁首頁尾，快速完成對外簡報文件。
 ✓ 知識庫維護・文件審校 — 檢視 https://raw.githubusercontent.com/* 技術頁面時搭配 [Rendered | Raw] 檢核內容，摘錄段落即可貼上 Notion、Slack 或信件草稿。
@@ -53,10 +53,10 @@ Markdown 檢視器、編輯器與轉換器：轉 Google Docs、Word 與 PDF
 1. 如何於 Chrome 直接開啟本機 .md 檔案？
 — 前往 chrome://extensions，點選本擴充功能「詳細資料」後開啟「允許存取檔案網址」。此後本機 file:// 路徑 .md 筆記將自動渲染並提供 [Rendered | Raw] 切換列。
 
-2. 怎樣乾淨地將 Markdown 轉成 Word 或 Google Docs？
+2. 怎樣乾淨地進行 Markdown 轉 Word 或轉 Google Docs？
 — 若需貼入雲端文件，請選擇複製至 Google Docs；若打算於桌面軟體繼續修改公式、文字、表格，建議直接匯出 Word（.docx）。
 
-3. 列印 PDF 時表格右側被截斷或四角出現網址如何處理？
+3. 執行 Markdown 轉 PDF 或 md 轉 pdf 時表格右側被截斷如何處理？
 — 開啟列印面板後啟用「背景圖形」，並取消勾選「頁首與頁尾」。遇到寬表格時請改選橫向版面，或切換為 Single-Page Continuous 連續模式。
 
 4. 007 等前導零編號貼上 Excel / Sheets 後消失怎麼辦？
@@ -93,6 +93,6 @@ Markdown 檢視器、編輯器與轉換器：轉 Google Docs、Word 與 PDF
 — 聯絡信箱: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4247 chars (target: 4,100–4,500)
-- Total segmented words: 1431
-- Max single-word density: `或` (22 occurrences, 1.54% < 2.80%)
+- Length: 4331 chars (target: 4,100–4,500)
+- Total segmented words: 1448
+- Max single-word density: `或` (22 occurrences, 1.52% < 2.80%)

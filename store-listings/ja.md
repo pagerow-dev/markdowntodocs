@@ -7,11 +7,11 @@ Markdown ビューア・エディタ＆Google ドキュメント・Word・PDF �
 完全ローカルの .md ビューア＆エディタ。Markdown や AI 回答を 1 クリックで Google ドキュメント・Word DOCX・PDF へ変換。
 
 ## Full Description
-生の .md メモや ChatGPT・Claude・Gemini・DeepSeek・Mistral・Perplexity・Copilot・Qwen・Kimi（14+ AI プラットフォーム）の出力内容を、Chrome 内部だけで整ったビジネス文書へ仕上げるローカル完結型ツール。執筆者・開発者・分析担当・学生向け設計。高速ビューア／2 画面エディタ／オフライン変換機一体型。外部サーバー送信ゼロ・登録不要ですぐ利用可能。
+生の .md メモや ChatGPT・Claude・Gemini・DeepSeek・Mistral・Perplexity・Copilot・Qwen・Kimi（14+ AI プラットフォーム）の出力内容を、Chrome 内部だけで整ったビジネス文書へ仕上げるローカル完結型ツール。執筆者・開発者・分析担当・学生向けの高速 Markdown ビューア／2 画面マークダウン エディタ／オフライン変換機一体型。外部サーバー送信ゼロ・登録不要ですぐ利用可能。
 
 📄 中核ワークスペース・出力機能
 • Google ドキュメント・リッチテキスト連携 — ワンクリックコピーで見出し・箇条書き・チェックリスト・リンク・罫線付き表・鮮明な数式・Mermaid 図をそのまま保持。Google ドキュメント・Gmail・Notion・Slack 貼付時も不要アスタリスク・ハッシュ記号・暗い背景が残りません。
-• すっきりした PDF 印刷出力 — 複数ページ構成／単一ページ連続モード（Single-Page Continuous）対応。用紙サイズ 5 種（A4, Letter, Legal, A3, A5）、縦向き／横向き、余白・行間調整まで自在。四隅へ余計な Web アドレス印字が入らない設計。
+• すっきりした PDF 印刷出力（Markdown to PDF） — 複数ページ構成／単一ページ連続モード（Single-Page Continuous）対応。用紙サイズ 5 種（A4, Letter, Legal, A3, A5）、縦向き／横向き、余白・行間調整まで自在。四隅へ余計な Web アドレス印字が入らない設計。
 • 編集可能な Word（.docx）書き出し — ローカル生成 .docx ファイル内では、各数式がデスクトップ版 Word 上で直接修正可能な正式オブジェクトとして機能。Mermaid 図画像・チェックリスト・背景色付きコード枠・用紙幅自動フィット表組みを丸ごと格納。
 • AI 出力整形・複数ファイル結合 — Paste AI ボタンで 14+ AI プラットフォーム由来の引用タグ・無効サンドボックスリンク・冗長装飾記号を自動除去。複数 .md 下書きへ改ページ・ヘッダー・フッター付与で 1 冊へ統合可能。
 • 表計算連携・安全な HTML 保存 — 各表へカーソルを合わせるだけで Excel / Sheets 向け行コピー、あるいはキリル文字・アクセント記号保持の CSV 取得に対応。危険スクリプト除去済み HTML 出力機能も搭載。
@@ -53,10 +53,10 @@ Markdown ビューア・エディタ＆Google ドキュメント・Word・PDF �
 — chrome://extensions 画面 → 本拡張機能「詳細」→「ファイルの URL へのアクセスを許可する」オン。以後 file:// 形式 .md メモは [Rendered | Raw] バー付きで自動整形。
 
 2. Markdown の崩れを防いで Word（.docx）や Google ドキュメントへ移すには？
-— ブラウザ貼付用途なら「Google ドキュメント向けコピー」、数式や表を後から直接修正したい用途なら「Word（.docx）」書き出し選択が適切。
+— ブラウザ貼付用途なら「Google ドキュメント向けコピー」、数式や表を後から直接修正する Markdown Word 変換用途なら「Word（.docx）」書き出し選択が適切。
 
-3. PDF 保存時に表端が切れたり隅へ URL 印字される場合の対処法は？
-— PDF 印刷画面で「背景のグラフィック」オン、「ヘッダーとフッター」オフ。横幅大きい表入り文書は横向き設定、あるいは Single-Page Continuous 選択推奨。
+3. PDF 保存（Markdown PDF 変換・md pdf 変換）時に表端が切れたり隅へ URL 印字される場合の対処法は？
+— マークダウン PDF 変換の印刷画面で「背景のグラフィック」オン、「ヘッダーとフッター」オフ。横幅大きい表入り文書は横向き設定、あるいは Single-Page Continuous 選択推奨。
 
 4. 007 の先頭ゼロが Excel / Sheets で消えないようにするには？
 — 貼付前、表計算側対象列を「書式なしテキスト（Plain text）」設定変更で先頭ゼロ保持。
@@ -77,6 +77,6 @@ Markdown ビューア・エディタ＆Google ドキュメント・Word・PDF �
 — お問い合わせメール: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4285 chars (target: 4,100–4,500)
-- Total segmented words: 1293
-- Max single-word density: `で` (30 occurrences, 2.32% < 2.80%)
+- Length: 4370 chars (target: 4,100–4,500)
+- Total segmented words: 1311
+- Max single-word density: `で` (30 occurrences, 2.29% < 2.80%)

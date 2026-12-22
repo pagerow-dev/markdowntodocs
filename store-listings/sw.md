@@ -7,11 +7,11 @@ Kitazamaji na Mhariri wa Markdown: Geuza hadi Docs, Word & PDF
 Kitazamaji na mhariri wa .md ndani ya kivinjari. Geuza Markdown na majibu ya AI kuwa Google Docs, Word DOCX au PDF.
 
 ## Full Description
-Geuza madokezo ghafi .md pamoja na majibu kutoka ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (majukwaa 14+ AI) kuwa hati nadhifu ndani ya Chrome. Kwa waandishi, wahandisi, wachambuzi, wanafunzi, kiendelezi hiki kinaunganisha kitazamaji chenye kasi cha Markdown, kisomaji, kihariri kilichogawanyika skrini, kibadilishaji cha ndani — vyote hufanya kazi kwenye kifaa chako bila kupakia data nje.
+Geuza madokezo ghafi .md pamoja na majibu kutoka ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (majukwaa 14+ AI) kuwa hati nadhifu ndani ya Chrome. Kwa waandishi, wahandisi, wachambuzi, wanafunzi, kiendelezi hiki kinaunganisha kitazamaji chenye kasi (Markdown viewer), kisomaji, kihariri kilichogawanyika skrini (Markdown editor), kibadilishaji cha ndani — vyote hufanya kazi kwenye kifaa chako bila kupakia data nje.
 
 📄 Nafasi Kuu & Zana
 • Daraja Google Docs & Rich Text — Hamisha maandishi hadi Google Docs kwa mbofyo mmoja. Nakili vichwa, orodha, orodha hakiki, viungo, majedwali, fomula kali, michoro Mermaid moja kwa moja hadi Google Docs, Gmail, Notion / Slack — pasipo nyota, alama reli, mandharinyuma meusi.
-• Uchapishaji Safi PDF — Hamisha ripoti PDF kwa kurasa nyingi / endelevu Single-Page Continuous (wima / mlalo, ukubwa 5: A4, Letter, Legal, A3, A5) bila anwani tovuti pembeni.
+• Uchapishaji Safi PDF (Markdown to PDF) — Hamisha ripoti PDF kwa kurasa nyingi / endelevu Single-Page Continuous (wima / mlalo, ukubwa 5: A4, Letter, Legal, A3, A5) bila anwani tovuti pembeni.
 • Word (.docx) Inayohaririwa — Hutengeneza faili .docx zenye milinganyo inayobofyeka, kuharirika ndani ya Word, michoro iliyopachikwa Mermaid, orodha hakiki, msimbo wenye kivuli, majedwali yanayolingana ukurasa.
 • Usafishaji AI & Kuunganisha — Paste AI huondoa alama nukuu, viungo vilivyokufa vya sandbox kutoka majukwaa 14+. Unganisha faili kadhaa .md kuwa ripoti yenye migawanyo, vichwa, vijachini.
 • Majedwali & HTML Salama — Elekeza kipanya juu ya jedwali kunakili mistari Excel / Sheets, ama pakua CSV ikihifadhi Cyrillic, lafudhi. Hamisha HTML safi bila hati hatarishi.
@@ -53,6 +53,6 @@ Geuza madokezo ghafi .md pamoja na majibu kutoka ChatGPT, Claude, Gemini, DeepSe
 — Barua pepe: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4255 chars (target: 4,100–4,500)
-- Total segmented words: 555
-- Max single-word density: `ya` (10 occurrences, 1.80% < 2.80%)
+- Length: 4296 chars (target: 4,100–4,500)
+- Total segmented words: 560
+- Max single-word density: `ya` (10 occurrences, 1.79% < 2.80%)

@@ -7,11 +7,11 @@ Markdown-viser og Editor: Konverter til Docs, Word og PDF
 Lokal .md-viser og editor. Konverter Markdown og AI-svar til Google Docs, Word DOCX eller PDF med ett klikk.
 
 ## Full Description
-Gjør rå .md-notater samt AI-svar fra ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-plattformer) om til ryddige dokumenter direkte inne i Chrome. Laget for skribenter, ingeniører, analytikere, studenter: rask Markdown-leser, delt redigerer, lokal konverter kjører fullstendig offline uten opplasting.
+Gjør rå .md-notater samt AI-svar fra ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-plattformer) om til ryddige dokumenter direkte inne i Chrome. Laget for skribenter, ingeniører, analytikere, studenter: rask Markdown-leser (markdown viewer), delt redigerer (markdown editor), lokal konverter kjører fullstendig offline uten opplasting.
 
 📄 Kjerneverktøy, eksportformater
 • Google Docs-, Rich Text-bro — ett klikk kopierer formaterte overskrifter, lister, sjekklister, lenker, rene tabeller, skarpe formler, Mermaid-diagrammer. Lim inn rett i Google Docs, Gmail, Notion eller Slack uten løse stjerner, skigarder, mørk chatbakgrunn.
-• Ren PDF-utskrift — lagre notater, lange AI-samtaler som PDF-rapporter: flersidig eller løpende visning (Single-Page Continuous), stående / liggende, 5 papirstørrelser (A4, Letter, Legal, A3, A5), marger, linjeavstand — helt uten nettadresser i hjørnene.
+• Ren PDF-utskrift — lagre notater, lange AI-samtaler som PDF-rapporter (markdown to pdf): flersidig eller løpende visning (Single-Page Continuous), stående / liggende, 5 papirstørrelser (A4, Letter, Legal, A3, A5), marger, linjeavstand — helt uten nettadresser i hjørnene.
 • Redigerbar Word (.docx)-eksport — den lokale konverteren lager .docx-filer med klikkbare, redigerbare Word-ligninger, innebygde Mermaid-diagrammer, avmerkingsbokser, skyggelagt kode, tabeller tilpasset sidebredden.
 • AI-rydding, fletting — knappen Paste AI fjerner automatisk sitatmerker, døde sandbox-lenker fra 14+ AI-plattformer. Slå sammen flere .md-utkast til én rapport med sideskift, topptekst, bunntekst.
 • Excel / Sheets, CSV, trygg HTML — hold pekeren over en tabell, kopier rader mot Excel / Sheets eller last ned CSV med korrekt norsk æ, ø, å, kyrillisk. Eksporter ren HTML uten utrygge skript.
@@ -51,6 +51,6 @@ Gjør rå .md-notater samt AI-svar fra ChatGPT, Claude, Gemini, DeepSeek, Mistra
 — E-post: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4233 chars (target: 4,100–4,500)
-- Total segmented words: 560
-- Max single-word density: `i` (11 occurrences, 1.96% < 2.80%)
+- Length: 4287 chars (target: 4,100–4,500)
+- Total segmented words: 567
+- Max single-word density: `i` (11 occurrences, 1.94% < 2.80%)

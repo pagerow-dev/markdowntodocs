@@ -7,11 +7,11 @@
 ตัวเปิดอ่านและแก้ไขไฟล์ .md ในเบราว์เซอร์ แปลง Markdown และข้อความ AI เป็น Google Docs, Word DOCX หรือ PDF ในคลิกเดียว
 
 ## Full Description
-แปลงโน้ต .md ดิบรวมคำตอบจาก ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ แพลตฟอร์ม AI) สู่เอกสารเรียบร้อยภายใน Chrome ออกแบบเพื่อนักเขียน วิศวกร นักวิเคราะห์ นักศึกษา ผสานตัวเปิดอ่าน ตัวแก้ไขแบ่งหน้าจอ ตัวแปลงออฟไลน์ไว้ครบ — ประมวลผลบนเครื่อง ไม่อัปโหลดข้อมูล ไม่ต้องสมัครบัญชี
+แปลงโน้ต .md และคำตอบ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ แพลตฟอร์ม AI) เป็นเอกสารเรียบร้อยใน Chrome ผสาน Markdown viewer, Markdown editor แบ่งจอ, ตัวแปลงออฟไลน์ — ทำบนเครื่อง ไม่อัปโหลด ไม่ต้องสมัคร
 
 📄 พื้นที่ทำงานหลัก & เครื่องมือส่งออก
 • Google Docs & Rich Text — คลิกเดียวคัดลอกหัวข้อมีสไตล์ รายการ เช็กลิสต์ ลิงก์ ตารางขอบคม สมการคมชัด แผนภาพ Mermaid วางสู่ Google Docs, Gmail, Notion, Slack โดยไม่เหลือเครื่องหมายดอกจัน
-• พิมพ์ PDF สะอาดตา — โหมดหลายหน้า/หน้าเดียวต่อเนื่อง (Single-Page Continuous) แนวตั้ง/แนวนอน กระดาษ 5 ขนาด (A4, Letter, Legal, A3, A5) ปรับขอบ ระยะบรรทัดได้ ไร้ URL มุมหน้า
+• พิมพ์ PDF (Markdown to PDF) — โหมดหลายหน้า/หน้าเดียวต่อเนื่อง (Single-Page Continuous) แนวตั้ง/แนวนอน กระดาษ 5 ขนาด (A4, Letter, Legal, A3, A5) ปรับขอบ/ระยะบรรทัดได้ ไร้ URL มุมหน้า
 • Word (.docx) แก้ไขได้ — ไฟล์ .docx ในเครื่องมีสมการ Word คลิกแก้ได้ แผนภาพ Mermaid ฝังหน้า เช็กลิสต์ บล็อกโค้ดแรเงา ตารางพอดีกระดาษ
 • ล้างข้อความ AI & รวมไฟล์ — ปุ่ม Paste AI ลบแท็กอ้างอิง ลิงก์ sandbox เสียจาก 14+ แพลตฟอร์ม AI อัตโนมัติ รวมหลาย .md เป็นฉบับเดียวพร้อมตัวคั่นหน้า ส่วนหัวท้าย
 • ตารางคำนวณ & HTML ปลอดภัย — เลื่อนเมาส์เหนือตารางเพื่อคัดลอกแถวสู่ Excel / Sheets หรือโหลด CSV คง Cyrillic กับเครื่องหมายกำกับเสียงครบ ส่งออก HTML ไร้สคริปต์อันตราย
@@ -71,6 +71,6 @@
 — อีเมล: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4467 chars (target: 4,100–4,500)
-- Total segmented words: 837
-- Max single-word density: `ได้` (11 occurrences, 1.31% < 2.80%)
+- Length: 4408 chars (target: 4,100–4,500)
+- Total segmented words: 821
+- Max single-word density: `ได้` (11 occurrences, 1.34% < 2.80%)

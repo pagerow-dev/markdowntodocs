@@ -7,11 +7,11 @@ Markdown பார்வையாளர் & எடிட்டர்: Google Do
 உள்ளூர் .md பார்வையாளர் & எடிட்டர். Markdown மற்றும் AI உரையை 1 கிளிக்கில் Google Docs, Word DOCX, PDF ஆக மாற்றவும்.
 
 ## Full Description
-மூல .md குறிப்பு, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI தளங்கள்) பதில்களை Chrome-இல் நேர்த்தியான ஆவணமாக்குங்கள். எழுத்தாளர், பொறியாளர், மாணவர்களுக்கான Markdown பார்வையாளர், எடிட்டர், ஆஃப்லைன் மாற்றி முழுதும் உலாவியில் இயங்கும் — பதிவேற்றம், பதிவு இல்லை.
+மூல .md குறிப்பு, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI தளங்கள்) பதில்களை Chrome-இல் நேர்த்தியான ஆவணமாக்குங்கள். எழுத்தாளர், பொறியாளர், மாணவர்களுக்கான Markdown பார்வையாளர் (markdown viewer), எடிட்டர் (markdown editor), மாற்றி முழுதும் உலாவியில் இயங்கும் — பதிவேற்றம், பதிவு இல்லை.
 
 📄 பணியிடம், ஏற்றுமதி
 • Google Docs, Rich Text — ஒரே கிளிக்கில் தலைப்பு, பட்டியல், சரிபார்ப்பு, இணைப்பு, அட்டவணை, சூத்திரம், Mermaid படத்தை Google Docs, Gmail, Notion, Slack-இல் ஒட்டுங்கள். நட்சத்திரக் குறி, கருப்புப் பின்னணி இல்லை.
-• PDF அச்சிடல் — பல-பக்கம் / Single-Page Continuous (போர்ட்ரெய்ட் / லேண்ட்ஸ்கேப், 5 காகிதம்: A4, Letter, Legal, A3, A5); மூலை URL வராது.
+• PDF அச்சிடல் (markdown to pdf) — பல-பக்கம் / Single-Page Continuous (போர்ட்ரெய்ட் / லேண்ட்ஸ்கேப், 5 காகிதம்: A4, Letter, Legal, A3, A5); மூலை URL வராது.
 • Word (.docx) — திருத்தக்கூடிய Word சமன்பாடு, Mermaid படம், சரிபார்ப்புப் பட்டியல், நிழல் குறியீடு, பக்க அட்டவணையுடன் .docx உருவாக்கும்.
 • AI சுத்தம், இணைப்பு — Paste AI 14+ தளங்களின் மேற்கோள், சாண்ட்பாக்ஸ் இணைப்புகளை நீக்கும். பல .md கோப்புகளைத் தலைப்பு-அடிக்குறிப்புடன் சேர்க்கலாம்.
 • விரிதாள், HTML — Excel / Sheets வரி நகல், தமிழ், சிரிலிக் காக்கும் CSV. பாதுகாப்பான HTML ஏற்றுமதி.
@@ -74,6 +74,6 @@ Markdown பார்வையாளர் & எடிட்டர்: Google Do
 — மின்னஞ்சல்: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4416 chars (target: 4,100–4,500)
-- Total segmented words: 527
-- Max single-word density: `இல்` (9 occurrences, 1.71% < 2.80%)
+- Length: 4461 chars (target: 4,100–4,500)
+- Total segmented words: 533
+- Max single-word density: `இல்` (9 occurrences, 1.69% < 2.80%)

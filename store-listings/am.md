@@ -7,11 +7,11 @@ Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና 
 አካባቢያዊ .md መመልከቻ እና አርታኢ። Markdown እና AI ጽሁፎችን በ1 ጠቅታ ወደ Google Docs, Word DOCX እና PDF ይቀይሩ።
 
 ## Full Description
-ጥሬ .md ማስታወሻዎችን፣ ከChatGPT፣ Claude፣ Gemini፣ DeepSeek፣ Mistral፣ Perplexity፣ Copilot፣ Qwen፣ Kimi (14+ የAI መድረኮች) የተገኙ ምላሾችን በChrome ውስጥ ወደ ንጹህ ሰነዶች ይቀይሩ። ለጸሐፊዎች፣ መሐንዲሶች፣ ተንታኞች፣ ተማሪዎች የተዘጋጀው ይህ Markdown መመልከቻ፣ አርታኢ፣ ከመስመር ውጭ መለወጫ ሙሉ በሙሉ በአሳሽዎ ውስጥ ይሠራል — ያለመስቀል፣ ያለምዝገባ።
+ጥሬ .md ማስታወሻዎችን፣ ከChatGPT፣ Claude፣ Gemini፣ DeepSeek፣ Mistral፣ Perplexity፣ Copilot፣ Qwen፣ Kimi (14+ የAI መድረኮች) የተገኙ ምላሾችን በChrome ውስጥ ወደ ንጹህ ሰነዶች ይቀይሩ። ለጸሐፊዎች፣ መሐንዲሶች፣ ተንታኞች፣ ተማሪዎች የተዘጋጀው ይህ Markdown መመልከቻ (markdown viewer)፣ አርታኢ (markdown editor)፣ ከመስመር ውጭ መለወጫ በአሳሽዎ ውስጥ ይሠራል — ያለመስቀል፣ ያለምዝገባ።
 
 📄 ዋና የሥራ ቦታ፣ የመላኪያ መሣሪያዎች
 • Google Docs፣ Rich Text ድልድይ — በአንድ ጠቅታ የተዋቡ ርዕሶችን፣ ዝርዝሮችን፣ የማረጋገጫ ሳጥኖችን፣ አገናኞችን፣ ሰንጠረዦችን፣ ጥርት ያሉ ቀመሮችን፣ Mermaid ንድፎችን ቀድተው Google Docs፣ Gmail፣ Notion ወይም Slack ላይ ይለጥፉ። ትርፍ ኮከቦች፣ ጥቁር ዳራ አይመጡም።
-• ንጹህ PDF ሕትመት — ባለብዙ ገጽ ወይም Single-Page Continuous አቀማመጥ (ቁም / አግድም፣ 5 የወረቀት መጠኖች፦ A4, Letter, Legal, A3, A5) ሪፖርቶችን ያስቀምጡ፤ በማዕዘኖች ላይ የድረ-ገጽ URL አይታተምም።
+• ንጹህ PDF ሕትመት (markdown to pdf) — ባለብዙ ገጽ ወይም Single-Page Continuous አቀማመጥ (ቁም / አግድም፣ 5 የወረቀት መጠኖች፦ A4, Letter, Legal, A3, A5) ሪፖርቶችን ያስቀምጡ፤ በማዕዘኖች ላይ የድረ-ገጽ URL አይታተምም።
 • የሚታረም Word (.docx) መላኪያ — አካባቢያዊው መለወጫ ጠቅ አድርገው የሚታረሙ Word ቀመሮች፣ የተካተቱ Mermaid ስዕሎች፣ ቼክሊስት፣ ጥላ ያለው ኮድ፣ ገጽ የሚመጥኑ ሰንጠረዦች ያሉት .docx ፋይል ያወጣል።
 • የAI ጽዳት፣ ፋይል ማዋሃድ — Paste AI ቁልፍ ከ14+ የAI መድረኮች የጥቅስ ምልክቶችን፣ የተበላሹ ሳንድቦክስ አገናኞችን በራስ-ሰር ያስወግዳል። ብዙ .md ፋይሎችን በገጽ መለያ፣ ራስጌ፣ ግርጌ አንድ ሪፖርት ያድርጉ።
 • ሰንጠረዥ፣ ደህንነቱ የተጠበቀ HTML — ማንኛውም ሰንጠረዥ ላይ ጠቋሚ አድርገው ለExcel / Sheets ረድፍ ይቅዱ ወይም አማርኛ፣ ሲሪሊክ፣ ልዩ ምልክቶችን ሳይጎዱ CSV ያውርዱ። ያልተጠበቁ ስክሪፕቶች የሌለው HTML ያውጡ።
@@ -65,7 +65,7 @@ Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና 
 — አዎ፣ Paste AI የChatGPT፣ Claude፣ Gemini፣ DeepSeek፣ Mistral፣ Perplexity፣ Copilot፣ Qwen፣ Kimi ልዩ ምልክቶችን ራሱ ያስወግዳል።
 
 9. የወረቀት መጠንና ቅርጸ-ቁምፊ መቀየር ይቻላል?
-— አዎ፣ ከ10 የቢሮ ቅርጸ-ቁምፊዎች፣ 10–24 pt (10 መጠኖች)፣ 5 የወረቀት ዓይነቶች (A4, Letter, Legal, A3, A5)፣ ቁም ወይም አግድም፣ ህዳግ፣ መስመር ክፍተት መምረጥ ይችላሉ።
+— አዎ፣ 10 የቢሮ ቅርጸ-ቁምፊ፣ 10–24 pt (10 መጠኖች)፣ 5 ወረቀት (A4, Letter, Legal, A3, A5)፣ ቁም/አግድም፣ ህዳግ፣ ክፍተት ይምረጡ።
 
 10. የMermaid ንድፎችን በጥራት ማውጣት ይቻላል?
 — አዎ፣ ፍሰት ገበታ፣ ተከታታይ፣ Gantt፣ ፓይ ቻርት ነጭ ወይም ግልጽ PNG (Standard 2x መሠረታዊ፣ High-res 3x PRO) እንዲሁም SVG (PRO) መልክ ማስቀመጥ ይቻላል።
@@ -80,6 +80,6 @@ Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና 
 — ኢሜይል፦ support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4444 chars (target: 4,100–4,500)
-- Total segmented words: 763
-- Max single-word density: `ወይም` (13 occurrences, 1.70% < 2.80%)
+- Length: 4467 chars (target: 4,100–4,500)
+- Total segmented words: 764
+- Max single-word density: `ወይም` (12 occurrences, 1.57% < 2.80%)

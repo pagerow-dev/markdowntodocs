@@ -7,15 +7,15 @@ Markdown Viewer, Editor & Konverter: Google Docs, Word & PDF
 Lokaler .md Viewer & Editor. Markdown & KI-Antworten lokal als PDF, Word DOCX oder Google Docs Rich Text kopieren.
 
 ## Full Description
-Verwandle rohe .md-Notizen samt KI-Antworten von ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ KI-Plattformen) direkt in Chrome zu sauberen Dokumenten. Für Autoren, Entwickler, Analysten, Studierende: dieser Markdown Viewer verbindet schnelles Lesen, Split-Screen-Editor, lokalen Konverter — vollständig offline ohne Uploads, Registrierung unnötig.
+Verwandle rohe .md-Notizen samt KI-Antworten von ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ KI-Plattformen) direkt in Chrome zu sauberen Dokumenten. Für Autoren, Entwickler, Analysten, Studierende: dieser Markdown Viewer und Markdown Editor verbindet schnelles Lesen, Split-Screen-Arbeit, lokalen Konverter — vollständig offline ohne Uploads, Registrierung unnötig.
 
 📄 Kernfunktionen & Exportformate
-• Google Docs & Rich-Text-Brücke — Übertrage Markdown per Klick als Rich Text nach Google Docs, Gmail, Notion, Slack: Überschriften, Listen, Checklisten, Links, Tabellen, Formeln, Mermaid-Grafiken ohne störende Sternchen, Rauten oder dunklen Chat-Hintergrund.
-• Sauberer PDF-Druck — Exportiere Berichte, lange KI-Verläufe mehrseitig oder fortlaufend (Single-Page Continuous), Hoch-/Querformat, 5 Papierformate (A4, Letter, Legal, A3, A5) — ohne störende Web-URLs an den Rändern.
-• Bearbeitbares Word (.docx) — Lokale .docx-Dateien mit anklickbaren, bearbeitbaren Word-Gleichungen, eingebetteten Mermaid-Grafiken, Checklisten, hinterlegten Codeblöcken, sauber eingepassten Tabellen ohne abgeschnittene Wörter.
+• Google Docs & Rich-Text-Brücke — Nutze den Workflow für Markdown Google Docs, Gmail, Notion, Slack: per Klick als Rich Text kopierte Überschriften, Listen, Checklisten, Links, Tabellen, Formeln, Mermaid-Grafiken ohne störende Sternchen, Rauten oder dunklen Chat-Hintergrund.
+• Sauberer PDF-Druck (Markdown to PDF) — Exportiere MD in PDF oder Markdown zu PDF mehrseitig oder fortlaufend (Single-Page Continuous), Hoch-/Querformat, 5 Papierformate (A4, Letter, Legal, A3, A5) — ohne störende Web-URLs an den Rändern.
+• Bearbeitbares Word (.docx) — Kann Markdown in Word umwandeln und erzeugt lokale .docx-Dateien mit anklickbaren, bearbeitbaren Gleichungen, eingebetteten Mermaid-Grafiken, Checklisten, hinterlegten Codeblöcken, sauber eingepassten Tabellen ohne abgeschnittene Wörter.
 • KI-Bereinigung & Zusammenführen — Paste AI entfernt Zitier-Tags, tote Sandbox-Links von 14+ KI-Plattformen automatisch; vereine mehrere .md-Dateien samt Seitenumbrüchen, Kopf-, Fußzeilen zu einem Bericht.
 • Tabellenkalkulation & sicheres HTML — Fahre über jede Tabelle, kopiere Zeilen direkt für Excel / Sheets oder lade CSV (Umlaute, Kyrillisch, Akzente bleiben erhalten). Exportiere bereinigtes HTML ohne unsichere Skripte.
-• Lokale .md-Dateien öffnen — Betrachte file://-Notizen (nach Aktivierung von „Zugriff auf Datei-URLs zulassen“) oder https://raw.githubusercontent.com/* über [Rendered | Raw].
+• Lokale MD Datei öffnen — Betrachte file://-Notizen (nach Aktivierung von „Zugriff auf Datei-URLs zulassen“) oder https://raw.githubusercontent.com/* über [Rendered | Raw].
 
 ⚡ Lokaler Ablauf in vier Schritten
 1. Klicke das rote M↓-Symbol oben, um einen aufgeräumten Arbeitsbereich zu öffnen.
@@ -41,7 +41,7 @@ Verwandle rohe .md-Notizen samt KI-Antworten von ChatGPT, Claude, Gemini, DeepSe
 2. Wie konvertiere ich KI-Formeln sauber nach Word?
 — Nutze Copy for Google Docs für Rich Text oder wähle Word (.docx) für bearbeitbare Word-Gleichungen samt Tabellen.
 
-3. Wie drucke ich PDF ohne abgeschnittene Tabellen?
+3. Wie lässt sich Markdown in PDF umwandeln ohne abgeschnittene Tabellen?
 — Klicke PDF, aktiviere Hintergrundgrafiken, deaktiviere Kopf-/Fußzeilen, wähle Querformat oder Single-Page Continuous.
 
 🔗 Links & Support
@@ -51,6 +51,6 @@ Verwandle rohe .md-Notizen samt KI-Antworten von ChatGPT, Claude, Gemini, DeepSe
 — E-Mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4237 chars (target: 4,100–4,500)
-- Total segmented words: 526
-- Max single-word density: `oder` (8 occurrences, 1.52% < 2.80%)
+- Length: 4353 chars (target: 4,100–4,500)
+- Total segmented words: 547
+- Max single-word density: `oder` (9 occurrences, 1.65% < 2.80%)

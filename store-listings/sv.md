@@ -7,12 +7,12 @@ Markdown Viewer, Editor & Konverterare: Google Docs, Word & PDF
 Lokal .md-visare och redigerare. Konvertera Markdown och AI-svar till Google Docs, Word DOCX eller PDF direkt.
 
 ## Full Description
-Förvandla råa .md-anteckningar samt AI-svar från ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-plattformar) till snygga dokument direkt inuti Chrome. Skapad för skribenter, ingenjörer, analytiker, studenter: snabb visare, delad redigerare, offlinekonverterare — helt lokal körning utan uppladdningar mot externa servrar, utan konto.
+Förvandla råa .md-anteckningar samt AI-svar från ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-plattformar) till snygga dokument direkt inuti Chrome. Skapad för skribenter, ingenjörer, analytiker, studenter: snabb visare (markdown viewer), delad redigerare (markdown editor), offlinekonverterare — helt lokal körning utan uppladdningar mot externa servrar, utan konto.
 
 📄 Huvudfunktioner & export
-• Google Docs / Rich Text-brygga — Ett klick kopierar rubriker, listor, checklistor, länkar, tabeller, skarpa formler, Mermaid-diagram direkt mot Google Docs, Gmail, Notion, Slack. Slipp lösa asterisker, brädgårdstecken eller mörka chattbakgrunder.
-• Ren PDF-utskrift — Exportera rapporter eller långa AI-chattar som flersidig eller löpande layout (Single-Page Continuous), stående / liggande, 5 pappersstorlekar (A4, Letter, Legal, A3, A5), helt utan störande webbadresser längs kanterna.
-• Redigerbar Word (.docx)-export — Skapa lokala .docx-filer innehållande klickbara, redigerbara Word-ekvationer, inbäddade Mermaid-scheman, checklistor, skuggad kod, tabeller anpassade efter sidbredden utan avhuggna ord.
+• Google Docs / Rich Text-brygga — Ett klick kopierar rubriker, listor, checklistor, länkar, tabeller, skarpa formler, Mermaid-diagram i ett flöde för markdown google docs, Gmail, Notion, Slack. Slipp lösa asterisker, brädgårdstecken eller mörka chattbakgrunder.
+• Ren PDF-utskrift — Omvandla markdown till pdf (markdown to pdf) i flersidig eller löpande layout (Single-Page Continuous), stående / liggande, 5 pappersstorlekar (A4, Letter, Legal, A3, A5), utan webbadresser längs kanterna.
+• Redigerbar Word (.docx)-export — Konvertera markdown till word (markdown to word) i lokala .docx-filer med klickbara, redigerbara Word-ekvationer, inbäddade Mermaid-scheman, checklistor, skuggad kod, anpassade tabeller.
 • AI-städning & sammanslagning — Paste AI tar bort citattaggar plus döda sandbox-länkar från 14+ AI-plattformar automatiskt; slå ihop flera .md-filer med sidbrytningar, sidhuvuden, sidfötter.
 • Kalkylark & säker HTML — Håll musen över valfri tabell för kopiering mot Excel / Sheets eller CSV-nedladdning som bevarar kyrilliska tecken, accenter. Exportera ren HTML utan osäkra skript.
 • Autoöppning lokala .md — Öppna file://-filer (efter aktivering av ”Tillåt åtkomst till filwebbadresser”) eller https://raw.githubusercontent.com/* via [Rendered | Raw].
@@ -51,6 +51,6 @@ Förvandla råa .md-anteckningar samt AI-svar från ChatGPT, Claude, Gemini, Dee
 — E-post: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4207 chars (target: 4,100–4,500)
-- Total segmented words: 539
-- Max single-word density: `eller` (11 occurrences, 2.04% < 2.80%)
+- Length: 4244 chars (target: 4,100–4,500)
+- Total segmented words: 547
+- Max single-word density: `eller` (10 occurrences, 1.83% < 2.80%)

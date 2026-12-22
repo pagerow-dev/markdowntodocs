@@ -7,11 +7,11 @@ Markdown Pregledovalnik in Urejevalnik za Docs, Word in PDF
 Lokalni .md pregledovalnik in urejevalnik. Pretvorite Markdown in AI odgovore v Google Docs, Word DOCX ali PDF z 1 klikom.
 
 ## Full Description
-Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) v urejene dokumente neposredno znotraj Chrome. Hiter pregledovalnik Markdown, dvokrilni urejevalnik, lokalni pretvornik za pisce, inženirje, analitike, študente — vse deluje brez povezave, brez pošiljanja besedil na strežnike.
+Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) v urejene dokumente neposredno znotraj Chrome. Hiter pregledovalnik (markdown viewer), dvokrilni urejevalnik (markdown editor), lokalni pretvornik za pisce, inženirje, analitike, študente — vse deluje brez povezave, brez pošiljanja besedil na strežnike.
 
 📄 Ključna orodja, oblike izvoza
 • Most Google Docs, Rich Text — en klik kopira oblikovane naslove, sezname, kontrolne sezname, povezave, čiste tabele, ostre enačbe, diagrame Mermaid. Prilepite naravnost v Google Docs, Gmail, Notion ali Slack brez zvezdic, lojter, temnega ozadja klepeta.
-• Čisto tiskanje PDF — shranjujte zapiske, dolge AI pogovore kot PDF poročila: večstranski ali neprekinjen način (Single-Page Continuous), pokončno / ležeče, 5 velikosti papirja (A4, Letter, Legal, A3, A5), robovi, razmik — brez spletnih naslovov po vogalih.
+• Čisto tiskanje PDF (markdown to pdf) — shranjujte zapiske, dolge AI pogovore kot PDF poročila: večstranski ali neprekinjen način (Single-Page Continuous), pokončno / ležeče, 5 velikosti papirja (A4, Letter, Legal, A3, A5), robovi, razmik — brez spletnih naslovov po vogalih.
 • Uredljiv izvoz Word (.docx) — lokalni pretvornik ustvarja .docx datoteke s klikljivimi, uredljivimi enačbami Word, vgrajenimi diagrami Mermaid, potrditvenimi polji, zasenčeno kodo, tabelami prilagojenimi širini strani.
 • Čiščenje AI odgovorov, združevanje — gumb Paste AI samodejno odstrani oznake citatov, nedelujoče povezave peskovnika s 14+ AI platform. Združite več osnutkov .md v enotno poročilo s prelomi strani, glavami, nogami.
 • Tabele Excel / Sheets, CSV, varen HTML — premaknite kazalec nad tabelo, kopirajte vrstice za Excel / Sheets ali prenesite CSV s pravilnimi šumniki, cirilico. Izvozite čist HTML brez tveganih skript.
@@ -51,6 +51,6 @@ Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, Dee
 — E-pošta: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4303 chars (target: 4,100–4,500)
-- Total segmented words: 558
-- Max single-word density: `v` (12 occurrences, 2.15% < 2.80%)
+- Length: 4348 chars (target: 4,100–4,500)
+- Total segmented words: 564
+- Max single-word density: `v` (12 occurrences, 2.13% < 2.80%)
