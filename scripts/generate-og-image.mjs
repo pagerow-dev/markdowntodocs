@@ -170,11 +170,11 @@ const html = `<!DOCTYPE html>
       background: #1E293B;
       border: 1.5px solid #334155;
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 600;
-      line-height: 1.62;
+      line-height: 1.52;
       color: #FFFFFF;
       margin-top: auto;
       margin-bottom: auto;
@@ -204,16 +204,22 @@ const html = `<!DOCTYPE html>
       color: #0F172A;
     }
     .doc-title {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.024em;
       color: #0F172A;
     }
+    .doc-sub {
+      font-size: 19px;
+      font-weight: 500;
+      color: #0F172A;
+      margin-top: 4px;
+    }
     .doc-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 20px;
+      margin-top: 10px;
+      font-size: 19px;
       border: 1.5px solid #CBD5E1;
       border-radius: 8px;
       overflow: hidden;
@@ -222,12 +228,12 @@ const html = `<!DOCTYPE html>
       background: #F1F5F9;
       color: #0F172A;
       text-align: left;
-      padding: 10px 14px;
+      padding: 8px 14px;
       font-weight: 800;
       border-bottom: 1.5px solid #CBD5E1;
     }
     .doc-table td {
-      padding: 10px 14px;
+      padding: 8px 14px;
       border-bottom: 1px solid #E2E8F0;
       color: #0F172A;
       font-weight: 600;
@@ -299,8 +305,10 @@ const html = `<!DOCTYPE html>
         <div class="raw-box">
           <div><span class="raw-tok">##</span> Q4 Summary</div>
           <div><span class="raw-tok">**</span>Total:<span class="raw-tok">**</span> €1,520K</div>
-          <div><span class="raw-tok">|</span> Europe <span class="raw-tok">|</span> €890K <span class="raw-tok">|</span></div>
+          <div><span class="raw-tok">|</span> Region <span class="raw-tok">|</span> Sales <span class="raw-tok">|</span></div>
           <div><span class="raw-dim">|--------|-------|</span></div>
+          <div>| Europe | €890K |</div>
+          <div>| APAC   | €630K |</div>
           <div><span class="raw-tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="raw-tok">$$</span></div>
         </div>
       </div>
@@ -313,6 +321,7 @@ const html = `<!DOCTYPE html>
       <div class="card card-after">
         <div class="kicker kicker-after"><span class="ruby-dot"></span><span>After · Clean Document</span></div>
         <div class="doc-title">Q4 Summary</div>
+        <div class="doc-sub"><strong>Total:</strong> €1,520K</div>
         <table class="doc-table">
           <thead>
             <tr><th>Region</th><th class="num">Sales</th></tr>

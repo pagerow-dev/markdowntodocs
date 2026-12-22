@@ -47,10 +47,12 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(studioCss).not.toContain('.scenario-chip');
   });
 
-  it('has exactly 11 unique 1200x750 24-bit RGB guide visuals (<= 180 KB) mapped 1:1 with zero duplicates', () => {
+  it('has exactly 11 dark + 11 light 1200x750 24-bit RGB guide visuals (<= 180 KB) mapped 1:1 with zero duplicates', () => {
     const imgDir = path.join(DOCS, 'assets', 'img');
     const actualFiles = fs.readdirSync(imgDir).filter((f) => f.endsWith('.png')).sort();
-    const expectedFiles = CONVERTER_IMG_PAIRS.map(([, f]) => f).sort();
+    const expectedDark = CONVERTER_IMG_PAIRS.map(([, f]) => f);
+    const expectedLight = expectedDark.map((f) => f.replace(/\.png$/, '-light.png'));
+    const expectedFiles = [...expectedDark, ...expectedLight].sort();
     expect(actualFiles).toEqual(expectedFiles);
 
     for (const file of expectedFiles) {
@@ -60,22 +62,28 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       expect(buf.readUInt32BE(20), file).toBe(750);
       expect(buf[24], file).toBe(8);
       expect(buf[25], file).toBe(2);
-      expect(buf.length, file).toBeLessThanOrEqual(180 * 1024);
+      const maxKb = file.endsWith('-light.png') ? 160 : 180;
+      expect(buf.length, file).toBeLessThanOrEqual(maxKb * 1024);
     }
 
     const usedOnPages = new Set<string>();
     for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
+      const expectedLightFile = expectedFile.replace(/\.png$/, '-light.png');
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-      expect(html, `${rel} must use ${expectedFile}`).toContain(`assets/img/${expectedFile}`);
+      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222b`);
+      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222b`);
       expect(usedOnPages.has(expectedFile)).toBe(false);
       usedOnPages.add(expectedFile);
     }
     expect(usedOnPages.size).toBe(11);
 
     const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    const cardImgs = [...indexHtml.matchAll(/class="tool-card-thumb"[^>]*src="\.\/assets\/img\/([^"]+)"/g)].map((m) => m[1]);
-    expect(cardImgs.length).toBe(11);
-    expect(new Set(cardImgs).size).toBe(11);
+    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222b"/g)].map((m) => m[1]);
+    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222b"/g)].map((m) => m[1]);
+    expect(darkThumbs.length).toBe(11);
+    expect(lightThumbs.length).toBe(11);
+    expect(new Set(darkThumbs).size).toBe(11);
+    expect(new Set(lightThumbs).size).toBe(11);
     expect(indexHtml).toContain('More workflow guides');
   });
 
@@ -142,7 +150,9 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(indexHtml).not.toContain('Bracket math to editable Word equations');
     expect(indexHtml).not.toContain('keeping Cyrillic, accents &amp; 007');
     expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
-    expect(indexHtml).toContain('Clean rows &amp; columns (keeps Cyrillic &amp; accents)');
+    expect(indexHtml).toContain('Clean rows keeping Cyrillic &amp; accents');
+    expect(indexHtml).toContain('Paste cleanly into Gmail, Notion &amp; Slack');
+    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222b');
 
     const allHtml = [
       'index.html',
@@ -154,6 +164,11 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     ];
     for (const rel of allHtml) {
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+      const localImgs = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
+      for (const src of localImgs) {
+        if (src.startsWith('http') || src.startsWith('data:')) continue;
+        expect(src, `${rel} img missing ?v=20261222b: ${src}`).toContain('?v=20261222b');
+      }
       const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
       expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');
       expect(visible, `${rel} raw 2026-12-21 in visible body`).not.toContain('(2026-12-21)');
@@ -199,7 +214,20 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       expect(src, `${label} has #18202C`).toContain('#18202C');
       expect(src, `${label} has #FFFFFF`).toContain('#FFFFFF');
       expect(src, `${label} has #0F172A`).toContain('#0F172A');
+      expect(src, `${label} no Variance`).not.toContain('Variance');
+      expect(src, `${label} no Private Local PDF Offline`).not.toContain('Private Local PDF Offline');
     }
+    expect(ogScript).toContain('APAC');
+    expect(ogScript).toContain('Total');
+    expect(visualScript).toContain('München');
+    expect(visualScript).toContain('US');
+    expect(visualScript).toContain('Std Dev');
+    expect(visualScript).toContain('Error Bound');
+    expect(visualScript).toContain('DeepSeek & Kimi to Word');
+    expect(visualScript).toContain('No &lt;script&gt;');
+    expect(visualScript).toContain('#EEF1F5');
+    expect(visualScript).toContain('#E2E6EC');
+    expect(fs.statSync(path.join(DOCS, 'assets', 'og-markdowntodocs-1200x630.png')).size).toBeLessThanOrEqual(180 * 1024);
 
     const mermaidSvgPage = fs.readFileSync(path.join(DOCS, 'mermaid-to-svg', 'index.html'), 'utf8');
     expect(mermaidSvgPage).toContain('A[User] --&gt;|Click| B[Studio]');

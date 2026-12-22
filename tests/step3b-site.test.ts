@@ -98,7 +98,8 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       for (const m of imgs) {
         const src = m[1];
         expect(src).not.toContain('../store-assets/');
-        const resolved = path.resolve(path.dirname(path.join(DOCS, rel)), src);
+        const cleanSrc = src.split('?')[0];
+        const resolved = path.resolve(path.dirname(path.join(DOCS, rel)), cleanSrc);
         expect(fs.existsSync(resolved), `${rel} broken img ${src}`).toBe(true);
       }
       expect(html).toContain('"@type":"SoftwareApplication"');
@@ -117,7 +118,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       expect(html, `${rel} og:description`).toContain('property="og:description"');
       expect(html, `${rel} og:image`).toContain('https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png');
       expect(html, `${rel} twitter:card`).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html, `${rel} ?v=20261222a`).toContain('?v=20261222a');
+      expect(html, `${rel} ?v=20261222b`).toContain('?v=20261222b');
       expect(html, `${rel} no href="#"`).not.toContain('href="#"');
       expect(html, `${rel} no 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
       expect(html, `${rel} no 20+ AI`).not.toMatch(/20\+\s*AI/i);
@@ -131,9 +132,10 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       for (const m of imgs) {
         const src = m[1];
         if (src.startsWith('http') || src.startsWith('data:')) continue;
-        const resolved = src.startsWith('/')
-          ? path.join(DOCS, src.slice(1))
-          : path.resolve(path.dirname(path.join(DOCS, rel)), src);
+        const cleanSrc = src.split('?')[0];
+        const resolved = cleanSrc.startsWith('/')
+          ? path.join(DOCS, cleanSrc.slice(1))
+          : path.resolve(path.dirname(path.join(DOCS, rel)), cleanSrc);
         expect(fs.existsSync(resolved), `${rel} missing img ${src}`).toBe(true);
       }
 

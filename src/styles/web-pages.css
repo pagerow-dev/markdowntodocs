@@ -1733,7 +1733,39 @@ table.cmp tr:last-child td {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid #CBD5E1;
+}
+
+.guide-img-light,
+.visual-shot-card img.guide-img-light {
+  display: block;
+}
+
+.guide-img-dark,
+.visual-shot-card img.guide-img-dark {
+  display: none;
+}
+
+[data-theme='dark'] .guide-img-light,
+[data-theme='dark'] .visual-shot-card img.guide-img-light {
+  display: none;
+}
+
+[data-theme='dark'] .guide-img-dark,
+[data-theme='dark'] .visual-shot-card img.guide-img-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .guide-img-light,
+  :root:not([data-theme='light']) .visual-shot-card img.guide-img-light {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .guide-img-dark,
+  :root:not([data-theme='light']) .visual-shot-card img.guide-img-dark {
+    display: block;
+  }
 }
 
 [data-theme='dark'] .visual-shot-card img {
