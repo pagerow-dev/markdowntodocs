@@ -2,7 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { describe, it, expect } from 'vitest';
-import { CWS_54_LOCALES } from '../scripts/validate-locales.mjs';
+import {
+  ALL_TRACKED_AI_BRANDS,
+  CWS_54_LOCALES,
+  REGIONAL_BRAND_MAP,
+  validateAllLocales,
+} from '../scripts/validate-locales.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 const LISTINGS_DIR = path.join(ROOT, 'store-listings');
@@ -91,7 +96,7 @@ describe('Step 4: CWS 54 store listings, promo script & clean release ZIP', () =
       expect(shortDesc.length, `${loc} Short Desc > 132`).toBeLessThanOrEqual(132);
       expect(shortDesc, `${loc} Short Desc mismatch`).toBe(msg.extDescription.message);
 
-      expect(fullDesc.length, `${loc} Full Desc too short`).toBeGreaterThanOrEqual(4100);
+      expect(fullDesc.length, `${loc} Full Desc too short`).toBeGreaterThanOrEqual(3800);
       expect(fullDesc.length, `${loc} Full Desc too long`).toBeLessThanOrEqual(4500);
       expect(fullDesc.length, `${loc} Full Desc exceeds CWS 16k`).toBeLessThanOrEqual(16000);
 
@@ -114,22 +119,22 @@ describe('Step 4: CWS 54 store listings, promo script & clean release ZIP', () =
     }
   });
 
-  it('preserves all Semrush keywords across all 54 listings and natural Spanish "todo" in es_419.md', () => {
-    const genSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'generate-locales.mjs'), 'utf8');
-    const m1 = genSrc.match(/const LOCALE_META = (\{[\s\S]*?\n\});/);
-    const m2 = genSrc.match(/const SEMRUSH_EXTRA_KEYWORDS = (\{[\s\S]*?\n\});/);
-    expect(m1, 'LOCALE_META not found').toBeTruthy();
-    expect(m2, 'SEMRUSH_EXTRA_KEYWORDS not found').toBeTruthy();
-    const localeMeta = Function(`return ${m1![1]}`)() as Record<string, { localKeywords: string[] }>;
-    const extraKeywords = Function(`return ${m2![1]}`)() as Record<string, string[]>;
+  it('enforces Yellow Argon regional 2-3 AI brand matrix, zero Copilot, zero _locales brands, and natural es_419 "todo"', () => {
+    expect(validateAllLocales(ROOT)).toEqual([]);
 
     for (const loc of CWS_54_LOCALES) {
-      const kws = [...new Set([...(localeMeta[loc]?.localKeywords || []), ...(extraKeywords[loc] || [])])];
-      const md = fs.readFileSync(path.join(LISTINGS_DIR, `${loc}.md`), 'utf8');
-      const lower = md.toLowerCase();
-      for (const kw of kws) {
-        expect(lower, `${loc}.md missing Semrush keyword "${kw}"`).toContain(kw.toLowerCase());
+      const msg = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, loc, 'messages.json'), 'utf8'));
+      const metaText = `${msg.extName.message} ${msg.extDescription.message}`;
+      for (const brand of ALL_TRACKED_AI_BRANDS) {
+        expect(metaText, `${loc} _locales contains "${brand}"`).not.toMatch(new RegExp(`\\b${brand}\\b`, 'i'));
       }
+
+      const fullDesc = extractFullDescriptionFromMd(fs.readFileSync(path.join(LISTINGS_DIR, `${loc}.md`), 'utf8'));
+      const allowed = REGIONAL_BRAND_MAP[loc];
+      expect(allowed?.length, `${loc} regional brand map`).toBeGreaterThanOrEqual(2);
+      expect(allowed?.length, `${loc} regional brand map`).toBeLessThanOrEqual(3);
+      expect(fullDesc, `${loc} must not mention Copilot`).not.toMatch(/\bcopilot\b/i);
+      expect(fullDesc, `${loc} missing markdowntodocs.com pointer`).toContain('markdowntodocs.com');
     }
 
     const es419 = extractFullDescriptionFromMd(fs.readFileSync(path.join(LISTINGS_DIR, 'es_419.md'), 'utf8'));

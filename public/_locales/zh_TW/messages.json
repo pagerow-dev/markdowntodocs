@@ -4,7 +4,7 @@
     "description": "Extension name for Chrome Web Store (<= 75 chars)"
   },
   "extDescription": {
-    "message": "100% 本機 .md 工具，一鍵將 DeepSeek、Kimi、Qwen、ChatGPT 回覆轉為 Google Docs、Word DOCX 與 PDF。",
+    "message": "100% 本機 .md 檢視器與編輯器，一鍵將 Markdown 與 AI 回覆轉為 Google Docs、Word DOCX 或 PDF。",
     "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
   }
 }

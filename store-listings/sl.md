@@ -7,19 +7,19 @@ Markdown Pregledovalnik in Urejevalnik za Docs, Word in PDF
 Lokalni .md pregledovalnik in urejevalnik. Pretvorite Markdown in AI odgovore v Google Docs, Word DOCX ali PDF z 1 klikom.
 
 ## Full Description
-Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) v urejene dokumente neposredno znotraj Chrome. Hiter pregledovalnik (markdown viewer), dvokrilni urejevalnik (markdown editor), lokalni pretvornik za pisce, inženirje, analitike, študente — vse deluje brez povezave, brez pošiljanja besedil na strežnike.
+Pretvorite surove zapiske .md ter odgovore orodij ChatGPT, Gemini, Perplexity (skupaj 14+ podprtih AI platform) v urejene dokumente znotraj Chrome. Hiter pregledovalnik Markdown, dvokrilni urejevalnik, lokalni pretvornik za pisce, inženirje, analitike, študente — vse deluje brez povezave, brez pošiljanja besedil na strežnike.
 
 📄 Ključna orodja, oblike izvoza
 • Most Google Docs, Rich Text — en klik kopira oblikovane naslove, sezname, kontrolne sezname, povezave, čiste tabele, ostre enačbe, diagrame Mermaid. Prilepite naravnost v Google Docs, Gmail, Notion ali Slack brez zvezdic, lojter, temnega ozadja klepeta.
-• Čisto tiskanje PDF (markdown to pdf) — shranjujte zapiske, dolge AI pogovore kot PDF poročila: večstranski ali neprekinjen način (Single-Page Continuous), pokončno / ležeče, 5 velikosti papirja (A4, Letter, Legal, A3, A5), robovi, razmik — brez spletnih naslovov po vogalih.
+• Čisto tiskanje PDF — shranjujte zapiske, dolge AI pogovore v večstranskem ali neprekinjenem načinu (Single-Page Continuous), pokončno / ležeče, 5 velikosti papirja (A4, Letter, Legal, A3, A5), robovi, razmik — brez spletnih naslovov po vogalih.
 • Uredljiv izvoz Word (.docx) — lokalni pretvornik ustvarja .docx datoteke s klikljivimi, uredljivimi enačbami Word, vgrajenimi diagrami Mermaid, potrditvenimi polji, zasenčeno kodo, tabelami prilagojenimi širini strani.
-• Čiščenje AI odgovorov, združevanje — gumb Paste AI samodejno odstrani oznake citatov, nedelujoče povezave peskovnika s 14+ AI platform. Združite več osnutkov .md v enotno poročilo s prelomi strani, glavami, nogami.
+• Čiščenje AI odgovorov, združevanje — gumb Paste AI samodejno odstrani oznake citatov, nedelujoče povezave peskovnika s 14+ klepetov AI. Združite več osnutkov .md v enotno poročilo s prelomi strani, glavami, nogami.
 • Tabele Excel / Sheets, CSV, varen HTML — premaknite kazalec nad tabelo, kopirajte vrstice za Excel / Sheets ali prenesite CSV s pravilnimi šumniki, cirilico. Izvozite čist HTML brez tveganih skript.
-• Samodejno odpiranje lokalnih .md — ogledujte si datoteke file:// (po vklopu možnosti »Dovoli dostop do URL-jev datotek«) ali strani https://raw.githubusercontent.com/* preko [Rendered | Raw].
+• Samodejno odpiranje lokalnih .md — ogledujte si datoteke file:// (po ročnem vklopu možnosti »Dovoli dostop do URL-jev datotek«) ali strani https://raw.githubusercontent.com/* preko [Rendered | Raw].
 
 ⚡ Potek dela v štirih korakih
-1. Kliknite karminasto ikono M↓ v orodni vrstici Chrome, odpre se delovni zavihek.
-2. Pritisnite Paste AI za besedila ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi ali spustite datoteke .md.
+1. Kliknite karminasto ikono M↓ v orodni vrstici Chrome, da se odpre delovni zavihek.
+2. Pritisnite Paste AI za čiščenje odgovora katerega koli AI asistenta (seznam 14+ aplikacij: markdowntodocs.com) ali spustite lokalne datoteke .md.
 3. Preverite predogled v živo: 10 pisarniških pisav, velikost 10–24 pt (10 stopenj), 5 formatov papirja, usmerjenost, robovi, razmik.
 4. Izberite Google Docs, Word (.docx), PDF ali združevanje Merge .md — brez registracije.
 
@@ -39,7 +39,7 @@ Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, Dee
 — Odprite chrome://extensions, kliknite Podrobnosti ob razširitvi, vklopite »Dovoli dostop do URL-jev datotek«. Datoteke file:// se prikažejo preko [Rendered | Raw].
 
 2. Kako prenesti uredljive enačbe v Word (.docx)?
-— Prilepite odgovor preko Paste AI, izvozite Word (.docx): formule v dolarjih ali oklepajih postanejo enačbe.
+— Prilepite odgovor AI preko Paste AI, izvozite Word (.docx): formule v dolarjih ali oklepajih postanejo enačbe.
 
 3. Kako shraniti PDF brez odrezanih tabel?
 — Kliknite PDF, vklopite grafiko ozadja, izklopite glave/noge brskalnika, izberite ležečo postavitev ali Single-Page Continuous.
@@ -49,8 +49,9 @@ Pretvorite surove zapiske .md ter odgovore platform ChatGPT, Claude, Gemini, Dee
 — Zasebnost: https://markdowntodocs.com/privacy.html
 — Podpora: https://markdowntodocs.com/support.html
 — E-pošta: support@markdowntodocs.com
+— Neodvisno orodje — ni povezano z zunanjimi platformami AI ali Googleom, ne podpirajo ga ti.
 
 ## SEO Metrics
-- Length: 4348 chars (target: 4,100–4,500)
-- Total segmented words: 564
-- Max single-word density: `v` (12 occurrences, 2.13% < 2.80%)
+- Length: 4364 chars (target: 4,100–4,500)
+- Total segmented words: 569
+- Max single-word density: `v` (13 occurrences, 2.28% < 2.80%)

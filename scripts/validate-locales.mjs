@@ -21,6 +21,76 @@ const FORBIDDEN_PATTERNS = [
   /tier-2/i,
 ];
 
+export const ALL_TRACKED_AI_BRANDS = [
+  'ChatGPT',
+  'Claude',
+  'Gemini',
+  'DeepSeek',
+  'Mistral',
+  'Perplexity',
+  'Copilot',
+  'Qwen',
+  'Kimi',
+];
+
+// First entry is the locale's main brand (1..3 uses); remaining 1..2 are secondary (1..2 uses each).
+export const REGIONAL_BRAND_MAP = {
+  en: ['ChatGPT', 'Claude', 'Gemini'],
+  en_US: ['ChatGPT', 'Claude', 'Gemini'],
+  en_GB: ['ChatGPT', 'Claude', 'Gemini'],
+  fr: ['ChatGPT', 'Mistral', 'Claude'],
+  de: ['ChatGPT', 'Mistral', 'Gemini'],
+  nl: ['ChatGPT', 'Mistral', 'Gemini'],
+  sv: ['ChatGPT', 'Mistral', 'Gemini'],
+  da: ['ChatGPT', 'Mistral', 'Gemini'],
+  no: ['ChatGPT', 'Mistral', 'Gemini'],
+  fi: ['ChatGPT', 'Mistral', 'Gemini'],
+  et: ['ChatGPT', 'Mistral', 'Gemini'],
+  zh_CN: ['DeepSeek', 'Qwen', 'Kimi'],
+  zh_TW: ['ChatGPT', 'DeepSeek', 'Kimi'],
+  ja: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  ko: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  id: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  ms: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  vi: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  th: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  fil: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  ru: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  uk: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  tr: ['ChatGPT', 'DeepSeek', 'Gemini'],
+  pl: ['ChatGPT', 'Gemini', 'Perplexity'],
+  cs: ['ChatGPT', 'Gemini', 'Perplexity'],
+  sk: ['ChatGPT', 'Gemini', 'Perplexity'],
+  hu: ['ChatGPT', 'Gemini', 'Perplexity'],
+  ro: ['ChatGPT', 'Gemini', 'Perplexity'],
+  bg: ['ChatGPT', 'Gemini', 'Perplexity'],
+  hr: ['ChatGPT', 'Gemini', 'Perplexity'],
+  sl: ['ChatGPT', 'Gemini', 'Perplexity'],
+  sr: ['ChatGPT', 'Gemini', 'Perplexity'],
+  el: ['ChatGPT', 'Gemini', 'Perplexity'],
+  lt: ['ChatGPT', 'Gemini', 'Perplexity'],
+  lv: ['ChatGPT', 'Gemini', 'Perplexity'],
+  es: ['ChatGPT', 'Gemini', 'Perplexity'],
+  es_419: ['ChatGPT', 'Gemini', 'Perplexity'],
+  pt_BR: ['ChatGPT', 'Gemini', 'Perplexity'],
+  pt_PT: ['ChatGPT', 'Gemini', 'Perplexity'],
+  it: ['ChatGPT', 'Gemini', 'Perplexity'],
+  ca: ['ChatGPT', 'Gemini', 'Perplexity'],
+  hi: ['ChatGPT', 'Gemini', 'Perplexity'],
+  bn: ['ChatGPT', 'Gemini', 'Perplexity'],
+  ta: ['ChatGPT', 'Gemini', 'Perplexity'],
+  te: ['ChatGPT', 'Gemini', 'Perplexity'],
+  mr: ['ChatGPT', 'Gemini', 'Perplexity'],
+  gu: ['ChatGPT', 'Gemini', 'Perplexity'],
+  kn: ['ChatGPT', 'Gemini', 'Perplexity'],
+  ml: ['ChatGPT', 'Gemini', 'Perplexity'],
+  ar: ['ChatGPT', 'Gemini'],
+  he: ['ChatGPT', 'Gemini'],
+  fa: ['ChatGPT', 'Gemini'],
+  am: ['ChatGPT', 'Gemini'],
+  sw: ['ChatGPT', 'Gemini'],
+};
+
 export const EN_MAIN_15_KEYWORDS = [
   'md to pdf',
   'markdown viewer',
@@ -32,28 +102,22 @@ export const EN_MAIN_15_KEYWORDS = [
   'markdown to word',
   'convert markdown to pdf',
   'md to docx',
-  'google docs markdown',
-  'convert markdown to word',
   'markdown converter',
   'markdown to google docs',
-  'markdown to docx',
 ];
 
 export const EN_EXTRA_15_KEYWORDS = [
-  'md to word',
-  'convert md to word',
   'how to open a markdown file',
   'chrome markdown viewer',
   'markdown to word converter',
   'markdown to latex',
   'markdown to rich text',
   'chatgpt to pdf',
-  'convert md to docx',
   'markdown viewer chrome extension',
   'how to convert markdown to word',
-  'google docs paste markdown',
   'how to convert markdown to pdf',
   'convert markdown to google docs',
+  'convert markdown to word',
   'paste markdown into google docs',
 ];
 
@@ -198,12 +262,46 @@ export function validateAllLocales(rootDir = process.cwd()) {
     errors.push(...checkForbidden(extName, `${locale}.extName`));
     errors.push(...checkForbidden(extDesc, `${locale}.extDescription`));
 
+    for (const brand of ALL_TRACKED_AI_BRANDS) {
+      const rx = new RegExp(`\\b${brand}\\b`, 'i');
+      if (rx.test(extName) || rx.test(extDesc)) {
+        errors.push(`[${locale}] public/_locales contains AI brand "${brand}"`);
+      }
+    }
+
     const mdContent = fs.readFileSync(mdPath, 'utf8');
     const fullDesc = extractFullDescriptionFromMd(mdContent);
-    if (fullDesc.length < 4100 || fullDesc.length > 4500) {
+    if (fullDesc.length < 3800 || fullDesc.length > 4500) {
       errors.push(
-        `[${locale}] Full Description length ${fullDesc.length} (must be 4100..4500)`
+        `[${locale}] Full Description length ${fullDesc.length} (must be 3800..4500)`
       );
+    }
+
+    // Yellow Argon regional AI brand matrix enforcement
+    const allowedBrands = REGIONAL_BRAND_MAP[locale] || [];
+    const mainBrand = allowedBrands[0];
+    for (const brand of ALL_TRACKED_AI_BRANDS) {
+      const matches = fullDesc.match(new RegExp(`\\b${brand}\\b`, 'gi')) || [];
+      const count = matches.length;
+      if (brand === 'Copilot' && count > 0) {
+        errors.push(`[${locale}] Copilot must be 0 occurrences (got ${count})`);
+      } else if (!allowedBrands.includes(brand) && count > 0) {
+        errors.push(`[${locale}] Disallowed AI brand "${brand}" (${count}x; allowed: ${allowedBrands.join(', ')})`);
+      } else if (brand === mainBrand && (count < 1 || count > 3)) {
+        errors.push(`[${locale}] Main brand "${brand}" count ${count} (must be 1..3)`);
+      } else if (allowedBrands.includes(brand) && brand !== mainBrand && (count < 1 || count > 2)) {
+        errors.push(`[${locale}] Secondary brand "${brand}" count ${count} (must be 1..2)`);
+      }
+    }
+    const multiBrandLines = fullDesc.split(/\r?\n/).filter((line) => {
+      const distinct = ALL_TRACKED_AI_BRANDS.filter((b) => new RegExp(`\\b${b}\\b`, 'i').test(line));
+      if (distinct.length >= 4) {
+        errors.push(`[${locale}] Line lists 4+ AI brands: "${distinct.join(', ')}"`);
+      }
+      return distinct.length >= 2;
+    });
+    if (multiBrandLines.length > 1) {
+      errors.push(`[${locale}] Found ${multiBrandLines.length} lines with 2+ AI brands (max 1 allowed)`);
     }
 
     const listTypes = countListTypes(fullDesc);

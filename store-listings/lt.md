@@ -7,19 +7,19 @@ Markdown Peržiūra ir Redaktorius: Į Google Docs, Word ir PDF
 Vietinė .md peržiūra ir redaktorius. Konvertuokite Markdown ir AI atsakymus į Google Docs, Word DOCX ar PDF vienu paspaudimu.
 
 ## Full Description
-Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformų) tvarkingais dokumentais Chrome naršyklėje. Rašytojams, inžinieriams, analitikams, studentams skirtas plėtinys jungia greitą peržiūrą (markdown viewer), skaityklę, dvilangį redaktorių (markdown editor) bei vietinį konverterį — viskas vyksta kompiuteryje be įkėlimų.
+Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT, Gemini, Perplexity (14+ palaikomų AI platformų) tvarkingais dokumentais Chrome naršyklėje. Rašytojams, inžinieriams, analitikams, studentams skirtas plėtinys jungia greitą Markdown peržiūrą, skaityklę, dvilangį redaktorių bei vietinį konverterį — viskas vyksta kompiuteryje be įkėlimų.
 
 📄 Darbo erdvė & eksportas
-• Google Docs & Rich Text tiltas — Vienu paspaudimu nukopijuokite antraštes, sąrašus, kontrolinius sąrašus, nuorodas, lenteles, formules, Mermaid schemas tiesiai Google Docs, Gmail, Notion / Slack aplinkai be žvaigždučių ar tamsaus fono.
-• Tvarkingas PDF spausdinimas (markdown to pdf) — Eksportuokite ataskaitas PDF formatu kelių puslapių ar ištisiniu Single-Page Continuous maketu (stačias / gulsčias, 5 popieriaus dydžiai: A4, Letter, Legal, A3, A5) be adresų kampuose.
+• Google Docs & Rich Text tiltas — Vienu paspaudimu nukopijuokite antraštes, sąrašus, kontrolinius sąrašus, nuorodas, lenteles, formules, Mermaid schemas tiesiai į Google Docs, Gmail, Notion / Slack be žvaigždučių ar tamsaus fono.
+• Tvarkingas PDF spausdinimas — Eksportuokite ataskaitas kelių puslapių ar ištisiniu Single-Page Continuous maketu (stačias / gulsčias, 5 popieriaus dydžiai: A4, Letter, Legal, A3, A5) be adresų kampuose.
 • Redaguojamas Word (.docx) eksportas — Kuria vietinius .docx failus su redaguojamomis Word lygtimis, įterptomis Mermaid diagramomis, kontroliniais sąrašais, paryškintu kodu, lape telpančiomis lentelėmis.
-• AI valymas & failų jungimas — Paste AI pašalina citatų žymas, negyvas smėliadėžės nuorodas iš 14+ platformų. Sujunkite kelis .md failus ataskaitai su puslapių lūžiais, antraštėmis, poraštėmis.
+• AI valymas & failų jungimas — Paste AI pašalina citatų žymas, negyvas smėliadėžės nuorodas iš 14+ AI pokalbių. Sujunkite kelis .md failus ataskaitai su puslapių lūžiais, antraštėmis, poraštėmis.
 • Lentelės & saugus HTML — Kopijuokite eilutes Excel / Sheets programoms; atsisiųskite CSV išsaugant kirilicą, diakritinius ženklus. Eksportuokite švarų HTML be nesaugių scenarijų.
-• Vietinių .md atidarymas — Peržiūrėkite file:// užrašus („Leisti prieigą prie failų URL adresų“ įjungus) ar https://raw.githubusercontent.com/* puslapius kompaktišku [Rendered | Raw] jungikliu.
+• Vietinių .md atidarymas — Peržiūrėkite file:// užrašus („Leisti prieigą prie failų URL adresų“ įjungus rankiniu būdu) ar https://raw.githubusercontent.com/* puslapius kompaktišku [Rendered | Raw] jungikliu.
 
 ⚡ Keturi žingsniai
 1. Spustelėkite raudoną M↓ piktogramą juostoje darbo kortelei atidaryti.
-2. Paspauskite Paste AI atsakymui iš ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — arba įmeskite .md failą formatuokliui.
+2. Paspauskite Paste AI atsakymui iš bet kurio AI asistento išvalyti (14+ programų sąrašas: markdowntodocs.com) arba įmeskite .md failus.
 3. Patikrinkite peržiūrą: 10 biuro šriftų, 10–24 pt (10 dydžių), 5 formatai, stačia / gulsčia orientacija, paraštės, eilučių tarpai.
 4. Rinkitės Google Docs, Word (.docx), PDF ar failų sujungimą — be registracijos.
 
@@ -51,8 +51,9 @@ Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT,
 — Privatumas: https://markdowntodocs.com/privacy.html
 — Pagalba: https://markdowntodocs.com/support.html
 — El. paštas: support@markdowntodocs.com
+— Nepriklausomas įrankis — nesusijęs su trečiųjų šalių AI platformomis ar Google ir nėra jų patvirtintas.
 
 ## SEO Metrics
-- Length: 4345 chars (target: 4,100–4,500)
-- Total segmented words: 507
-- Max single-word density: `be` (7 occurrences, 1.38% < 2.80%)
+- Length: 4348 chars (target: 4,100–4,500)
+- Total segmented words: 510
+- Max single-word density: `ai` (7 occurrences, 1.37% < 2.80%)

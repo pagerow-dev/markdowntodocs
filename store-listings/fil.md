@@ -7,19 +7,19 @@ Markdown Viewer, Editor at Converter sa Google Docs, Word at PDF
 Lokal na .md viewer at editor. I-convert ang Markdown at AI chat sa Google Docs, Word DOCX, PDF o Rich Text sa 1 click.
 
 ## Full Description
-Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform). Para ito sa manunulat, engineer, analyst, estudyante — pinagsasama ang Markdown viewer, split-screen Markdown editor, offline converter. Lokal lahat ng proseso, walang upload sa server.
+Gawing maayos dokumento sa Chrome hilaw .md notes pati tugon mula ChatGPT, DeepSeek, Gemini — kasama 14+ AI chat app (nasa markdowntodocs.com buong listahan). Para ito sa manunulat, engineer, analyst, estudyante; pinagsasama Markdown viewer, split-screen editor, offline converter. Lokal lahat ng proseso, walang upload sa server.
 
 📄 Workspace & Export Tools
 • Google Docs & Rich Text Bridge — Isang click para kopyahin styled heading, list, checklist, link, table, formula, Mermaid chart patungong Google Docs, Gmail, Notion, Slack nang walang ligaw asterisk.
-• Malinis PDF Printing (Markdown to PDF) — Mag-save ulat gamit Multi-Page o Single-Page Continuous layout (Portrait / Landscape, 5 sukat papel: A4, Letter, Legal, A3, A5) nang walang website URL sulok.
-• Editable Word (.docx) Export — Lumilikha lokal converter ng .docx file na may clickable editable Word equation, Mermaid chart, checklist, shaded code block, table sakto pahina.
-• AI Cleanup & File Merge — Kusang tinatanggal ni Paste AI citation tag pati sirang sandbox link mula 14+ AI platform; pagsamahin maraming .md draft tungo iisang ulat (page break, header, footer).
+• Malinis PDF Printing — Mag-save ulat gamit Multi-Page o Single-Page Continuous layout (Portrait / Landscape, 5 sukat papel: A4, Letter, Legal, A3, A5) nang walang website URL sulok.
+• Editable Word (.docx) Export — Lumilikha lokal converter ng .docx file may clickable editable Word equation, Mermaid chart, checklist, shaded code block, table sakto pahina.
+• AI Cleanup & File Merge — Kusang tinatanggal ni Paste AI citation tag pati sirang sandbox link mula 14+ AI chat app; pagsamahin maraming .md draft tungo iisang ulat (page break, header, footer).
 • Spreadsheet & Ligtas HTML — Itapat cursor ibabaw table para row copy Excel / Sheets o CSV download nananatiling buo Cyrillic plus accent marks. May safe HTML export din nang walang delikado script.
 • Lokal .md Auto-Open — Tingnan file:// notes (kapag naka-on "Allow access to file URLs") o https://raw.githubusercontent.com/* gamit simpleng [Rendered | Raw] toggle.
 
 ⚡ Apat Hakbang Lokal Workflow
 1. I-click pulang M↓ icon toolbar; bubukas workspace tab.
-2. Pindutin Paste AI para sagot ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — puwede ring mag-drop lokal .md file.
+2. Pindutin Paste AI para sagot mula AI chat — puwede ring mag-drop lokal .md file.
 3. Suriin live preview: 10 office font, 10–24 pt (10 laki), 5 papel format, Portrait / Landscape, margin, line spacing.
 4. Piliin Copy for Google Docs, Word (.docx), PDF, Merge .md Files — walang sign-up kailangan.
 
@@ -38,7 +38,7 @@ Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, 
 1. Paano buksan lokal .md file Chrome?
 — Buksan chrome://extensions, pindutin Details extension, i-on "Allow access to file URLs". Kusang lalabas file:// notes may [Rendered | Raw] control.
 
-2. Paano i-convert Markdown papuntang Word (.docx)?
+2. Paano i-convert ChatGPT o Markdown papuntang Word (.docx)?
 — Pindutin Copy for Google Docs kung Rich Text paste, o Word (.docx) kung nais editable equation plus maayos table.
 
 3. Paano mag-save PDF walang putol table / sulok URL?
@@ -58,8 +58,9 @@ Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, 
 — Privacy: https://markdowntodocs.com/privacy.html
 — Suporta: https://markdowntodocs.com/support.html
 — Email: support@markdowntodocs.com
+Independyenteng tool — hindi kaakibat o ineendorso ng third-party AI platform o Google.
 
 ## SEO Metrics
-- Length: 4349 chars (target: 4,100–4,500)
-- Total segmented words: 610
-- Max single-word density: `lokal` (8 occurrences, 1.31% < 2.80%)
+- Length: 4350 chars (target: 4,100–4,500)
+- Total segmented words: 614
+- Max single-word density: `lokal` (8 occurrences, 1.30% < 2.80%)
