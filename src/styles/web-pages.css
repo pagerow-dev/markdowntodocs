@@ -1733,7 +1733,7 @@ table.cmp tr:last-child td {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid #CBD5E1;
+  border: 1.5px solid #B8AEA0;
 }
 
 .guide-img-light,
@@ -1769,7 +1769,7 @@ table.cmp tr:last-child td {
 }
 
 [data-theme='dark'] .visual-shot-card img {
-  border-color: #334155;
+  border: 1px solid #334155;
 }
 
 .visual-shot-card figcaption {

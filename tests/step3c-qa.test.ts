@@ -70,16 +70,16 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
       const expectedLightFile = expectedFile.replace(/\.png$/, '-light.png');
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222b`);
-      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222b`);
+      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222c`);
+      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222c`);
       expect(usedOnPages.has(expectedFile)).toBe(false);
       usedOnPages.add(expectedFile);
     }
     expect(usedOnPages.size).toBe(11);
 
     const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222b"/g)].map((m) => m[1]);
-    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222b"/g)].map((m) => m[1]);
+    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222c"/g)].map((m) => m[1]);
+    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222c"/g)].map((m) => m[1]);
     expect(darkThumbs.length).toBe(11);
     expect(lightThumbs.length).toBe(11);
     expect(new Set(darkThumbs).size).toBe(11);
@@ -152,7 +152,8 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
     expect(indexHtml).toContain('Clean rows keeping Cyrillic &amp; accents');
     expect(indexHtml).toContain('Paste cleanly into Gmail, Notion &amp; Slack');
-    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222b');
+    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222c');
+    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222c');
 
     const allHtml = [
       'index.html',
@@ -167,7 +168,7 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       const localImgs = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
       for (const src of localImgs) {
         if (src.startsWith('http') || src.startsWith('data:')) continue;
-        expect(src, `${rel} img missing ?v=20261222b: ${src}`).toContain('?v=20261222b');
+        expect(src, `${rel} img missing ?v=20261222c: ${src}`).toContain('?v=20261222c');
       }
       const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
       expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');
@@ -184,9 +185,11 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
 
     const landingCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), 'utf8');
     const webCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), 'utf8');
-    expect(landingCss).toContain('border-color: #334155;');
+    expect(landingCss).toContain('border: 1px solid #334155;');
     expect(webCss).toContain('.btn-chrome-soon');
-    expect(webCss).toContain('border-color: #334155;');
+    expect(webCss).toContain('border: 1px solid #334155;');
+    expect(landingCss).toContain('border: 1.5px solid #B8AEA0;');
+    expect(webCss).toContain('border: 1.5px solid #B8AEA0;');
     expect(landingCss).toContain('.tool-card:focus-visible');
     expect(landingCss).toContain('outline: 1.5px solid #64748B;');
     expect(landingCss).toContain('#CBD5E1');
@@ -225,9 +228,30 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(visualScript).toContain('Error Bound');
     expect(visualScript).toContain('DeepSeek & Kimi to Word');
     expect(visualScript).toContain('No &lt;script&gt;');
-    expect(visualScript).toContain('#EEF1F5');
-    expect(visualScript).toContain('#E2E6EC');
-    expect(fs.statSync(path.join(DOCS, 'assets', 'og-markdowntodocs-1200x630.png')).size).toBeLessThanOrEqual(180 * 1024);
+    expect(visualScript).toContain('#F6F2EB');
+    expect(visualScript).toContain('#EAE3D6');
+    expect(visualScript).toContain('#1C1C1B');
+    expect(visualScript).toContain('#C62828');
+    expect(visualScript).not.toContain('#EEF1F5');
+    expect(visualScript).not.toContain('#E2E6EC');
+    expect(visualScript).not.toContain('#ECEFF3');
+    expect(ogScript).toContain('#F6F2EB');
+    expect(ogScript).toContain('#EAE3D6');
+    expect(ogScript).toContain('#1C1C1B');
+    expect(ogScript).toContain('#C62828');
+    expect(ogScript).not.toContain('#EEF1F5');
+    expect(ogScript).not.toContain('#E2E6EC');
+    expect(ogScript).not.toContain('#ECEFF3');
+    for (const ogFile of ['og-markdowntodocs-1200x630.png', 'og-markdowntodocs-light-1200x630.png']) {
+      const full = path.join(DOCS, 'assets', ogFile);
+      expect(fs.existsSync(full), ogFile).toBe(true);
+      const buf = fs.readFileSync(full);
+      expect(buf.readUInt32BE(16), ogFile).toBe(1200);
+      expect(buf.readUInt32BE(20), ogFile).toBe(630);
+      expect(buf[24], ogFile).toBe(8);
+      expect(buf[25], ogFile).toBe(2);
+      expect(buf.length, ogFile).toBeLessThanOrEqual(180 * 1024);
+    }
 
     const mermaidSvgPage = fs.readFileSync(path.join(DOCS, 'mermaid-to-svg', 'index.html'), 'utf8');
     expect(mermaidSvgPage).toContain('A[User] --&gt;|Click| B[Studio]');

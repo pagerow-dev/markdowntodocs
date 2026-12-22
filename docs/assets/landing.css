@@ -1996,44 +1996,50 @@ table.landing-cmp code {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 7px;
-  border: 1px solid #CBD5E1;
-  background-color: #EEF1F5;
+  border: 1.5px solid #B8AEA0;
+  background-color: #F6F2EB;
 }
 
 .guide-img-light,
-.tool-card-thumb.guide-img-light {
+.tool-card-thumb.guide-img-light,
+.ba-hero-showcase img.guide-img-light {
   display: block;
 }
 
 .guide-img-dark,
-.tool-card-thumb.guide-img-dark {
+.tool-card-thumb.guide-img-dark,
+.ba-hero-showcase img.guide-img-dark {
   display: none;
 }
 
 [data-theme='dark'] .guide-img-light,
-[data-theme='dark'] .tool-card-thumb.guide-img-light {
+[data-theme='dark'] .tool-card-thumb.guide-img-light,
+[data-theme='dark'] .ba-hero-showcase img.guide-img-light {
   display: none;
 }
 
 [data-theme='dark'] .guide-img-dark,
-[data-theme='dark'] .tool-card-thumb.guide-img-dark {
+[data-theme='dark'] .tool-card-thumb.guide-img-dark,
+[data-theme='dark'] .ba-hero-showcase img.guide-img-dark {
   display: block;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .guide-img-light,
-  :root:not([data-theme='light']) .tool-card-thumb.guide-img-light {
+  :root:not([data-theme='light']) .tool-card-thumb.guide-img-light,
+  :root:not([data-theme='light']) .ba-hero-showcase img.guide-img-light {
     display: none;
   }
 
   :root:not([data-theme='light']) .guide-img-dark,
-  :root:not([data-theme='light']) .tool-card-thumb.guide-img-dark {
+  :root:not([data-theme='light']) .tool-card-thumb.guide-img-dark,
+  :root:not([data-theme='light']) .ba-hero-showcase img.guide-img-dark {
     display: block;
   }
 }
 
 [data-theme='dark'] .tool-card-thumb {
-  border-color: #334155;
+  border: 1px solid #334155;
   background-color: #14161B;
 }
 
@@ -2069,7 +2075,7 @@ table.landing-cmp code {
   width: 100%;
   height: auto;
   border-radius: 10px;
-  border: 1px solid #CBD5E1;
+  border: 1.5px solid #B8AEA0;
 }
 
 [data-theme='dark'] .ba-hero-showcase {
@@ -2096,7 +2102,7 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .ba-hero-showcase img {
-  border-color: #334155;
+  border: 1px solid #334155;
 }
 
 @media (max-width: 1120px) {

@@ -1,5 +1,6 @@
-// Generates docs/assets/og-markdowntodocs-1200x630.png (24-bit RGB PNG, <= 180 KB)
-// Cool-gray / charcoal / white high-contrast Before -> After cover for Open Graph / Twitter Card previews.
+// Generates docs/assets/og-markdowntodocs-1200x630.png (universal/Dark OG cover)
+// and docs/assets/og-markdowntodocs-light-1200x630.png (warm high-contrast Light hero pair).
+// Both are 24-bit RGB PNG, <= 180 KB.
 import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
@@ -7,7 +8,6 @@ import { chromium } from 'playwright-core';
 import { PNG } from 'pngjs';
 
 const ROOT = process.cwd();
-const OUT_PATH = path.join(ROOT, 'docs', 'assets', 'og-markdowntodocs-1200x630.png');
 const KATEX_DIST_DIR = path.join(ROOT, 'node_modules', 'katex', 'dist');
 const ORIGIN = 'https://og-assets.local';
 const WIDTH = 1200;
@@ -78,7 +78,75 @@ const formulaHtml = katex.renderToString('G = \\frac{Q4 - Q3}{Q3}', {
 
 const ARROW_SVG = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>`;
 
-const html = `<!DOCTYPE html>
+const VARIANTS = [
+  {
+    file: 'docs/assets/og-markdowntodocs-1200x630.png',
+    canvas: '#E8EBF0',
+    headline: '#0F172A',
+    beforeBg: '#18202C',
+    beforeBorder: '1.5px solid #2D3748',
+    beforeText: '#FFFFFF',
+    kickerBefore: '#CBD5E1',
+    kickerBeforeWeight: 700,
+    rawBg: '#1E293B',
+    rawBorder: '1.5px solid #334155',
+    rawText: '#FFFFFF',
+    rawTok: '#FF7A7A',
+    rawDim: '#94A3B8',
+    afterBg: '#FFFFFF',
+    afterBorder: '1.5px solid #CBD5E1',
+    afterText: '#0F172A',
+    kickerAfter: '#0F172A',
+    tableBorder: '1.5px solid #CBD5E1',
+    thBg: '#F1F5F9',
+    thBorder: '1.5px solid #CBD5E1',
+    tdBorder: '1px solid #E2E8F0',
+    mathBg: '#F8FAFC',
+    mathBorder: '1.5px solid #CBD5E1',
+    pillBg: '#F1F5F9',
+    pillBorder: '1.5px solid #CBD5E1',
+    pillColor: '#0F172A',
+    pillDarkBg: '#0F172A',
+    pillDarkBorder: '1.5px solid #0F172A',
+    bottomColor: '#334155',
+    sepColor: '#64748B',
+  },
+  {
+    file: 'docs/assets/og-markdowntodocs-light-1200x630.png',
+    canvas: '#F6F2EB',
+    headline: '#111111',
+    beforeBg: '#EAE3D6',
+    beforeBorder: '2px solid #8A8175',
+    beforeText: '#111111',
+    kickerBefore: '#27272A',
+    kickerBeforeWeight: 800,
+    rawBg: '#FFFFFF',
+    rawBorder: '1.5px solid #B5ACA0',
+    rawText: '#111111',
+    rawTok: '#C62828',
+    rawDim: '#6B655D',
+    afterBg: '#FFFFFF',
+    afterBorder: '2px solid #1C1C1B',
+    afterText: '#0A0A0A',
+    kickerAfter: '#111111',
+    tableBorder: '1.5px solid #78716C',
+    thBg: '#EDE7DC',
+    thBorder: '1.5px solid #78716C',
+    tdBorder: '1px solid #B5ACA0',
+    mathBg: '#FAF8F5',
+    mathBorder: '1.5px solid #8A8175',
+    pillBg: '#FFFFFF',
+    pillBorder: '1.5px solid #6B655D',
+    pillColor: '#111111',
+    pillDarkBg: '#1C1C1B',
+    pillDarkBorder: '1.5px solid #1C1C1B',
+    bottomColor: '#27272A',
+    sepColor: '#6B655D',
+  },
+];
+
+function renderOg(v) {
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -89,8 +157,8 @@ const html = `<!DOCTYPE html>
       width: ${WIDTH}px;
       height: ${HEIGHT}px;
       overflow: hidden;
-      background: #E8EBF0;
-      color: #0F172A;
+      background: ${v.canvas};
+      color: ${v.afterText};
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -101,7 +169,7 @@ const html = `<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: #E8EBF0;
+      background: ${v.canvas};
     }
     .top-brand {
       display: flex;
@@ -118,7 +186,7 @@ const html = `<!DOCTYPE html>
       font-weight: 800;
       letter-spacing: -0.028em;
       line-height: 1.08;
-      color: #0F172A;
+      color: ${v.headline};
     }
     .stage {
       display: flex;
@@ -138,14 +206,14 @@ const html = `<!DOCTYPE html>
       min-width: 0;
     }
     .card-before {
-      background: #18202C;
-      border: 1.5px solid #2D3748;
-      color: #FFFFFF;
+      background: ${v.beforeBg};
+      border: ${v.beforeBorder};
+      color: ${v.beforeText};
     }
     .card-after {
-      background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
-      color: #0F172A;
+      background: ${v.afterBg};
+      border: ${v.afterBorder};
+      color: ${v.afterText};
     }
     .kicker {
       font-size: 16px;
@@ -157,8 +225,8 @@ const html = `<!DOCTYPE html>
       gap: 9px;
       margin-bottom: 16px;
     }
-    .kicker-before { color: #CBD5E1; }
-    .kicker-after { color: #0F172A; }
+    .kicker-before { color: ${v.kickerBefore}; font-weight: ${v.kickerBeforeWeight}; }
+    .kicker-after { color: ${v.kickerAfter}; }
     .ruby-dot {
       width: 10px;
       height: 10px;
@@ -167,20 +235,20 @@ const html = `<!DOCTYPE html>
       display: inline-block;
     }
     .raw-box {
-      background: #1E293B;
-      border: 1.5px solid #334155;
+      background: ${v.rawBg};
+      border: ${v.rawBorder};
       border-radius: 12px;
       padding: 20px 22px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
       font-size: 19px;
       font-weight: 600;
       line-height: 1.52;
-      color: #FFFFFF;
+      color: ${v.rawText};
       margin-top: auto;
       margin-bottom: auto;
     }
-    .raw-tok { color: #FF7A7A; font-weight: 700; }
-    .raw-dim { color: #94A3B8; font-weight: 500; }
+    .raw-tok { color: ${v.rawTok}; font-weight: 700; }
+    .raw-dim { color: ${v.rawDim}; font-weight: 600; }
     .arrow-col {
       display: flex;
       flex-direction: column;
@@ -199,20 +267,20 @@ const html = `<!DOCTYPE html>
       justify-content: center;
     }
     .arrow-lbl {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
-      color: #0F172A;
+      color: ${v.headline};
     }
     .doc-title {
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.024em;
-      color: #0F172A;
+      color: ${v.afterText};
     }
     .doc-sub {
       font-size: 19px;
       font-weight: 500;
-      color: #0F172A;
+      color: ${v.afterText};
       margin-top: 4px;
     }
     .doc-table {
@@ -220,22 +288,22 @@ const html = `<!DOCTYPE html>
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 19px;
-      border: 1.5px solid #CBD5E1;
+      border: ${v.tableBorder};
       border-radius: 8px;
       overflow: hidden;
     }
     .doc-table th {
-      background: #F1F5F9;
-      color: #0F172A;
+      background: ${v.thBg};
+      color: ${v.afterText};
       text-align: left;
       padding: 8px 14px;
       font-weight: 800;
-      border-bottom: 1.5px solid #CBD5E1;
+      border-bottom: ${v.thBorder};
     }
     .doc-table td {
       padding: 8px 14px;
-      border-bottom: 1px solid #E2E8F0;
-      color: #0F172A;
+      border-bottom: ${v.tdBorder};
+      color: ${v.afterText};
       font-weight: 600;
     }
     .doc-table tr:last-child td { border-bottom: none; }
@@ -244,11 +312,11 @@ const html = `<!DOCTYPE html>
     .math-box {
       margin-top: 14px;
       padding: 12px 16px;
-      background: #F8FAFC;
-      border: 1.5px solid #CBD5E1;
+      background: ${v.mathBg};
+      border: ${v.mathBorder};
       border-radius: 10px;
       font-size: 24px;
-      color: #0F172A;
+      color: ${v.afterText};
     }
     .math-box .katex-display { margin: 0; }
     .doc-pills {
@@ -262,13 +330,13 @@ const html = `<!DOCTYPE html>
       border-radius: 8px;
       font-size: 16px;
       font-weight: 700;
-      background: #F1F5F9;
-      border: 1.5px solid #CBD5E1;
-      color: #0F172A;
+      background: ${v.pillBg};
+      border: ${v.pillBorder};
+      color: ${v.pillColor};
     }
     .pill-dark {
-      background: #0F172A;
-      border-color: #0F172A;
+      background: ${v.pillDarkBg};
+      border: ${v.pillDarkBorder};
       color: #FFFFFF;
     }
     .bottom-line {
@@ -277,12 +345,12 @@ const html = `<!DOCTYPE html>
       justify-content: center;
       font-size: 19px;
       font-weight: 700;
-      color: #334155;
+      color: ${v.bottomColor};
       letter-spacing: -0.01em;
     }
     .sep {
       margin: 0 12px;
-      color: #64748B;
+      color: ${v.sepColor};
     }
   </style>
 </head>
@@ -346,48 +414,53 @@ const html = `<!DOCTYPE html>
   </div>
 </body>
 </html>`;
+}
 
 const executablePath = findChromeExecutable();
 const browser = await chromium.launch({ executablePath, headless: true });
 
 try {
-  const page = await browser.newPage({
-    viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2,
-  });
-  page.setDefaultTimeout(15000);
-  await page.route(`${ORIGIN}/**`, (route) => {
-    const reqPath = new URL(route.request().url()).pathname;
-    if (reqPath === '/index.html') {
-      return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
-    }
-    if (reqPath.startsWith('/katex/')) {
-      const localPath = path.join(KATEX_DIST_DIR, reqPath.slice('/katex/'.length));
-      if (fs.existsSync(localPath)) {
-        const ext = path.extname(localPath).toLowerCase();
-        return route.fulfill({
-          status: 200,
-          contentType: MIME_TYPES[ext] || 'application/octet-stream',
-          body: fs.readFileSync(localPath),
-        });
+  for (const v of VARIANTS) {
+    const html = renderOg(v);
+    const page = await browser.newPage({
+      viewport: { width: WIDTH, height: HEIGHT },
+      deviceScaleFactor: 2,
+    });
+    page.setDefaultTimeout(15000);
+    await page.route(`${ORIGIN}/**`, (route) => {
+      const reqPath = new URL(route.request().url()).pathname;
+      if (reqPath === '/index.html') {
+        return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
       }
+      if (reqPath.startsWith('/katex/')) {
+        const localPath = path.join(KATEX_DIST_DIR, reqPath.slice('/katex/'.length));
+        if (fs.existsSync(localPath)) {
+          const ext = path.extname(localPath).toLowerCase();
+          return route.fulfill({
+            status: 200,
+            contentType: MIME_TYPES[ext] || 'application/octet-stream',
+            body: fs.readFileSync(localPath),
+          });
+        }
+      }
+      return route.fulfill({ status: 404, body: 'Not found' });
+    });
+
+    await page.goto(`${ORIGIN}/index.html`, { waitUntil: 'load', timeout: 15000 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    await page.waitForTimeout(120);
+    const rawBuf = await page.screenshot({ type: 'png', fullPage: false, timeout: 15000 });
+    await page.close();
+
+    const outPath = path.join(ROOT, v.file);
+    const bytes = saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, outPath);
+    const kb = (bytes / 1024).toFixed(2);
+    console.log(`Generated ${v.file}: ${WIDTH}x${HEIGHT}, 24-bit RGB PNG, ${kb} KB (${bytes} bytes)`);
+    if (bytes > 180 * 1024) {
+      throw new Error(`${v.file} exceeds 180 KB (${kb} KB)`);
     }
-    return route.fulfill({ status: 404, body: 'Not found' });
-  });
-
-  await page.goto(`${ORIGIN}/index.html`, { waitUntil: 'load', timeout: 15000 });
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
-  await page.waitForTimeout(120);
-  const rawBuf = await page.screenshot({ type: 'png', fullPage: false, timeout: 15000 });
-  await page.close();
-
-  const bytes = saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, OUT_PATH);
-  const kb = (bytes / 1024).toFixed(2);
-  console.log(`Generated docs/assets/og-markdowntodocs-1200x630.png: ${WIDTH}x${HEIGHT}, 24-bit RGB PNG, ${kb} KB (${bytes} bytes)`);
-  if (bytes > 180 * 1024) {
-    throw new Error(`OG image exceeds 180 KB (${kb} KB)`);
   }
 } finally {
   const proc = browser.process?.();
