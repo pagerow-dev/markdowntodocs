@@ -7,52 +7,70 @@ Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word
 ലോക്കൽ .md വ്യൂവറും എഡിറ്ററും. Markdown, AI മറുപടികൾ എന്നിവ 1 ക്ലിക്കിൽ Google Docs, Word DOCX, PDF ആക്കി മാറ്റൂ.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word, PDF കൺവെർട്ടർ workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+അസംസ്കൃത .md കുറിപ്പ്, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI പ്ലാറ്റ്‌ഫോം) മറുപടികൾ Chrome-ൽ വൃത്തിയുള്ള രേഖയാക്കൂ. എഴുത്തുകാർ, എഞ്ചിനീയർമാർ, വിദ്യാർത്ഥികൾക്കുള്ള ഈ Markdown വ്യൂവർ, എഡിറ്റർ, കൺവെർട്ടർ പൂർണമായും ബ്രൗസറിൽ ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും — അപ്‌ലോഡ്, രജിസ്ട്രേഷൻ ഇല്ല.
 
-🔎 Malayalam (മലയാളം) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 വർക്ക്‌സ്പേസ്, എക്സ്പോർട്ട്
+• Google Docs, Rich Text — ഒറ്റ ക്ലിക്കിൽ തലക്കെട്ട്, ലിസ്റ്റ്, ചെക്ക്‌ലിസ്റ്റ്, ലിങ്ക്, പട്ടിക, സൂത്രവാക്യം, Mermaid ചാർട്ട് Google Docs, Gmail, Notion, Slack-ൽ ഒട്ടിക്കൂ. അധിക നക്ഷത്രചിഹ്നം, ഇരുണ്ട പശ്ചാത്തലമില്ല.
+• PDF പ്രിന്റിംഗ് — മൾട്ടി-പേജ് / Single-Page Continuous (പോർട്രെയ്റ്റ് / ലാൻഡ്‌സ്‌കേപ്പ്, 5 പേപ്പർ: A4, Letter, Legal, A3, A5); മൂലകളിൽ URL പതിയില്ല.
+• Word (.docx) — തിരുത്താവുന്ന Word സമവാക്യം, Mermaid ചിത്രം, ചെക്ക്‌ലിസ്റ്റ്, ഷേഡ് കോഡ്, പേജിനൊത്ത പട്ടികകൾ സഹിതം .docx നിർമ്മിക്കുന്നു.
+• AI ശുചീകരണം, മെർജ് — Paste AI 14+ AI പ്ലാറ്റ്‌ഫോമുകളിലെ സൈറ്റേഷൻ, സാൻഡ്‌ബോക്സ് ലിങ്കുകൾ നീക്കും. പല .md ഫയലുകളും ഹെഡർ, ഫുട്ടർ സഹിതം ചേർക്കൂ.
+• സ്പ്രെഡ്‌ഷീറ്റ്, HTML — പട്ടികയിൽ Excel / Sheets വരി പകർത്തുക, മലയാളം, സിറിലിക് നിലനിർത്തി CSV നേടുക. സുരക്ഷിത HTML എക്സ്പോർട്ട്.
+• .md ഓട്ടോ-ഓപ്പൺ — file:// ("ഫയൽ URL-കളിലേക്ക് ആക്‌സസ് അനുവദിക്കുക" ഓണാക്കി) അല്ലെങ്കിൽ https://raw.githubusercontent.com/* [Rendered | Raw] ടോഗിളിൽ കാണൂ.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ 4 ഘട്ട പ്രവർത്തനം
+1. ചുവന്ന M↓ ഐക്കണിൽ ക്ലിക്ക് ചെയ്ത് ടാബ് തുറക്കൂ.
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi മറുപടിക്ക് Paste AI അമർത്തൂ, അല്ലെങ്കിൽ .md ഇടൂ.
+3. 10 ഫോണ്ട്, 10–24 pt (10 വലുപ്പം), 5 പേപ്പർ, പോർട്രെയ്റ്റ് / ലാൻഡ്‌സ്‌കേപ്പ്, മാർജിൻ, സ്പേസിംഗ് പരിശോധിക്കൂ.
+4. Google Docs, Word (.docx), PDF, മെർജ് തുടങ്ങൂ.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 സിന്റാക്സ്, PRO · Early Access
+▸ പട്ടിക, സ്പ്രെഡ്‌ഷീറ്റ് — ലാൻഡ്‌സ്‌കേപ്പ് സൂചന; Sheets / Excel-ൽ ഒട്ടിക്കും മുമ്പ് 007 പോലെ ID കോളങ്ങൾ Plain text ആക്കിയാൽ പൂജ്യം നഷ്ടപ്പെടില്ല.
+▸ ഗണിതം, LaTeX — $$...$$, $...$, \[...\], \(...\) Docs-ൽ ചിത്രം, ഡെസ്ക്ടോപ്പ് Word-ൽ തിരുത്താവുന്ന സമവാക്യമാകും.
+▸ Mermaid, ചെക്ക്‌ലിസ്റ്റ് — ഫ്ലോചാർട്ട്, സീക്വൻസ്, Gantt, പൈ ചാർട്ട് PNG (Standard 2x ബേസ്, High-res 3x PRO), SVG (PRO), ☑ / ☐ ലിസ്റ്റ്.
+▸ കോഡ്, ഔട്ട്‌ലൈൻ, തീം — മോണോസ്പേസ് ഇൻഡന്റേഷൻ; Outline, Find, Auto / Light / Dark.
+▸ PRO · Early Access — Standard (2x) PNG ബേസ്; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, ഹെഡർ-ഫുട്ടർ, ആക്‌സെന്റ്, Styles ആദ്യകാല ആക്‌സസിൽ തുറന്നവയാണ് (ഓപ്ഷണൽ ഓഫ്‌ലൈൻ കീ).
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ ഉപയോഗങ്ങൾ
+✓ ഡെവലപ്പർമാർക്ക് README, API രേഖകൾ, റിലീസ് നോട്ടുകൾ വേഗം വായിക്കാനും സഹപ്രവർത്തകരുമായി പങ്കിടാനും.
+✓ വിദ്യാർത്ഥികൾക്കും ഗവേഷകർക്കും ഗണിത കുറിപ്പുകൾ, പ്രബന്ധ കരടുകൾ Word, PDF രൂപത്തിലാക്കാനും.
+✓ ടീം ലീഡുകൾക്ക് AI വിശകലനം, മീറ്റിംഗ് സംഗ്രഹം, പ്രോജക്ട് റിപ്പോർട്ടുകൾ ഒരുമിപ്പിക്കാനും.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Manifest V3 സ്വകാര്യത
+◆ ലോക്കൽ പ്രോസസ്സിംഗ് — marked, DOMPurify, KaTeX, Mermaid, fflate വഴി ഓഫ്‌ലൈൻ; എഴുത്ത് അപ്‌ലോഡ് ചെയ്യില്ല.
+◆ കുറഞ്ഞ അനുമതി — storage (chrome.storage.local) മാത്രം (തീം, ഫോണ്ട്, ഡ്രാഫ്റ്റ്, കീ); v1.0-ൽ ട്രാക്കർ ഇല്ല.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ പതിവ് ചോദ്യങ്ങൾ
+1. Chrome-ൽ .md ഫയൽ എങ്ങനെ തുറക്കാം?
+— chrome://extensions → വിശദാംശങ്ങൾ → "ഫയൽ URL-കളിലേക്ക് ആക്‌സസ് അനുവദിക്കുക" ഓണാക്കുക. file:// കുറിപ്പ് [Rendered | Raw]-ൽ തുറക്കും.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Word (.docx) എങ്ങനെ നേടാം?
+— റിച്ച് ടെക്സ്റ്റിന് Google Docs പകർത്തൂ; സമവാക്യ, പട്ടികകൾക്ക് Word (.docx) എടുക്കൂ.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. പട്ടിക മുറിയാതെ PDF എങ്ങനെ?
+— PDF → ബാക്ക്ഗ്രൗണ്ട് ഗ്രാഫിക്സ് ഓൺ → ഹെഡർ-ഫുട്ടർ ഓഫ് → ലാൻഡ്‌സ്‌കേപ്പ് / Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+4. കുറിപ്പുകൾ സെർവറിൽ പോകുമോ?
+— ഒരിക്കലുമില്ല. എല്ലാം നിങ്ങളുടെ ബ്രൗസറിലാണ്.
+
+5. Excel-ൽ 007 പോലെയുള്ള കോഡുകളുടെ പൂജ്യം എങ്ങനെ സംരക്ഷിക്കാം?
+— ഒട്ടിക്കും മുമ്പ് ബന്ധപ്പെട്ട ID കോളത്തെ Sheets / Excel-ൽ Plain text ആക്കി സജ്ജമാക്കിയാൽ തുടക്കത്തിലെ പൂജ്യങ്ങൾ മാറ്റമില്ലാതെ നിലനിൽക്കും.
+
+6. ഇന്റർനെറ്റ് ഇല്ലാതെ ഈ എക്സ്റ്റൻഷൻ പ്രവർത്തിക്കുമോ?
+— ഉവ്വ്, ബണ്ടിൽ ചെയ്ത ലൈബ്രറികൾ ഉപയോഗിക്കുന്നതിനാൽ .md ഫയലുകൾ ഓഫ്‌ലൈനിൽ തന്നെ കാണാം, എഡിറ്റ് ചെയ്യാം, എക്സ്പോർട്ട് ചെയ്യാം.
+
+7. ഒന്നിലധികം .md ഫയലുകൾ ഒരുമിച്ച് ചേർക്കാമോ?
+— തീർച്ചയായും. Merge സൗകര്യത്തിലൂടെ പല ഫയലുകളും പേജ് ബ്രേക്ക്, ഹെഡർ, ഫുട്ടർ സഹിതം ഒരൊറ്റ PDF അല്ലെങ്കിൽ Word (.docx) രേഖയായി സൃഷ്ടിക്കാം.
+
+8. AI മറുപടികൾ നേരിട്ട് പേസ്റ്റ് ചെയ്യാൻ പറ്റുമോ?
+— അതെ, Paste AI ബട്ടൺ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi എന്നിവയുടെ അധിക ചിഹ്നങ്ങൾ സ്വയം നീക്കുന്നു.
+
+🔗 ലിങ്കുകൾ, പിന്തുണ
+— വെബ്സൈറ്റ്: https://markdowntodocs.com/
+— സ്വകാര്യത: https://markdowntodocs.com/privacy.html
+— പിന്തുണ: https://markdowntodocs.com/support.html
+— ഇമെയിൽ: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4296 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4386 chars (target: 4,100–4,500)
+- Total segmented words: 515
+- Max single-word density: `ൽ` (10 occurrences, 1.94% < 2.80%)

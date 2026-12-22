@@ -7,52 +7,50 @@ Trình xem & chỉnh sửa Markdown: Chuyển sang Docs, Word, PDF
 Trình xem và sửa .md cục bộ. Chuyển Markdown và câu trả lời AI sang Google Docs, Word DOCX hoặc PDF chỉ với 1 cú nhấp.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Trình xem & chỉnh sửa Markdown: Chuyển sang Docs, Word, PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Biến ghi chú .md thô cùng câu trả lời từ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen và Kimi (14+ nền tảng AI) thành tài liệu gọn gàng ngay trong Chrome. Được thiết kế cho người viết, kỹ sư, chuyên viên phân tích lẫn sinh viên, tiện ích kết hợp trình xem nhanh, trình soạn thảo chia đôi màn hình với bộ chuyển đổi ngoại tuyến — mọi thao tác diễn ra cục bộ, không tải dữ liệu lên máy chủ.
 
-🔎 Vietnamese (Tiếng Việt) Keywords: markdown viewer · markdown to pdf · markdown to word · chuyển markdown sang pdf.
+📄 Không gian làm việc & công cụ xuất file
+• Cầu nối Google Docs & Rich Text — Một cú nhấp sao chép tiêu đề có kiểu dáng, danh sách, ô kiểm, liên kết, bảng rõ nét, công thức sắc nét kèm biểu đồ Mermaid để dán thẳng vào Google Docs, Gmail, Notion hoặc Slack mà không sót dấu sao hay dấu thăng thừa.
+• In PDF sạch đẹp — Xuất báo cáo theo bố cục nhiều trang hoặc liên tục một trang (Single-Page Continuous), hỗ trợ hướng dọc / ngang cùng 5 khổ giấy (A4, Letter, Legal, A3, A5), hoàn toàn không dính địa chỉ web ở góc trang.
+• Xuất Word (.docx) chỉnh sửa được — Tệp .docx tạo ngay trên máy chứa công thức Word có thể bấm sửa trực tiếp, biểu đồ Mermaid nhúng sẵn, ô kiểm, khối mã nền mờ và bảng tự co vừa khổ giấy.
+• Làm sạch đầu ra AI & gộp tệp — Nút Paste AI tự động gỡ thẻ trích dẫn cùng liên kết sandbox hỏng trên 14+ nền tảng AI; dễ dàng ghép nhiều tệp .md thành một báo cáo duy nhất kèm ngắt trang, đầu trang, chân trang.
+• Bảng tính & HTML an toàn — Rê chuột lên bất kỳ bảng nào để sao chép dòng cho Excel / Sheets hoặc tải CSV giữ nguyên chữ Cyrillic lẫn dấu tiếng Việt. Hỗ trợ xuất HTML sạch đã loại bỏ mã kịch bản nguy hiểm.
+• Tự động mở .md cục bộ — Xem ghi chú file:// trên máy (sau khi bật "Cho phép truy cập vào URL tệp") hoặc trang https://raw.githubusercontent.com/* qua nút gạt gọn [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Quy trình cục bộ bốn bước
+1. Nhấn biểu tượng M↓ màu đỏ thẫm trên thanh công cụ để mở tab studio sạch thoáng.
+2. Chọn Paste AI cho phản hồi từ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen hay Kimi, hoặc kéo thả tệp .md từ máy.
+3. Kiểm tra bản xem trước trực tiếp qua 10 phông văn phòng, cỡ chữ 10–24 pt (10 mức), 5 khổ giấy, dọc / ngang, lề cùng giãn dòng.
+4. Chạy Sao chép cho Google Docs, Word (.docx), PDF hoặc Gộp tệp .md — không cần tạo tài khoản.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Cú pháp, biểu đồ & PRO · Early Access
+▸ Bảng biểu & bảng tính — Đường viền rõ ràng kèm gợi ý in ngang tự động; hãy định dạng cột mã như 007 thành văn bản thuần (Plain text) trước khi dán sang Sheets hay Excel nhằm tránh mất số 0 đầu.
+▸ Hỗ trợ toán học & LaTeX — Xử lý $$...$$, $...$, \[...\], \(...\) thành ảnh nét cao trong Google Docs và công thức sửa trực tiếp trong Word máy tính.
+▸ Biểu đồ Mermaid & danh sách kiểm tra — Dựng lưu đồ, biểu đồ tuần tự, Gantt, biểu đồ tròn dạng PNG nền trắng hoặc trong suốt (Chuẩn 2x cơ bản, Cao cấp 3x PRO), SVG vector có kéo phóng (PRO) kèm ô kiểm ☑ / ☐ .
+▸ Khối mã, dàn ý, tìm kiếm & giao diện — Chữ đơn cách giữ nguyên thụt lề, đi kèm Outline, Find cùng chủ đề Auto / Light / Dark.
+▸ PRO · Early Access — PNG chuẩn (2x) nằm ở gói cơ bản; PNG 3x, SVG, Word (.docx), Gộp tệp Merge, PDF Single-Page Continuous, Đầu trang & Chân trang, màu nhấn tài liệu lẫn Styles đều thuộc PRO đang mở trong giai đoạn truy cập sớm, hỗ trợ kích hoạt khóa ngoại tuyến tùy chọn.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Thiết kế Manifest V3 ưu tiên riêng tư
+◆ Xử lý cục bộ hoàn toàn — Vận hành ngoại tuyến nhờ thư viện tích hợp sẵn (marked, DOMPurify, KaTeX, Mermaid, fflate); văn bản của bạn không rời khỏi thiết bị.
+◆ Quyền hạn tối thiểu — Chỉ yêu cầu storage (chrome.storage.local) nhằm lưu giao diện, phông chữ, bản nháp cùng khóa tùy chọn ngay trên máy; phiên bản v1.0 không chứa trình theo dõi hay phân tích hành vi.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Câu hỏi thường gặp
+1. Cách mở tệp .md cục bộ trong Chrome?
+— Mở chrome://extensions, chọn Chi tiết ở tiện ích này rồi bật "Cho phép truy cập vào URL tệp". Ghi chú file:// sẽ hiển thị tự động kèm nút [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Làm sao chuyển Markdown sang Word (.docx) thật gọn?
+— Dùng Sao chép cho Google Docs khi dán Rich Text, hoặc chọn xuất Word (.docx) để giữ công thức sửa được lẫn bảng cân đối.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Cách lưu PDF không bị cắt bảng hay dính URL góc trang?
+— Bấm PDF, bật Đồ họa nền, tắt Đầu trang và chân trang, sau đó chọn hướng ngang hoặc Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Liên kết & hỗ trợ
+— Trang chủ: https://markdowntodocs.com/
+— Bảo mật: https://markdowntodocs.com/privacy.html
+— Hỗ trợ: https://markdowntodocs.com/support.html
+— Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4327 chars (target: 4,100–4,500)
-- Total segmented words: 611
-- Max single-word density: `or` (15 occurrences, 2.45% < 2.80%)
+- Length: 4382 chars (target: 4,100–4,500)
+- Total segmented words: 843
+- Max single-word density: `trang` (13 occurrences, 1.54% < 2.80%)

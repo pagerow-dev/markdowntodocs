@@ -7,52 +7,73 @@ Markdown பார்வையாளர் & எடிட்டர்: Google Do
 உள்ளூர் .md பார்வையாளர் & எடிட்டர். Markdown மற்றும் AI உரையை 1 கிளிக்கில் Google Docs, Word DOCX, PDF ஆக மாற்றவும்.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown பார்வையாளர் & எடிட்டர்: Google Docs, Word, PDF மாற்றி workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+மூல .md குறிப்பு, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI தளங்கள்) பதில்களை Chrome-இல் நேர்த்தியான ஆவணமாக்குங்கள். எழுத்தாளர், பொறியாளர், மாணவர்களுக்கான Markdown பார்வையாளர், எடிட்டர், ஆஃப்லைன் மாற்றி முழுதும் உலாவியில் இயங்கும் — பதிவேற்றம், பதிவு இல்லை.
 
-🔎 Tamil (தமிழ்) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 பணியிடம், ஏற்றுமதி
+• Google Docs, Rich Text — ஒரே கிளிக்கில் தலைப்பு, பட்டியல், சரிபார்ப்பு, இணைப்பு, அட்டவணை, சூத்திரம், Mermaid படத்தை Google Docs, Gmail, Notion, Slack-இல் ஒட்டுங்கள். நட்சத்திரக் குறி, கருப்புப் பின்னணி இல்லை.
+• PDF அச்சிடல் — பல-பக்கம் / Single-Page Continuous (போர்ட்ரெய்ட் / லேண்ட்ஸ்கேப், 5 காகிதம்: A4, Letter, Legal, A3, A5); மூலை URL வராது.
+• Word (.docx) — திருத்தக்கூடிய Word சமன்பாடு, Mermaid படம், சரிபார்ப்புப் பட்டியல், நிழல் குறியீடு, பக்க அட்டவணையுடன் .docx உருவாக்கும்.
+• AI சுத்தம், இணைப்பு — Paste AI 14+ தளங்களின் மேற்கோள், சாண்ட்பாக்ஸ் இணைப்புகளை நீக்கும். பல .md கோப்புகளைத் தலைப்பு-அடிக்குறிப்புடன் சேர்க்கலாம்.
+• விரிதாள், HTML — Excel / Sheets வரி நகல், தமிழ், சிரிலிக் காக்கும் CSV. பாதுகாப்பான HTML ஏற்றுமதி.
+• .md திறப்பு — file:// ("கோப்பு URL-களுக்கு அணுகலை அனுமதி" இயக்கிய பின்) அல்லது https://raw.githubusercontent.com/* [Rendered | Raw] மாற்றியில் பார்க்கவும்.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ 4 படிகள்
+1. சிவப்பு M↓ சின்னம் அழுத்தித் தாவல் திறக்கவும்.
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi பதிலுக்கு Paste AI அழுத்தவும் அல்லது .md இடவும்.
+3. 10 எழுத்துரு, 10–24 pt (10 அளவு), 5 காகிதம், போர்ட்ரெய்ட் / லேண்ட்ஸ்கேப், ஓரம், இடைவெளி பார்க்கவும்.
+4. Google Docs, Word (.docx), PDF, இணைப்பைத் தொடங்கவும்.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 தொடரியல், PRO · Early Access
+▸ அட்டவணை — லேண்ட்ஸ்கேப் குறிப்பு; Sheets / Excel-இல் 007 போன்ற ID நெடுவரிசைகளை Plain text வைத்தால் பூஜ்ஜியம் தங்கும்.
+▸ LaTeX — $$...$$, $...$, \[...\], \(...\) Docs-இல் படம், டெஸ்க்டாப் Word-இல் திருத்தும் சமன்பாடு.
+▸ Mermaid — ஃப்ளோசார்ட், வரிசை, Gantt, பை PNG (Standard 2x அடிப்படை, High-res 3x PRO), SVG (PRO), ☑ / ☐ பட்டியல்.
+▸ குறியீடு, தீம் — மோனோஸ்பேஸ் இடைவெளி; Outline, Find, Auto / Light / Dark.
+▸ PRO · Early Access — Standard (2x) PNG அடிப்படை; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, தலைப்பு-அடிக்குறிப்பு, நிறச்சாய்வு, Styles தொடக்க அணுகலில் திறந்தவை (விருப்ப ஆஃப்லைன் விசை).
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ பயன்பாடுகள்
+✓ மென்பொருளாளர்களுக்கு README, API ஆவணங்கள், வெளியீட்டுக் குறிப்புகளை வேகமாகப் படிக்கவும் குழுவினருடன் பகிரவும்.
+✓ மாணவர்கள், ஆய்வாளர்களுக்குக் கணிதக் குறிப்புகள், ஆய்வு வரைவுகளை Word, PDF ஆவணங்களாக மாற்றவும்.
+✓ குழுத் தலைவர்களுக்கு AI பகுப்பாய்வு, கூட்டச் சுருக்கம், திட்ட அறிக்கைகளை ஒன்றாகத் தொகுக்கவும்.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Manifest V3 தனியுரிமை
+◆ உள்ளூர் செயலாக்கம் — marked, DOMPurify, KaTeX, Mermaid, fflate கொண்டு ஆஃப்லைன்; உரை பதிவேறாது.
+◆ குறைந்த அனுமதி — storage (chrome.storage.local) மட்டுமே (தீம், எழுத்துரு, வரைவு, விசை); v1.0-இல் டிராக்கர் இல்லை.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ கேள்விகள்
+1. Chrome-இல் .md கோப்பு திறப்பது எப்படி?
+— chrome://extensions → விவரம் → "கோப்பு URL-களுக்கு அணுகலை அனுமதி" இயக்கவும். file:// குறிப்பு [Rendered | Raw]-உடன் திறக்கும்.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Word (.docx) மாற்றுவது எப்படி?
+— ரிச் டெக்ஸ்டிற்கு Google Docs நகல்; சமன்பாடு, அட்டவணைக்கு Word (.docx).
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. அட்டவணை வெட்டாமல் PDF எடுப்பது?
+— PDF → பின்னணி கிராபிக்ஸ் ஆன் → தலைப்பு-அடிக்குறிப்பு ஆஃப் → லேண்ட்ஸ்கேப் / Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+4. உரை சேவையகத்திற்குப் போகுமா?
+— ஒருபோதும் இல்லை; அனைத்தும் உங்கள் உலாவியிலேயே.
+
+5. Excel-இல் 007 போன்ற குறியீடுகளின் பூஜ்ஜியத்தைக் காப்பது எப்படி?
+— ஒட்டும் முன் அந்த ID நெடுவரிசையை Sheets / Excel-இல் Plain text ஆக அமைத்தால் தொடக்க பூஜ்ஜியங்கள் பாதுகாப்பாக இருக்கும்.
+
+6. இணைய இணைப்பு இல்லாமல் இது இயங்குமா?
+— ஆம், உள்ளடங்கிய நூலகங்களைக் கொண்டுள்ளதால் எந்த .md கோப்பையும் ஆஃப்லைனில் பார்க்க, திருத்த, ஏற்றுமதி செய்ய முடியும்.
+
+7. பல .md கோப்புகளை ஒரே ஆவணமாக இணைக்க முடியுமா?
+— நிச்சயமாக. Merge வசதியால் பல கோப்புகளைப் பக்கப் பிரிப்பு, தலைப்பு-அடிக்குறிப்புகளுடன் ஒரே PDF அல்லது Word (.docx) அறிக்கையாக உருவாக்கலாம்.
+
+8. AI பதில்களைச் சுத்தம் செய்யாமல் ஒட்டலாமா?
+— ஆம், Paste AI பொத்தான் ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi மேற்கோள் குறிகளைத் தானே அகற்றுகிறது.
+
+9. Mermaid வரைபடங்களை எந்த வடிவில் சேமிக்கலாம்?
+— ஃப்ளோசார்ட், வரிசை, Gantt, பை விளக்கப்படங்களை வெள்ளை அல்லது வெளிப்படையான PNG (Standard 2x அடிப்படை, High-res 3x PRO), வெக்டர் SVG (PRO) ஆகப் பெறலாம்.
+
+🔗 இணைப்பு, ஆதரவு
+— இணையதளம்: https://markdowntodocs.com/
+— தனியுரிமை: https://markdowntodocs.com/privacy.html
+— ஆதரவு: https://markdowntodocs.com/support.html
+— மின்னஞ்சல்: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4292 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4416 chars (target: 4,100–4,500)
+- Total segmented words: 527
+- Max single-word density: `இல்` (9 occurrences, 1.71% < 2.80%)

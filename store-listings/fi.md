@@ -7,52 +7,52 @@ Markdown-katselu & Editori: Muunna Docs-, Word- & PDF-muotoon
 Paikallinen .md-katselin ja editori. Muunna Markdown ja AI-vastaukset Google Docs-, Word DOCX- tai PDF-tiedostoksi.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown-katselu & Editori: Muunna Docs-, Word- & PDF-muotoon workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Muunna raa’at .md-muistiinpanot sekä tekoälyvastaukset palveluista ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ tekoälyalustaa) siisteiksi asiakirjoiksi Chromessa. Kirjoittajille, kehittäjille, analyytikoille, opiskelijoille tehty laajennus yhdistää nopean Markdown-katseluohjelman, lukunäkymän, jaetun ruudun muokkaimen ynnä paikallisen muuntimen — toimii täysin selaimessa ilman pilvilatauksia.
 
-🔎 Finnish (Suomi) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Työtila & vientityökalut
+• Google Docs- & Rich Text -silta — Kopioi otsikot, luettelot, tarkistuslistat, linkit, taulukot, kaavat, Mermaid-kaaviot yhdellä napsautuksella Google Docsiin, Gmailiin, Notioniin tai Slackiin ilman tähtiä, risuaitoja, tummia taustoja.
+• Siisti PDF-tulostus — Tallenna raportit PDF-muodossa monisivuisena tai jatkuvana Single-Page Continuous -asetteluna (pysty / vaaka, 5 paperikokoa: A4, Letter, Legal, A3, A5) ilman nurkkien osoitteita.
+• Muokattava Word (.docx) -vienti — Tuottaa paikallisesti .docx-tiedostoja napsautettavilla, muokattavilla yhtälöillä, upotetuilla Mermaid-kaavioilla, tarkistuslistoilla, sävytetyllä koodilla, sivun leveyteen sopivilla taulukoilla.
+• Tekoälysiivous & yhdistäminen — Paste AI poistaa viitemerkinnät, kuolleet hiekkalaatikkolinkit 14+ alustalta. Yhdistä useita .md-tiedostoja yhdeksi raportiksi sivunvaihdoilla, ylä-/alatunnisteilla.
+• Taulukot & turvallinen HTML — Kopioi Excel / Sheets -rivejä suoraan taulukosta; lataa CSV kyrilliset merkit, tarkkeet säilyttäen. Vie puhdas HTML ilman haitallisia komentosarjoja.
+• Paikalliset .md-tiedostot — Avaa file://-tiedostot (”Salli tiedostojen URL-osoitteiden käyttö” päällä) tai https://raw.githubusercontent.com/* -sivut kompaktilla [Rendered | Raw] -kytkimellä.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Neliportainen työnkulku
+1. Napsauta karmiininpunaista M↓-kuvaketta avataksesi työtilavälilehden.
+2. Paina Paste AI vastauksille ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — tai pudota .md-tiedosto muotoilimeen.
+3. Säädä esikatselu: 10 toimistofonttia, 10–24 pt (10 kokoa), 5 paperikokoa, pysty / vaaka, marginaalit, riviväli.
+4. Käynnistä Google Docs -kopiointi, Word (.docx), PDF tai yhdistäminen — ilman rekisteröitymistä.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Syntaksi, kaaviot & PRO · Early Access
+▸ Taulukot — Terävät reunaviivat, vaakasuuntavihjeet. Muotoile koodisarakkeet kuten 007 pelkäksi tekstiksi (Plain text) ennen Sheets- / Excel-liittämistä.
+▸ Matematiikka & LaTeX — Kääntää $$...$$, $...$, \[...\], \(...\) teräviksi kuviksi Docsiin ynnä muokattaviksi yhtälöiksi työpöytä-Wordiin.
+▸ Mermaid & tarkistuslistat — Vuo-, sekvenssi-, Gantt-, ympyräkaaviot valkoisena / läpinäkyvänä PNG:nä (Standard 2x perus, High-res 3x PRO), vektori-SVG panoroinnilla & zoomilla (PRO), ☑ / ☐ -listat.
+▸ Koodi, jäsennys, haku & teemat — Tasalevyiset sisennykset, Outline-paneeli, Find-haku, Auto / Light / Dark -ulkoasut.
+▸ PRO · Early Access — Standard (2x) PNG pysyy perustasolla. High-res (3x), SVG, Word (.docx), yhdistäminen, Single-Page Continuous PDF, ylä-/alatunnisteet, Document Accent, Styles avautuvat varhaiskäytössä valinnaisella offline-avaimella.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ Paikallinen etu — Luonnokset pysyvät selaimessa, pitkät vastaukset jäsentyvät hetkessä, ilman tilejä tai lähetysrajoja.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Tietosuoja & Manifest V3
+◆ Vain paikallinen käsittely — Toimii offline-tilassa kirjastoilla marked, DOMPurify, KaTeX, Mermaid, fflate; tekstiäsi ei ladata minnekään.
+◆ Vähäiset oikeudet — Pyytää vain storage-oikeuden (chrome.storage.local) teemalle, fontille, luonnokselle, valinnaiselle avaimelle; nolla seurantaa / analytiikkaa versiossa v1.0.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ Usein kysytyt kysymykset
+1. Kuinka avata .md Chromessa?
+— Avaa chrome://extensions, Tiedot, ota käyttöön ”Salli tiedostojen URL-osoitteiden käyttö”. Paikalliset file://-tiedostot renderöityvät [Rendered | Raw] -säätimillä.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Miten muuntaa Markdown Word (.docx) -muotoon?
+— Valitse kopiointi Google Docsiin Rich Text -liittoa varten, tai Word (.docx) muokattaville yhtälöille, taulukoille.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. Kuinka tallentaa PDF ilman katkeavia taulukoita?
+— Paina PDF, ota Taustagrafiikka käyttöön, poista Ylä- ja alatunnisteet, valitse vaakasuunta / Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Linkit & tuki
+— Verkkosivu: https://markdowntodocs.com/
+— Tietosuoja: https://markdowntodocs.com/privacy.html
+— Tuki: https://markdowntodocs.com/support.html
+— Sähköposti: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4293 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4311 chars (target: 4,100–4,500)
+- Total segmented words: 465
+- Max single-word density: `ilman` (7 occurrences, 1.51% < 2.80%)

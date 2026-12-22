@@ -7,52 +7,58 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 लोकल .md व्यूअर और एडिटर। Markdown और AI उत्तर को 1 क्लिक में Google Docs, Word DOCX और PDF में बदलें।
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Viewer, Editor & Converter: Google Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+कच्चे .md नोट्स एवं ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI प्लेटफ़ॉर्म) के उत्तरों को Chrome में सुथरे दस्तावेज़ों में बदलें। लेखकों, इंजीनियरों, विश्लेषकों, छात्रों के लिए तैयार यह Markdown व्यूअर, स्प्लिट-स्क्रीन एडिटर, ऑफ़लाइन कन्वर्टर पूरी तरह आपके डिवाइस पर काम करता है — बिना अपलोड या साइन-अप के।
 
-🔎 Hindi (हिन्दी) Keywords: md to docx · markdown editor · markdown to word · markdown to pdf · md to word · markdown to google docs.
+📄 मुख्य वर्कस्पेस और एक्सपोर्ट टूल
+• Google Docs व Rich Text ब्रिज — एक क्लिक में स्टाइल किए गए हेडिंग, सूची, चेकलिस्ट, लिंक, टेबल, शार्प फ़ॉर्मूले, Mermaid आरेख कॉपी करके Google Docs, Gmail, Notion या Slack में पेस्ट करें। न बिखरे तारे, न डार्क चैट बैकग्राउंड।
+• साफ़ PDF प्रिंटिंग — मल्टी-पेज अथवा Single-Page Continuous लेआउट (पोर्ट्रेट / लैंडस्केप, 5 पेपर आकार: A4, Letter, Legal, A3, A5) में रिपोर्ट प्रिंट करें; कोनों पर कोई वेबसाइट URL नहीं आता।
+• संपादन योग्य Word (.docx) एक्सपोर्ट — लोकल कन्वर्टर क्लिक करने लायक संपादन योग्य Word समीकरण, एम्बेड Mermaid चित्र, चेकलिस्ट, शेडेड कोड ब्लॉक, पेज-फ़िट टेबल सहित .docx फ़ाइलें बनाता है।
+• AI सफ़ाई तथा फ़ाइल मर्ज — Paste AI बटन 14+ AI प्लेटफ़ॉर्म के साइटेशन टैग, बेकार सैंडबॉक्स लिंक स्वतः हटाता है। कई .md फ़ाइलों को पेज ब्रेक, हेडर, फ़ुटर सहित एक रिपोर्ट में जोड़ें।
+• स्प्रेडशीट, सुरक्षित HTML — किसी टेबल पर होवर कर Excel / Sheets हेतु पंक्ति कॉपी करें या देवनागरी, सिरिलिक, एक्सेंट सुरक्षित रखते हुए CSV डाउनलोड करें। खतरनाक स्क्रिप्ट रहित स्वच्छ HTML निर्यात करें।
+• लोकल .md ऑटो-ओपन — लोकल file:// नोट्स ("फ़ाइल URL तक पहुंच की अनुमति दें" चालू करने पर) या https://raw.githubusercontent.com/* पृष्ठों को कॉम्पैक्ट [Rendered | Raw] टॉगल संग देखें।
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ चार चरणों वाला लोकल वर्कफ़्लो
+1. टूलबार में लाल M↓ आइकन दबाकर साफ़ वर्कस्पेस टैब खोलें।
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi उत्तर हेतु Paste AI चुनें या लोकल .md फ़ाइल खींचकर छोड़ें।
+3. 10 ऑफ़िस फ़ॉन्ट, 10–24 pt (10 आकार), 5 पेपर फ़ॉर्मैट, पोर्ट्रेट / लैंडस्केप, मार्जिन, लाइन स्पेसिंग संग लाइव प्रीव्यू जांचें।
+4. Google Docs, Word (.docx), PDF अथवा फ़ाइल मर्ज शुरू करें — बिना खाता बनाए।
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 सिंटैक्स, आरेख, PRO · Early Access
+▸ टेबल व स्प्रेडशीट — साफ़ बॉर्डर, स्वतः लैंडस्केप सुझाव; Excel या Sheets में पेस्ट करने से पहले 007 जैसे ID कॉलम को Plain text रखें ताकि शुरुआती शून्य बने रहें।
+▸ गणित व LaTeX — $$...$$, $...$, \[...\], \(...\) सिंटैक्स Docs में पैनी छवियां तथा डेस्कटॉप Word में संपादन योग्य समीकरण बनता है।
+▸ Mermaid डायग्राम व चेकलिस्ट — फ़्लोचार्ट, सीक्वेंस, Gantt, पाई चार्ट को सफ़ेद/पारदर्शी PNG (Standard 2x बेस, High-res 3x PRO), पैन-ज़ूम युक्त वेक्टर SVG (PRO), व ☑ / ☐ चेकलिस्ट रूप में रेंडर करें।
+▸ कोड ब्लॉक, आउटलाइन, खोज, थीम — मोनोस्पेस कोड इंडेंट सुरक्षित रखता है; Outline पैनल, Find खोज, Auto / Light / Dark थीम उपलब्ध।
+▸ PRO · Early Access — Standard (2x) PNG बेस स्तर पर रहता है; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, हेडर व फ़ुटर, डॉक्यूमेंट एक्सेंट, Styles आरंभिक एक्सेस में खुले PRO फ़ीचर हैं, जिनमें वैकल्पिक ऑफ़लाइन कुंजी सक्रियण संभव है।
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ दैनिक उपयोग के उदाहरण
+✓ डेवलपर्स के लिए README, API दस्तावेज़, रिलीज़ नोट्स तुरंत पढ़ना एवं बांटना।
+✓ छात्रों व शोधकर्ताओं द्वारा गणितीय नोट्स, थिसिस ड्राफ़्ट को Word और PDF में संवारना।
+✓ टीम लीड के लिए AI विश्लेषण, बैठक सारांश व स्प्रिंट रिपोर्ट एकजुट करना।
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 गोपनीयता-प्रथम Manifest V3 डिज़ाइन
+◆ सिर्फ़ लोकल प्रोसेसिंग — बंडल लाइब्रेरी (marked, DOMPurify, KaTeX, Mermaid, fflate) संग ऑफ़लाइन चलता है; आपका टेक्स्ट कभी बाहर अपलोड नहीं होता।
+◆ न्यूनतम अनुमतियां — केवल storage (chrome.storage.local) अनुमति, जो थीम, फ़ॉन्ट, ड्राफ़्ट, वैकल्पिक कुंजी सहेजती है; v1.0 में कोई ट्रैकर या एनालिटिक्स नहीं।
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ अक्सर पूछे जाने वाले प्रश्न
+1. Chrome में .md फ़ाइल कैसे खोलें?
+— chrome://extensions खोलें, इस एक्सटेंशन पर विवरण दबाएं, फिर "फ़ाइल URL तक पहुंच की अनुमति दें" चालू करें। लोकल file:// नोट्स स्वतः [Rendered | Raw] संग खुलेंगे।
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Markdown को संपादन योग्य Word (.docx) में कैसे बदलें?
+— रिच टेक्स्ट पेस्ट हेतु Google Docs कॉपी चुनें, अथवा संपादन योग्य समीकरण व टेबल पाने के लिए Word (.docx) चुनें।
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. बिना कटे टेबल वाली PDF कैसे सहेजें?
+— PDF दबाएं, बैकग्राउंड ग्राफ़िक्स चालू करें, ब्राउज़र हेडर-फ़ुटर बंद करें, फिर लैंडस्केप या Single-Page Continuous चुनें।
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+4. क्या मेरी गोपनीय चैट किसी सर्वर पर भेजी जाती है?
+— बिल्कुल नहीं। सारी रूपांतरण प्रक्रिया आपके अपने ब्राउज़र में संपन्न होती है।
+
+🔗 लिंक व सहायता
+— वेबसाइट: https://markdowntodocs.com/
+— गोपनीयता: https://markdowntodocs.com/privacy.html
+— सहायता: https://markdowntodocs.com/support.html
+— ईमेल: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4344 chars (target: 4,100–4,500)
-- Total segmented words: 614
-- Max single-word density: `or` (15 occurrences, 2.44% < 2.80%)
+- Length: 4405 chars (target: 4,100–4,500)
+- Total segmented words: 691
+- Max single-word density: `में` (17 occurrences, 2.46% < 2.80%)

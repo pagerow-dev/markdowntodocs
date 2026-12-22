@@ -7,52 +7,52 @@ Markdown Skatītājs un Redaktors: Pārvērst Docs, Word un PDF
 Lokāls .md skatītājs un redaktors. Pārvērtiet Markdown un AI atbildes uz Google Docs, Word DOCX vai PDF ar 1 klikšķi.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Skatītājs un Redaktors: Pārvērst Docs, Word un PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Pārvērtiet neapstrādātas .md piezīmes, mākslīgā intelekta atbildes no ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ AI platformas) sakārtotos dokumentos Chrome pārlūkā. Rakstniekiem, inženieriem, analītiķiem, studentiem radītais paplašinājums apvieno ātru Markdown skatītāju, lasītāju, dalītā ekrāna redaktoru, lokālo pārveidotāju — apstrāde notiek datorā bez augšupielādēm.
 
-🔎 Latvian (Latviešu) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Darba telpa & eksports
+• Google Docs & Rich Text tilts — Vienā klikšķī kopējiet virsrakstus, sarakstus, kontrolsarakstus, saites, tabulas, formulas, Mermaid shēmas uz Google Docs, Gmail, Notion / Slack bez zvaigznītēm vai tumša fona.
+• Tīra PDF druka — Eksportējiet atskaites PDF formātā vairāklappušu / nepārtrauktā Single-Page Continuous izkārtojumā (portreta / ainavas, 5 papīra izmēri: A4, Letter, Legal, A3, A5) bez tīmekļa adresēm stūros.
+• Rediģējams Word (.docx) eksports — Veido lokālus .docx failus, iekļaujot klikšķināmus, rediģējamus Word vienādojumus, iegultas Mermaid diagrammas, kontrolsarakstus, iekrāsotu kodu, lapā ietilpstošas tabulas.
+• AI attīrīšana & apvienošana — Paste AI noņem citātu atzīmes, nederīgas smilškastes saites no 14+ platformām. Apvienojiet .md failus vienā pārskatā ar pārtraukumiem, galvenēm, kājenēm.
+• Tabulas & drošs HTML — Kopējiet rindas Excel / Sheets lietotnēm; lejupielādējiet CSV, saglabājot kirilicu, diakritiskās zīmes. Eksportējiet tīru HTML bez nedrošiem skriptiem.
+• Lokālo .md atvēršana — Skatiet file:// piezīmes („Atļaut piekļuvi failu vietrāžiem URL” ieslēdzot) / https://raw.githubusercontent.com/* lapas kompaktā [Rendered | Raw] pārslēgā.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Četri darba soļi
+1. Spiediet sarkano M↓ ikonu rīkjoslā tīrai darba cilnei.
+2. Nospiediet Paste AI atbildei no ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — vai ievelciet .md failu formatētājā.
+3. Pārbaudiet priekšskatījumu: 10 biroja fonti, 10–24 pt (10 izmēri), 5 formāti, portreta / ainavas orientācija, piemales, rindstarpa.
+4. Palaidiet Google Docs, Word (.docx), PDF vai apvienošanu — bez reģistrācijas.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintakse, diagrammas & PRO · Early Access
+▸ Tabulas — Skaidras apmales, ainavas ieteikumi. Formatējiet ID kolonnas, piem., 007, par vienkāršu tekstu (Plain text) pirms ielīmēšanas Sheets / Excel lapā.
+▸ Matemātika & LaTeX — Pārvērš $$...$$, $...$, \[...\], \(...\) asos attēlos Docs dokumentos, rediģējamos vienādojumos darbvirsmas Word programmā.
+▸ Mermaid & kontrolsaraksti — Blokshēmas, secību, Ganta, pīrāga diagrammas baltā / caurspīdīgā PNG (Standard 2x pamatā, High-res 3x PRO), vektoru SVG panoramēšanai & tālummaiņai (PRO), ☑ / ☐ saraksti.
+▸ Kods, saturs, meklēšana & motīvi — Fiksēta platuma atkāpes, Outline panelis, Find meklētājs, Auto / Light / Dark motīvi.
+▸ PRO · Early Access — Standard (2x) PNG paliek pamatfunkcija. High-res (3x), SVG, Word (.docx), apvienošana, Single-Page Continuous PDF, galvenes-kājenes, Document Accent, Styles atvērti agrīnajā piekļuvē ar neobligātu bezsaistes atslēgu.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ Ikdienas ērtība — Melnraksti paliek pārlūka atmiņā, apjomīgi teksti sakārtojas uzreiz, eksports saglabā struktūru bez kontu veidošanas.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Privātums & Manifest V3
+◆ Tikai lokālā apstrāde — Darbojas bezsaistē bibliotēkās marked, DOMPurify, KaTeX, Mermaid, fflate; jūsu teksts nekad netiek augšupielādēts.
+◆ Minimālas atļaujas — Pieprasa tikai storage atļauju (chrome.storage.local) motīvam, fontam, melnrakstam, neobligātai atslēgai; versijā v1.0 nav izsekotāju, analītikas.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ Biežāk uzdotie jautājumi
+1. Kā atvērt .md failu Chrome?
+— Atveriet chrome://extensions, Informācija, ieslēdziet „Atļaut piekļuvi failu vietrāžiem URL”. Lokālie file:// faili rādās ar [Rendered | Raw].
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Kā pārvērst Markdown par Word (.docx)?
+— Lietojiet Google Docs kopēšanu Rich Text ielīmēšanai / Word (.docx) rediģējamiem vienādojumiem, tabulām.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. Kā saglabāt PDF bez apgrieztām tabulām?
+— Nospiediet PDF, ieslēdziet Fona grafika, izslēdziet Galvenes-kājenes, izvēlieties ainavas skatu vai Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Saites & atbalsts
+— Vietne: https://markdowntodocs.com/
+— Privātums: https://markdowntodocs.com/privacy.html
+— Atbalsts: https://markdowntodocs.com/support.html
+— E-pasts: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4294 chars (target: 4,100–4,500)
-- Total segmented words: 604
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4178 chars (target: 4,100–4,500)
+- Total segmented words: 489
+- Max single-word density: `bez` (7 occurrences, 1.43% < 2.80%)

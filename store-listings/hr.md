@@ -7,52 +7,50 @@ Markdown Preglednik i Uređivač: Pretvori u Docs, Word i PDF
 Lokalni .md preglednik i uređivač. Pretvorite Markdown i AI odgovore u Google Docs, Word DOCX ili PDF jednim klikom.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Preglednik i Uređivač: Pretvori u Docs, Word i PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Pretvorite sirove bilješke .md uz odgovore alata ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platformi) u uredne dokumente unutar preglednika Chrome. Brzi preglednik Markdown, podijeljeni uređivač, lokalni pretvarač za pisce, inženjere, analitičare, studente — obrada radi potpuno offline, bez slanja teksta na poslužitelje.
 
-🔎 Croatian (Hrvatski) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Glavni alati, oblici izvoza
+• Most Google Docs, Rich Text — jedan klik kopira oblikovane naslove, popise, kontrolne liste, poveznice, pregledne tablice, oštre formule, dijagrame Mermaid. Zalijepite ravno u Google Docs, Gmail, Notion ili Slack bez suvišnih zvjezdica, ljestava, tamne pozadine.
+• Čisti ispis PDF — spremajte bilješke, dugačke AI razgovore kao PDF: višestranični ili kontinuirani prikaz (Single-Page Continuous), uspravno / vodoravno, 5 formata papira (A4, Letter, Legal, A3, A5), margine, prored — bez web adresa po kutovima.
+• Uredljivi izvoz Word (.docx) — lokalni pretvarač stvara .docx datoteke s klikabilnim, uredljivim jednadžbama Word, ugrađenim grafikonima Mermaid, potvrdnim okvirima, istaknutim kodom, tablicama prilagođenim širini stranice.
+• Čišćenje AI odgovora, spajanje datoteka — tipka Paste AI automatski uklanja citate, mrtve poveznice sa 14+ AI platformi. Spojite više nacrta .md u jedno izvješće uz prijelome stranica, zaglavlja, podnožja.
+• Tablice Excel / Sheets, CSV, siguran HTML — prijeđite mišem preko tablice, kopirajte retke za Excel / Sheets ili preuzmite CSV uz ispravnu latinicu, dijakritiku, ćirilicu. Izvezite čisti HTML bez rizičnih skripti.
+• Automatsko otvaranje lokalnih .md — pregledavajte datoteke file:// (nakon uključivanja »Dopusti pristup URL-ovima datoteka«) ili stranice https://raw.githubusercontent.com/* preko [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Rad u četiri koraka
+1. Kliknite grimiznu ikonu M↓ na alatnoj traci Chrome kako biste otvorili čistu radnu karticu.
+2. Pritisnite Paste AI za sadržaj alata ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi ili povucite datoteke .md.
+3. Provjerite pregled uživo: 10 uredskih fontova, veličina 10–24 pt (10 razina), 5 formata papira, orijentacija, margine, prored.
+4. Odaberite Google Docs, Word (.docx), PDF ili spajanje Merge .md — bez registracije.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintaksa, dijagrami, PRO · Early Access
+▸ Tablice, proračunske tablice — oštri rubovi, savjet vodoravnog prikaza; šifre poput 007 postavite kao običan tekst (Plain text) prije lijepljenja u Sheets / Excel.
+▸ Matematika, LaTeX — zapisi $$...$$, $...$, \[...\], \(...\) postaju oštre slike za Google Docs te uredljive jednadžbe u stolnom Word.
+▸ Dijagrami Mermaid, liste zadataka — dijagrami toka, slijeda, Gantt, kružni grafikoni kao bijeli/prozirni PNG (Standard 2x baza, High-res 3x PRO), vektorski SVG s zumiranjem/pomicanjem (PRO), kvadratići ☑ / ☐ zadataka.
+▸ Kod, struktura, pretraga, teme — blokovi jednake širine čuvaju uvlačenja; tu su ploča Outline, pretraživanje Find, izgledi Auto / Light / Dark.
+▸ PRO · Early Access — baza sadrži Standard (2x) PNG; značajke High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, zaglavlja/podnožja, naglasak, stilovi (Styles) čine PRO otključan u ranom pristupu uz neobaveznu aktivaciju ključem offline.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Privatnost, Manifest V3
+◆ Isključivo lokalna obrada — ugrađene biblioteke (marked, DOMPurify, KaTeX, Mermaid, fflate) rade offline; vaš tekst nikada ne napušta uređaj.
+◆ Minimalna dopuštenja — traži samo storage (chrome.storage.local), lokalno čuva temu, font, nacrt, opcijski ključ. Inačica v1.0 bez pratitelja ili analitike.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Često postavljana pitanja
+1. Kako otvoriti lokalnu datoteku .md u Chromeu?
+— Otvorite chrome://extensions, kliknite Pojedinosti pokraj proširenja, uključite »Dopusti pristup URL-ovima datoteka«. Bilješke file:// prikazat će se preko [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Kako dobiti uredljive formule u Word (.docx)?
+— Zalijepite odgovor kroz Paste AI, preuzmite Word (.docx): formule u dolarima ili zagradama postaju jednadžbe.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Kako spremiti PDF bez odrezanih tablica?
+— Kliknite PDF, uključite pozadinsku grafiku, isključite zaglavlja/podnožja preglednika, odaberite vodoravno ili Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Poveznice, podrška
+— Web: https://markdowntodocs.com/
+— Privatnost: https://markdowntodocs.com/privacy.html
+— Podrška: https://markdowntodocs.com/support.html
+— E-pošta: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4295 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4336 chars (target: 4,100–4,500)
+- Total segmented words: 554
+- Max single-word density: `u` (10 occurrences, 1.81% < 2.80%)

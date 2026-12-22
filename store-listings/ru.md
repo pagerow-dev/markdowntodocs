@@ -7,52 +7,50 @@ Markdown Просмотрщик, Редактор и Конвертер в Googl
 Локальный просмотрщик и редактор .md. Конвертация Markdown и ответов ИИ в Google Docs, Word DOCX и PDF в 1 клик.
 
 ## Full Description
-Превращайте локальные файлы .md и ответы нейросетей (ChatGPT, Claude, Gemini) в аккуратные документы прямо внутри Chrome. Редактор и конвертер работает 100% локально: ноль облачных загрузок, ноль авторизаций, ноль скрытых ограничений.
+Превращайте сырые заметки .md вместе с ответами нейросетей ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ платформ ИИ) в аккуратные документы прямо внутри Chrome. Удобный просмотрщик, двухоконный редактор, локальный конвертер работают полностью автономно: весь текст обрабатывается только браузером, никуда не отправляется, регистрация не требуется.
 
-🔎 Russian (Русский) Focus: markdown online · markdown table · markdown editor · markdown to pdf · markdown google docs · markdown редактор · md в word · mermaid диаграммы.
+📄 Основные функции, форматы экспорта
+• Копирование в Google Docs, Rich Text — одним кликом переносите заголовки, списки, чек-листы, ссылки, аккуратные таблицы, чёткие формулы, схемы Mermaid прямо в Google Docs, Gmail, Notion или Slack: без звёздочек, решёток, тёмного фона чатов.
+• Чистая печать PDF — сохраняйте отчёты, длинные переписки с ИИ в многостраничном либо непрерывном режиме (Single-Page Continuous). Доступно 5 форматов бумаги (A4, Letter, Legal, A3, A5), книжная/альбомная ориентация, поля, межстрочный интервал — без ссылок сайта по углам.
+• Экспорт Word (.docx) с редактируемыми формулами — создавайте локально файлы .docx, где любая математическая формула открывается настольным Word как настоящий редактируемый объект; таблицы подгоняются под ширину листа без разрыва слов.
+• Очистка ответов ИИ, объединение файлов — кнопка Paste AI автоматически убирает маркеры цитат, нерабочие ссылки, прочий мусор от 14+ платформ ИИ. Объединяйте несколько черновиков .md в единый отчёт с разрывами страниц, заголовком, колонтитулами.
+• Таблицы Excel / Sheets, CSV, безопасный HTML — наведите курсор на таблицу, чтобы скопировать ячейки или скачать CSV, сохраняя кириллицу, диакритику. Экспортируйте чистый HTML без небезопасных скриптов.
+• Автооткрытие локальных .md — просматривайте локальные файлы file:// (после ручного включения «Разрешить доступ к URL-адресам файлов») либо страницы https://raw.githubusercontent.com/* через переключатель [Rendered | Raw].
 
-📄 Ключевые возможности студии и авто-просмотрщика
-• ClipboardItem Rich Text Bridge — Copy formatted HTML alongside Retina PNG equations & Mermaid diagrams so Ctrl+V drops crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Export PDF via an isolated print iframe supporting Portrait or Landscape orientation, 5 standard paper sizes (A4, Letter, Legal, A3, A5), symmetrical margins, optional headers, plus break-inside protection.
-• Native OOXML .docx Generator — Assemble standards-compliant Word files client-side with native Word OMML equations, embedded PNG Mermaid diagrams, heading styles, numbered lists, task checkboxes, hyperlinked references, plus shaded syntax blocks.
-• Smart AI Cleanup & Multi-File Merger — Automatically removes ChatGPT citation markers and broken sandbox links; combine multiple drafts with an overarching H1 title, running header, plus footer metadata.
-• Automatic Raw .md Renderer — Open local file:/// notes or raw.githubusercontent.com pages with an unobtrusive [Rendered | Raw] switcher plus a one-click jump into the split-screen editor.
+⚡ Работа за четыре шага
+1. Нажмите красную иконку M↓ панели инструментов, чтобы открыть вкладку студии.
+2. Нажмите Paste AI для ответа ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — либо перетащите локальный файл .md.
+3. Настройте предпросмотр: 10 офисных шрифтов, масштаб 10–24 pt (10 размеров), 5 форматов бумаги, ориентация, поля, интервалы.
+4. Запустите Copy for Google Docs, Word (.docx), PDF либо объединение файлов Merge.
 
-⚡ Быстрый старт за четыре шага
-1. Click the crimson M↓ toolbar icon to open the split-screen editor tab.
-2. Press Paste AI for ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot, or drop .md files.
-3. Select from 10 office fonts, 8 paper sizes (A4, US Letter, Tabloid, A3, etc.), Portrait or Landscape, plus Multi-Page or Single-Page mode.
-4. Click Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero logins required.
+🎨 Разметка, диаграммы, PRO · Early Access
+▸ Таблицы Excel / Sheets — ровные границы, подсказка альбомной ориентации; для кодов вроде 007 заранее задайте столбцу текстовый формат (Plain text).
+▸ Формулы LaTeX — поддержка $$...$$, $...$, \[...\], \(...\): чёткие изображения для Google Docs, редактируемые уравнения внутри настольного Word.
+▸ Схемы Mermaid, чек-листы — блок-схемы, диаграммы последовательностей, Gantt, круговые: белый или прозрачный PNG (Standard 2x базово, High-res 3x PRO), векторный SVG с масштабированием/панорамированием (PRO), чек-листы ☑ / ☐ .
+▸ Код, оглавление, поиск, темы — моноширинные блоки с отступами, панель Outline, поиск Find, переключение тем Auto / Light / Dark.
+▸ PRO · Early Access — базовый режим включает Standard (2x) PNG; возможности High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, колонтитулы, цветовой акцент, стили (Styles) входят в PRO, открытый на период раннего доступа (возможна локальная активация ключом).
 
-🎨 Поддерживаемая разметка и оформление
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, column alignment, header shading, plus crisp borders.
-▸ Universal LaTeX Math — Inline and block equations ($...$, $$...$$, \(...\), \[...\]) rendered via bundled KaTeX, OMML, and 3x PNG.
-▸ Interactive Task Checklists — Clean checkboxes converted into universal ☑ / ☐ symbols across Docs, Word, plus DOCX.
-▸ Code & Technical Blocks — Monospace formatting with built-in Find search and high-contrast light/dark support.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Приватность, Manifest V3
+◆ Локальная обработка — движки (marked, DOMPurify, KaTeX, Mermaid, fflate) встроены внутрь расширения; текст никогда не загружается на внешние серверы.
+◆ Минимум разрешений — запрашивается исключительно storage (chrome.storage.local), сохраняющий тему, шрифт, черновик, настройки. Версия v1.0 без аналитики, трекеров.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Частые вопросы
+1. Как открывать локальные файлы .md прямо внутри Chrome?
+— Откройте chrome://extensions, раздел «Сведения» расширения, включите «Разрешить доступ к URL-адресам файлов». Файлы file:// станут отображаться автоматически через [Rendered | Raw].
 
-🔒 Приватность и архитектура Manifest V3
-◆ Zero Network Requests — Runs 100% offline with bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Uses only chrome.storage.local to remember your chosen theme, draft, plus dismissed banners.
-◆ Sanitized Output — Every HTML preview passes through strict DOMPurify sanitization before rendering.
+2. Как перенести формулу из DeepSeek или Kimi редактируемой?
+— Вставьте ответ кнопкой Paste AI, скачайте Word (.docx): скобочные, долларовые формулы станут редактируемыми уравнениями настольного Word.
 
-❓ Частые вопросы (FAQ)
-1. Как включить автоматический рендер локальных файлов .md?
-— Откройте chrome://extensions, перейдите в «Сведения» и включите «Разрешить доступ к URL-адресам файлов». После этого файлы file:// откроются в чистом виде с кнопками [Rendered | Raw].
+3. Как сохранить PDF без ссылок сайта, разрезанных таблиц?
+— Нажмите PDF, включите Background graphics, отключите колонтитулы, выберите альбомную ориентацию либо Single-Page Continuous.
 
-2. Почему вставка в Google Docs и Word не оставляет звёздочек и решёток?
-— Кнопка копирования формирует чистый Rich Text (text/html + text/plain) через нативный ClipboardItem API, сохраняя заголовки, таблицы, чек-листы и код.
-
-3. Отправляется ли текст на сервер при экспорте в DOCX или PDF?
-— Никогда. Генерация настоящего .docx, объединение файлов с колонтитулами, формулы KaTeX и многостраничная печать PDF идут локально.
+🔗 Ссылки, поддержка
+— Сайт: https://markdowntodocs.com/
+— Приватность: https://markdowntodocs.com/privacy.html
+— Поддержка: https://markdowntodocs.com/support.html
+— Почта: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4299 chars (target: 4,100–4,500)
-- Total segmented words: 591
-- Max single-word density: `и` (10 occurrences, 1.69% < 2.80%)
+- Length: 4489 chars (target: 4,100–4,500)
+- Total segmented words: 551
+- Max single-word density: `word` (7 occurrences, 1.27% < 2.80%)

@@ -7,52 +7,59 @@ Markdown Viewer, Editor at Converter sa Google Docs, Word at PDF
 Lokal na .md viewer at editor. I-convert ang Markdown at AI chat sa Google Docs, Word DOCX, PDF o Rich Text sa 1 click.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Viewer, Editor at Converter sa Google Docs, Word at PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Gawing dokumento sa Chrome ang hilaw .md notes pati tugon mula ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform). Para ito sa manunulat, engineer, analyst, estudyante — pinagsasama fast viewer, split-screen editor, offline converter. Lokal lahat ng proseso, walang upload sa server.
 
-🔎 Filipino Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Workspace & Export Tools
+• Google Docs & Rich Text Bridge — Isang click para kopyahin styled heading, list, checklist, link, table, formula, Mermaid chart patungong Google Docs, Gmail, Notion, Slack nang walang ligaw asterisk.
+• Malinis PDF Printing — Mag-save ulat gamit Multi-Page o Single-Page Continuous layout (Portrait / Landscape, 5 sukat papel: A4, Letter, Legal, A3, A5) nang walang website URL sulok.
+• Editable Word (.docx) Export — Lumilikha lokal converter ng .docx file na may clickable editable Word equation, Mermaid chart, checklist, shaded code block, table sakto pahina.
+• AI Cleanup & File Merge — Kusang tinatanggal ni Paste AI citation tag pati sirang sandbox link mula 14+ AI platform; pagsamahin maraming .md draft tungo iisang ulat (page break, header, footer).
+• Spreadsheet & Ligtas HTML — Itapat cursor ibabaw table para row copy Excel / Sheets o CSV download nananatiling buo Cyrillic plus accent marks. May safe HTML export din nang walang delikado script.
+• Lokal .md Auto-Open — Tingnan file:// notes (kapag naka-on "Allow access to file URLs") o https://raw.githubusercontent.com/* gamit simpleng [Rendered | Raw] toggle.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Apat Hakbang Lokal Workflow
+1. I-click pulang M↓ icon toolbar; bubukas workspace tab.
+2. Pindutin Paste AI para sagot ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — puwede ring mag-drop lokal .md file.
+3. Suriin live preview: 10 office font, 10–24 pt (10 laki), 5 papel format, Portrait / Landscape, margin, line spacing.
+4. Piliin Copy for Google Docs, Word (.docx), PDF, Merge .md Files — walang sign-up kailangan.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
-
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
-
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🎨 Syntax, Diagram & PRO · Early Access
+▸ Tables & Spreadsheets — Crisp border, automatic Landscape hint; i-format bilang Plain text ID column gaya 007 bago i-paste Sheets / Excel upang di mawala leading zero.
+▸ Math & LaTeX — Binabago $$...$$, $...$, \[...\], \(...\) tungo matalas larawan Docs, editable equation desktop Word.
+▸ Mermaid Diagram & Checklist — Render flowchart, sequence, Gantt, pie chart bilang White / Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG Pan & Zoom (PRO), ☑ / ☐ checklist.
+▸ Code Blocks, Outline, Find, Themes — Monospace indentation, Outline, Find, Auto / Light / Dark shells.
+▸ PRO · Early Access — Base Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Document Accent, Styles ay bukas sa early access (optional offline key).
 
 🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+◆ Lokal Proseso Lamang — Tumatakbo offline gamit bundled libraries (marked, DOMPurify, KaTeX, Mermaid, fflate); di lumalabas teksto mo.
+◆ Minimal Pahintulot — Tanging storage (chrome.storage.local) hinihiling upang itago theme, font, draft, optional key lokal; walang tracker / analytics v1.0.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+❓ Mga Madalas Itanong (FAQ)
+1. Paano buksan lokal .md file Chrome?
+— Buksan chrome://extensions, pindutin Details extension, i-on "Allow access to file URLs". Kusang lalabas file:// notes may [Rendered | Raw] control.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+2. Paano i-convert Markdown papuntang Word (.docx)?
+— Pindutin Copy for Google Docs kung Rich Text paste, o Word (.docx) kung nais editable equation plus maayos table.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+3. Paano mag-save PDF walang putol table / sulok URL?
+— Click PDF, i-on Background graphics, i-off Headers & footers, piliin Landscape o Single-Page Continuous.
+
+4. Bakit kailangan Plain text format para code tulad 007?
+— Upang mapanatili leading zero kapag nilipat papuntang Sheets / Excel bago paste action.
+
+5. Gumagana ba kahit walang internet?
+— Oo. Bundled lahat library (marked, DOMPurify, KaTeX, Mermaid, fflate) kaya diretso viewing, editing, export offline.
+
+6. Puwede bang pagsamahin maraming .md draft?
+— Oo. Gamit Merge feature (PRO · Early Access) mabubuo iisang dokumento kumpleto page break, header, footer.
+
+🔗 Mga Link & Suporta
+— Website: https://markdowntodocs.com/
+— Privacy: https://markdowntodocs.com/privacy.html
+— Suporta: https://markdowntodocs.com/support.html
+— Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4289 chars (target: 4,100–4,500)
+- Length: 4314 chars (target: 4,100–4,500)
 - Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Max single-word density: `lokal` (8 occurrences, 1.32% < 2.80%)

@@ -7,52 +7,50 @@ Vizualizator și Editor Markdown: Conversie Docs, Word și PDF
 Vizualizator și editor .md local. Convertește Markdown și răspunsuri AI în Google Docs, Word DOCX sau PDF cu 1 clic.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Vizualizator și Editor Markdown: Conversie Docs, Word și PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Transformă notițele brute .md împreună cu răspunsurile de la ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ platforme AI) în documente îngrijite direct în Chrome. Gândit pentru autori, ingineri, analiști, studenți, acest instrument combină vizualizator Markdown rapid, editor cu ecran împărțit, convertor local — totul rulează offline, fără încărcări pe servere.
 
-🔎 Romanian (Română) Keywords: markdown viewer · markdown to pdf · markdown editor · markdown în pdf · vizualizator markdown.
+📄 Instrumente esențiale, formate export
+• Punte Google Docs, Rich Text — un singur clic copiază titluri stilizate, liste, liste verificare, linkuri, tabele curate, formule clare, diagrame Mermaid. Lipești direct în Google Docs, Gmail, Notion ori Slack fără asteriscuri rătăcite, diezuri, fundal închis din chat.
+• Tipărire PDF curată — salvează notele, rapoartele AI lungi ca PDF: mod multipagină sau continuu (Single-Page Continuous), portret / peisaj, 5 dimensiuni hârtie (A4, Letter, Legal, A3, A5), margini, spațiere linii — fără adrese web în colțuri.
+• Export Word (.docx) editabil — convertorul local generează fișiere .docx cu ecuații Word clicabile, editabile, grafice Mermaid integrate, casete bifare, cod evidențiat, tabele potrivite exact pe lățimea paginii.
+• Curățare AI, îmbinare fișiere — butonul Paste AI elimină automat etichetele citare, linkurile sandbox moarte de la 14+ platforme AI. Combină mai multe ciorne .md într-un singur raport cu întreruperi pagină, anteturi, subsoluri.
+• Foi Excel / Sheets, CSV, HTML sigur — plasează cursorul peste tabel, copiază rânduri pentru Excel / Sheets ori descarcă CSV păstrând diacriticele, chirilica. Exportă HTML curat fără scripturi nesigure.
+• Deschidere automată .md local — vizualizează fișiere file:// (după activarea manuală „Permite accesul la adresele URL ale fișierelor”) ori pagini https://raw.githubusercontent.com/* prin comutatorul [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Flux local în patru pași
+1. Apasă pictograma roșie M↓ din bara Chrome, deschizând fila de lucru.
+2. Folosește Paste AI pentru ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi ori trage fișiere locale .md.
+3. Verifică previzualizarea live: 10 fonturi birou, mărime 10–24 pt (10 trepte), 5 formate hârtie, orientare, margini, interlinie.
+4. Declanșează copiere Google Docs, Word (.docx), PDF ori îmbinare Merge .md — fără cont.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintaxă, diagrame, PRO · Early Access
+▸ Tabele, foi calcul — chenare clare, indiciu automat peisaj; pentru coduri precum 007 setează coloana anterior ca text simplu (Plain text) înainte de lipire în Sheets / Excel.
+▸ Matematică, LaTeX — notațiile $$...$$, $...$, \[...\], \(...\) devin imagini clare în Docs plus ecuații editabile reale în Word desktop.
+▸ Diagrame Mermaid, liste sarcini — diagrame flux, secvență, Gantt, circulare ca PNG alb ori transparent (Standard 2x bază, High-res 3x PRO), SVG vectorial cu zoom/panoramare (PRO), casete ☑ / ☐ pentru sarcini.
+▸ Cod, schiță, căutare, teme — blocurile monospace păstrează indentarea; ai panou Outline, căutare Find, teme Auto / Light / Dark.
+▸ PRO · Early Access — nivelul bază include Standard (2x) PNG; opțiunile High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, antet/subsol, accent document, stiluri (Styles) fac parte din PRO deblocat în accesul timpuriu cu activare opțională offline prin cheie.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Confidențialitate, arhitectură Manifest V3
+◆ Procesare exclusiv locală — bibliotecile încorporate (marked, DOMPurify, KaTeX, Mermaid, fflate) rulează offline; textul tău nu părăsește niciodată dispozitivul.
+◆ Permisiuni minime — cere doar storage (chrome.storage.local), stocând local tema, fontul, ciorna, cheia opțională. Versiunea v1.0 fără trackere ori analiză trafic.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Întrebări frecvente
+1. Cum deschid un fișier local .md în Chrome?
+— Deschide chrome://extensions, apasă Detalii la extensie, activează „Permite accesul la adresele URL ale fișierelor”. Fișierele file:// apar prin [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Cum obțin formule editabile în Word (.docx)?
+— Lipește răspunsul prin Paste AI, descarcă Word (.docx): formulele dintre dolari ori paranteze devin ecuații editabile.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Cum salvez PDF fără tabele tăiate?
+— Apasă PDF, bifează grafica fundal, dezactivează antet/subsol browser, alege peisaj ori Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Linkuri, asistență
+— Site: https://markdowntodocs.com/
+— Confidențialitate: https://markdowntodocs.com/privacy.html
+— Asistență: https://markdowntodocs.com/support.html
+— E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4336 chars (target: 4,100–4,500)
-- Total segmented words: 609
-- Max single-word density: `or` (15 occurrences, 2.46% < 2.80%)
+- Length: 4400 chars (target: 4,100–4,500)
+- Total segmented words: 581
+- Max single-word density: `în` (11 occurrences, 1.89% < 2.80%)

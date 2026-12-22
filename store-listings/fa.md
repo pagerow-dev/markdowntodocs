@@ -7,52 +7,52 @@
 نمایشگر و ویرایشگر محلی .md در مرورگر. تبدیل Markdown و پاسخ‌های هوش مصنوعی به Google Docs، Word DOCX و PDF.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant نمایشگر و ویرایشگر Markdown: تبدیل به Google Docs، Word و PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+یادداشت‌های خام .md همراه پاسخ‌های هوش مصنوعی ChatGPT، Claude، Gemini، DeepSeek، Mistral، Perplexity، Copilot، Qwen & Kimi (14+ پلتفرم هوش مصنوعی) مستقیماً درون Chrome به اسناد مرتب تبدیل می‌شوند. این افزونه ویژه نویسندگان، مهندسان، تحلیلگران، دانشجویان است؛ نمایشگر سریع Markdown، خواننده، ویرایشگر دوقسمتی، مبدل محلی همگی یکجا — پردازش کاملاً آفلاین، بدون بارگذاری.
 
-🔎 Persian (فارسی) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 فضای کار اصلی & ابزارهای خروجی
+• پل Google Docs & متن قالب‌بندی‌شده — محتوای آراسته با یک کلیک به Google Docs منتقل می‌شود. تیترها، فهرست‌ها، چک‌لیست‌ها، پیوندها، جدول‌ها، فرمول‌های شفاف، نمودارهای Mermaid مستقیم درون Google Docs، Gmail، Notion / Slack چسبانده می‌شوند؛ بدون ستاره اضافه، هشتگ، پس‌زمینه تیره چت.
+• چاپ تمیز PDF — ذخیره گزارش‌ها، گفتگوهای طولانی بصورت PDF چندصفحه‌ای / پیوسته Single-Page Continuous (عمودی / افقی، 5 اندازه کاغذ: A4, Letter, Legal, A3, A5) بی‌درج نشانی وب در گوشه‌ها.
+• خروجی Word (.docx) قابل ویرایش — تولید فایل‌های .docx حاوی معادله‌های کلیک‌پذیر قابل ویرایش Word، نمودارهای Mermaid داخلی، چک‌لیست‌ها، بلوک کد سایه‌دار، جدول‌های متناسب با صفحه.
+• پاک‌سازی AI & ادغام فایل‌ها — دکمه Paste AI برچسب‌های ارجاع، پیوندهای ازکارافتاده sandbox از 14+ پلتفرم را خودکار حذف می‌کند. ترکیب چند فایل .md با شکست صفحه، سرصفحه، پاصفحه در گزارش واحد.
+• جدول‌ها & HTML ایمن — حرکت نشانگر روی جدول برای کپی ردیف‌های Excel / Sheets یا دانلود CSV با حفظ سیریلیک، نشانه‌های نگارشی. خروجی HTML پاک عاری از اسکریپت‌های ناامن.
+• بازگشایی خودکار .md محلی — مشاهده یادداشت‌های file:// (پس از فعال‌سازی «اجازه دسترسی به نشانی‌های URL فایل») / صفحه‌های https://raw.githubusercontent.com/* توسط کلید [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ روند کاری محلی چهارمرحله‌ای
+1. روی نماد زرشکی M↓ نوار ابزار بزنید تا زبانه کاری ساده باز شود.
+2. برای پاسخ‌های ChatGPT، Claude، Gemini، DeepSeek، Mistral، Perplexity، Copilot، Qwen، Kimi دکمه Paste AI را بفشارید — فایل .md محلی هم قابل رهاسازی درون قالب‌بند است.
+3. بررسی پیش‌نمایش زنده: 10 فونت اداری، 10–24 pt (10 اندازه)، 5 قطع کاغذ، عمودی / افقی، حاشیه، فاصله خطوط.
+4. اجرای کپی Google Docs، Word (.docx)، PDF، ادغام فایل‌ها — نیازی به ثبت‌نام نیست.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 نگارش، نمودارها & PRO · Early Access
+▸ جدول‌ها & صفحه‌گسترده — کادرهای دقیق، پیشنهاد خودکار حالت افقی. ستون‌های شناسه مانند 007 پیش از چسباندن داخل Sheets / Excel روی متن ساده (Plain text) تنظیم شوند.
+▸ ریاضیات & پشتیبانی LaTeX — تبدیل عبارت‌های $$...$$، $...$، \[...\]، \(...\) به تصاویر شفاف درون Docs، معادله‌های ویرایش‌پذیر درون Word دسکتاپ.
+▸ نمودارهای Mermaid & چک‌لیست‌ها — فلوچارت، توالی، Gantt، دایره‌ای بصورت PNG سفید / شفاف (Standard 2x پایه، High-res 3x ویژه PRO)، گرافیک برداری SVG همراه جابه‌جایی & بزرگ‌نمایی (PRO)، همچنین فهرست ☑ / ☐ .
+▸ بلوک کد، طرح کلی، جستجو & پوسته‌ها — نمای هم‌عرض با حفظ فرورفتگی، پنل Outline، جستجوگر Find، پوسته‌های Auto / Light / Dark.
+▸ PRO · Early Access — PNG استاندارد (2x) پایه می‌ماند. امکانات High-res (3x)، SVG، Word (.docx)، ادغام، Single-Page Continuous PDF، سرصفحه-پاصفحه، رنگ تأکید (Document Accent)، سبک‌ها (Styles) ویژگی‌های PRO بازشده طی دسترسی زودهنگام با فعال‌سازی اختیاری آفلاین هستند.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ کاربرد روزمره مطمئن — پیش‌نویس‌ها درون حافظه مرورگر می‌مانند، متن‌های طولانی فوری منظم می‌شوند، خروجی نهایی بدون حساب کاربری آماده است.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 طراحی Manifest V3 با اولویت حریم خصوصی
+◆ پردازش انحصاراً محلی — کارکرد آفلاین توسط کتابخانه‌های همراه (marked, DOMPurify, KaTeX, Mermaid, fflate)؛ متن شما هرگز ارسال نمی‌شود.
+◆ مجوزهای حداقلی — فقط دسترسی storage (chrome.storage.local) جهت ذخیره پوسته، فونت، پیش‌نویس، کلید اختیاری روی دستگاه؛ صفر ردیاب / تحلیلگر در نسخه v1.0.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ پرسش‌های متداول
+1. چطور فایل .md درون Chrome باز شود؟
+— نشانی chrome://extensions گشوده شود، جزئیات افزونه انتخاب گردد، گزینه «اجازه دسترسی به نشانی‌های URL فایل» روشن شود. فایل‌های file:// خودکار توسط [Rendered | Raw] نمایش می‌یابند.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. چگونه Markdown تمیز به Word (.docx) مبدل گردد؟
+— جهت چسباندن Rich Text گزینه کپی Google Docs مناسب است، برای معادله‌های ویرایش‌پذیر همراه جدول‌های متناسب هم Word (.docx) کاربرد دارد.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. چطور PDF بدون بریدن جدول‌ها ساخته شود؟
+— دکمه PDF بزنید، گرافیک پس‌زمینه روشن شود، سرصفحه-پاصفحه خاموش گردد، سپس حالت افقی / Single-Page Continuous برگزیده شود.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 پیوندها & پشتیبانی
+— وب‌سایت: https://markdowntodocs.com/
+— حریم خصوصی: https://markdowntodocs.com/privacy.html
+— پشتیبانی: https://markdowntodocs.com/support.html
+— ایمیل: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4293 chars (target: 4,100–4,500)
-- Total segmented words: 606
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4267 chars (target: 4,100–4,500)
+- Total segmented words: 616
+- Max single-word density: `درون` (7 occurrences, 1.14% < 2.80%)

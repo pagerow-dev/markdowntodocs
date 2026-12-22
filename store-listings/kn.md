@@ -7,52 +7,64 @@ Markdown ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ: Google Docs, Wor
 ಸ್ಥಳೀಯ .md ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ. Markdown ಮತ್ತು AI ಪಠ್ಯವನ್ನು 1 ಕ್ಲಿಕ್‌ನಲ್ಲಿ Google Docs, Word DOCX, PDF ಆಗಿ ಬದಲಿಸಿ.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown ವೀಕ್ಷಕ ಮತ್ತು ಸಂಪಾದಕ: Google Docs, Word, PDF ಪರಿವರ್ತಕ workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+ಕಚ್ಚಾ .md ಟಿಪ್ಪಣಿ, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI ವೇದಿಕೆಗಳು) ಉತ್ತರಗಳನ್ನು Chrome ನಲ್ಲಿ ಅಚ್ಚುಕಟ್ಟಾದ ದಾಖಲೆಗಳಾಗಿಸಿ. ಬರಹಗಾರರು, ಎಂಜಿನಿಯರ್‌ಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ರೂಪಿಸಿದ Markdown ವೀಕ್ಷಕ, ಸ್ಪ್ಲಿಟ್-ಸ್ಕ್ರೀನ್ ಸಂಪಾದಕ, ಆಫ್‌ಲೈನ್ ಪರಿವರ್ತಕ ಪೂರ್ಣವಾಗಿ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ — ಅಪ್‌ಲೋಡ್, ನೋಂದಣಿ ಇಲ್ಲದೆ.
 
-🔎 Kannada (ಕನ್ನಡ) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 ಕಾರ್ಯಸ್ಥಳ, ರಫ್ತು ಸಾಧನಗಳು
+• Google Docs, Rich Text — ಒಂದೇ ಕ್ಲಿಕ್‌ನಲ್ಲಿ ಶೀರ್ಷಿಕೆ, ಪಟ್ಟಿ, ಚೆಕ್‌ಲಿಸ್ಟ್, ಲಿಂಕ್, ಕೋಷ್ಟಕ, ಸೂತ್ರ, Mermaid ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಿ Google Docs, Gmail, Notion, Slack ಗೆ ಅಂಟಿಸಿ; ನಕ್ಷತ್ರ ಚಿಹ್ನೆ, ಗಾಢ ಹಿನ್ನೆಲೆ ಇರುವುದಿಲ್ಲ.
+• ಶುದ್ಧ PDF ಮುದ್ರಣ — ಬಹು-ಪುಟ ಅಥವಾ Single-Page Continuous (ಪೋರ್ಟ್ರೇಟ್ / ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್, 5 ಕಾಗದ ಗಾತ್ರ: A4, Letter, Legal, A3, A5); ಮೂಲೆಗಳಲ್ಲಿ URL ಬರುವುದಿಲ್ಲ.
+• ಸಂಪಾದಿಸಬಹುದಾದ Word (.docx) — ಸ್ಥಳೀಯ ಪರಿವರ್ತಕವು ತಿದ್ದುಪಡಿ ಮಾಡಬಹುದಾದ Word ಸಮೀಕರಣ, Mermaid ಚಿತ್ರ, ಚೆಕ್‌ಲಿಸ್ಟ್, ಶೇಡ್ ಕೋಡ್, ಹೊಂದಿಕೊಳ್ಳುವ ಕೋಷ್ಟಕಗಳ .docx ಕಡತ ಸೃಷ್ಟಿಸುತ್ತದೆ.
+• AI ಸ್ವಚ್ಛತೆ, ವಿಲೀನ — Paste AI 14+ AI ವೇದಿಕೆಗಳ ಉಲ್ಲೇಖ ಟ್ಯಾಗ್, ನಿಷ್ಕ್ರಿಯ ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಲಿಂಕ್ ತೆಗೆಯುತ್ತದೆ. ಹಲವು .md ಕಡತಗಳನ್ನು ಪುಟ ವಿಭಜನೆ, ಶಿರೋಲೇಖ, ಅಡಿಲೇಖದೊಂದಿಗೆ ಒಗ್ಗೂಡಿಸಿ.
+• ಸ್ಪ್ರೆಡ್‌ಶೀಟ್, HTML — ಕೋಷ್ಟಕದ ಮೇಲೆ ಹೋವರ್ ಮಾಡಿ Excel / Sheets ಗೆ ಸಾಲು ನಕಲಿಸಿ ಅಥವಾ ಕನ್ನಡ, ಸಿರಿಲಿಕ್ ಉಳಿಸಿ CSV ಪಡೆಯಿರಿ. ಅಸುರಕ್ಷಿತ ಸ್ಕ್ರಿಪ್ಟ್ ಇಲ್ಲದ HTML ರಫ್ತು.
+• ಸ್ಥಳೀಯ .md ತೆರೆಯುವಿಕೆ — file:// ಟಿಪ್ಪಣಿ ("ಫೈಲ್ URL ಗಳಿಗೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ" ಆನ್ ಬಳಿಕ) ಅಥವಾ https://raw.githubusercontent.com/* ಪುಟಗಳನ್ನು [Rendered | Raw] ಟಾಗಲ್‌ನಲ್ಲಿ ನೋಡಿ.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ ನಾಲ್ಕು ಹಂತಗಳ ವಿಧಾನ
+1. ಕೆಂಪು M↓ ಐಕಾನ್ ಒತ್ತಿ ಕಾರ್ಯಸ್ಥಳ ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ.
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi ಉತ್ತರಗಳಿಗೆ Paste AI ಒತ್ತಿ ಅಥವಾ .md ಕಡತ ಬಿಡಿ.
+3. 10 ಆಫೀಸ್ ಫಾಂಟ್, 10–24 pt (10 ಗಾತ್ರ), 5 ಕಾಗದ ಸ್ವರೂಪ, ಪೋರ್ಟ್ರೇಟ್ / ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್, ಅಂಚು, ಸಾಲು ಅಂತರ ಪರಿಶೀಲಿಸಿ.
+4. Google Docs, Word (.docx), PDF, ವಿಲೀನ ಆರಂಭಿಸಿ — ಖಾತೆ ಬೇಡ.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 ವಾಕ್ಯರಚನೆ, PRO · Early Access
+▸ ಕೋಷ್ಟಕ, ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ — ತೀಕ್ಷ್ಣ ಅಂಚು, ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್ ಸಲಹೆ; Sheets / Excel ಗೆ ಅಂಟಿಸುವ ಮುನ್ನ 007 ಮಾದರಿ ID ಕಾಲಮ್ ಅನ್ನು Plain text ಇರಿಸಿದರೆ ಆರಂಭಿಕ ಸೊನ್ನೆ ಉಳಿಯುತ್ತದೆ.
+▸ ಗಣಿತ, LaTeX — $$...$$, $...$, \[...\], \(...\) Docs ನಲ್ಲಿ ಸ್ಪಷ್ಟ ಚಿತ್ರ, ಡೆಸ್ಕ್‌ಟಾಪ್ Word ನಲ್ಲಿ ಸಂಪಾದಿಸಬಹುದಾದ ಸಮೀಕರಣವಾಗುತ್ತದೆ.
+▸ Mermaid, ಚೆಕ್‌ಲಿಸ್ಟ್ — ಫ್ಲೋಚಾರ್ಟ್, ಸೀಕ್ವೆನ್ಸ್, Gantt, ಪೈ ಚಾರ್ಟ್ ಬಿಳಿ/ಪಾರದರ್ಶಕ PNG (Standard 2x ಮೂಲ, High-res 3x PRO), ಪ್ಯಾನ್-ಜೂಮ್ SVG (PRO), ☑ / ☐ ಚೆಕ್‌ಲಿಸ್ಟ್.
+▸ ಕೋಡ್, ಔಟ್‌ಲೈನ್, ಹುಡುಕಾಟ, ಥೀಮ್ — ಮೊನೊಸ್ಪೇಸ್ ಇಂಡೆಂಟೇಶನ್; Outline, Find, Auto / Light / Dark ಥೀಮ್ ಲಭ್ಯ.
+▸ PRO · Early Access — Standard (2x) PNG ಮೂಲ; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, ಶಿರೋಲೇಖ-ಅಡಿಲೇಖ, ಆಕ್ಸೆಂಟ್, Styles ಆರಂಭಿಕ ಪ್ರವೇಶದಲ್ಲಿ ತೆರೆದಿವೆ (ಐಚ್ಛಿಕ ಆಫ್‌ಲೈನ್ ಕೀ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ).
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ ಬಳಕೆಯ ಸಂದರ್ಭಗಳು
+✓ ಡೆವಲಪರ್‌ಗಳಿಗೆ README, API ಕೈಪಿಡಿ, ಬಿಡುಗಡೆ ಟಿಪ್ಪಣಿಗಳನ್ನು ಓದಲು, ಹಂಚಿಕೊಳ್ಳಲು.
+✓ ವಿದ್ಯಾರ್ಥಿ, ಸಂಶೋಧಕರಿಗೆ ಗಣಿತ ಟಿಪ್ಪಣಿ, ಕರಡುಗಳನ್ನು Word, PDF ಆಗಿ ರೂಪಿಸಲು.
+✓ ತಂಡಗಳಿಗೆ AI ವಿಶ್ಲೇಷಣೆ, ಸಭೆ ಸಾರಾಂಶ, ಪ್ರಾಜೆಕ್ಟ್ ವರದಿ ಒಗ್ಗೂಡಿಸಲು.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 ಗೌಪ್ಯತೆ Manifest V3
+◆ ಸ್ಥಳೀಯ ಸಂಸ್ಕರಣೆ — ಲೈಬ್ರರಿಗಳೊಂದಿಗೆ (marked, DOMPurify, KaTeX, Mermaid, fflate) ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ನಡೆಯುತ್ತದೆ; ಪಠ್ಯ ಹೊರಗೆ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.
+◆ ಕನಿಷ್ಠ ಅನುಮತಿ — storage (chrome.storage.local) ಮಾತ್ರ; ಥೀಮ್, ಫಾಂಟ್, ಕರಡು, ಕೀ ಉಳಿಸುತ್ತದೆ; v1.0 ನಲ್ಲಿ ಟ್ರ್ಯಾಕರ್, ಅನಲಿಟಿಕ್ಸ್ ಇಲ್ಲ.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು
+1. Chrome ನಲ್ಲಿ ಸ್ಥಳೀಯ .md ಕಡತ ತೆರೆಯುವುದು ಹೇಗೆ?
+— chrome://extensions ತೆರೆಯಿರಿ, ವಿವರ ಒತ್ತಿ, "ಫೈಲ್ URL ಗಳಿಗೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ" ಆನ್ ಮಾಡಿ. file:// ಟಿಪ್ಪಣಿ ತಾನಾಗಿಯೇ [Rendered | Raw] ಜೊತೆ ತೆರೆಯುತ್ತದೆ.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Markdown ಅನ್ನು ಶುದ್ಧ Word (.docx) ಮಾಡುವುದು ಹೇಗೆ?
+— ರಿಚ್ ಟೆಕ್ಸ್ಟ್‌ಗೆ Google Docs ನಕಲಿ ಬಳಸಿ, ಅಥವಾ ಸಂಪಾದಿಸಬಹುದಾದ ಸಮೀಕರಣ, ಕೋಷ್ಟಕಕ್ಕೆ Word (.docx) ಆರಿಸಿ.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. ಕೋಷ್ಟಕ ತುಂಡಾಗದ PDF ಉಳಿಸುವುದು ಹೇಗೆ?
+— PDF ಒತ್ತಿ, ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಗ್ರಾಫಿಕ್ಸ್ ಆನ್ ಮಾಡಿ, ಶಿರೋಲೇಖ-ಅಡಿಲೇಖ ನಿಲ್ಲಿಸಿ, ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್ ಅಥವಾ Single-Page Continuous ಆರಿಸಿ.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+4. ನನ್ನ ಟಿಪ್ಪಣಿ ಸರ್ವರ್‌ಗೆ ಹೋಗುತ್ತದೆಯೇ?
+— ಖಂಡಿತ ಇಲ್ಲ. ಎಲ್ಲಾ ಪರಿವರ್ತನೆ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.
+
+5. Excel ನಲ್ಲಿ 007 ಮಾದರಿ ಕೋಡ್‌ಗಳ ಸೊನ್ನೆ ಉಳಿಸುವುದು ಹೇಗೆ?
+— ಅಂಟಿಸುವ ಮುನ್ನ ಆ ID ಕಾಲಮ್ ಅನ್ನು Sheets / Excel ನಲ್ಲಿ Plain text ಆಗಿ ಹೊಂದಿಸಿದರೆ ಆರಂಭಿಕ ಸೊನ್ನೆಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.
+
+6. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ಇದು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆಯೇ?
+— ಹೌದು, ಅಂತರ್ನಿರ್ಮಿತ ಲೈಬ್ರರಿಗಳಿಂದ ಎಲ್ಲಾ .md ಕಡತಗಳನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೇ ವೀಕ್ಷಿಸಬಹುದು, ತಿದ್ದುಪಡಿ ಮಾಡಬಹುದು, ರಫ್ತು ಮಾಡಬಹುದು.
+
+🔗 ಲಿಂಕ್‌ಗಳು, ಬೆಂಬಲ
+— ವೆಬ್‌ಸೈಟ್: https://markdowntodocs.com/
+— ಗೌಪ್ಯತೆ: https://markdowntodocs.com/privacy.html
+— ಬೆಂಬಲ: https://markdowntodocs.com/support.html
+— ಇಮೇಲ್: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4293 chars (target: 4,100–4,500)
-- Total segmented words: 604
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4299 chars (target: 4,100–4,500)
+- Total segmented words: 532
+- Max single-word density: `word` (8 occurrences, 1.50% < 2.80%)

@@ -7,52 +7,50 @@ Prehliadač, Editor a Prevodník Markdown: Google Docs, Word a PDF
 Lokálny prehliadač a editor .md. Preveďte Markdown a AI odpovede do Google Docs, Word DOCX alebo PDF jedným kliknutím.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Prehliadač, Editor a Prevodník Markdown: Google Docs, Word a PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Premeňte surové poznámky .md aj odpovede ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI služieb) na úhľadné dokumenty priamo v prehliadači Chrome. Rýchly prehliadač Markdown, dvojpanelový editor, lokálny prevodník pre autorov, inžinierov, analytikov, študentov — beží offline, bez odosielania obsahu na servery.
 
-🔎 Slovak (Slovenčina) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Hlavné nástroje, formáty exportu
+• Most Google Docs, Rich Text — jediným kliknutím skopírujete formátované nadpisy, zoznamy, úlohy, odkazy, prehľadné tabuľky, ostré vzorce, diagramy Mermaid. Vložíte ich priamo do Google Docs, Gmail, Notion či Slack bez hviezdičiek, mriežok, tmavého pozadia chatu.
+• Čistá tlač PDF — ukladajte poznámky, dlhé AI konverzácie ako PDF správy: viacstranový alebo plynulý režim (Single-Page Continuous), výška / šírka, 5 formátov papiera (A4, Letter, Legal, A3, A5), okraje, riadkovanie — bez webových adries v rohoch.
+• Upraviteľný export Word (.docx) — lokálny prevodník tvorí .docx súbory s klikateľnými, upraviteľnými rovnicami Word, vloženými grafmi Mermaid, zaškrtávacími políčkami, zvýrazneným kódom, tabuľkami prispôsobenými šírke strany.
+• Čistenie AI odpovedí, spájanie súborov — tlačidlo Paste AI automaticky odstráni citácie, nefunkčné odkazy sandbox z 14+ AI platforiem. Spojte viacero konceptov .md do jedného dokumentu so zalomením strán, hlavičkou, pätou.
+• Tabuľky Excel / Sheets, CSV, bezpečný HTML — prejdite myšou nad tabuľku, skopírujte riadky pre Excel / Sheets či stiahnite CSV so správnou slovenčinou, cyrilikou. Exportujte čisté HTML bez rizikových skriptov.
+• Automatické otváranie lokálnych .md — zobrazujte súbory file:// (po ručnom povolení možnosti „Povoliť prístup k adresám URL súborov“) alebo stránky https://raw.githubusercontent.com/* cez [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Postup v štyroch krokoch
+1. Kliknite na karmínovú ikonu M↓ na lište Chrome — otvorí sa čistá pracovná karta.
+2. Stlačte Paste AI pre obsah ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi alebo pretiahnite súbory .md.
+3. Skontrolujte živý náhľad: 10 kancelárskych písiem, veľkosť 10–24 pt (10 stupňov), 5 formátov papiera, orientácia, okraje, riadkovanie.
+4. Spustite kopírovanie Google Docs, export Word (.docx), PDF alebo zlúčenie Merge .md — bez registrácie.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Zápis, diagramy, PRO · Early Access
+▸ Tabuľky, tabuľkové procesory — ostré okraje, rada otočiť stranu na šírku; pri kódoch typu 007 nastavte stĺpec vopred ako obyčajný text (Plain text) pred vložením do Excel / Sheets.
+▸ Matematika, LaTeX — zápisy $$...$$, $...$, \[...\], \(...\) zmeníme na ostré obrázky pre Google Docs aj upraviteľné rovnice v stolovom Word.
+▸ Diagramy Mermaid, úlohy — vývojové, sekvenčné, Gantt, koláčové grafy ako biely či priehľadný PNG (Standard 2x základ, High-res 3x PRO), vektorový SVG s približovaním/posunom (PRO), políčka ☑ / ☐ úloh.
+▸ Kód, osnova, hľadanie, témy — bloky pevnej šírky udržia odsadenie; nechýba panel Outline, vyhľadávanie Find, motívy Auto / Light / Dark.
+▸ PRO · Early Access — základ obsahuje Standard (2x) PNG; možnosti High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, hlavičky/päty, akcent, štýly (Styles) patria do PRO odomknutého počas skorého prístupu s voliteľnou lokálnou aktiváciou kľúčom.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Súkromie, Manifest V3
+◆ Iba lokálne spracovanie — vstavané knižnice (marked, DOMPurify, KaTeX, Mermaid, fflate) pracujú offline; vaše texty nikdy neopustia zariadenie.
+◆ Minimálne povolenia — vyžaduje jedine storage (chrome.storage.local), ktoré ukladá tému, písmo, koncept, voliteľný kľúč. Verzia v1.0 bez trackerov ani analytiky.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Často kladené otázky
+1. Ako otvoriť lokálny súbor .md v Chrome?
+— Otvorte chrome://extensions, kliknite Podrobnosti pri rozšírení, zapnite „Povoliť prístup k adresám URL súborov“. Súbory file:// sa zobrazia cez [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Ako preniesť vzorce upraviteľné do Word (.docx)?
+— Vložte text cez Paste AI, stiahnite Word (.docx): vzorce v dolároch či zátvorkách budú skutočné rovnice.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Ako vytvoriť PDF bez orezaných tabuliek?
+— Kliknite PDF, zapnite grafiku pozadia, vypnite hlavičky/päty prehliadača, vyberte šírku alebo Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Odkazy, podpora
+— Web: https://markdowntodocs.com/
+— Súkromie: https://markdowntodocs.com/privacy.html
+— Podpora: https://markdowntodocs.com/support.html
+— E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4300 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4324 chars (target: 4,100–4,500)
+- Total segmented words: 561
+- Max single-word density: `ai` (7 occurrences, 1.25% < 2.80%)

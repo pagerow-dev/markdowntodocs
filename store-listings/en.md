@@ -7,75 +7,50 @@ Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 Local .md viewer & editor. Convert Markdown & AI chats to Google Docs, Word, DOCX, PDF or clean Rich Text in 1 click.
 
 ## Full Description
-Turn raw .md files plus AI answers from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, & Copilot into clean documents in Chrome. Built for writers, engineers, analysts, plus students, this markdown viewer chrome extension pairs a fast markdown reader with a split-screen markdown editor and offline markdown converter — running 100% locally without cloud logins.
+Turn raw .md notes plus AI replies from ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, & Kimi (14+ AI platforms) into clean documents inside Chrome. Built for writers, engineers, analysts, & students, this markdown viewer chrome extension pairs a fast chrome markdown viewer and markdown reader with a split-screen markdown editor plus offline markdown converter — running locally without uploads.
 
-📄 Core Workspace & Export Engine
-
-• ClipboardItem Rich Text Bridge — Use our markdown to rich text engine when you convert markdown to google docs seamlessly. One click copies styled HTML plus 2x/3x Retina PNG equations & Mermaid diagrams so you can paste markdown into google docs, Gmail, & Notion without stray asterisks. Anyone seeking reliable google docs markdown formatting or quick google docs paste markdown workflows gets crisp headings, bullets, callouts, hyperlinks, plus bordered tables.
-
-• Multi-Page & Single-Page PDF Printer — Export md to pdf and save ChatGPT to PDF notes via isolated iframe printing (Portrait / Landscape, 5 paper sizes: A4, Letter, Legal, A3, A5) with break-inside protection.
-
-• Native OOXML .docx Builder — Offline markdown to word converter outputs .docx files with Word OMML math, embedded PNG Mermaid diagrams, numbered lists, checkboxes, links, plus shaded code (convert md to word, convert md to docx, markdown to docx).
-
-• Smart AI Cleanup & Multi-File Merger — Paste AI strips ChatGPT citation markers plus dead sandbox links automatically; merge chapters with dividers & footers.
-
-• Automatic Chrome Markdown Viewer — Open local file:/// notes plus raw.githubusercontent.com specs automatically via a compact [Rendered | Raw] toggle bar.
+📄 Core Workspace & Export Tools
+• Google Docs & Rich Text Bridge — Use our markdown to rich text workflow when you convert markdown to google docs. One click copies styled headings, lists, checklists, links, tables, sharp formulas & Mermaid charts so you can paste markdown into google docs, Gmail, Notion, or Slack without stray asterisks. Built for reliable google docs markdown formatting plus quick google docs paste markdown tasks.
+• Clean PDF Printing — Export md to pdf and save chatgpt to pdf reports with Multi-Page or Single-Page Continuous layout (Portrait / Landscape, 5 paper sizes: A4, Letter, Legal, A3, A5) with zero corner website URLs.
+• Editable Word (.docx) Export — The local markdown to word converter outputs .docx files featuring clickable, editable Word equations, embedded Mermaid diagrams, checklists, shaded code, plus tables fitting the page (convert md to word, convert md to docx, markdown to docx).
+• AI Cleanup & File Merge — Paste AI strips citation tags & dead sandbox links across 14+ AI platforms automatically; combine multiple .md files into one report with page breaks, headers, plus footers.
+• Spreadsheets & Safe HTML — Hover any table for Excel / Sheets row copy or CSV download keeping Cyrillic & accents. Export clean HTML without unsafe scripts.
+• Local .md Auto-Open — View local file:// notes (after enabling "Allow access to file URLs") or https://raw.githubusercontent.com/* pages via a compact [Rendered | Raw] toggle.
 
 ⚡ Four-Step Local Workflow
+1. Click the crimson M↓ bar icon, opening a clean workspace tab.
+2. Press Paste AI for ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, or Kimi, or drop local .md files inside the built-in markdown formatter.
+3. Check live markdown preview across 10 office fonts, 10–24 pt (10 sizes), 5 paper formats, Portrait / Landscape, margins, plus line spacing.
+4. Trigger Copy for Google Docs, Word (.docx), PDF, or Merge .md Files — zero sign-ups needed.
 
-1. Click the crimson M↓ bar icon, opening a fast clean tab.
-
-2. Press Paste AI for ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, & Copilot, or drop local .md files using the built-in markdown formatter.
-
-3. Check live markdown preview rendering across 10 office fonts, 10–20 pt scale, auto-detected US Letter / A4 paper, Portrait / Landscape, & Single-Page layout.
-
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), & Merge .md Files — zero sign-ups needed.
-
-🎨 Supported Syntax & Visual Polish
-
-▸ GitHub Flavored Tables — Crisp alignment, wide-table Landscape detection, plus legible cell borders across exports.
-
-▸ Universal Math & LaTeX Engine — Reliable markdown to latex parsing turns $$...$$ alongside DeepSeek / Kimi \[...\] plus \(...\) formulas into native OMML & Retina PNGs.
-
-▸ Interactive Task Checklists & Mermaid — Render flowcharts, sequence, Gantt & pie charts plus ☑ / ☐ checklists.
-
-▸ Fenced Code Blocks & Find — Crisp raw code views keep tab spacing plus quick inline search.
-
-▸ 3-Mode Auto / Light / Dark Theme — High-contrast dark shell framing a clean white paper sheet.
-
-💎 Why Teams Switch From Legacy Viewers
-
-✓ Guided file:// Setup — Simple steps show how to turn on file access so local notes never show raw code.
-
-✓ Zero Clutter Overlays — No pop-up banners or noisy pills placed over AI chats or docs.
-
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus paper settings summary.
-
-✓ PRO · Early Access Unlocked — Local DOCX export plus file merging stay unlocked during launch with optional offline key activation.
+🎨 Syntax, Diagrams & PRO · Early Access
+▸ Tables & Spreadsheets — Crisp borders plus automatic Landscape hints; format ID columns like 007 as Plain text before pasting into Sheets or Excel.
+▸ Math & LaTeX Support — Built-in markdown to latex handling turns $$...$$, $...$, \[...\], & \(...\) into sharp images in Docs plus editable equations in desktop Word.
+▸ Mermaid Diagrams & Checklists — Render flowcharts, sequence, Gantt, plus pie charts as White or Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG with Pan & Zoom (PRO), & ☑ / ☐ checklists.
+▸ Code Blocks, Outline, Find & Themes — Monospace views keep indentation, paired with Outline, Find, plus Auto / Light / Dark shells.
+▸ PRO · Early Access — Standard (2x) PNG stays base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Document Accent, plus Styles are PRO features unlocked during early access with optional offline key activation.
 
 🔒 Privacy-First Manifest V3 Design
+◆ Local Processing Only — Runs offline using bundled libraries (marked, DOMPurify, KaTeX, Mermaid, fflate); your text is never uploaded.
+◆ Minimal Permissions — Requests only storage (chrome.storage.local) storing theme, font, draft, & optional key locally; zero trackers or analytics in v1.0.
 
-◆ Zero External Servers — Runs 100% offline with bundled MIT code (marked, DOMPurify, KaTeX, Mermaid, fflate) plus markdowntodocs.com.
+❓ Frequently Asked Questions
+1. How to open a markdown file in Chrome?
+— Open chrome://extensions, click Details on this extension, then switch on "Allow access to file URLs". Local file:// .md notes render automatically with [Rendered | Raw] controls.
 
-◆ Minimal Permissions — Uses only chrome.storage.local to keep theme, active draft, plus banner state across Win, Mac, Linux, & ChromeOS tabs.
+2. How to convert markdown to word & md to word cleanly?
+— Click Copy for Google Docs for Rich Text paste, or pick Word (.docx) for editable Word equations plus tables.
 
-◆ Strict Sanitization — Every HTML preview runs via DOMPurify before rendering specs, labs, bug logs, user docs, API briefs, plus AI notes cleanly.
+3. How to convert markdown to pdf without cut tables?
+— Click PDF, enable Background graphics, turn off Headers & footers, then pick Landscape or Single-Page Continuous.
 
-❓ Frequently Asked Questions (FAQ)
-
-1. How to open a markdown file by double-clicking it in Chrome?
-
-— Open chrome://extensions, click Details on this extension, then switch on "Allow access to file URLs". Local .md files render automatically with [Rendered | Raw] controls.
-
-2. How to convert markdown to word and md to word cleanly?
-
-— Click Copy for Google Docs / Word for Rich Text paste, otherwise press Download Word (.docx), generating OMML equations plus tables locally.
-
-3. How to convert markdown to pdf without clipping wide tables?
-
-— Press Download PDF using isolated @page layout rules, pick Landscape when prompted, else choose Single-Page output.
+🔗 Links & Support
+— Website: https://markdowntodocs.com/
+— Privacy: https://markdowntodocs.com/privacy.html
+— Support: https://markdowntodocs.com/support.html
+— Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4426 chars (target: 4,100–4,500)
-- Total segmented words: 645
-- Max single-word density: `markdown` (18 occurrences, 2.79% < 2.80%)
+- Length: 4467 chars (target: 4,100–4,500)
+- Total segmented words: 644
+- Max single-word density: `markdown` (18 occurrences, 2.80% < 2.80%)

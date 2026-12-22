@@ -1,0 +1,159 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { describe, it, expect } from 'vitest';
+import { CWS_54_LOCALES } from '../scripts/validate-locales.mjs';
+
+const ROOT = path.resolve(__dirname, '..');
+const LISTINGS_DIR = path.join(ROOT, 'store-listings');
+const LOCALES_DIR = path.join(ROOT, 'public', '_locales');
+
+const BANNED_CONTENT_PATTERNS: Array<[RegExp, string]> = [
+  [/10[–-]20/i, 'stale 10-20 pt range'],
+  [/20\+/i, 'stale 20+ AI count'],
+  [/8 paper sizes/i, 'stale 8 paper sizes'],
+  [/Tabloid/i, 'stale Tabloid paper size'],
+  [/http\(s\):\/\/\*/i, 'stale http(s)://* wildcard claim'],
+  [/5cNPYt1mq9QMNvqy5/i, 'foreign Google Form ID'],
+  [/Rated 4\.9/i, 'unverified rating claim'],
+  [/\bTODO\b|\bTBD\b|\bPLACEHOLDER\b/i, 'placeholder marker'],
+  [/LemonSqueezy/i, 'internal billing vendor name'],
+  [/OOXML/i, 'low-level jargon OOXML'],
+  [/OMML/i, 'low-level jargon OMML'],
+  [/ClipboardItem/i, 'low-level jargon ClipboardItem'],
+  [/Retina PNG/i, 'jargon Retina PNG'],
+  [/UTF-8 BOM/i, 'jargon UTF-8 BOM'],
+  [/100%\s*lossless/i, 'unproven claim 100% lossless'],
+  [/zero cloud roundtrips/i, 'jargon zero cloud roundtrips'],
+  [/#1\b/i, 'superlative #1'],
+  [/\bbest\b/i, 'superlative best'],
+  [/microsoft/i, 'trademark microsoft'],
+  [/free/i, 'promo word free'],
+];
+
+const LEFTOVER_EN_MARKERS = [
+  'ClipboardItem Rich Text Bridge',
+  'Why Teams Switch From Legacy Viewers',
+  'Click the crimson',
+  'Transform raw notes',
+  'Core Workspace & Conversion Engine',
+  'Guided file:// Onboarding',
+];
+
+function extractFullDescriptionFromMd(mdContent: string): string {
+  const marker = '## Full Description';
+  const idx = mdContent.indexOf(marker);
+  if (idx === -1) return '';
+  let rest = mdContent.slice(idx + marker.length).trim();
+  const nextH2 = rest.search(/\n##\s+/);
+  if (nextH2 !== -1) rest = rest.slice(0, nextH2).trim();
+  return rest;
+}
+
+function extractSection(md: string, headingPrefix: string): string {
+  const lines = md.split(/\r?\n/);
+  const idx = lines.findIndex((l) => l.startsWith(headingPrefix));
+  if (idx === -1) return '';
+  return (lines[idx + 1] || '').trim();
+}
+
+describe('Step 4: CWS 54 store listings, promo script & clean release ZIP', () => {
+  it('contains exactly 54 *.md listing files matching CWS_54_LOCALES', () => {
+    const actual = fs
+      .readdirSync(LISTINGS_DIR)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => f.replace(/\.md$/, ''))
+      .sort();
+    expect(actual).toEqual([...CWS_54_LOCALES].sort());
+  });
+
+  it('keeps all 54 listings within CWS limits, synced to _locales, accurate, clean of jargon and "free"', () => {
+    for (const loc of CWS_54_LOCALES) {
+      const md = fs.readFileSync(path.join(LISTINGS_DIR, `${loc}.md`), 'utf8');
+      const msg = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, loc, 'messages.json'), 'utf8'));
+
+      const name = extractSection(md, '## Name');
+      const shortDesc = extractSection(md, '## Short Description');
+      const fullDesc = extractFullDescriptionFromMd(md);
+
+      expect(name.length, `${loc} Name > 75`).toBeGreaterThan(0);
+      expect(name.length, `${loc} Name > 75`).toBeLessThanOrEqual(75);
+      expect(name, `${loc} Name mismatch`).toBe(msg.extName.message);
+
+      expect(shortDesc.length, `${loc} Short Desc > 132`).toBeGreaterThan(0);
+      expect(shortDesc.length, `${loc} Short Desc > 132`).toBeLessThanOrEqual(132);
+      expect(shortDesc, `${loc} Short Desc mismatch`).toBe(msg.extDescription.message);
+
+      expect(fullDesc.length, `${loc} Full Desc too short`).toBeGreaterThanOrEqual(4100);
+      expect(fullDesc.length, `${loc} Full Desc too long`).toBeLessThanOrEqual(4500);
+      expect(fullDesc.length, `${loc} Full Desc exceeds CWS 16k`).toBeLessThanOrEqual(16000);
+
+      for (const [rx, reason] of BANNED_CONTENT_PATTERNS) {
+        expect(fullDesc, `${loc} has ${reason}`).not.toMatch(rx);
+      }
+
+      expect(fullDesc, `${loc} missing 10–24`).toMatch(/10[–-]24/);
+      expect(fullDesc, `${loc} missing 14+`).toContain('14+');
+      expect(fullDesc, `${loc} missing homepage`).toContain('https://markdowntodocs.com/');
+      expect(fullDesc, `${loc} missing privacy`).toContain('https://markdowntodocs.com/privacy.html');
+      expect(fullDesc, `${loc} missing support`).toContain('https://markdowntodocs.com/support.html');
+      expect(fullDesc, `${loc} missing email`).toContain('support@markdowntodocs.com');
+
+      if (!/^en(_GB|_US)?$/.test(loc)) {
+        for (const marker of LEFTOVER_EN_MARKERS) {
+          expect(fullDesc, `${loc} leftover English template "${marker}"`).not.toContain(marker);
+        }
+      }
+    }
+  });
+
+  it('keeps ru.md fully translated into natural Cyrillic without бесплатн* or English paragraphs', () => {
+    const ruMd = fs.readFileSync(path.join(LISTINGS_DIR, 'ru.md'), 'utf8');
+    const ruFull = extractFullDescriptionFromMd(ruMd);
+    expect(ruFull).not.toMatch(/бесплатн/i);
+    expect(ruFull).not.toMatch(/free/i);
+
+    const cyrillicChars = (ruFull.match(/[А-Яа-яЁё]/g) || []).length;
+    const latinChars = (ruFull.match(/[A-Za-z]/g) || []).length;
+    expect(cyrillicChars).toBeGreaterThan(latinChars * 1.5);
+
+    for (const line of ruFull.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.includes('https://') || trimmed.includes('support@')) continue;
+      // No line composed predominantly of plain English prose words
+      const alphaWords = trimmed.match(/[A-Za-z]{3,}/g) || [];
+      const cyrWords = trimmed.match(/[А-Яа-яЁё]{2,}/g) || [];
+      if (alphaWords.length >= 6) {
+        expect(cyrWords.length, `ru.md untranslated line: "${trimmed}"`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('includes a clean 25-second promo video script outside docs/', () => {
+    const scriptPath = path.join(ROOT, 'store-assets', 'promo-video-script-25s.md');
+    expect(fs.existsSync(scriptPath)).toBe(true);
+    const txt = fs.readFileSync(scriptPath, 'utf8');
+    expect(txt).toContain('0:00–0:05');
+    expect(txt).toContain('0:21–0:25');
+    expect(txt).toContain('markdowntodocs.com');
+    expect(txt).toContain('007');
+    expect(txt).toContain('München');
+    expect(txt).toContain('1280');
+    expect(txt).toContain('1920');
+    expect(txt).not.toMatch(/\bfree\b/i);
+    expect(fs.existsSync(path.join(ROOT, 'docs', 'promo-video-script-25s.md'))).toBe(false);
+  });
+
+  it('keeps release ZIP free of store-listings/, store-assets/, .DS_Store, docs/assets/img/ and promo scripts', () => {
+    const zipPath = path.join(ROOT, 'release', 'markdown-docs-pdf-studio.zip');
+    if (!fs.existsSync(zipPath)) return;
+    const listing = execSync(`unzip -l "${zipPath}"`, { encoding: 'utf8' });
+    expect(listing).toContain('manifest.json');
+    expect(listing).not.toContain('store-listings/');
+    expect(listing).not.toContain('store-assets/');
+    expect(listing).not.toContain('.DS_Store');
+    expect(listing).not.toContain('docs/assets/img/');
+    expect(listing).not.toContain('og-markdowntodocs');
+    expect(listing).not.toContain('promo-video-script');
+  });
+});

@@ -7,52 +7,53 @@ Pemapar & Editor Markdown: Tukar ke Google Docs, Word & PDF
 Pemapar dan editor .md tempatan. Tukar Markdown dan respons AI ke Google Docs, Word DOCX atau PDF dengan 1 klik.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Pemapar & Editor Markdown: Tukar ke Google Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Tukar nota .md mentah bersama balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, mahupun Kimi (14+ platform AI) kepada dokumen kemas dalam Chrome. Dibina bagi penulis, jurutera, penganalisis, pelajar — menyatukan pemapar pantas, penyunting skrin berpecah, penukar luar talian setempat tanpa muat naik pelayan.
 
-🔎 Malay (Bahasa Melayu) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Ruang Kerja Teras & Eksport
+• Jambatan Google Docs & Rich Text — Satu klik menyalin tajuk bergaya, senarai, kotak semak, pautan, jadual jelas, formula tajam, carta Mermaid ke Google Docs, Gmail, Notion, atau Slack tanpa asterisk liar.
+• Cetakan PDF Bersih — Simpan laporan mod Berbilang Halaman atau Satu Halaman Berterusan (Single-Page Continuous), orientasi Potret / Landskap, 5 saiz kertas (A4, Letter, Legal, A3, A5) tanpa alamat web penjuru.
+• Eksport Word (.docx) Boleh Disunting — Fail .docx tempatan memuatkan persamaan Word klik-sunting, rajah Mermaid terbenam, senarai semak, blok kod berlorek, jadual muat halaman.
+• Pembersihan AI & Cantuman Fail — Paste AI membuang tag petikan bersama pautan sandbox rosak merentas 14+ platform AI; gabung banyak fail .md jadi satu laporan lengkap berserta pemisah halaman, pengepala, pengaki.
+• Hamparan & HTML Selamat — Tuding jadual bagi menyalin baris ke Excel / Sheets atau muat turun CSV yang mengekalkan aksara Cyril dan tanda diakritik. Turut menyokong eksport HTML bersih tanpa skrip berbahaya.
+• Buka Automatik .md Tempatan — Lihat nota file:// (selepas aktifkan "Benarkan akses kepada URL fail") atau https://raw.githubusercontent.com/* melalui suis [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Aliran Kerja Tempatan Empat Langkah
+1. Klik ikon M↓ merah tua pada bar alat bagi membuka tab ruang kerja.
+2. Tekan Paste AI bagi jawapan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, atau Kimi, mahupun lepaskan fail .md tempatan.
+3. Semak pratonton langsung memakai 10 fon pejabat, 10–24 pt (10 saiz), 5 kertas, Potret / Landskap, jidar, jarak baris.
+4. Jalankan Salin untuk Google Docs, Word (.docx), PDF, atau Gabung Fail .md — tanpa pendaftaran akaun.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintaks, Rajah & PRO · Early Access
+▸ Jadual & Hamparan — Sempadan jelas disertai cadangan Landskap automatik; formatkan lajur kod seperti 007 sebagai Teks biasa (Plain text) sebelum tampal ke Sheets / Excel agar sifar awalan kekal.
+▸ Sokongan Matematik & LaTeX — Pengendali terbina menukar $$...$$, $...$, \[...\], \(...\) jadi imej tajam di Google Docs serta persamaan boleh disunting dalam Word desktop.
+▸ Rajah Mermaid & Senarai Semak — Paparkan carta alir, jujukan, Gantt, pai sebagai PNG Putih/Lut Sinar (Standard 2x asas, 3x PRO), SVG vektor bersama Geser & Zum (PRO), kotak semak ☑ / ☐ .
+▸ Blok Kod, Rangka, Cari & Tema — Monospace mengekalkan inden, berganding Outline, Find, tema Auto / Light / Dark.
+▸ PRO · Early Access — PNG Standard (2x) kekal asas; 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, Pengepala & Pengaki, Aksen Dokumen, Styles dibuka sepanjang akses awal dengan kunci luar talian pilihan.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Reka Bentuk Manifest V3 Utamakan Privasi
+◆ Pemprosesan Tempatan Sahaja — Beroperasi luar talian memakai pustaka terbenam (marked, DOMPurify, KaTeX, Mermaid, fflate); teks anda tidak dihantar keluar.
+◆ Kebenaran Minimum — Hanya meminta storage (chrome.storage.local) bagi menyimpan tema, fon, draf, kunci pilihan setempat; v1.0 tanpa penjejak mahupun analitik.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Soalan Lazim (FAQ)
+1. Bagaimanakah membuka fail .md tempatan dalam Chrome?
+— Buka chrome://extensions, klik Butiran sambungan ini, hidupkan "Benarkan akses kepada URL fail". Nota file:// dipaparkan automatik bersama [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Cara menukar Markdown kepada Word (.docx) kemas?
+— Klik Salin untuk Google Docs bagi tampalan Rich Text, atau eksport Word (.docx) bagi persamaan Word boleh disunting.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Cara menyimpan PDF tanpa jadual terpotong atau URL penjuru?
+— Tekan PDF, aktifkan Grafik latar belakang, matikan Pengepala dan pengaki, pilih Landskap atau Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+4. Bolehkah berfungsi luar talian tanpa internet?
+— Ya. Pustaka marked, DOMPurify, KaTeX, Mermaid, fflate terbina dalam sambungan supaya penukaran kekal lancar luar talian.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Pautan & Sokongan
+— Laman web: https://markdowntodocs.com/
+— Privasi: https://markdowntodocs.com/privacy.html
+— Sokongan: https://markdowntodocs.com/support.html
+— E-mel: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4297 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4314 chars (target: 4,100–4,500)
+- Total segmented words: 582
+- Max single-word density: `atau` (9 occurrences, 1.55% < 2.80%)

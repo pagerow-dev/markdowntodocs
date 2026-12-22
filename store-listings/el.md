@@ -7,52 +7,52 @@
 Τοπικό πρόγραμμα προβολής και επεξεργασίας .md. Μετατρέψτε Markdown και απαντήσεις AI σε Google Docs, Word DOCX ή PDF.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Προβολή & Επεξεργασία Markdown: Μετατροπή σε Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Μετατρέψτε ακατέργαστες σημειώσεις .md, απαντήσεις AI από ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ πλατφόρμες) σε καθαρά έγγραφα στο Chrome. Σχεδιασμένη για συγγραφείς, μηχανικούς, αναλυτές, φοιτητές, συνδυάζει προβολή Markdown, αναγνώστη, επεξεργαστή διπλής οθόνης, τοπικό μετατροπέα — όλα εκτελούνται τοπικά δίχως μεταφορτώσεις.
 
-🔎 Greek (Ελληνικά) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Χώρος εργασίας & εξαγωγή
+• Γέφυρα Google Docs & Rich Text — Με ένα κλικ αντιγράφετε επικεφαλίδες, λίστες, λίστες ελέγχου, συνδέσμους, πίνακες, τύπους, διαγράμματα Mermaid στο Google Docs, Gmail, Notion / Slack — δίχως αστερίσκους, διέσεις, σκούρο φόντο.
+• Καθαρή εκτύπωση PDF — Εξαγάγετε αναφορές PDF με πολλές σελίδες / συνεχή Single-Page Continuous διάταξη (κατακόρυφη / οριζόντια, 5 μεγέθη χαρτιού: A4, Letter, Legal, A3, A5) δίχως URL στις γωνίες.
+• Επεξεργάσιμο Word (.docx) — Παράγει τοπικά αρχεία .docx με επιλέξιμες, επεξεργάσιμες εξισώσεις Word, ενσωματωμένα διαγράμματα Mermaid, λίστες ελέγχου, σκιασμένο κώδικα, πίνακες προσαρμοσμένους στη σελίδα.
+• Εκκαθάριση AI & συγχώνευση — Το Paste AI αφαιρεί ετικέτες παραπομπών, ανενεργούς συνδέσμους sandbox από 14+ πλατφόρμες. Ενώστε πολλαπλά .md σε αναφορά με αλλαγές σελίδας, κεφαλίδες, υποσέλιδα.
+• Πίνακες & ασφαλές HTML — Αντιγράψτε γραμμές Excel / Sheets από κάθε πίνακα, κατεβάστε CSV διατηρώντας κυριλλικά, τονισμούς. Εξαγάγετε καθαρό HTML δίχως επικίνδυνα σενάρια.
+• Τοπικά .md αρχεία — Δείτε file:// σημειώσεις («Να επιτρέπεται η πρόσβαση σε διευθύνσεις URL αρχείων» ενεργό) / https://raw.githubusercontent.com/* σελίδες με διακόπτη [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Τέσσερα τοπικά βήματα
+1. Πατήστε το βυσσινί εικονίδιο M↓ στη γραμμή για καθαρή καρτέλα εργασίας.
+2. Επιλέξτε Paste AI για ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — εναλλακτικά σύρετε .md στον μορφοποιητή.
+3. Ελέγξτε προεπισκόπηση: 10 γραμματοσειρές γραφείου, 10–24 pt (10 μεγέθη), 5 διαστάσεις, κατακόρυφο / οριζόντιο, περιθώρια, διάστιχο.
+4. Εκτελέστε Google Docs, Word (.docx), PDF ή συγχώνευση — χωρίς εγγραφή.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Σύνταξη, διαγράμματα & PRO · Early Access
+▸ Πίνακες — Καθαρά περιγράμματα, προτάσεις οριζόντιας σελίδας. Ορίστε στήλες κωδικών όπως 007 ως απλό κείμενο (Plain text) πριν επικολλήσετε σε Sheets / Excel.
+▸ Μαθηματικά & LaTeX — Μετατρέπει $$...$$, $...$, \[...\], \(...\) σε ευκρινείς εικόνες Docs, επεξεργάσιμες εξισώσεις στο επιτραπέζιο Word.
+▸ Mermaid & λίστες ελέγχου — Ροής, ακολουθίας, Gantt, πίτας ως λευκό / διαφανές PNG (Standard 2x βασική, High-res 3x PRO), διάνυσμα SVG με μετακίνηση & ζουμ (PRO), ☑ / ☐ λίστες.
+▸ Κώδικας, διάρθρωση, εύρεση & θέματα — Μονοπλατής προβολή με εσοχές, Outline, Find, εμφανίσεις Auto / Light / Dark.
+▸ PRO · Early Access — Standard (2x) PNG παραμένει βασικό. High-res (3x), SVG, Word (.docx), συγχώνευση, Single-Page Continuous PDF, κεφαλίδες-υποσέλιδα, Document Accent, Styles ξεκλειδώνονται στην πρώιμη πρόσβαση με προαιρετικό κλειδί εκτός σύνδεσης.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ Πρακτικό όφελος — Τα πρόχειρα μένουν στον περιηγητή, τα εκτενή κείμενα μορφοποιούνται άμεσα, κάθε εξαγωγή διατηρεί καθαρή δομή, ευανάγνωστη διάταξη δίχως δημιουργία λογαριασμών.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Απόρρητο & Manifest V3
+◆ Αποκλειστικά τοπική επεξεργασία — Λειτουργεί εκτός σύνδεσης με marked, DOMPurify, KaTeX, Mermaid, fflate· τα κείμενα δεν ανεβαίνουν ποτέ.
+◆ Ελάχιστα δικαιώματα — Ζητά μονάχα άδεια storage (chrome.storage.local) για θέμα, γραμματοσειρά, πρόχειρο, προαιρετικό κλειδί· μηδέν ιχνηλάτες, αναλυτικά στην έκδοση v1.0.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ Συχνές ερωτήσεις
+1. Πώς ανοίγω .md στο Chrome;
+— Ανοίξτε chrome://extensions, Λεπτομέρειες, ενεργοποιήστε «Να επιτρέπεται η πρόσβαση σε διευθύνσεις URL αρχείων». Τα file:// ανοίγουν με [Rendered | Raw].
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Πώς μετατρέπω Markdown σε Word (.docx);
+— Πατήστε αντιγραφή Google Docs για Rich Text επικόλληση / Word (.docx) για επεξεργάσιμες εξισώσεις, πίνακες.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. Πώς εξάγω PDF δίχως κομμένους πίνακες;
+— Πατήστε PDF, ενεργοποιήστε Γραφικά φόντου, απενεργοποιήστε Κεφαλίδες-υποσέλιδα, επιλέξτε οριζόντια διάταξη ή Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Σύνδεσμοι & υποστήριξη
+— Ιστότοπος: https://markdowntodocs.com/
+— Απόρρητο: https://markdowntodocs.com/privacy.html
+— Υποστήριξη: https://markdowntodocs.com/support.html
+— Ηλ. ταχυδρομείο: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4294 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4215 chars (target: 4,100–4,500)
+- Total segmented words: 514
+- Max single-word density: `με` (10 occurrences, 1.95% < 2.80%)

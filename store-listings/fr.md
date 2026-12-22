@@ -7,52 +7,50 @@ Visionneuse, Éditeur & Convertisseur Markdown: Google Docs, Word, PDF
 Visionneuse et éditeur .md local. Exportez Markdown et réponses IA vers Google Docs, Word DOCX ou PDF en 1 clic.
 
 ## Full Description
-Transformez vos fichiers .md locaux et les réponses d’assistants IA en documents structurés directement dans Chrome. Cet éditeur et convertisseur fonctionne 100% hors ligne, sans serveur distant ni création de compte.
+Transformez notes .md brutes plus réponses IA de ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ plateformes IA) vers des documents nets directement sous Chrome. Pensée pour rédacteurs, ingénieurs, analystes, étudiants, cette extension combine visionneuse rapide, éditeur scindé, convertisseur hors ligne — exécution entièrement locale sans envoi distant.
 
-🔎 French (Français) Focus: markdown to pdf · markdown viewer · editeur markdown · éditeur markdown · md en pdf · markdown google docs · convertir markdown en pdf · lecteur markdown · convertir markdown en word · exporter chatgpt vers word.
+📄 Outils principaux & exportations
+• Passerelle Google Docs / Rich Text — Un clic copie titres structurés, listes, cases à cocher, liens, tableaux nets, formules précises, graphes Mermaid vers Google Docs, Gmail, Notion, Slack. Finis les astérisques parasites ou fonds sombres copiés depuis vos chats IA.
+• Impression PDF soignée — Exportez rapports, longues conversations IA en mode multipage ou continu (Single-Page Continuous), portrait / paysage, 5 formats (A4, Letter, Legal, A3, A5), sans aucune URL imprimée aux coins.
+• Export Word (.docx) modifiable — Générez localement vos fichiers .docx intégrant équations Word modifiables au clic, schémas Mermaid embarqués, listes, code ombré, tableaux ajustés à la page sans coupures.
+• Nettoyage IA & fusion — Paste AI retire balises de citation plus liens sandbox morts issus de 14+ plateformes IA ; regroupez plusieurs brouillons .md avec sauts de page, en-têtes, pieds de page.
+• Tableurs & HTML sûr — Survolez un tableau pour copier vers Excel / Sheets ou télécharger un CSV préservant cyrillique, accents. Exportez un HTML propre sans scripts risqués.
+• Ouverture auto des .md locaux — Consultez vos notes file:// (après activation de « Autoriser l'accès aux URL de fichier ») ou https://raw.githubusercontent.com/* via [Rendered | Raw].
 
-📄 Fonctionnalités clés du studio et de la visionneuse
-• ClipboardItem Rich Text Bridge — Copy formatted HTML alongside Retina PNG equations & Mermaid diagrams so Ctrl+V drops crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Export PDF via an isolated print iframe supporting Portrait or Landscape orientation, 5 standard paper sizes (A4, Letter, Legal, A3, A5), symmetrical margins, optional headers, plus break-inside protection.
-• Native OOXML .docx Generator — Assemble standards-compliant Word files client-side with native Word OMML equations, embedded PNG Mermaid diagrams, heading styles, numbered lists, task checkboxes, hyperlinked references, plus shaded syntax blocks.
-• Smart AI Cleanup & Multi-File Merger — Automatically removes ChatGPT citation markers and broken sandbox links; combine multiple drafts with an overarching H1 title, running header, plus footer metadata.
-• Automatic Raw .md Renderer — Open local file:/// notes or raw.githubusercontent.com pages with an unobtrusive [Rendered | Raw] switcher plus a one-click jump into the split-screen editor.
+⚡ Flux local en quatre étapes
+1. Cliquez sur l'icône rouge M↓ dans la barre Chrome : un onglet propre s'ouvre.
+2. Utilisez Paste AI (ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi) ou glissez un fichier .md local.
+3. Vérifiez l'aperçu en direct : 10 polices bureautiques, 10–24 pt (10 tailles), 5 formats papier, orientation, marges, interligne.
+4. Lancez Copy for Google Docs, Word (.docx), PDF ou Merge .md Files — sans inscription.
 
-⚡ Démarrer en quelques secondes
-1. Click the crimson M↓ toolbar icon to open the split-screen editor tab.
-2. Press Paste AI for ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot, or drop .md files.
-3. Select from 10 office fonts, 8 paper sizes (A4, US Letter, Tabloid, A3, etc.), Portrait or Landscape, plus Multi-Page or Single-Page mode.
-4. Click Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero logins required.
+🎨 Syntaxe, diagrammes & PRO · Early Access
+▸ Tableaux & tableurs — Bordures nettes, alerte paysage automatique ; formatez les identifiants tels que 007 en texte brut (Plain text) avant collage sous Sheets ou Excel.
+▸ Mathématiques & LaTeX — Convertissez $$...$$, $...$, \[...\], \(...\) en images nettes pour Docs ainsi qu'en équations modifiables dans Word bureau.
+▸ Diagrammes Mermaid & cases — Organigrammes, séquences, Gantt, secteurs en PNG blanc ou transparent (Standard 2x de base, High-res 3x PRO), SVG vectoriel avec Pan & Zoom (PRO), cases ☑ / ☐ .
+▸ Code, plan, recherche, thèmes — Blocs à chasse fixe fidèles aux retraits, volet Outline, outil Find, habillages Auto / Light / Dark.
+▸ PRO · Early Access — Le PNG Standard (2x) reste inclus ; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, en-têtes/pieds, couleur d'accent, Styles sont des fonctions PRO accessibles dès l'accès anticipé (activation locale facultative par clé).
 
-🎨 Formats pris en charge et thèmes visuels
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, column alignment, header shading, plus crisp borders.
-▸ Universal LaTeX Math — Inline and block equations ($...$, $$...$$, \(...\), \[...\]) rendered via bundled KaTeX, OMML, and 3x PNG.
-▸ Interactive Task Checklists — Clean checkboxes converted into universal ☑ / ☐ symbols across Docs, Word, plus DOCX.
-▸ Code & Technical Blocks — Monospace formatting with built-in Find search and high-contrast light/dark support.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Architecture Manifest V3 privée
+◆ Traitement local uniquement — Bibliothèques intégrées (marked, DOMPurify, KaTeX, Mermaid, fflate) tournant hors ligne ; vos contenus restent strictement sur votre appareil.
+◆ Autorisations minimales — Demande uniquement storage (chrome.storage.local) afin de mémoriser thème, police, brouillon, clé éventuelle ; zéro traceur, zéro mesure d'audience en v1.0.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Questions fréquentes
+1. Comment ouvrir un fichier Markdown local sous Chrome ?
+— Allez sur chrome://extensions, ouvrez Détails sur cette extension, activez « Autoriser l'accès aux URL de fichier ». Les fichiers file:// s'afficheront via [Rendered | Raw].
 
-🔒 Confidentialité totale sous Manifest V3
-◆ Zero Network Requests — Runs 100% offline with bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Uses only chrome.storage.local to remember your chosen theme, draft, plus dismissed banners.
-◆ Sanitized Output — Every HTML preview passes through strict DOMPurify sanitization before rendering.
+2. Comment convertir Markdown vers Word sans perdre les formules ?
+— Choisissez Copy for Google Docs (texte enrichi) ou Word (.docx) afin d'obtenir des équations Word modifiables plus des tableaux propres.
 
-❓ Foire aux questions (FAQ)
-1. Comment afficher automatiquement un fichier .md local ?
-— Ouvrez chrome://extensions, cliquez sur Détails puis activez « Autoriser l’accès aux URL de fichier ». Vos fichiers s’affichent instantanément avec la barre [Rendered | Raw].
+3. Comment exporter un PDF sans tableaux tronqués ?
+— Cliquez PDF, cochez Graphiques d'arrière-plan, décochez En-têtes et pieds, puis sélectionnez Paysage ou Single-Page Continuous.
 
-2. Pourquoi le copier-coller vers Google Docs et Word reste propre ?
-— L’extension écrit un flux text/html structuré via ClipboardItem API : titres, tableaux GFM, listes à puces et blocs de code sont collés sans balises brutes.
-
-3. Mes documents quittent-ils mon navigateur ?
-— Jamais. Le rendu KaTeX, la génération OOXML .docx, la fusion multi-fichiers et l’impression PDF s’exécutent localement.
+🔗 Liens & assistance
+— Site web : https://markdowntodocs.com/
+— Confidentialité : https://markdowntodocs.com/privacy.html
+— Support : https://markdowntodocs.com/support.html
+— Courriel : support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4330 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `word` (11 occurrences, 1.82% < 2.80%)
+- Length: 4369 chars (target: 4,100–4,500)
+- Total segmented words: 583
+- Max single-word density: `de` (10 occurrences, 1.72% < 2.80%)

@@ -7,52 +7,53 @@ Penampil & Editor Markdown: Konversi ke Docs, Word & PDF
 Penampil dan editor .md lokal. Ubah Markdown dan teks AI ke Google Docs, Word DOCX, PDF, atau Rich Text dalam 1 klik.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Penampil & Editor Markdown: Konversi ke Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Ubah catatan .md mentah plus balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, maupun Kimi (14+ platform AI) menjadi dokumen rapi dalam Chrome. Dirancang bagi penulis, insinyur, analis, serta pelajar — memadukan penampil cepat, editor layar terpisah, dan konverter luring secara lokal tanpa unggahan server.
 
-🔎 Indonesian (Bahasa Indonesia) Keywords: markdown viewer · markdown to pdf · markdown editor · markdown to word · markdown ke pdf · chatgpt ke word.
+📄 Ruang Kerja Utama & Fitur Ekspor
+• Jembatan Google Docs & Rich Text — Satu klik menyalin judul berformat, daftar, kotak centang, tautan, tabel bersih, rumus tajam, hingga bagan Mermaid ke Google Docs, Gmail, Notion, ataupun Slack tanpa tanda bintang liar.
+• Cetak PDF Bersih — Simpan laporan mode Banyak Halaman atau Satu Halaman Berkelanjutan (Single-Page Continuous), orientasi Potret / Lanskap, plus 5 ukuran kertas (A4, Letter, Legal, A3, A5) tanpa URL sudut halaman.
+• Ekspor Word (.docx) Dapat Diedit — Berkas .docx lokal menghadirkan persamaan Word klik-sunting, diagram Mermaid tertanam, daftar periksa, blok kode berlatar lembut, plus tabel pas halaman.
+• Pembersih AI & Penggabung Berkas — Paste AI otomatis menghapus penanda sitasi beserta tautan sandbox rusak dari 14+ platform AI; gabungkan banyak berkas .md menjadi satu dokumen lengkap dengan pemisah halaman, header, footer.
+• Spreadsheet & HTML Aman — Arahkan kursor pada tabel untuk menyalin baris ke Excel / Sheets atau unduh CSV yang menjaga huruf Kiril dan aksen. Tersedia ekspor HTML bersih tanpa skrip berbahaya.
+• Buka Otomatis .md Lokal — Baca catatan file:// (sesudah aktifkan "Izinkan akses ke URL file") maupun https://raw.githubusercontent.com/* lewat sakelar [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Alur Kerja Lokal Empat Langkah
+1. Klik ikon M↓ merah tua pada bilah alat guna membuka tab ruang kerja.
+2. Tekan Paste AI untuk balasan ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, atau Kimi, maupun seret berkas .md lokal.
+3. Periksa pratinjau langsung memakai 10 fon kantor, 10–24 pt (10 ukuran), 5 format kertas, Potret / Lanskap, margin, spasi baris.
+4. Jalankan Salin untuk Google Docs, Word (.docx), PDF, atau Gabung Berkas .md — tanpa pendaftaran.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintaks, Diagram & PRO · Early Access
+▸ Tabel & Spreadsheet — Garis tepi tegas lengkap petunjuk mode Lanskap otomatis; atur kolom kode seperti 007 sebagai Teks biasa (Plain text) sebelum tempel ke Sheets / Excel agar nol awal tetap utuh.
+▸ Dukungan Matematika & LaTeX — Pengolah built-in mengubah $$...$$, $...$, \[...\], \(...\) jadi gambar tajam di Google Docs serta persamaan dapat diedit pada Word desktop.
+▸ Diagram Mermaid & Daftar Periksa — Render bagan alur, urutan, Gantt, lingkaran ke PNG Putih/Transparan (Standar 2x dasar, 3x PRO), SVG vektor dengan Geser & Perbesar (PRO), plus kotak centang ☑ / ☐ .
+▸ Blok Kode, Kerangka, Cari & Tema — Monospace menjaga indentasi, dilengkapi Outline, Find, tema Auto / Light / Dark.
+▸ PRO · Early Access — PNG Standar (2x) tetap dasar; 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, Header & Footer, Aksen Dokumen, Styles terbuka selama akses awal dengan kunci luring opsional.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Arsitektur Manifest V3 Ramah Privasi
+◆ Pemrosesan Lokal Murni — Berjalan luring memakai pustaka bawaan (marked, DOMPurify, KaTeX, Mermaid, fflate); naskah tidak pernah diunggah.
+◆ Izin Minimal — Hanya meminta storage (chrome.storage.local) guna menyimpan tema, fon, draf, kunci opsional lokal; v1.0 bebas pelacak maupun analitik.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Pertanyaan Umum (FAQ)
+1. Bagaimana membuka berkas .md lokal di Chrome?
+— Buka chrome://extensions, pilih Detail ekstensi ini, aktifkan "Izinkan akses ke URL file". Catatan file:// otomatis tampil lewat [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Cara mengubah Markdown jadi Word (.docx) rapi?
+— Klik Salin untuk Google Docs bagi tempel Rich Text, atau ekspor Word (.docx) untuk persamaan Word yang dapat disunting.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Cara menyimpan PDF tanpa tabel terpotong atau URL sudut?
+— Klik PDF, aktifkan Grafik latar belakang, matikan Header dan footer, pilih Lanskap atau Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+4. Apakah dapat dipakai offline tanpa koneksi internet?
+— Ya. Pustaka marked, DOMPurify, KaTeX, Mermaid, fflate tertanam di dalam ekstensi sehingga seluruh konversi berjalan luring.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Tautan & Dukungan
+— Situs web: https://markdowntodocs.com/
+— Privasi: https://markdowntodocs.com/privacy.html
+— Bantuan: https://markdowntodocs.com/support.html
+— Email: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4357 chars (target: 4,100–4,500)
-- Total segmented words: 613
-- Max single-word density: `or` (15 occurrences, 2.45% < 2.80%)
+- Length: 4309 chars (target: 4,100–4,500)
+- Total segmented words: 590
+- Max single-word density: `lokal` (8 occurrences, 1.36% < 2.80%)

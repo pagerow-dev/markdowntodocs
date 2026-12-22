@@ -7,52 +7,50 @@ Markdown Nézegető és Szerkesztő: Docs, Word és PDF Export
 Helyi .md nézegető és szerkesztő. Alakítsa át a Markdown és AI válaszokat Google Docs, Word DOCX vagy PDF formátumra.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Nézegető és Szerkesztő: Docs, Word és PDF Export workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Alakítsd nyers .md jegyzeteidet, valamint ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI platform) válaszaidat tiszta dokumentumokká Chrome böngészőben. Íróknak, mérnököknek, elemzőknek, diákoknak készült: gyors Markdown nézegető, osztott szerkesztő, helyi konvertáló offline munkafelületen — feltöltés nélkül.
 
-🔎 Hungarian (Magyar) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Alapvető eszközök, exportformátumok
+• Google Docs, Rich Text híd — egy kattintás másolja formázott címsoraidat, listáidat, jelölőnégyzeteidet, linkjeidet, táblázataidat, éles képleteidet, Mermaid ábráidat. Illeszd közvetlenül Google Docs, Gmail, Notion vagy Slack felületre csillagok, kettőskeresztek, sötét háttér nélkül.
+• Tiszta PDF nyomtatás — ments jegyzeteket, hosszú AI beszélgetéseket PDF-ként: többoldalas vagy folyamatos elrendezés (Single-Page Continuous), álló / fekvő, 5 papírméret (A4, Letter, Legal, A3, A5), margók, sorköz — webcímek nélkül a sarkokban.
+• Szerkeszthető Word (.docx) export — helyi konvertáló készíti el azokat a .docx fájlokat, amelyekben asztali Word alatt valódi szerkeszthető egyenletek, Mermaid ábrák, jelölőnégyzetek, árnyalt kód, oldalhoz igazított táblák jelennek meg.
+• AI tisztítás, összefűzés — Paste AI automatikusan eltávolítja a hivatkozásokat, halott sandbox linkeket 14+ AI platformról. Fűzz össze több .md vázlatot egyetlen jelentésbe oldaltörésekkel, élőfejjel, élőlábbal.
+• Excel / Sheets táblák, CSV, HTML — vidd kurzorod táblára, másolj sorokat Excel / Sheets felé vagy tölts le CSV-t ékezeteket, cirill betűket őrizve. Exportálj biztonságos HTML-t veszélyes szkriptek nélkül.
+• Helyi .md megnyitása — nyiss meg file:// fájlokat (kézi „Hozzáférés engedélyezése a fájlok URL-címeihez” után) vagy https://raw.githubusercontent.com/* oldalakat [Rendered | Raw] kapcsolóval.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Négylépéses munkafolyamat
+1. Kattints kárminvörös M↓ ikonra Chrome eszköztárán, tiszta munkalapot nyitva.
+2. Használd Paste AI parancsot ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi szövegre vagy húzz be helyi .md fájlokat.
+3. Ellenőrizd élő előnézetben: 10 irodai betűtípus, 10–24 pt (10 fokozat), 5 papírméret, tájolás, margók, sorköz.
+4. Indítsd Google Docs másolást, Word (.docx), PDF exportot vagy Merge .md összefűzést — regisztráció nélkül.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Szintaxis, diagramok, PRO · Early Access
+▸ Táblázatok, munkafüzetek — éles keret, okos fekvő javaslat; 007 típusú kódnál állítsd oszlopot egyszerű szövegre (Plain text) Sheets / Excel beillesztés előtt.
+▸ Matematika, LaTeX — $$...$$, $...$, \[...\], \(...\) jelölések éles képpé válnak Docs alatt, szerkeszthető egyenletté asztali Word alatt.
+▸ Mermaid diagramok, teendők — folyamat-, szekvencia-, Gantt-, kördiagram fehér/átlátszó PNG-ként (Standard 2x alap, High-res 3x PRO), nagyítható/mozgatható vektoros SVG (PRO), ☑ / ☐ jelölők.
+▸ Kód, vázlat, keresés, témák — monospace blokkok őrzik behúzásaidat; elérhető Outline panel, Find kereső, Auto / Light / Dark témák.
+▸ PRO · Early Access — alapcsomag: Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, élőfej/élőláb, színkiemelés, stílusok (Styles) PRO elemek korai hozzáférésben opcionális offline kulccsal.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Adatvédelem, Manifest V3
+◆ Helyi feldolgozás — beépített könyvtárak (marked, DOMPurify, KaTeX, Mermaid, fflate) offline futnak; szöveged sosem hagyja el gépedet.
+◆ Minimális jogok — csak storage (chrome.storage.local), témád, betűtípusod, vázlatod, opcionális kulcsod tárolására. v1.0 nyomkövetők, analitika nélkül.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Gyakori kérdések
+1. Hogyan nyithatok helyi .md fájlt Chrome-ban?
+— Nyisd meg chrome://extensions, Részletek, kapcsold be „Hozzáférés engedélyezése a fájlok URL-címeihez”. file:// jegyzetek [Rendered | Raw] nézetben nyílnak.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Hogyan kapok szerkeszthető képletet Word (.docx)-ben?
+— Illeszd szöveged Paste AI-val, töltsd le Word (.docx) fájlt: dolláros vagy zárójeles képletek egyenletté válnak.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Hogyan készül PDF levágott tábla nélkül?
+— Kattints PDF-re, kapcsold be háttérgrafikát, ki böngésző élőfej/élőlábát, válassz fekvő vagy Single-Page Continuous módot.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Linkek, támogatás
+— Weboldal: https://markdowntodocs.com/
+— Adatvédelem: https://markdowntodocs.com/privacy.html
+— Támogatás: https://markdowntodocs.com/support.html
+— E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4292 chars (target: 4,100–4,500)
-- Total segmented words: 604
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4257 chars (target: 4,100–4,500)
+- Total segmented words: 512
+- Max single-word density: `vagy` (8 occurrences, 1.56% < 2.80%)

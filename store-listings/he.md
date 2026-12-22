@@ -7,52 +7,52 @@
 מציג ועורך .md מקומי בדפדפן. המרת Markdown ותשובות AI ל-Google Docs, Word DOCX ו-PDF בלחיצה אחת.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant מציג ועורך Markdown: המרה ל-Google Docs, Word ו-PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+הפכו הערות .md גולמיות לצד תשובות בינה מלאכותית מאת ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ פלטפורמות AI) למסמכים מסודרים ישירות בתוך Chrome. ההרחבה נועדה לכותבים, מהנדסים, אנליסטים, סטודנטים; היא משלבת מציג Markdown מהיר, קורא נוח, עורך במסך מפוצל, ממיר מקומי — כל העיבוד מתרחש במכשירכם ללא העלאות לענן.
 
-🔎 Hebrew (עברית) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 סביבת עבודה מרכזית וכלי ייצוא
+• גשר Google Docs וטקסט עשיר — העבירו תוכן מעוצב אל Google Docs בלחיצה אחת. העתיקו כותרות, רשימות, רשימות סימון, קישורים, טבלאות, נוסחאות חדות, תרשימי Mermaid היישר אל Google Docs, Gmail, Notion, Slack — ללא כוכביות מיותרות, סולמיות, רקעי צ’אט כהים.
+• הדפסת PDF נקייה — ייצאו דוחות, שיחות ארוכות לפורמט PDF בפריסת עמודים מרובים או רציפה Single-Page Continuous (לאורך / לרוחב, 5 גדלי נייר: A4, Letter, Legal, A3, A5) ללא כתובות אתר בפינות.
+• ייצוא Word (.docx) ניתן לעריכה — הממיר המקומי מפיק קובצי .docx הכוללים משוואות Word לחיצות הניתנות לעריכה, תרשימי Mermaid מוטמעים, רשימות סימון, קטעי קוד מוצללים, טבלאות מותאמות לרוחב העמוד.
+• ניקוי AI ומיזוג קבצים — הכפתור Paste AI מסיר אוטומטית תגי ציטוט, קישורי sandbox מתים מ-14+ פלטפורמות AI. אחדו מספר קובצי .md לדוח בודד הכולל מעברי עמוד, כותרות עליונות, תחתונות.
+• גיליונות אלקטרוניים ו-HTML בטוח — העבירו סמן מעל כל טבלה להעתקת שורות אל Excel / Sheets, לחלופין הורידו CSV המשמר אותיות קיריליות, ניקוד, אקצנטים. ייצאו HTML נקי ללא סקריפטים מסוכנים.
+• פתיחה אוטומטית לקובצי .md מקומיים — צפו בהערות file:// מקומיות (לאחר הפעלת „לאפשר גישה לכתובות URL של קבצים”) / בדפי https://raw.githubusercontent.com/* דרך מתג קומפקטי [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ תהליך עבודה מקומי בארבעה שלבים
+1. לחצו על סמל M↓ הארגמני בסרגל הכלים לפתיחת לשונית עבודה נקייה.
+2. הקישו Paste AI לתשובות ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — ניתן גם לגרור קובץ .md מקומי למעצב המובנה.
+3. בדקו תצוגה מקדימה בזמן אמת: 10 גופנים משרדיים, 10–24 pt (10 גדלים), 5 פורמטי נייר, לאורך / לרוחב, שוליים, מרווח שורות.
+4. הפעילו העתקה אל Google Docs, Word (.docx), PDF, מיזוג קבצים — אין צורך בהרשמה.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 תחביר, תרשימים & PRO · Early Access
+▸ טבלאות וגיליונות — גבולות חדים, רמזים אוטומטיים למצב לרוחב. עצבו עמודות מזהה כמו 007 כטקסט פשוט (Plain text) לפני הדבקה אל Sheets / Excel.
+▸ מתמטיקה ותמיכת LaTeX — טיפול מובנה הופך ביטויים $$...$$, $...$, \[...\], \(...\) לתמונות חדות ב-Docs, משוואות הניתנות לעריכה בתוכנת Word השולחנית.
+▸ תרשימי Mermaid ורשימות סימון — הציגו תרשימי זרימה, רצף, Gantt, עוגה בתור PNG לבן / שקוף (Standard 2x בבסיס, High-res 3x ב-PRO), גרפיקת SVG וקטורית כולל הזזה & זום (PRO), לצד רשימות ☑ / ☐ .
+▸ קטעי קוד, מתאר, חיפוש, ערכות נושא — תצוגה ברוחב קבוע שומרת על הזחות, לצד חלונית Outline, חיפוש Find, ערכות עיצוב Auto / Light / Dark.
+▸ PRO · Early Access — Standard (2x) PNG נותר בבסיס. יכולות High-res (3x), SVG, Word (.docx), מיזוג, Single-Page Continuous PDF, כותרות עליונות-תחתונות, צבע הדגשה (Document Accent), סגנונות (Styles) כלולות ב-PRO הפתוח בגישה מוקדמת עם הפעלת מפתח אופציונלית ללא חיבור לרשת.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ נוחות יומיומית ופרטיות — הטיוטות נשמרות מקומית בזיכרון הדפדפן, טקסטים טכניים ארוכים ומחקרים מסתדרים כהרף עין, והייצוא מספק מסמכים מסודרים ומוכנים לשיתוף בלי לפתוח חשבונות או להמתין לשירותי ענן.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 ארכיטקטורת Manifest V3 השומרת על פרטיות
+◆ עיבוד מקומי בלבד — פועלת אופליין באמצעות ספריות ארוזות מראש (marked, DOMPurify, KaTeX, Mermaid, fflate); הטקסט אינו מועלה לשום שרת חיצוני.
+◆ הרשאות מינימליות — דורשת רק הרשאת storage (chrome.storage.local) לשמירת ערכת נושא, גופן, טיוטה, מפתח אופציונלי במכשירכם; אפס עוקבים / אנליטיקה בגרסה v1.0.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ שאלות נפוצות
+1. איך פותחים קובץ .md בתוך Chrome?
+— גשו אל chrome://extensions, לחצו פרטים ליד ההרחבה, הפעילו „לאפשר גישה לכתובות URL של קבצים”. קובצי file:// יוצגו אוטומטית עם פקדי [Rendered | Raw].
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. כיצד להמיר Markdown אל Word (.docx) בצורה נקייה?
+— בחרו העתקה אל Google Docs להדבקת Rich Text, לחלופין Word (.docx) עבור משוואות הניתנות לעריכה, טבלאות מותאמות.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. איך לשמור PDF בלי לחתוך טבלאות?
+— לחצו PDF, הפעילו גרפיקת רקע, כבו כותרות עליונות ותחתונות, בחרו פריסה לרוחב או Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 קישורים ותמיכה
+— אתר אינטרנט: https://markdowntodocs.com/
+— מדיניות פרטיות: https://markdowntodocs.com/privacy.html
+— דף תמיכה: https://markdowntodocs.com/support.html
+— דוא״ל: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4282 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4200 chars (target: 4,100–4,500)
+- Total segmented words: 625
+- Max single-word density: `אל` (8 occurrences, 1.28% < 2.80%)

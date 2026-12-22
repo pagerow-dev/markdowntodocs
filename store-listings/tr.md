@@ -7,52 +7,52 @@ Markdown Görüntüleyici, Düzenleyici: Google Docs, Word ve PDF
 Yerel .md görüntüleyici ve düzenleyici. Markdown ve yapay zeka yanıtlarını tek tıkla Google Docs, Word DOCX veya PDF yapın.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Görüntüleyici, Düzenleyici: Google Docs, Word ve PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Ham .md notlarınız, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (14+ yapay zeka platformu) yanıtlarınız Chrome içinde düzenli belgelere dönüşsün. Yazarlar, mühendisler, analistler, öğrenciler için hazırlanan uzantı; hızlı Markdown görüntüleyici, okuyucu, bölünmüş ekran düzenleyici, yerel dönüştürücüyü buluşturur — yükleme yapmadan tamamen cihazınızda çalışır.
 
-🔎 Turkish (Türkçe) Keywords: markdown viewer · markdown to pdf · markdown editor · markdown pdf · markdown pdf dönüştürücü · markdown word çevirme.
+📄 Çalışma Alanı & Dışa Aktarma
+• Google Docs & Rich Text Köprüsü — Tek tıkla başlıkları, listeleri, onay kutularını, bağlantıları, tabloları, formülleri, Mermaid diyagramlarını Google Docs, Gmail, Notion ya da Slack’e yıldız, diyez, koyu sohbet arka planı olmadan yapıştırın.
+• Temiz PDF Yazdırma — Raporları çok sayfalı / kesintisiz Single-Page Continuous düzende (dikey / yatay, 5 kağıt boyutu: A4, Letter, Legal, A3, A5) köşelerde web adresi çıkmadan PDF kaydedin.
+• Düzenlenebilir Word (.docx) — Tıklanabilir, düzenlenebilir Word denklemleri, gömülü Mermaid diyagramları, onay listeleri, gölgeli kod, sayfaya sığan tablolar barındıran .docx dosyaları üretir.
+• Yapay Zeka Temizliği & Birleştirme — Paste AI aracı 14+ platformdan alıntı etiketlerini, ölü sandbox bağlantılarını siler. Birden çok .md dosyasını sayfa sonları, üstbilgi-altbilgiyle birleştirin.
+• Tablolar & Güvenli HTML — Excel / Sheets satır kopyalama yahut Kiril, aksanlı harfleri koruyan CSV indirme için tablo üstüne gelin. Güvensiz betiksiz temiz HTML çıkarın.
+• Yerel .md Otomatik Açma — file:// notlarını ("Dosya URL'lerine erişime izin ver" açıkken) / https://raw.githubusercontent.com/* sayfalarını kompakt [Rendered | Raw] anahtarıyla açın.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Dört Adımlı İş Akışı
+1. Araç çubuğundaki koyu kırmızı M↓ simgesine tıklayarak çalışma sekmesini açın.
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi için Paste AI basın — yahut .md dosyasını biçimlendiriciye bırakın.
+3. Önizlemeyi inceleyin: 10 ofis yazı tipi, 10–24 pt (10 boyut), 5 kağıt formatı, dikey / yatay, kenar boşluğu, satır aralığı.
+4. Google Docs, Word (.docx), PDF, dosya birleştirmeyi başlatın — hesap gerekmez.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sözdizimi, Diyagramlar & PRO · Early Access
+▸ Tablolar — Net kenarlıklar, otomatik yatay sayfa ipuçları. Sheets / Excel öncesinde 007 gibi kimlik sütunlarını Düz metin (Plain text) ayarlayın.
+▸ Matematik & LaTeX — $$...$$, $...$, \[...\], \(...\) ifadelerini Docs içinde keskin görsele, masaüstü Word içinde düzenlenebilir denkleme dönüştürür.
+▸ Mermaid & Onay Listeleri — Akış, sıra, Gantt, pasta grafikleri beyaz / şeffaf PNG (temelde Standard 2x, PRO’da High-res 3x), kaydırma & yakınlaştırmalı vektör SVG (PRO), ☑ / ☐ listeleri.
+▸ Kod, Ana Hat, Bul & Temalar — Eş aralıklı girintiler, Outline paneli, Find araması, Auto / Light / Dark arayüzler.
+▸ PRO · Early Access — Standard (2x) PNG temel özellik kalır. High-res (3x), SVG, Word (.docx), birleştirme, Single-Page Continuous PDF, üstbilgi-altbilgi, Document Accent, Styles erken erişimde isteğe bağlı çevrimdışı anahtarla açılır.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ Günlük Pratiklik — Taslaklar tarayıcı belleğinde güvenle saklanır, uzun teknik çıktılar saniyeler içinde düzenlenir; dış hesap açmadan temiz, paylaşıma hazır belgeler elde edersiniz.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Gizlilik Odaklı Manifest V3
+◆ Yalnızca Yerel İşleme — Paketlenmiş marked, DOMPurify, KaTeX, Mermaid, fflate kütüphaneleriyle çevrimdışı çalışır; metniniz asla gönderilmez.
+◆ Asgari İzinler — Sadece storage iznini (chrome.storage.local) tema, yazı tipi, taslak, isteğe bağlı anahtar için kullanır. v1.0 sürümünde izleyici, analitik yoktur.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ Sıkça Sorulan Sorular
+1. Chrome’da .md nasıl açılır?
+— chrome://extensions açın, Ayrıntılar tıklayın, "Dosya URL'lerine erişime izin ver" açın. Yerel file:// notları [Rendered | Raw] denetimleriyle açılır.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Markdown metni Word (.docx) biçimine nasıl çevrilir?
+— Rich Text için Google Docs kopyalamasını, düzenlenebilir denklem / tablolar için Word (.docx) seçin.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. Tablo kesilmeden PDF nasıl kaydedilir?
+— PDF tıklayın, Arka plan grafikleri açın, Üstbilgi-altbilgi kapatın, yatay düzen / Single-Page Continuous seçin.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Bağlantılar & Destek
+— Web sitesi: https://markdowntodocs.com/
+— Gizlilik: https://markdowntodocs.com/privacy.html
+— Destek: https://markdowntodocs.com/support.html
+— E-posta: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4360 chars (target: 4,100–4,500)
-- Total segmented words: 611
-- Max single-word density: `or` (15 occurrences, 2.45% < 2.80%)
+- Length: 4229 chars (target: 4,100–4,500)
+- Total segmented words: 516
+- Max single-word density: `word` (7 occurrences, 1.36% < 2.80%)

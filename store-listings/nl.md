@@ -7,52 +7,50 @@ Markdown Viewer, Editor & Converter: Google Docs, Word & PDF
 Lokale .md viewer en editor. Zet Markdown en AI-antwoorden lokaal om naar Google Docs, Word DOCX of PDF.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Viewer, Editor & Converter: Google Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Zet ruwe .md-notities plus AI-antwoorden uit ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-platformen) rechtstreeks binnen Chrome om naar strakke documenten. Ontwikkeld voor schrijvers, engineers, analisten, studenten: snelle viewer, split-screen editor, offline converter in één — volledig lokaal zonder uploads, zonder account.
 
-🔎 Dutch (Nederlands) Keywords: markdown to pdf · markdown viewer · markdown editor · markdown converter · md naar pdf · markdown google docs · markdown naar word · markdown naar pdf.
+📄 Kernfuncties & export
+• Google Docs / Rich Text-brug — Kopieer met één klik koppen, lijsten, checklists, links, tabellen, scherpe formules, Mermaid-diagrammen rechtstreeks naar Google Docs, Gmail, Notion, Slack. Geen losse sterretjes of donkere chatachtergronden meer.
+• Strakke PDF-afdruk — Exporteer rapporten of lange AI-gesprekken meerpagina of doorlopend (Single-Page Continuous), staand / liggend, 5 papierformaten (A4, Letter, Legal, A3, A5), zonder hoek-URL's.
+• Bewerkbare Word (.docx)-export — Maak lokaal .docx-bestanden met klikbare, bewerkbare Word-vergelijkingen, ingesloten Mermaid-schema's, checklists, geschaduwde codeblokken, passend gemaakte tabellen.
+• AI-opschoning & samenvoegen — Paste AI verwijdert citaatlabels plus dode sandbox-links van 14+ AI-platformen automatisch; voeg meerdere .md-bestanden samen tot één verslag met pagina-einden, kop-, voetteksten.
+• Spreadsheets & veilige HTML — Beweeg over elke tabel om rijen naar Excel / Sheets te kopiëren of CSV te downloaden met behoud van Cyrillisch, accenten. Exporteer schone HTML zonder onveilige scripts.
+• Lokale .md auto-openen — Bekijk lokale file://-bestanden (na inschakelen van 'Toegang tot bestands-URL's toestaan') of https://raw.githubusercontent.com/* via [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Lokale workflow in vier stappen
+1. Klik op het rode M↓-pictogram in de werkbalk voor een rustig werkblad.
+2. Druk op Paste AI (ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi) of sleep lokale .md-bestanden erin.
+3. Bekijk directe voorvertoning: 10 kantoorlettertypen, 10–24 pt (10 groottes), 5 papierformaten, oriëntatie, marges, regelafstand.
+4. Kies Copy for Google Docs, Word (.docx), PDF of Merge .md Files — direct klaar, nul aanmeldingen.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Syntaxis, diagrammen & PRO · Early Access
+▸ Tabellen & sheets — Strakke randen plus automatische liggende tip; zet ID-kolommen zoals 007 vooraf op Platte tekst (Plain text) vóór plakken in Sheets of Excel.
+▸ Wiskunde & LaTeX — Zet $$...$$, $...$, \[...\], \(...\) om naar scherpe Docs-afbeeldingen plus bewerkbare vergelijkingen in desktop Word.
+▸ Mermaid-diagrammen & checklists — Genereer stroom-, sequentie-, Gantt-, taartdiagrammen als wit of transparant PNG (Standard 2x basis, High-res 3x PRO), vector-SVG met Pan & Zoom (PRO), ☑ / ☐ -checklists.
+▸ Code, overzicht, zoeken, thema's — Monospace behoudt inspringing, samen met Outline-paneel, Find-zoekfunctie, Auto / Light / Dark-weergave.
+▸ PRO · Early Access — Standard (2x) PNG blijft basis; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, kop-/voetteksten, accentkleur, Styles zijn PRO-opties die tijdens vroege toegang openstaan (optionele offline sleutelactivatie).
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Privacygericht Manifest V3-ontwerp
+◆ Enkel lokale verwerking — Meegeleverde bibliotheken (marked, DOMPurify, KaTeX, Mermaid, fflate) draaien offline; jouw tekst verlaat nooit het apparaat.
+◆ Minimale rechten — Vraagt uitsluitend storage (chrome.storage.local) voor lokaal bewaren van thema, lettertype, concept, optionele sleutel; nul trackers, nul analytics in v1.0.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Veelgestelde vragen
+1. Hoe open ik lokale Markdown-bestanden binnen Chrome?
+— Open chrome://extensions, klik Details bij deze extensie, schakel 'Toegang tot bestands-URL's toestaan' in. Lokale file://-notities tonen daarna [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Hoe converteer ik formules naar bewerkbaar Word?
+— Gebruik Copy for Google Docs voor Rich Text of kies Word (.docx) voor bewerkbare Word-vergelijkingen plus tabellen.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Hoe print ik PDF zonder afgesneden tabellen?
+— Klik PDF, zet Achtergrondafbeeldingen aan, zet Kop- en voetteksten uit, kies Liggend of Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Links & ondersteuning
+— Website: https://markdowntodocs.com/
+— Privacy: https://markdowntodocs.com/privacy.html
+— Ondersteuning: https://markdowntodocs.com/support.html
+— E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4394 chars (target: 4,100–4,500)
-- Total segmented words: 617
-- Max single-word density: `or` (15 occurrences, 2.43% < 2.80%)
+- Length: 4223 chars (target: 4,100–4,500)
+- Total segmented words: 548
+- Max single-word density: `of` (11 occurrences, 2.01% < 2.80%)

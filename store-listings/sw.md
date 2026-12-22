@@ -7,52 +7,52 @@ Kitazamaji na Mhariri wa Markdown: Geuza hadi Docs, Word & PDF
 Kitazamaji na mhariri wa .md ndani ya kivinjari. Geuza Markdown na majibu ya AI kuwa Google Docs, Word DOCX au PDF.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Kitazamaji na Mhariri wa Markdown: Geuza hadi Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Geuza madokezo ghafi .md pamoja na majibu kutoka ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen & Kimi (majukwaa 14+ AI) kuwa hati nadhifu ndani ya Chrome. Kwa waandishi, wahandisi, wachambuzi, wanafunzi, kiendelezi hiki kinaunganisha kitazamaji chenye kasi cha Markdown, kisomaji, kihariri kilichogawanyika skrini, kibadilishaji cha ndani — vyote hufanya kazi kwenye kifaa chako bila kupakia data nje.
 
-🔎 Swahili (Kiswahili) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Nafasi Kuu & Zana
+• Daraja Google Docs & Rich Text — Hamisha maandishi hadi Google Docs kwa mbofyo mmoja. Nakili vichwa, orodha, orodha hakiki, viungo, majedwali, fomula kali, michoro Mermaid moja kwa moja hadi Google Docs, Gmail, Notion / Slack — pasipo nyota, alama reli, mandharinyuma meusi.
+• Uchapishaji Safi PDF — Hamisha ripoti PDF kwa kurasa nyingi / endelevu Single-Page Continuous (wima / mlalo, ukubwa 5: A4, Letter, Legal, A3, A5) bila anwani tovuti pembeni.
+• Word (.docx) Inayohaririwa — Hutengeneza faili .docx zenye milinganyo inayobofyeka, kuharirika ndani ya Word, michoro iliyopachikwa Mermaid, orodha hakiki, msimbo wenye kivuli, majedwali yanayolingana ukurasa.
+• Usafishaji AI & Kuunganisha — Paste AI huondoa alama nukuu, viungo vilivyokufa vya sandbox kutoka majukwaa 14+. Unganisha faili kadhaa .md kuwa ripoti yenye migawanyo, vichwa, vijachini.
+• Majedwali & HTML Salama — Elekeza kipanya juu ya jedwali kunakili mistari Excel / Sheets, ama pakua CSV ikihifadhi Cyrillic, lafudhi. Hamisha HTML safi bila hati hatarishi.
+• Kufungua Kiotomatiki .md — Tazama madokezo file:// (baada ya kuwasha «Ruhusu ufikiaji wa URL za faili») / kurasa https://raw.githubusercontent.com/* kupitia swichi [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Mtiririko Hatua Nne
+1. Bofya aikoni nyekundu M↓ kufungua kichupo safi.
+2. Bonyeza Paste AI kwa ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi — au dondosha .md kwenye kipangaji.
+3. Kagua hakikisho: fonti 10 ofisi, ukubwa 10–24 pt (viwango 10), fomati 5 karatasi, wima / mlalo, pambizo, nafasi mistari.
+4. Chagua Google Docs, Word (.docx), PDF, kuunganisha faili — hakuna usajili.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Sintaksia, Michoro & PRO · Early Access
+▸ Majedwali — Mipaka mikali, vidokezo mlalo. Panga safu vitambulisho kama 007 ziwe maandishi wazi (Plain text) kabla kubandika Sheets / Excel.
+▸ Hisabati & LaTeX — Hubadilisha $$...$$, $...$, \[...\], \(...\) kuwa picha safi Google Docs, milinganyo inayohaririwa Word ya kompyuta.
+▸ Mermaid & Orodha Hakiki — Chati mtiririko, mfuatano, Gantt, duara kama PNG nyeupe / angavu (Standard 2x msingi, High-res 3x PRO), SVG yenye kusogeza & kukuza (PRO), ☑ / ☐ .
+▸ Msimbo, Muhtasari, Tafuta & Mandhari — Mwonekano upana sawa, paneli Outline, Tafuta (Find), mionekano Auto / Light / Dark.
+▸ PRO · Early Access — Standard (2x) PNG inabaki msingi. High-res (3x), SVG, Word (.docx), kuunganisha faili, Single-Page Continuous PDF, vichwa-vijachini, rangi ya mkazo (Document Accent), mitindo (Styles) ni vipengele PRO vilivyofunguliwa kipindi hiki cha ufikiaji mapema pamoja na uwezeshaji wa hiari nje ya mtandao.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ Urahisi wa Kila Siku — Rasimu hubaki salama kwenye kivinjari chako, majibu marefu ya kiufundi hupangika haraka, usafirishaji hukamilika kwa mpangilio safi bila kufungua akaunti au kutegemea wingu.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 Faragha & Manifest V3
+◆ Uchakataji Ndani Pekee — Hufanya kazi nje ya mtandao na marked, DOMPurify, KaTeX, Mermaid, fflate; maandishi hayapakiwi popote.
+◆ Ruhusa Ndogo — Huomba storage tu (chrome.storage.local) kuhifadhi mandhari, fonti, rasimu, ufunguo hiari; sifuri vifuatiliaji / takwimu toleo v1.0.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ Maswali Yanayoulizwa Mara kwa Mara
+1. Jinsi kufungua .md ndani ya Chrome?
+— Fungua chrome://extensions, bofya Maelezo, washa «Ruhusu ufikiaji wa URL za faili». Faili file:// zinaonekana na vidhibiti [Rendered | Raw].
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Jinsi kubadilisha Markdown hadi Word (.docx)?
+— Chagua Google Docs kwa kubandika Rich Text, ama Word (.docx) kupata milinganyo inayohaririwa, majedwali.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. Jinsi kuhifadhi PDF pasipo kukata majedwali?
+— Bonyeza PDF, washa Michoro mandharinyuma, zima Vichwa-vijachini, chagua mlalo / Single-Page Continuous.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Viungo & Msaada
+— Tovuti: https://markdowntodocs.com/
+— Faragha: https://markdowntodocs.com/privacy.html
+— Msaada: https://markdowntodocs.com/support.html
+— Barua pepe: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4298 chars (target: 4,100–4,500)
-- Total segmented words: 605
-- Max single-word density: `or` (15 occurrences, 2.48% < 2.80%)
+- Length: 4255 chars (target: 4,100–4,500)
+- Total segmented words: 555
+- Max single-word density: `ya` (10 occurrences, 1.80% < 2.80%)

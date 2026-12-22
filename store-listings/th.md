@@ -7,52 +7,70 @@
 ตัวเปิดอ่านและแก้ไขไฟล์ .md ในเบราว์เซอร์ แปลง Markdown และข้อความ AI เป็น Google Docs, Word DOCX หรือ PDF ในคลิกเดียว
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant ตัวอ่านและแก้ไข Markdown: แปลงเป็น Google Docs, Word และ PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+แปลงโน้ต .md ดิบรวมคำตอบจาก ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ แพลตฟอร์ม AI) สู่เอกสารเรียบร้อยภายใน Chrome ออกแบบเพื่อนักเขียน วิศวกร นักวิเคราะห์ นักศึกษา ผสานตัวเปิดอ่าน ตัวแก้ไขแบ่งหน้าจอ ตัวแปลงออฟไลน์ไว้ครบ — ประมวลผลบนเครื่อง ไม่อัปโหลดข้อมูล ไม่ต้องสมัครบัญชี
 
-🔎 Thai (ไทย) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 พื้นที่ทำงานหลัก & เครื่องมือส่งออก
+• Google Docs & Rich Text — คลิกเดียวคัดลอกหัวข้อมีสไตล์ รายการ เช็กลิสต์ ลิงก์ ตารางขอบคม สมการคมชัด แผนภาพ Mermaid วางสู่ Google Docs, Gmail, Notion, Slack โดยไม่เหลือเครื่องหมายดอกจัน
+• พิมพ์ PDF สะอาดตา — โหมดหลายหน้า/หน้าเดียวต่อเนื่อง (Single-Page Continuous) แนวตั้ง/แนวนอน กระดาษ 5 ขนาด (A4, Letter, Legal, A3, A5) ปรับขอบ ระยะบรรทัดได้ ไร้ URL มุมหน้า
+• Word (.docx) แก้ไขได้ — ไฟล์ .docx ในเครื่องมีสมการ Word คลิกแก้ได้ แผนภาพ Mermaid ฝังหน้า เช็กลิสต์ บล็อกโค้ดแรเงา ตารางพอดีกระดาษ
+• ล้างข้อความ AI & รวมไฟล์ — ปุ่ม Paste AI ลบแท็กอ้างอิง ลิงก์ sandbox เสียจาก 14+ แพลตฟอร์ม AI อัตโนมัติ รวมหลาย .md เป็นฉบับเดียวพร้อมตัวคั่นหน้า ส่วนหัวท้าย
+• ตารางคำนวณ & HTML ปลอดภัย — เลื่อนเมาส์เหนือตารางเพื่อคัดลอกแถวสู่ Excel / Sheets หรือโหลด CSV คง Cyrillic กับเครื่องหมายกำกับเสียงครบ ส่งออก HTML ไร้สคริปต์อันตราย
+• เปิด .md อัตโนมัติ — อ่าน file:// (หลังเปิด "อนุญาตให้เข้าถึง URL ของไฟล์") หรือ https://raw.githubusercontent.com/* ผ่านสวิตช์ [Rendered | Raw]
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ ขั้นตอนใช้งาน 4 ขั้น
+1. กดไอคอน M↓ สีแดงเข้มบนแถบเครื่องมือเปิดแท็บสตูดิโอ
+2. กด Paste AI นำเข้าคำตอบ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi หรือลากไฟล์ .md ลงจอ
+3. ตรวจตัวอย่างสด ฟอนต์สำนักงาน 10 แบบ 10–24 pt (10 ระดับ) กระดาษ 5 ขนาด แนวตั้ง/แนวนอน ขอบ ระยะบรรทัด
+4. สั่งคัดลอก Google Docs, Word (.docx), PDF, รวมไฟล์ .md ได้เลย
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 โค้ด แผนภาพ & PRO · Early Access
+▸ ตาราง & สเปรดชีต — ขอบคมชัด แนะนำแนวนอนอัตโนมัติ ตั้งคอลัมน์รหัส 007 เป็น Plain text ก่อนวางลง Sheets/Excel กันเลขศูนย์หาย
+▸ คณิตศาสตร์ & LaTeX — รองรับ $$...$$, $...$, \[...\], \(...\) ภาพคมชัดบน Docs และสมการแก้ได้บน Word เดสก์ท็อป
+▸ Mermaid & เช็กลิสต์ — ผังงาน ลำดับ Gantt วงกลม PNG ขาว/โปร่งใส (2x พื้นฐาน, 3x PRO) เวกเตอร์ SVG ซูมเลื่อนได้ (PRO) เช็กลิสต์ ☑ / ☐ 
+▸ บล็อกโค้ด เค้าโครง ค้นหา & ธีม — คงการเยื้อง monospace คู่ Outline, Find, ธีม Auto / Light / Dark
+▸ PRO · Early Access — PNG 2x อยู่ชุดพื้นฐาน ส่วน 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, ส่วนหัวท้าย, สีเน้น, Styles เป็น PRO ช่วงทดลองต้น มีคีย์ออฟไลน์ทางเลือก
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 ความปลอดภัย Manifest V3
+◆ ประมวลผลออฟไลน์ — ใช้ไลบรารีในแพ็กเกจ (marked, DOMPurify, KaTeX, Mermaid, fflate) ข้อความไม่เคยส่งออกเซิร์ฟเวอร์
+◆ ขอสิทธิ์ต่ำสุด — ขอแค่ storage (chrome.storage.local) เก็บธีม ฟอนต์ ร่าง คีย์ในเครื่อง รุ่น v1.0 ไร้ตัวติดตาม
+◆ กรอง HTML ปลอดภัย — ผ่านกระบวนการทำความสะอาด DOMPurify ป้องกันสคริปต์อันตราย เหมาะกับบันทึกงานภายในองค์กร
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+💼 ตัวอย่างการใช้งานตามสายงาน
+✓ นักพัฒนาซอฟต์แวร์ — จัดเอกสาร API, README, รายงานเหตุขัดข้อง พร้อมผังลำดับส่งออก Word (.docx) หรือ PDF แนวนอน
+✓ นักวิจัยและนักศึกษา — รวบรวมสมการจาก DeepSeek, Claude, Gemini สู่ไฟล์ .docx แก้ไขต่อบน Word เดสก์ท็อปได้ทันที
+✓ นักวิเคราะห์ข้อมูล — จัดตารางสรุปบนกระดาษ A4 แนวนอนหรือ A3 ดึงเฉพาะตารางสู่ Excel / Sheets อย่างรวดเร็ว
+✓ บรรณาธิการและผู้จัดการโครงการ — รวมร่าง .md จากหลายคนด้วย Merge ปรับฟอนต์ ระยะขอบ ส่วนหัวท้ายให้เป็นมาตรฐานเดียวกัน
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+📐 เคล็ดลับเลือกกระดาษ & ฟอนต์
+• ขนาดกระดาษ — รายงานทั่วไป A4 เอกสารอเมริกาเหนือ Letter สัญญากฎหมาย Legal ตารางกว้าง A3 บันทึกย่อพกพา A5
+• ตัวอักษรอ่านสบาย — ปรับฟอนต์สำนักงาน 10 แบบคู่ขนาด 10–24 pt (10 ระดับ) ลดเล็กน้อยสำหรับตารางข้อมูลหนาแน่นหรือขยายเมื่อใช้พิมพ์แจก
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+❓ คำถามที่พบบ่อย (FAQ)
+1. เปิดไฟล์ .md จากเครื่องใน Chrome อย่างไร?
+— ไป chrome://extensions กดรายละเอียด เปิด "อนุญาตให้เข้าถึง URL ของไฟล์" ไฟล์ file:// แสดงอัตโนมัติผ่าน [Rendered | Raw]
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+2. แปลง Markdown เป็น Word (.docx) อย่างไร?
+— กดคัดลอกไป Google Docs สำหรับ Rich Text หรือเลือกส่งออก Word (.docx) สำหรับสมการแก้ไขได้
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+3. บันทึก PDF ไม่ให้ตารางขาดหรือมี URL มุม?
+— กด PDF เปิดกราฟิกพื้นหลัง ปิดส่วนหัวท้าย เลือกแนวนอนหรือ Single-Page Continuous
+
+4. กันเลขศูนย์หน้า 007 หายใน Excel / Sheets อย่างไร?
+— ตั้งคอลัมน์เป็น Plain text ก่อนวาง
+
+5. ใช้งานยามไม่มีเน็ตได้ไหม?
+— ได้ ไลบรารี marked, DOMPurify, KaTeX, Mermaid, fflate รวมอยู่ในส่วนขยายครบ
+
+6. ต้องสมัครบัญชีหรือเข้าสู่ระบบไหม?
+— ไม่ต้อง กดไอคอนเริ่มงานได้เลย การยืนยันคีย์ PRO ทางเลือกก็ทำแบบออฟไลน์
+
+🔗 ลิงก์ & การสนับสนุน
+— เว็บไซต์: https://markdowntodocs.com/
+— ความเป็นส่วนตัว: https://markdowntodocs.com/privacy.html
+— ช่วยเหลือ: https://markdowntodocs.com/support.html
+— อีเมล: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4287 chars (target: 4,100–4,500)
-- Total segmented words: 607
-- Max single-word density: `or` (15 occurrences, 2.47% < 2.80%)
+- Length: 4467 chars (target: 4,100–4,500)
+- Total segmented words: 837
+- Max single-word density: `ได้` (11 occurrences, 1.31% < 2.80%)

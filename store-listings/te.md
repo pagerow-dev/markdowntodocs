@@ -7,52 +7,70 @@ Markdown వ్యూయర్ & ఎడిటర్: Google Docs, Word, PDF క�
 లోకల్ .md వ్యూయర్ & ఎడిటర్. Markdown మరియు AI సమాధానాలను 1 క్లిక్‌లో Google Docs, Word DOCX, PDF గా మార్చండి.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown వ్యూయర్ & ఎడిటర్: Google Docs, Word, PDF కన్వర్టర్ workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+ముడి .md గమనికలు, ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI వేదికలు) సమాధానాలను Chrome లో చక్కటి పత్రాలుగా మార్చండి. రచయితలు, ఇంజనీర్లు, విద్యార్థుల కోసం రూపొందించిన Markdown వ్యూయర్, స్ప్లిట్-స్క్రీన్ ఎడిటర్, ఆఫ్‌లైన్ కన్వర్టర్ మీ బ్రౌజర్‌లోనే నడుస్తుంది — అప్‌లోడ్, సైన్-అప్ లేకుండా.
 
-🔎 Telugu (తెలుగు) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 ప్రధాన వర్క్‌స్పేస్, ఎగుమతి
+• Google Docs, Rich Text — ఒకే క్లిక్‌తో శీర్షికలు, జాబితా, చెక్‌లిస్ట్, లింక్, పట్టిక, సూత్రం, Mermaid చిత్రాలను Google Docs, Gmail, Notion, Slack లో అతికించండి. అనవసర నక్షత్రాలు, నల్ల నేపథ్యం రావు.
+• శుభ్ర PDF ముద్రణ — మల్టీ-పేజ్ / Single-Page Continuous (పోర్ట్రెయిట్ / ల్యాండ్‌స్కేప్, 5 కాగితం పరిమాణాలు: A4, Letter, Legal, A3, A5); మూలల్లో URL రాదు.
+• Word (.docx) ఎగుమతి — మార్చదగిన Word సమీకరణాలు, Mermaid చిత్రాలు, చెక్‌లిస్ట్, షేడ్ కోడ్, పేజీకి సరిపోయే పట్టికలతో .docx తయారుచేస్తుంది.
+• AI శుభ్రత, విలీనం — Paste AI 14+ AI వేదికల సైటేషన్ ట్యాగ్, శాండ్‌బాక్స్ లింకులను తొలగిస్తుంది. అనేక .md ఫైళ్లను హెడర్, ఫుటర్‌తో కలపండి.
+• స్ప్రెడ్‌షీట్, HTML — పట్టికలో Excel / Sheets వరుస కాపీ, తెలుగు, సిరిలిక్ కాపాడే CSV. సురక్షిత HTML ఎగుమతి.
+• .md ఆటో-ఓపెన్ — file:// ("ఫైల్ URL లకు ప్రాప్యతను అనుమతించు" ఆన్ చేశాక) లేదా https://raw.githubusercontent.com/* పేజీలను [Rendered | Raw] లో చూడండి.
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ 4 దశల పనితీరు
+1. ఎరుపు M↓ ఐకాన్ నొక్కి కొత్త ట్యాబ్ తెరవండి.
+2. ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi సమాధానాలకు Paste AI నొక్కండి లేదా .md వదలండి.
+3. 10 ఫాంట్లు, 10–24 pt (10 పరిమాణాలు), 5 కాగితం ఫార్మాట్‌లు, పోర్ట్రెయిట్ / ల్యాండ్‌స్కేప్, మార్జిన్, స్పేసింగ్ సరిచూడండి.
+4. Google Docs, Word (.docx), PDF, విలీనం ప్రారంభించండి.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 సింటాక్స్, PRO · Early Access
+▸ పట్టిక, స్ప్రెడ్‌షీట్ — ఆటోమేటిక్ ల్యాండ్‌స్కేప్ సూచన; Sheets / Excel లో 007 లాంటి ID కాలమ్‌లను Plain text ఉంచితే ముందు సున్నాలు చెదరవు.
+▸ LaTeX — $$...$$, $...$, \[...\], \(...\) Docs లో బొమ్మగా, డెస్క్‌టాప్ Word లో సవరించదగిన సమీకరణంగా మారుతుంది.
+▸ Mermaid, చెక్‌లిస్ట్ — ఫ్లోచార్ట్, సీక్వెన్స్, Gantt, పై చార్ట్ PNG (Standard 2x బేస్, High-res 3x PRO), SVG (PRO), ☑ / ☐ జాబితా.
+▸ కోడ్, థీమ్ — మోనోస్పేస్ ఇండెంటేషన్; Outline, Find, Auto / Light / Dark థీమ్‌లు.
+▸ PRO · Early Access — Standard (2x) PNG బేస్; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, హెడర్-ఫుటర్, యాక్సెంట్, Styles ప్రారంభ యాక్సెస్‌లో తెరిచాయి (ఐచ్ఛిక ఆఫ్‌లైన్ కీ).
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+✓ రోజువారీ ఉపయోగాలు
+✓ డెవలపర్లకు README, API డాక్యుమెంట్లు, విడుదల గమనికలు వేగంగా చదవడం, సహోద్యోగులతో పంచుకోవడం.
+✓ విద్యార్థులు, పరిశోధకులకు గణిత నోట్స్, థీసిస్ ముసాయిదాలను Word, PDF పత్రాలుగా తీర్చిదిద్దడం.
+✓ టీమ్ లీడ్లకు AI విశ్లేషణ, మీటింగ్ సారాంశం, ప్రాజెక్ట్ నివేదికలను ఒకే ఫైల్‌లో ఏకం చేయడం.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+🔒 గోప్యత Manifest V3
+◆ స్థానిక ప్రాసెసింగ్ — marked, DOMPurify, KaTeX, Mermaid, fflate తో ఆఫ్‌లైన్; వచనం అప్‌లోడ్ కాదు.
+◆ కనిష్ట అనుమతులు — storage (chrome.storage.local) మాత్రమే (థీమ్, ఫాంట్, డ్రాఫ్ట్, కీ); v1.0 లో ట్రాకర్లు లేవు.
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+❓ తరచుగా అడిగే ప్రశ్నలు
+1. Chrome లో .md ఫైల్ ఎలా తెరవాలి?
+— chrome://extensions తెరిచి వివరాలు నొక్కండి, "ఫైల్ URL లకు ప్రాప్యతను అనుమతించు" ఆన్ చేయండి. file:// నోట్స్ [Rendered | Raw] తో తెరుచుకుంటాయి.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+2. Word (.docx) గా ఎలా మార్చాలి?
+— రిచ్ టెక్స్ట్‌కు Google Docs కాపీ; సమీకరణాలు, పట్టికలకు Word (.docx).
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
+3. పట్టిక కోతపడకుండా PDF సేవ్ చేయడం ఎలా?
+— PDF నొక్కి, బ్యాక్‌గ్రౌండ్ గ్రాఫిక్స్ ఆన్, హెడర్-ఫుటర్ ఆఫ్, ల్యాండ్‌స్కేప్ లేదా Single-Page Continuous ఎంచుకోండి.
 
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+4. నా నోట్స్ సర్వర్‌కు వెళ్తాయా?
+— ఎప్పటికీ వెళ్లవు. అంతా మీ బ్రౌజర్‌లోనే జరుగుతుంది.
+
+5. Excel లో 007 లాంటి కోడ్‌ల ముందు సున్నాలు కాపాడటం ఎలా?
+— అతికించే ముందు ఆ ID కాలమ్‌ను Sheets / Excel లో Plain text గా సెట్ చేస్తే ముందు సున్నాలు యథాతథంగా ఉంటాయి.
+
+6. ఇంటర్నెట్ లేకపోయినా ఇది పనిచేస్తుందా?
+— అవును, అంతర్నిర్మిత లైబ్రరీల వల్ల ఏ .md ఫైల్‌నైనా పూర్తిగా ఆఫ్‌లైన్‌లోనే చూడవచ్చు, సవరించవచ్చు, ఎగుమతి చేయవచ్చు.
+
+7. అనేక .md ఫైళ్లను ఒకే పత్రంగా కలపవచ్చా?
+— తప్పకుండా. Merge ఫీచర్‌తో పలు ఫైళ్లను పేజీ విరామం, హెడర్, ఫుటర్‌తో ఒకే PDF లేదా Word (.docx) నివేదికగా రూపొందించవచ్చు.
+
+8. AI సమాధానాలను నేరుగా పేస్ట్ చేయవచ్చా?
+— అవును, Paste AI బటన్ ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi సైటేషన్ గుర్తులను స్వయంగా తొలగిస్తుంది.
+
+🔗 లింకులు, మద్దతు
+— వెబ్‌సైట్: https://markdowntodocs.com/
+— గోప్యత: https://markdowntodocs.com/privacy.html
+— మద్దతు: https://markdowntodocs.com/support.html
+— ఇమెయిల్: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4291 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4274 chars (target: 4,100–4,500)
+- Total segmented words: 542
+- Max single-word density: `లో` (10 occurrences, 1.85% < 2.80%)

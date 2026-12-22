@@ -7,52 +7,50 @@ Markdown Viewer, Editor & Konverter: Google Docs, Word & PDF
 Lokal .md-fremviser og editor. Konverter Markdown og AI-svar til Google Docs, Word DOCX eller PDF med 1 klik.
 
 ## Full Description
-Transform raw notes, technical specs, plus responses from ChatGPT, Claude, Gemini, DeepSeek, Kimi, Perplexity, Qwen, or Copilot into clean documents directly inside Chrome. Built for writers, engineers, analysts, and students who want an instant Markdown Viewer, Editor & Konverter: Google Docs, Word & PDF workflow operating 100% locally without cloud accounts, telemetry, or upload delays.
+Forvandl rå .md-noter samt AI-svar fra ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi (14+ AI-platforme) til rene dokumenter direkte inde i Chrome. Bygget til skribenter, ingeniører, analytikere, studerende: hurtig Markdown-fremviser, delt editor, lokal konverter kører helt offline uden uploads.
 
-🔎 Danish (Dansk) Keywords: markdown viewer · markdown to pdf · markdown editor.
+📄 Kerneværktøjer, eksportformater
+• Google Docs-, Rich Text-bro — ét klik kopierer formaterede overskrifter, lister, tjeklister, links, skarpe tabeller, klare formler, Mermaid-diagrammer. Indsæt direkte i Google Docs, Gmail, Notion eller Slack uden løse stjerner, havelåger, mørk chatbaggrund.
+• Ren PDF-udskrift — gem noter, lange AI-samtaler som PDF-rapporter: flersidet eller løbende layout (Single-Page Continuous), stående / liggende, 5 papirstørrelser (A4, Letter, Legal, A3, A5), margener, linjeafstand — helt uden webadresser i hjørnerne.
+• Redigerbar Word (.docx)-eksport — den lokale konverter skaber .docx-filer med klikbare, redigerbare Word-ligninger, indlejrede Mermaid-diagrammer, afkrydsningsfelter, markeret kode, tabeller tilpasset sidebredden.
+• AI-oprydning, fletning — knappen Paste AI fjerner automatisk citationsmærker, døde sandbox-links på tværs af 14+ AI-platforme. Saml flere .md-kladder til én rapport med sideskift, sidehoved, sidefod.
+• Excel / Sheets, CSV, sikker HTML — hold markøren over enhver tabel, kopier rækker mod Excel / Sheets eller hent CSV med korrekt dansk æ, ø, å, kyrillisk. Eksportér ren HTML uden usikre scripts.
+• Automatisk åbning af lokale .md — vis lokale file://-noter (efter manuelt valg af »Tillad adgang til filwebadresser«) eller https://raw.githubusercontent.com/*-sider via knappen [Rendered | Raw].
 
-📄 Core Workspace & Conversion Engine
-• ClipboardItem Rich Text Bridge — Copy structured HTML paired with Retina PNG equations & Mermaid diagrams so Ctrl+V places crisp headings, bullets, callouts, hyperlinks, plus bordered tables straight into Google Docs, Word, Gmail, or Notion.
-• Multi-Page & Single-Page PDF Printer — Produce clean PDF exports via an isolated print iframe supporting Portrait or Landscape orientation, 5 paper sizes, optional headers, plus break-inside protection.
-• Native OOXML .docx Builder — Generate standards-compliant Word files entirely offline complete with Word OMML equations, embedded PNG diagrams, heading styles, numbered outlines, checkboxes, clickable URLs, plus shaded code.
-• Smart AI Cleanup & Multi-Chapter Merger — Strip ChatGPT citation tags and dead sandbox links automatically; drag several .md or .txt drafts into one queue with running headers and footers.
-• Automatic Raw Page Renderer — View local file:/// documents or raw.githubusercontent.com specs automatically with a compact [Rendered | Raw] toggle bar plus instant handoff to the split-screen editor.
+⚡ Arbejdsgang på fire trin
+1. Klik på det karmoisinrøde M↓-ikon på værktøjslinjen i Chrome, så åbnes et rent arbejdsfaneblad.
+2. Tryk Paste AI ved tekst fra ChatGPT, Claude, Gemini, DeepSeek, Mistral, Perplexity, Copilot, Qwen, Kimi eller slip lokale .md-filer.
+3. Tjek live-forhåndsvisning: 10 kontorskrifttyper, 10–24 pt (10 størrelser), 5 papirformater, retning, margener, linjeafstand.
+4. Vælg kopi mod Google Docs, Word (.docx), PDF eller fletning Merge .md — helt uden login.
 
-⚡ Four-Step Local Workflow
-1. Click the crimson M↓ toolbar button to open the distraction-less split-screen editor tab.
-2. Press Paste AI to clean ChatGPT, DeepSeek, Kimi, Claude, Gemini, Perplexity, Qwen, or Copilot responses, or drop local .md files.
-3. Switch between 10 office fonts, 10–20 pt scale, auto-detected US Letter or A4 paper, Portrait or Landscape, plus Page Setup margins.
-4. Trigger Copy for Google Docs / Word, Download PDF, Download Word (.docx), or Merge .md Files — zero sign-ups needed.
+🎨 Syntaks, diagrammer, PRO · Early Access
+▸ Tabeller, regneark — skarpe kanter, smart tip om liggende retning; formatér koder som 007 som almindelig tekst (Plain text) før indsættelse i Sheets / Excel.
+▸ Matematik, LaTeX — notationerne $$...$$, $...$, \[...\], \(...\) bliver skarpe billeder i Docs samt redigerbare ligninger i skrivebords-Word.
+▸ Mermaid-diagrammer, tjeklister — rutediagrammer, sekvens, Gantt, cirkeldiagrammer som hvid eller gennemsigtig PNG (Standard 2x basis, High-res 3x PRO), vektor-SVG med zoom/panorering (PRO), ☑ / ☐ felter.
+▸ Kode, disposition, søgning, temaer — monospace-blokke bevarer indrykning; suppleret med Outline-panel, Find-søgning, Auto / Light / Dark-temaer.
+▸ PRO · Early Access — basisniveau omfatter Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, sidehoved/sidefod, dokumentfarve, stilarter (Styles) er PRO-funktioner åbnet under tidlig adgang med valgfri offline nøgleaktivering.
 
-🎨 Supported Syntax & Visual Polish
-▸ GitHub Flavored Tables — Wide-table Landscape prompt, clean column alignment, header fills, plus legible cell borders.
-▸ Universal LaTeX Engine — Supports both $...$/$$...$$ and DeepSeek / Kimi \(...\)/\[...\] rendered into OMML or 3x Retina PNGs.
-▸ Task Checklists — Todo items translated cleanly into universal ☑ / ☐ markers inside Rich Text and DOCX.
-▸ Fenced Code Blocks — Monospace containers with built-in Find search, preserved indentation, and readable borders.
-▸ 3-Mode Auto / Light / Dark Palette — Contrasting dark workspace framing a clean white paper sheet.
+🔒 Privatlivsbevidst Manifest V3-design
+◆ Kun lokal behandling — indbyggede biblioteker (marked, DOMPurify, KaTeX, Mermaid, fflate) kører offline; dine tekster forlader aldrig enheden.
+◆ Minimale tilladelser — beder kun om storage (chrome.storage.local), som gemmer tema, skrifttype, kladde, valgfri nøgle lokalt. Version v1.0 uden trackere eller analyser.
 
-💎 Why Teams Switch From Legacy Viewers
-✓ Guided file:// Onboarding — Clear dismissible instructions for enabling "Allow access to file URLs" so local files never show raw source unexpectedly.
-✓ Zero Clutter Overlays — No intrusive floating widgets injected over web chats or reading pages.
-✓ Live Word & Reading Metrics — Real-time word count, character total, plus estimated reading duration.
-✓ PRO · Early Access Unlocked — Local DOCX generation and multi-file merging available during launch with optional offline LemonSqueezy key activation.
+❓ Ofte stillede spørgsmål
+1. Hvordan åbnes lokale .md-filer i Chrome?
+— Åbn chrome://extensions, klik Detaljer ved udvidelsen, slå »Tillad adgang til filwebadresser« til. file://-noter vises automatisk med [Rendered | Raw].
 
-🔒 Privacy-First Manifest V3 Design
-◆ Zero External Servers — Runs 100% offline using bundled MIT libraries (marked, DOMPurify, KaTeX, fflate).
-◆ Minimal Permissions — Requests only chrome.storage.local to persist your theme preference, active draft, plus banner state.
-◆ Strict Sanitization — Every preview output passes through DOMPurify before touching the DOM.
+2. Hvordan får jeg redigerbare formler i Word (.docx)?
+— Indsæt svaret via Paste AI, download Word (.docx): formler i dollar eller parenteser omdannes til ægte ligninger.
 
-❓ Frequently Asked Questions (FAQ)
-1. How do I view local .md files by double-clicking them?
-— Open chrome://extensions, select Details on this extension, then switch on "Allow access to file URLs". Chrome will render local files automatically with [Rendered | Raw] controls.
+3. Hvordan gemmes PDF uden beskårne tabeller?
+— Klik PDF, slå baggrundsgrafik til, slå browserens sidehoved/sidefod fra, vælg liggende format eller Single-Page Continuous.
 
-2. How does pasting into Google Docs or Word avoid raw asterisks?
-— The Copy action writes styled text/html alongside text/plain via native ClipboardItem API, keeping headings, tables, checklists, plus code intact.
-
-3. Does exporting DOCX or PDF upload my notes anywhere?
-— Never. OOXML packaging, KaTeX math, multi-file merging, plus PDF printing run completely inside your local browser memory.
+🔗 Links, hjælp
+— Hjemmeside: https://markdowntodocs.com/
+— Privatliv: https://markdowntodocs.com/privacy.html
+— Support: https://markdowntodocs.com/support.html
+— E-mail: support@markdowntodocs.com
 
 ## SEO Metrics
-- Length: 4291 chars (target: 4,100–4,500)
-- Total segmented words: 603
-- Max single-word density: `or` (15 occurrences, 2.49% < 2.80%)
+- Length: 4264 chars (target: 4,100–4,500)
+- Total segmented words: 558
+- Max single-word density: `i` (10 occurrences, 1.79% < 2.80%)
