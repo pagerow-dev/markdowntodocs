@@ -1,5 +1,5 @@
-// Generates docs/assets/og-markdowntodocs-1200x630.png (24-bit RGB PNG, <= 300 KB)
-// Flat Apple-clean Before -> After cover for Open Graph / Twitter Card previews.
+// Generates docs/assets/og-markdowntodocs-1200x630.png (24-bit RGB PNG, <= 180 KB)
+// Cool-gray / charcoal / white high-contrast Before -> After cover for Open Graph / Twitter Card previews.
 import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
@@ -65,7 +65,9 @@ function saveRgba2xToRgb24Png(rgba2xBuffer, targetWidth, targetHeight, outPath) 
   }
   rgbPng.data = out;
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, PNG.sync.write(rgbPng, { colorType: 2, inputColorType: 2, bitDepth: 8, deflateLevel: 9 }));
+  const written = PNG.sync.write(rgbPng, { colorType: 2, inputColorType: 2, bitDepth: 8, deflateLevel: 9 });
+  fs.writeFileSync(outPath, written);
+  return written.length;
 }
 
 const formulaHtml = katex.renderToString('G = \\frac{Q4 - Q3}{Q3}', {
@@ -73,6 +75,8 @@ const formulaHtml = katex.renderToString('G = \\frac{Q4 - Q3}{Q3}', {
   throwOnError: false,
   strict: false,
 });
+
+const ARROW_SVG = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>`;
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -82,37 +86,27 @@ const html = `<!DOCTYPE html>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1200px;
-      height: 630px;
+      width: ${WIDTH}px;
+      height: ${HEIGHT}px;
       overflow: hidden;
-      background: #FAF9F6;
-      color: #1C1C1B;
+      background: #E8EBF0;
+      color: #0F172A;
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .canvas {
-      width: 1200px;
-      height: 630px;
-      padding: 40px 52px 32px;
+      width: ${WIDTH}px;
+      height: ${HEIGHT}px;
+      padding: 36px 46px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: #FAF9F6;
+      background: #E8EBF0;
     }
     .top-brand {
       display: flex;
       align-items: center;
       gap: 16px;
-    }
-    .logo-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #C62828;
     }
     .logo-mark svg {
       display: block;
@@ -124,139 +118,151 @@ const html = `<!DOCTYPE html>
       font-weight: 800;
       letter-spacing: -0.028em;
       line-height: 1.08;
-      color: #1C1C1B;
+      color: #0F172A;
     }
     .stage {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 20px;
-      margin: 26px 0 22px;
+      margin: 24px 0 20px;
       flex: 1;
       min-height: 0;
     }
     .card {
       flex: 1;
-      height: 100%;
       border-radius: 18px;
-      padding: 24px 28px;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       min-width: 0;
     }
     .card-before {
-      background: #E6E0D5;
-      border: 1.5px solid #C9C1B2;
-      color: #1C1C1B;
+      background: #18202C;
+      border: 1.5px solid #2D3748;
+      color: #FFFFFF;
     }
     .card-after {
       background: #FFFFFF;
-      border: 1.5px solid #DED9CF;
-      color: #1C1C1B;
+      border: 1.5px solid #CBD5E1;
+      color: #0F172A;
     }
     .kicker {
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 16px;
     }
-    .kicker-before { color: #4A4640; }
-    .kicker-after { color: #4A4640; }
+    .kicker-before { color: #CBD5E1; }
+    .kicker-after { color: #0F172A; }
+    .ruby-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #C62828;
+      display: inline-block;
+    }
     .raw-box {
-      background: #EFEBE2;
-      border: 1px solid #D2CBBF;
+      background: #1E293B;
+      border: 1.5px solid #334155;
       border-radius: 12px;
-      padding: 20px 22px;
+      padding: 22px 24px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
-      font-size: 19px;
-      line-height: 1.62;
-      color: #1C1C1B;
-      font-weight: 500;
-      margin: 14px 0 auto;
-    }
-    .raw-tok { color: #991B1B; font-weight: 700; }
-    .raw-dim { color: #6B655D; }
-    .card-note {
-      font-size: 15px;
+      font-size: 22px;
       font-weight: 600;
-      color: #3F3B35;
+      line-height: 1.62;
+      color: #FFFFFF;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    .raw-tok { color: #FF7A7A; font-weight: 700; }
+    .raw-dim { color: #94A3B8; font-weight: 500; }
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .arrow-badge {
       width: 68px;
       height: 68px;
       border-radius: 18px;
       background: #C62828;
-      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      font-size: 36px;
+    }
+    .arrow-lbl {
+      font-size: 14px;
       font-weight: 800;
-      line-height: 1;
+      color: #0F172A;
     }
     .doc-title {
-      font-size: 27px;
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 10px;
-      color: #1C1C1B;
+      letter-spacing: -0.024em;
+      color: #0F172A;
     }
     .doc-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 18px;
-      border: 1px solid #E4E1D8;
+      margin-top: 12px;
+      font-size: 20px;
+      border: 1.5px solid #CBD5E1;
       border-radius: 8px;
       overflow: hidden;
     }
     .doc-table th {
-      background: #F3F1EC;
-      color: #1C1C1B;
+      background: #F1F5F9;
+      color: #0F172A;
       text-align: left;
       padding: 10px 14px;
-      font-weight: 700;
-      border-bottom: 1px solid #DEDBD3;
+      font-weight: 800;
+      border-bottom: 1.5px solid #CBD5E1;
     }
     .doc-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid #ECE9E2;
-      color: #2B2A27;
+      border-bottom: 1px solid #E2E8F0;
+      color: #0F172A;
+      font-weight: 600;
     }
     .doc-table tr:last-child td { border-bottom: none; }
     .doc-table th.num,
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .gain { color: #1C1C1B; }
     .math-box {
       margin-top: 14px;
       padding: 12px 16px;
-      background: #FAF9F6;
-      border: 1px solid #E4E1D8;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
       border-radius: 10px;
-      font-size: 21px;
-      color: #1C1C1B;
+      font-size: 24px;
+      color: #0F172A;
     }
     .math-box .katex-display { margin: 0; }
     .doc-pills {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 14px;
     }
     .pill {
-      padding: 6px 13px;
-      border-radius: 7px;
-      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 16px;
       font-weight: 700;
-      background: #F1EFEA;
-      border: 1px solid #D9D6CE;
-      color: #1C1C1B;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      color: #0F172A;
     }
-    .pill-primary {
-      background: #C62828;
-      border-color: #C62828;
+    .pill-dark {
+      background: #0F172A;
+      border-color: #0F172A;
       color: #FFFFFF;
     }
     .bottom-line {
@@ -264,13 +270,13 @@ const html = `<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       font-size: 19px;
-      font-weight: 600;
-      color: #4A4945;
+      font-weight: 700;
+      color: #334155;
       letter-spacing: -0.01em;
     }
     .sep {
       margin: 0 12px;
-      color: #9C9A94;
+      color: #64748B;
     }
   </style>
 </head>
@@ -291,38 +297,34 @@ const html = `<!DOCTYPE html>
       <div class="card card-before">
         <div class="kicker kicker-before">Before · Raw AI Markdown</div>
         <div class="raw-box">
-          <div><span class="raw-tok">###</span> Q4 Summary</div>
-          <div><span class="raw-tok">**</span>Revenue:<span class="raw-tok">**</span> $2.94M</div>
-          <div>&nbsp;</div>
-          <div><span class="raw-tok">|</span> Region <span class="raw-tok">|</span> Sales <span class="raw-tok">|</span> Growth <span class="raw-tok">|</span></div>
-          <div><span class="raw-dim">|--------|-------|--------|</span></div>
-          <div>| Europe | €890K | +19% |</div>
-          <div>| APAC   | $630K | +31% |</div>
-          <div>&nbsp;</div>
-          <div><span class="raw-tok">$$</span>G = \\frac{Q4 - Q3}{Q3}<span class="raw-tok">$$</span></div>
+          <div><span class="raw-tok">##</span> Q4 Summary</div>
+          <div><span class="raw-tok">**</span>Total:<span class="raw-tok">**</span> €1,520K</div>
+          <div><span class="raw-tok">|</span> Europe <span class="raw-tok">|</span> €890K <span class="raw-tok">|</span></div>
+          <div><span class="raw-dim">|--------|-------|</span></div>
+          <div><span class="raw-tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="raw-tok">$$</span></div>
         </div>
-        <div class="card-note">Hashes, pipes &amp; raw math</div>
       </div>
 
-      <div class="arrow-badge" aria-hidden="true">→</div>
+      <div class="arrow-col" aria-hidden="true">
+        <div class="arrow-badge">${ARROW_SVG}</div>
+        <div class="arrow-lbl">Convert</div>
+      </div>
 
       <div class="card card-after">
-        <div>
-          <div class="kicker kicker-after">After · Clean Document</div>
-          <div class="doc-title">Q4 Summary</div>
-          <table class="doc-table">
-            <thead>
-              <tr><th>Region</th><th class="num">Sales</th><th class="num">Growth</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Europe</td><td class="num">€890K</td><td class="num gain">+19%</td></tr>
-              <tr><td>APAC</td><td class="num">$630K</td><td class="num gain">+31%</td></tr>
-            </tbody>
-          </table>
-          <div class="math-box">${formulaHtml}</div>
-        </div>
+        <div class="kicker kicker-after"><span class="ruby-dot"></span><span>After · Clean Document</span></div>
+        <div class="doc-title">Q4 Summary</div>
+        <table class="doc-table">
+          <thead>
+            <tr><th>Region</th><th class="num">Sales</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Europe</td><td class="num">€890K</td></tr>
+            <tr><td>APAC</td><td class="num">€630K</td></tr>
+          </tbody>
+        </table>
+        <div class="math-box">${formulaHtml}</div>
         <div class="doc-pills">
-          <span class="pill pill-primary">Google Docs</span>
+          <span class="pill pill-dark">Google Docs</span>
           <span class="pill">Word (.docx)</span>
           <span class="pill">PDF</span>
         </div>
@@ -330,7 +332,7 @@ const html = `<!DOCTYPE html>
     </div>
 
     <div class="bottom-line">
-      <span>markdowntodocs.com</span><span class="sep">·</span><span>Local in your browser</span><span class="sep">·</span><span>No sign-up</span>
+      markdowntodocs.com <span class="sep">·</span> Processed locally in your browser <span class="sep">·</span> No sign-up
     </div>
   </div>
 </body>
@@ -338,12 +340,13 @@ const html = `<!DOCTYPE html>
 
 const executablePath = findChromeExecutable();
 const browser = await chromium.launch({ executablePath, headless: true });
+
 try {
   const page = await browser.newPage({
     viewport: { width: WIDTH, height: HEIGHT },
     deviceScaleFactor: 2,
   });
-
+  page.setDefaultTimeout(15000);
   await page.route(`${ORIGIN}/**`, (route) => {
     const reqPath = new URL(route.request().url()).pathname;
     if (reqPath === '/index.html') {
@@ -363,20 +366,26 @@ try {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
 
-  await page.goto(`${ORIGIN}/index.html`, { waitUntil: 'load' });
+  await page.goto(`${ORIGIN}/index.html`, { waitUntil: 'load', timeout: 15000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
   });
-  await page.waitForTimeout(200);
-  const rawBuf = await page.screenshot({ type: 'png', fullPage: false });
-  saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, OUT_PATH);
+  await page.waitForTimeout(120);
+  const rawBuf = await page.screenshot({ type: 'png', fullPage: false, timeout: 15000 });
+  await page.close();
 
-  const stat = fs.statSync(OUT_PATH);
-  const kb = (stat.size / 1024).toFixed(2);
-  console.log(`Generated ${path.relative(ROOT, OUT_PATH)}: ${WIDTH}x${HEIGHT}, 24-bit RGB PNG, ${kb} KB (${stat.size} bytes)`);
-  if (stat.size > 300 * 1024) {
-    throw new Error(`OG image too large: ${kb} KB > 300 KB`);
+  const bytes = saveRgba2xToRgb24Png(rawBuf, WIDTH, HEIGHT, OUT_PATH);
+  const kb = (bytes / 1024).toFixed(2);
+  console.log(`Generated docs/assets/og-markdowntodocs-1200x630.png: ${WIDTH}x${HEIGHT}, 24-bit RGB PNG, ${kb} KB (${bytes} bytes)`);
+  if (bytes > 180 * 1024) {
+    throw new Error(`OG image exceeds 180 KB (${kb} KB)`);
   }
 } finally {
-  await browser.close();
+  const proc = browser.process?.();
+  try {
+    await browser.close();
+  } catch {}
+  if (proc && !proc.killed) {
+    try { proc.kill('SIGKILL'); } catch {}
+  }
 }

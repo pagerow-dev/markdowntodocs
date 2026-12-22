@@ -1874,9 +1874,8 @@ table.landing-cmp code {
 }
 
 .tool-card:focus-visible {
-  outline: 2px solid #8C857B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #B8B0A0;
 }
 
 [data-theme='dark'] .tool-card:hover {
@@ -1884,9 +1883,8 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .tool-card:focus-visible {
-  outline: 2px solid #64748B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #64748B;
 }
 
 .tool-icon {
@@ -2003,9 +2001,8 @@ table.landing-cmp code {
 }
 
 [data-theme='dark'] .tool-card-thumb {
-  border-color: #384152;
+  border-color: #334155;
   background-color: #14161B;
-  filter: brightness(0.95);
 }
 
 .tool-card-visual .tool-card-body {
@@ -2057,20 +2054,17 @@ table.landing-cmp code {
 }
 
 .ba-hero-showcase:focus-visible {
-  outline: 2px solid #8C857B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #B8B0A0;
 }
 
 [data-theme='dark'] .ba-hero-showcase:focus-visible {
-  outline: 2px solid #64748B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #64748B;
 }
 
 [data-theme='dark'] .ba-hero-showcase img {
-  border-color: #384152;
-  filter: brightness(0.95);
+  border-color: #334155;
 }
 
 @media (max-width: 1120px) {
@@ -2282,15 +2276,13 @@ table.landing-cmp code {
 }
 
 .ba-card:focus-visible {
-  outline: 2px solid #8C857B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #B8B0A0;
 }
 
 [data-theme='dark'] .ba-card:focus-visible {
-  outline: 2px solid #64748B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #64748B;
 }
 
 .ba-card img {

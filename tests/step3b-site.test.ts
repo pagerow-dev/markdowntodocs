@@ -117,7 +117,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       expect(html, `${rel} og:description`).toContain('property="og:description"');
       expect(html, `${rel} og:image`).toContain('https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png');
       expect(html, `${rel} twitter:card`).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html, `${rel} ?v=20261221l`).toContain('?v=20261221l');
+      expect(html, `${rel} ?v=20261222a`).toContain('?v=20261222a');
       expect(html, `${rel} no href="#"`).not.toContain('href="#"');
       expect(html, `${rel} no 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
       expect(html, `${rel} no 20+ AI`).not.toMatch(/20\+\s*AI/i);

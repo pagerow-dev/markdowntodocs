@@ -169,17 +169,15 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
 
     const landingCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), 'utf8');
     const webCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), 'utf8');
-    expect(landingCss).toContain('filter: brightness(0.95);');
+    expect(landingCss).toContain('border-color: #334155;');
     expect(webCss).toContain('.btn-chrome-soon');
-    expect(webCss).toContain('filter: brightness(0.95);');
+    expect(webCss).toContain('border-color: #334155;');
     expect(landingCss).toContain('.tool-card:focus-visible');
-    expect(landingCss).toContain('#8C857B');
-    expect(landingCss).toContain('#64748B');
+    expect(landingCss).toContain('outline: 1.5px solid #64748B;');
     expect(landingCss).toContain('#CBD5E1');
     expect(landingCss).toContain("[data-theme='dark'] .tool-card:hover .tool-card-top strong");
     expect(webCss).toContain('.tool-card:focus-visible');
-    expect(webCss).toContain('#8C857B');
-    expect(webCss).toContain('#64748B');
+    expect(webCss).toContain('outline: 1.5px solid #64748B;');
     expect(webCss).toContain('#CBD5E1');
     expect(webCss).toContain("[data-theme='dark'] .tool-card:hover .tool-card-top strong");
 
@@ -188,14 +186,19 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       ['generate-guide-visuals.mjs', visualScript],
       ['generate-og-image.mjs', ogScript],
     ] as const) {
+      expect(src, `${label} no #E6E0D5`).not.toContain('#E6E0D5');
+      expect(src, `${label} no #FAF9F6`).not.toContain('#FAF9F6');
       expect(src, `${label} no #181A20`).not.toContain('#181A20');
       expect(src, `${label} no #181C24`).not.toContain('#181C24');
       expect(src, `${label} no #ECFDF5`).not.toContain('#ECFDF5');
       expect(src, `${label} no #047857`).not.toContain('#047857');
       expect(src, `${label} no #2563EB`).not.toContain('#2563EB');
-      expect(src, `${label} has #E6E0D5`).toContain('#E6E0D5');
-      expect(src, `${label} has #F1EFEA`).toContain('#F1EFEA');
-      expect(src, `${label} has #1C1C1B`).toContain('#1C1C1B');
+      expect(src, `${label} no #FFF1F2`).not.toContain('#FFF1F2');
+      expect(src, `${label} no #3B181C`).not.toContain('#3B181C');
+      expect(src, `${label} has #E8EBF0`).toContain('#E8EBF0');
+      expect(src, `${label} has #18202C`).toContain('#18202C');
+      expect(src, `${label} has #FFFFFF`).toContain('#FFFFFF');
+      expect(src, `${label} has #0F172A`).toContain('#0F172A');
     }
 
     const mermaidSvgPage = fs.readFileSync(path.join(DOCS, 'mermaid-to-svg', 'index.html'), 'utf8');

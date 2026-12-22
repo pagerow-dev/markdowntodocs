@@ -1113,9 +1113,8 @@ table.cmp tr:last-child td {
 }
 
 .tool-card:focus-visible {
-  outline: 2px solid #8C857B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #B8B0A0;
 }
 
 [data-theme='dark'] .tool-card:hover {
@@ -1123,9 +1122,8 @@ table.cmp tr:last-child td {
 }
 
 [data-theme='dark'] .tool-card:focus-visible {
-  outline: 2px solid #64748B;
+  outline: 1.5px solid #64748B;
   outline-offset: 2px;
-  border-color: #64748B;
 }
 
 .tool-icon {
@@ -1739,8 +1737,7 @@ table.cmp tr:last-child td {
 }
 
 [data-theme='dark'] .visual-shot-card img {
-  border-color: #384152;
-  filter: brightness(0.95);
+  border-color: #334155;
 }
 
 .visual-shot-card figcaption {

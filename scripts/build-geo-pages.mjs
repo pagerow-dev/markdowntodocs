@@ -27,7 +27,7 @@ const CWS_COMING_SOON_MSG =
   (extConfigSrc.match(/export const CWS_COMING_SOON_MESSAGE =\s*'([^']*)';/) || [])[1] ??
   'Chrome Extension is in final Chrome Web Store review — use the full Live Studio right here on this page in the meantime.';
 const TODAY = '2026-12-21';
-const ASSET_VER = '20261221l';
+const ASSET_VER = '20261222a';
 
 const MINI_STUDIO_BADGE_HTML = `<span class="m-studio-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><rect width="128" height="128" rx="26" fill="#C62828"/><path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/><path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/></svg></span>`;
 
