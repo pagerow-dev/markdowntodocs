@@ -116,30 +116,30 @@ const VARIANTS = [
     canvas: '#F6F2EB',
     headline: '#111111',
     beforeBg: '#EAE3D6',
-    beforeBorder: '2px solid #8A8175',
+    beforeBorder: '1px solid #D5CEC2',
     beforeText: '#111111',
     kickerBefore: '#27272A',
     kickerBeforeWeight: 800,
     rawBg: '#FFFFFF',
-    rawBorder: '1.5px solid #B5ACA0',
+    rawBorder: '1px solid #DDD7CC',
     rawText: '#111111',
     rawTok: '#C62828',
     rawDim: '#6B655D',
     afterBg: '#FFFFFF',
-    afterBorder: '2px solid #1C1C1B',
+    afterBorder: '1px solid #D5CEC2',
     afterText: '#0A0A0A',
     kickerAfter: '#111111',
-    tableBorder: '1.5px solid #78716C',
+    tableBorder: '1px solid #DCD6CC',
     thBg: '#EDE7DC',
-    thBorder: '1.5px solid #78716C',
-    tdBorder: '1px solid #B5ACA0',
+    thBorder: '1px solid #B8B0A3',
+    tdBorder: '1px solid #DCD6CC',
     mathBg: '#FAF8F5',
-    mathBorder: '1.5px solid #8A8175',
+    mathBorder: '1px solid #CFC8BC',
     pillBg: '#FFFFFF',
-    pillBorder: '1.5px solid #6B655D',
+    pillBorder: '1px solid #CFC8BC',
     pillColor: '#111111',
     pillDarkBg: '#1C1C1B',
-    pillDarkBorder: '1.5px solid #1C1C1B',
+    pillDarkBorder: '1px solid #1C1C1B',
     bottomColor: '#27272A',
     sepColor: '#6B655D',
   },
@@ -200,10 +200,17 @@ function renderOg(v) {
     .card {
       flex: 1;
       border-radius: 18px;
-      padding: 24px 26px;
+      padding: 24px 28px;
       display: flex;
       flex-direction: column;
       min-width: 0;
+    }
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
     }
     .card-before {
       background: ${v.beforeBg};
@@ -235,17 +242,30 @@ function renderOg(v) {
       display: inline-block;
     }
     .raw-box {
+      width: 100%;
+      box-sizing: border-box;
       background: ${v.rawBg};
       border: ${v.rawBorder};
       border-radius: 12px;
-      padding: 20px 22px;
+      padding: 24px 28px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
       font-size: 19px;
       font-weight: 600;
-      line-height: 1.52;
+      line-height: 1.54;
       color: ${v.rawText};
-      margin-top: auto;
-      margin-bottom: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-variant-ligatures: none;
+    }
+    .code-inner {
+      display: inline-block;
+      margin: 0;
+      text-align: left;
+      white-space: pre;
+      font: inherit;
+      color: inherit;
+      font-variant-ligatures: none;
     }
     .raw-tok { color: ${v.rawTok}; font-weight: 700; }
     .raw-dim { color: ${v.rawDim}; font-weight: 600; }
@@ -317,10 +337,14 @@ function renderOg(v) {
       border-radius: 10px;
       font-size: 24px;
       color: ${v.afterText};
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .math-box .katex-display { margin: 0; }
     .doc-pills {
       display: flex;
+      justify-content: center;
       gap: 10px;
       margin-top: auto;
       padding-top: 14px;
@@ -370,14 +394,14 @@ function renderOg(v) {
     <div class="stage">
       <div class="card card-before">
         <div class="kicker kicker-before">Before · Raw AI Markdown</div>
-        <div class="raw-box">
-          <div><span class="raw-tok">##</span> Q4 Summary</div>
-          <div><span class="raw-tok">**</span>Total:<span class="raw-tok">**</span> €1,520K</div>
-          <div><span class="raw-tok">|</span> Region <span class="raw-tok">|</span> Sales <span class="raw-tok">|</span></div>
-          <div><span class="raw-dim">|--------|-------|</span></div>
-          <div>| Europe | €890K |</div>
-          <div>| APAC   | €630K |</div>
-          <div><span class="raw-tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="raw-tok">$$</span></div>
+        <div class="card-body">
+          <div class="raw-box"><pre class="code-inner"><span class="raw-tok">##</span> Q4 Summary
+<span class="raw-tok">**</span>Total:<span class="raw-tok">**</span> €1,520K
+<span class="raw-tok">|</span> Region <span class="raw-tok">|</span> Sales <span class="raw-tok">|</span>
+<span class="raw-dim">|--------|-------|</span>
+| Europe | €890K |
+| APAC   | €630K |
+<span class="raw-tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="raw-tok">$$</span></pre></div>
         </div>
       </div>
 
@@ -388,18 +412,20 @@ function renderOg(v) {
 
       <div class="card card-after">
         <div class="kicker kicker-after"><span class="ruby-dot"></span><span>After · Clean Document</span></div>
-        <div class="doc-title">Q4 Summary</div>
-        <div class="doc-sub"><strong>Total:</strong> €1,520K</div>
-        <table class="doc-table">
-          <thead>
-            <tr><th>Region</th><th class="num">Sales</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Europe</td><td class="num">€890K</td></tr>
-            <tr><td>APAC</td><td class="num">€630K</td></tr>
-          </tbody>
-        </table>
-        <div class="math-box">${formulaHtml}</div>
+        <div class="card-body">
+          <div class="doc-title">Q4 Summary</div>
+          <div class="doc-sub"><strong>Total:</strong> €1,520K</div>
+          <table class="doc-table">
+            <thead>
+              <tr><th>Region</th><th class="num">Sales</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Europe</td><td class="num">€890K</td></tr>
+              <tr><td>APAC</td><td class="num">€630K</td></tr>
+            </tbody>
+          </table>
+          <div class="math-box">${formulaHtml}</div>
+        </div>
         <div class="doc-pills">
           <span class="pill pill-dark">Google Docs</span>
           <span class="pill">Word (.docx)</span>

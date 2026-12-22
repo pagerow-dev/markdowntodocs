@@ -70,16 +70,16 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
       const expectedLightFile = expectedFile.replace(/\.png$/, '-light.png');
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222c`);
-      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222c`);
+      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222d`);
+      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222d`);
       expect(usedOnPages.has(expectedFile)).toBe(false);
       usedOnPages.add(expectedFile);
     }
     expect(usedOnPages.size).toBe(11);
 
     const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222c"/g)].map((m) => m[1]);
-    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222c"/g)].map((m) => m[1]);
+    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222d"/g)].map((m) => m[1]);
+    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222d"/g)].map((m) => m[1]);
     expect(darkThumbs.length).toBe(11);
     expect(lightThumbs.length).toBe(11);
     expect(new Set(darkThumbs).size).toBe(11);
@@ -152,8 +152,8 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
     expect(indexHtml).toContain('Clean rows keeping Cyrillic &amp; accents');
     expect(indexHtml).toContain('Paste cleanly into Gmail, Notion &amp; Slack');
-    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222c');
-    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222c');
+    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222d');
+    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222d');
 
     const allHtml = [
       'index.html',
@@ -168,7 +168,7 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       const localImgs = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
       for (const src of localImgs) {
         if (src.startsWith('http') || src.startsWith('data:')) continue;
-        expect(src, `${rel} img missing ?v=20261222c: ${src}`).toContain('?v=20261222c');
+        expect(src, `${rel} img missing ?v=20261222d: ${src}`).toContain('?v=20261222d');
       }
       const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
       expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');
@@ -188,14 +188,14 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(landingCss).toContain('border: 1px solid #334155;');
     expect(webCss).toContain('.btn-chrome-soon');
     expect(webCss).toContain('border: 1px solid #334155;');
-    expect(landingCss).toContain('border: 1.5px solid #B8AEA0;');
-    expect(webCss).toContain('border: 1.5px solid #B8AEA0;');
+    expect(landingCss).toContain('border: 1px solid #DDD7CC;');
+    expect(webCss).toContain('border: 1px solid #DDD7CC;');
     expect(landingCss).toContain('.tool-card:focus-visible');
-    expect(landingCss).toContain('outline: 1.5px solid #64748B;');
+    expect(landingCss).toContain('outline: 1px solid #94A3B8;');
     expect(landingCss).toContain('#CBD5E1');
     expect(landingCss).toContain("[data-theme='dark'] .tool-card:hover .tool-card-top strong");
     expect(webCss).toContain('.tool-card:focus-visible');
-    expect(webCss).toContain('outline: 1.5px solid #64748B;');
+    expect(webCss).toContain('outline: 1px solid #94A3B8;');
     expect(webCss).toContain('#CBD5E1');
     expect(webCss).toContain("[data-theme='dark'] .tool-card:hover .tool-card-top strong");
 
@@ -242,6 +242,18 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(ogScript).not.toContain('#EEF1F5');
     expect(ogScript).not.toContain('#E2E6EC');
     expect(ogScript).not.toContain('#ECEFF3');
+    expect(visualScript).toContain('1px solid #D5CEC2');
+    expect(visualScript).toContain('1px solid #DDD7CC');
+    expect(visualScript).toContain('1px solid #CFC8BC');
+    expect(visualScript).toContain('justify-content: center;');
+    expect(visualScript).not.toContain('2px solid #1C1C1B');
+    expect(visualScript).not.toContain('2px solid #8A8175');
+    expect(ogScript).toContain('1px solid #D5CEC2');
+    expect(ogScript).toContain('1px solid #DDD7CC');
+    expect(ogScript).toContain('1px solid #CFC8BC');
+    expect(ogScript).toContain('justify-content: center;');
+    expect(ogScript).not.toContain('2px solid #1C1C1B');
+    expect(ogScript).not.toContain('2px solid #8A8175');
     for (const ogFile of ['og-markdowntodocs-1200x630.png', 'og-markdowntodocs-light-1200x630.png']) {
       const full = path.join(DOCS, 'assets', ogFile);
       expect(fs.existsSync(full), ogFile).toBe(true);

@@ -129,9 +129,13 @@ const THEMES = {
     noteTitle: '#FFFFFF',
     noteSub: '#CBD5E1',
     diagStroke: '#0F172A',
-    diagMidFill: '#F1F5F9',
+    diagNodeStrokeWidth: '2.5',
+    diagArrowWidth: '3',
+    diagZoomNodeStrokeWidth: '3',
+    diagZoomArrowWidth: '5',
     diagLblBg: '#F1F5F9',
     diagLblBorder: '#CBD5E1',
+    diagLblStrokeWidth: '1.5',
     diagLblColor: '#0F172A',
     svgZoomBorder: '2px solid #0F172A',
     excelBorder: '2px solid #94A3B8',
@@ -148,15 +152,15 @@ const THEMES = {
     canvas: '#F6F2EB',
     titleColor: '#111111',
     rubricBg: '#FFFFFF',
-    rubricBorder: '1.5px solid #6B655D',
+    rubricBorder: '1px solid #CFC8BC',
     rubricColor: '#111111',
     beforeBg: '#EAE3D6',
-    beforeBorder: '2px solid #8A8175',
+    beforeBorder: '1px solid #D5CEC2',
     beforeText: '#111111',
     kickerBefore: '#27272A',
     kickerBeforeWeight: 800,
     rawBg: '#FFFFFF',
-    rawBorder: '1.5px solid #B5ACA0',
+    rawBorder: '1px solid #DDD7CC',
     rawText: '#111111',
     tok: '#C62828',
     dim: '#6B655D',
@@ -164,42 +168,46 @@ const THEMES = {
     arrowLblColor: '#111111',
     arrowLblSize: 16,
     afterBg: '#FFFFFF',
-    afterBorder: '2px solid #1C1C1B',
+    afterBorder: '1px solid #D5CEC2',
     afterText: '#0A0A0A',
     kickerAfter: '#111111',
-    footDivider: '1.5px solid #B5ACA0',
-    tableOuterBorder: '1.5px solid #78716C',
+    footDivider: 'none',
+    tableOuterBorder: '1px solid #DCD6CC',
     thBg: '#EDE7DC',
     thColor: '#0A0A0A',
-    thBorderBottom: '1.5px solid #78716C',
-    tdBorderBottom: '1px solid #B5ACA0',
+    thBorderBottom: '1px solid #B8B0A3',
+    tdBorderBottom: '1px solid #DCD6CC',
     tdColor: '#0A0A0A',
     mathBg: '#FAF8F5',
-    mathBorder: '1.5px solid #8A8175',
-    mathEditBorder: '2px solid #1C1C1B',
+    mathBorder: '1px solid #CFC8BC',
+    mathEditBorder: '1px solid #CFC8BC',
     innerSheetBg: '#FAF8F5',
-    innerSheetBorder: '1.5px solid #8A8175',
-    printSheetBorder: '1.5px solid #B5ACA0',
-    printDash: '2.5px dashed #C62828',
+    innerSheetBorder: '1px solid #DDD7CC',
+    printSheetBorder: '1px solid #DDD7CC',
+    printDash: '2px dashed #C62828',
     pillBg: '#FFFFFF',
-    pillBorder: '1.5px solid #6B655D',
+    pillBorder: '1px solid #CFC8BC',
     pillColor: '#111111',
     firstPillBg: '#1C1C1B',
-    firstPillBorder: '1.5px solid #1C1C1B',
+    firstPillBorder: '1px solid #1C1C1B',
     firstPillColor: '#FFFFFF',
     darkPillBg: '#1C1C1B',
-    darkPillBorder: '1.5px solid #1C1C1B',
+    darkPillBorder: '1px solid #1C1C1B',
     darkPillColor: '#FFFFFF',
     noteTitle: '#111111',
     noteSub: '#27272A',
-    diagStroke: '#1C1C1B',
-    diagMidFill: '#F5F1E9',
+    diagStroke: '#4A4640',
+    diagNodeStrokeWidth: '1.5',
+    diagArrowWidth: '2',
+    diagZoomNodeStrokeWidth: '2',
+    diagZoomArrowWidth: '3.5',
     diagLblBg: '#FFFFFF',
-    diagLblBorder: '#78716C',
+    diagLblBorder: '#CFC8BC',
+    diagLblStrokeWidth: '1',
     diagLblColor: '#111111',
-    svgZoomBorder: '2px solid #1C1C1B',
-    excelBorder: '2px solid #9F9789',
-    excelCellBorder: '1.5px solid #9F9789',
+    svgZoomBorder: '1px solid #CFC8BC',
+    excelBorder: '1px solid #C9C1B4',
+    excelCellBorder: '1px solid #D5CEC2',
     excelThBg: '#EAE3D6',
     excelThColor: '#111111',
     excelRhBg: '#F5F1E9',
@@ -284,7 +292,7 @@ function renderFrame(guide, mode) {
     .card {
       flex: 1;
       border-radius: 18px;
-      padding: 24px 26px;
+      padding: 24px 28px;
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -333,11 +341,12 @@ function renderFrame(guide, mode) {
       min-height: 0;
     }
     .foot-after {
-      margin-top: 18px;
+      margin-top: auto;
       padding-top: 14px;
-      border-top: ${th.footDivider};
+      border-top: none;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       flex-wrap: nowrap;
     }
@@ -368,16 +377,30 @@ function renderFrame(guide, mode) {
       white-space: nowrap;
     }
     .raw-box {
+      width: 100%;
+      box-sizing: border-box;
       background: ${th.rawBg};
       border: ${th.rawBorder};
       border-radius: 12px;
-      padding: 22px 22px;
+      padding: 24px 28px;
       font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
       font-size: 24px;
       font-weight: 600;
       line-height: 1.58;
       color: ${th.rawText};
-      white-space: pre-wrap;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-variant-ligatures: none;
+    }
+    .code-inner {
+      display: inline-block;
+      margin: 0;
+      text-align: left;
+      white-space: pre;
+      font: inherit;
+      color: inherit;
+      font-variant-ligatures: none;
     }
     .tok { color: ${th.tok}; font-weight: 700; }
     .dim { color: ${th.dim}; font-weight: ${th.dimWeight}; }
@@ -433,6 +456,9 @@ function renderFrame(guide, mode) {
       border: ${th.mathBorder};
       color: ${th.afterText};
       font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .math-box-edit {
       background: ${th.mathBg};
@@ -543,13 +569,13 @@ const GUIDES = [
     title: 'Markdown to Google Docs',
     arrowLabel: 'Copy',
     leftKicker: 'Before · Raw Markdown',
-    leftBody: `<div class="raw-box" style="font-size:19.5px;line-height:1.54;"><span class="tok">##</span> Q4 Sales
+    leftBody: `<div class="raw-box" style="font-size:19.5px;line-height:1.54;"><pre class="code-inner"><span class="tok">##</span> Q4 Sales
 <span class="tok">**</span>Total:<span class="tok">**</span> €120K
 <span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span>
 <span class="dim">|---------|------|</span>
 | Celje   | 007  |
 | München | 042  |
-<span class="tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="tok">$$</span></div>`,
+<span class="tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="tok">$$</span></pre></div>`,
     rightKicker: 'After · Google Docs',
     rightBody: `<div class="doc-h">Q4 Sales</div>
 <div class="doc-p"><strong>Total:</strong> €120K</div>
@@ -569,17 +595,17 @@ const GUIDES = [
     title: 'Editable Math in Word',
     arrowLabel: 'Export',
     leftKicker: 'Before · LaTeX Formula',
-    leftBody: `<div class="raw-box" style="font-size:19px;letter-spacing:-0.02em;padding:20px 14px;line-height:1.62;"><span class="tok">##</span> Std Dev
+    leftBody: `<div class="raw-box" style="font-size:17.5px;letter-spacing:-0.015em;padding:24px 22px;line-height:1.62;"><pre class="code-inner"><span class="tok">##</span> Std Dev
 
 <span class="tok">$$</span>\\sigma = \\sqrt{\\frac{\\Sigma}{N}}<span class="tok">$$</span>
 
 <span class="tok">|</span> Metric <span class="tok">|</span> Value <span class="tok">|</span>
 <span class="dim">|--------|-------|</span>
-| Mean   | 98.4  |</div>`,
+| Mean   | 98.4  |</pre></div>`,
     rightKicker: 'After · Word (.docx)',
     rightBody: `<div class="doc-h">Std Dev</div>
 <div class="math-box math-box-edit">${mathTex('\\sigma = \\sqrt{\\frac{\\Sigma}{N}}')}</div>
-<div style="margin:14px 0;"><span class="pill-dark">✓ Editable in Word</span></div>
+<div style="display:flex;justify-content:center;align-self:center;margin:10px auto 14px;"><span class="pill-dark">✓ Editable in Word</span></div>
 <table class="doc-table">
   <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
   <tbody>
@@ -650,22 +676,22 @@ const GUIDES = [
     title: 'Mermaid Code to Crisp PNG',
     arrowLabel: 'Render',
     leftKicker: 'Before · Mermaid Code',
-    leftBody: `<div class="raw-box" style="font-size:23px;"><span class="tok">flowchart LR</span>
+    leftBody: `<div class="raw-box" style="font-size:22px;"><pre class="code-inner"><span class="tok">flowchart LR</span>
   A[Draft] <span class="tok">--&gt;</span> B[Review]
-  B <span class="tok">--&gt;</span> C[Publish]</div>`,
+  B <span class="tok">--&gt;</span> C[Publish]</pre></div>`,
     rightKicker: 'After · Crisp PNG',
     rightBody: (th) => `<div style="background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:30px 14px;">
   <svg viewBox="0 0 470 124" width="100%" height="124" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="arrPng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${th.diagStroke}"/></marker></defs>
-    <line x1="118" y1="74" x2="174" y2="74" stroke="${th.diagStroke}" stroke-width="3" marker-end="url(#arrPng)"/>
-    <rect x="121" y="26" width="54" height="28" rx="6" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="1.5"/>
+    <line x1="118" y1="74" x2="174" y2="74" stroke="${th.diagStroke}" stroke-width="${th.diagArrowWidth}" marker-end="url(#arrPng)"/>
+    <rect x="121" y="26" width="54" height="28" rx="6" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="${th.diagLblStrokeWidth}"/>
     <text x="148" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="${th.diagLblColor}" font-family="sans-serif">Edit</text>
-    <line x1="296" y1="74" x2="352" y2="74" stroke="${th.diagStroke}" stroke-width="3" marker-end="url(#arrPng)"/>
-    <rect x="299" y="26" width="54" height="28" rx="6" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="1.5"/>
+    <line x1="296" y1="74" x2="352" y2="74" stroke="${th.diagStroke}" stroke-width="${th.diagArrowWidth}" marker-end="url(#arrPng)"/>
+    <rect x="299" y="26" width="54" height="28" rx="6" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="${th.diagLblStrokeWidth}"/>
     <text x="326" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="${th.diagLblColor}" font-family="sans-serif">OK</text>
-    <rect x="6" y="44" width="110" height="60" rx="12" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="2.5"/>
+    <rect x="6" y="44" width="110" height="60" rx="12" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="${th.diagNodeStrokeWidth}"/>
     <text x="61" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Draft</text>
-    <rect x="178" y="44" width="116" height="60" rx="12" fill="${th.diagMidFill}" stroke="${th.diagStroke}" stroke-width="2.5"/>
+    <rect x="178" y="44" width="116" height="60" rx="12" fill="${th.diagMidFill}" stroke="${th.diagStroke}" stroke-width="${th.diagNodeStrokeWidth}"/>
     <text x="236" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Review</text>
     <rect x="356" y="44" width="108" height="60" rx="12" fill="#C62828"/>
     <text x="410" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF" font-family="sans-serif">Publish</text>
@@ -679,18 +705,18 @@ const GUIDES = [
     title: 'Sharp SVG at 400% Zoom',
     arrowLabel: 'Export',
     leftKicker: 'Before · Mermaid Code',
-    leftBody: `<div class="raw-box" style="font-size:21px;"><span class="tok">flowchart LR</span>
+    leftBody: `<div class="raw-box" style="font-size:20px;"><pre class="code-inner"><span class="tok">flowchart LR</span>
   A[User]<span class="tok">--&gt;|</span>Click<span class="tok">|</span>B[Studio]
-  B<span class="tok">--&gt;|</span>Export<span class="tok">|</span>C[SVG]</div>`,
+  B<span class="tok">--&gt;|</span>Export<span class="tok">|</span>C[SVG]</pre></div>`,
     rightKicker: 'After · 400% Zoom SVG',
     rightBody: (th) => `<div style="border:${th.svgZoomBorder};border-radius:14px;background:${th.innerSheetBg};padding:24px 20px;text-align:center;">
   <div style="margin-bottom:14px;"><span class="pill-dark">400% ZOOM</span></div>
   <svg viewBox="0 0 360 116" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="arrSvg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${th.diagStroke}"/></marker></defs>
-    <rect x="142" y="6" width="76" height="30" rx="7" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="1.5"/>
+    <rect x="142" y="6" width="76" height="30" rx="7" fill="${th.diagLblBg}" stroke="${th.diagLblBorder}" stroke-width="${th.diagLblStrokeWidth}"/>
     <text x="180" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="${th.diagLblColor}" font-family="sans-serif">Export</text>
-    <line x1="142" y1="68" x2="210" y2="68" stroke="${th.diagStroke}" stroke-width="5" marker-end="url(#arrSvg)"/>
-    <rect x="6" y="34" width="134" height="68" rx="14" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="3"/>
+    <line x1="142" y1="68" x2="210" y2="68" stroke="${th.diagStroke}" stroke-width="${th.diagZoomArrowWidth}" marker-end="url(#arrSvg)"/>
+    <rect x="6" y="34" width="134" height="68" rx="14" fill="#FFFFFF" stroke="${th.diagStroke}" stroke-width="${th.diagZoomNodeStrokeWidth}"/>
     <text x="73" y="77" text-anchor="middle" font-size="25" font-weight="800" fill="${th.afterText}" font-family="sans-serif">Studio</text>
     <rect x="218" y="34" width="136" height="68" rx="14" fill="#C62828"/>
     <text x="286" y="77" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SVG</text>
@@ -705,10 +731,10 @@ const GUIDES = [
     title: 'Clean Text for Apps',
     arrowLabel: 'Copy',
     leftKicker: 'Before · Raw Markdown',
-    leftBody: `<div class="raw-box"><span class="tok">##</span> Update
+    leftBody: `<div class="raw-box"><pre class="code-inner"><span class="tok">##</span> Update
 <span class="tok">**</span>Ready<span class="tok">**</span> for launch
 <span class="tok">- [x]</span> Clean table
-<span class="tok">- [x]</span> Sharp math</div>`,
+<span class="tok">- [x]</span> Sharp math</pre></div>`,
     rightKicker: 'After · Gmail / Notion',
     rightBody: (th) => `<div style="background:${th.innerSheetBg};border:${th.innerSheetBorder};border-radius:12px;padding:24px 26px;">
   <div class="doc-h">Update</div>
@@ -726,14 +752,14 @@ const GUIDES = [
     title: 'Safe HTML for Any Blog',
     arrowLabel: 'Export',
     leftKicker: 'Before · Markdown',
-    leftBody: `<div class="raw-box"><span class="tok">##</span> Release Notes
+    leftBody: `<div class="raw-box"><pre class="code-inner"><span class="tok">##</span> Release Notes
 
 Visit [Docs](url)
-<span class="tok">**</span>Fast<span class="tok">**</span> &amp; local</div>`,
+<span class="tok">**</span>Fast<span class="tok">**</span> &amp; local</pre></div>`,
     rightKicker: 'After · Safe HTML',
-    rightBody: (th) => `<div class="raw-box" style="background:${th.innerSheetBg};border:${th.innerSheetBorder};color:${th.htmlCodeColor};font-size:16.5px;padding:22px 18px;line-height:1.78;">&lt;<span style="color:#C62828;font-weight:800;">h2</span>&gt;Release Notes&lt;/<span style="color:#C62828;font-weight:800;">h2</span>&gt;
+    rightBody: (th) => `<div class="raw-box" style="background:${th.innerSheetBg};border:${th.innerSheetBorder};color:${th.htmlCodeColor};font-size:15px;padding:24px 24px;line-height:1.82;"><pre class="code-inner">&lt;<span style="color:#C62828;font-weight:800;">h2</span>&gt;Release Notes&lt;/<span style="color:#C62828;font-weight:800;">h2</span>&gt;
 &lt;<span style="color:#C62828;font-weight:800;">p</span>&gt;Visit &lt;<span style="color:#C62828;font-weight:800;">a</span> href="..."&gt;Docs&lt;/<span style="color:#C62828;font-weight:800;">a</span>&gt;&lt;/<span style="color:#C62828;font-weight:800;">p</span>&gt;
-&lt;<span style="color:#C62828;font-weight:800;">p</span>&gt;&lt;<span style="color:#C62828;font-weight:800;">strong</span>&gt;Fast&lt;/<span style="color:#C62828;font-weight:800;">strong</span>&gt; &amp;amp; local&lt;/<span style="color:#C62828;font-weight:800;">p</span>&gt;</div>`,
+&lt;<span style="color:#C62828;font-weight:800;">p</span>&gt;&lt;<span style="color:#C62828;font-weight:800;">strong</span>&gt;Fast&lt;/<span style="color:#C62828;font-weight:800;">strong</span>&gt; &amp;amp; local&lt;/<span style="color:#C62828;font-weight:800;">p</span>&gt;</pre></div>`,
     rightFoot: `<span class="pill">No &lt;script&gt;</span><span class="pill">CMS Ready</span>`,
   },
   {
@@ -742,10 +768,10 @@ Visit [Docs](url)
     title: 'Tables to Real Cells',
     arrowLabel: 'Copy',
     leftKicker: 'Before · Pipe Table',
-    leftBody: `<div class="raw-box"><span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span>
+    leftBody: `<div class="raw-box"><pre class="code-inner"><span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span>
 <span class="dim">|---------|------|</span>
 | München | 007  |
-| Celje   | 042  |</div>`,
+| Celje   | 042  |</pre></div>`,
     rightKicker: 'After · Excel & Sheets',
     rightBody: `<table class="excel-grid">
   <thead><tr><th class="rh"></th><th>A</th><th>B</th></tr></thead>
@@ -763,12 +789,12 @@ Visit [Docs](url)
     title: 'ChatGPT to Google Docs',
     arrowLabel: 'Paste AI',
     leftKicker: 'Before · ChatGPT Reply',
-    leftBody: `<div class="raw-box" style="font-size:20px;line-height:1.56;"><span class="tok">###</span> Summary <span class="tok">[1]</span>
+    leftBody: `<div class="raw-box" style="font-size:20px;line-height:1.56;"><pre class="code-inner"><span class="tok">###</span> Summary <span class="tok">[1]</span>
 <span class="tok">- **</span>Growth:<span class="tok">**</span> +24% <span class="tok">[2]</span>
 <span class="tok">|</span> Region <span class="tok">|</span> Share <span class="tok">|</span>
 <span class="dim">|--------|-------|</span>
 | EU     | 54%   |
-| US     | 46%   |</div>`,
+| US     | 46%   |</pre></div>`,
     rightKicker: 'After · Google Docs',
     rightBody: `<div class="doc-h">Summary</div>
 <div class="doc-p">• <strong>Growth:</strong> +24%</div>
@@ -788,15 +814,15 @@ Visit [Docs](url)
     titleSize: 36,
     arrowLabel: 'Export',
     leftKicker: 'Before · Bracket Math',
-    leftBody: `<div class="raw-box"><span class="tok">##</span> Error Bound
+    leftBody: `<div class="raw-box" style="font-size:21px;padding:24px 26px;"><pre class="code-inner"><span class="tok">##</span> Error Bound
 
 <span class="tok">\\[</span>
 E = \\sum_{k=1}^{M} \\alpha_k
-<span class="tok">\\]</span></div>`,
+<span class="tok">\\]</span></pre></div>`,
     rightKicker: 'After · Word (.docx)',
     rightBody: `<div class="doc-h">Error Bound</div>
 <div class="math-box math-box-edit">${mathTex('E = \\sum_{k=1}^{M} \\alpha_k')}</div>
-<div style="margin-top:18px;"><span class="pill-dark">✓ Editable in Word</span></div>`,
+<div style="display:flex;justify-content:center;align-self:center;margin:10px auto 14px;"><span class="pill-dark">✓ Editable in Word</span></div>`,
     rightFoot: `<span class="pill">Word (.docx)</span><span class="pill">DeepSeek · Kimi</span>`,
   },
 ];
