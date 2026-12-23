@@ -2658,3 +2658,23 @@ table.landing-cmp code {
     display: none !important;
   }
 }
+
+/* Responsive <picture> wrappers for Light/Dark showcase & guide thumbnails */
+picture.guide-img-light,
+picture.guide-img-dark {
+  width: 100%;
+}
+picture.guide-img-light > img,
+picture.guide-img-dark > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+picture.guide-img-light { display: block; }
+picture.guide-img-dark { display: none; }
+[data-theme="dark"] picture.guide-img-light { display: none; }
+[data-theme="dark"] picture.guide-img-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) picture.guide-img-light { display: none; }
+  :root:not([data-theme="light"]) picture.guide-img-dark { display: block; }
+}

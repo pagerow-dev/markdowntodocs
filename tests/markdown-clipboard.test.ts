@@ -364,4 +364,11 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
     ]);
     expect(breaks).toEqual([852]);
   });
+
+  it('adds aria-label and tabindex="-1" to disabled task-list checkboxes', () => {
+    const html = renderMarkdownToHtml('- [x] Done item\n- [ ] Open item');
+    expect(html).toContain('aria-label="Completed task"');
+    expect(html).toContain('aria-label="Incomplete task"');
+    expect((html.match(/tabindex="-1"/g) || []).length).toBe(2);
+  });
 });

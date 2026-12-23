@@ -1,5 +1,12 @@
-import mermaid from 'mermaid';
 import { normalizeMermaidSyntax } from '../ai-cleaner';
+
+let mermaidLoader: Promise<typeof import('mermaid')['default']> | null = null;
+async function getMermaid() {
+  if (!mermaidLoader) {
+    mermaidLoader = import('mermaid').then((m) => m.default);
+  }
+  return mermaidLoader;
+}
 
 export interface RasterizedMedia {
   dataUrl: string;
@@ -146,6 +153,7 @@ export async function renderMermaidToSvg(
 
   const task = mermaidQueue.then(async () => {
     try {
+      const mermaid = await getMermaid();
       if (!mermaidInitialized) {
         mermaid.initialize({
           startOnLoad: false,

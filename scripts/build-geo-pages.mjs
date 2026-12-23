@@ -1315,26 +1315,43 @@ fs.writeFileSync(
   'utf8'
 );
 
-// Bundle full-width extension Studio into docs/assets/studio-web.js + studio-web.css
+// Bundle full-width extension Studio as code-split ES modules into docs/assets/studio-web.js + chunks/ + studio-web.css
+const docsChunksDir = path.join(DOCS_ASSETS, 'chunks');
+if (fs.existsSync(docsChunksDir)) {
+  fs.rmSync(docsChunksDir, { recursive: true, force: true });
+}
+for (const entry of fs.readdirSync(DOCS_ASSETS)) {
+  if (entry.endsWith('.map')) {
+    fs.unlinkSync(path.join(DOCS_ASSETS, entry));
+  }
+}
+
 await viteBuild({
   root: ROOT,
+  base: './',
   publicDir: false,
   build: {
+    target: 'es2022',
     outDir: DOCS_ASSETS,
     emptyOutDir: false,
     minify: 'esbuild',
-    sourcemap: false,
+    sourcemap: true,
     cssCodeSplit: false,
-    lib: {
-      entry: path.join(ROOT, 'src', 'web-studio-entry.ts'),
-      name: 'MarkdownDocsStudioWeb',
-      formats: ['iife'],
-      fileName: () => 'studio-web.js',
-      cssFileName: 'studio-web',
-    },
     rollupOptions: {
+      input: {
+        'studio-web': path.join(ROOT, 'src', 'web-studio-entry.ts'),
+      },
       output: {
-        inlineDynamicImports: true,
+        format: 'es',
+        entryFileNames: 'studio-web.js',
+        chunkFileNames: 'chunks/[name]-[hash].js',
+        assetFileNames: (assetInfo) => {
+          const names = assetInfo.names || (assetInfo.name ? [assetInfo.name] : []);
+          if (names.some((n) => n.endsWith('.css'))) {
+            return 'studio-web.css';
+          }
+          return 'chunks/[name]-[hash][extname]';
+        },
       },
     },
   },

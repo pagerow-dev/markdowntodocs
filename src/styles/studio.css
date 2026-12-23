@@ -249,7 +249,7 @@ body {
   display: inline-flex !important;
   align-items: center;
   gap: 7px;
-  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-tier2:hover:not(:disabled) {
@@ -313,7 +313,7 @@ body {
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-tier3:hover:not(:disabled) {
@@ -545,7 +545,7 @@ body {
   box-shadow: 0 1px 1px rgba(28, 28, 27, 0.03);
   font-weight: 600;
   color: #1C1C1B;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-key-action {
@@ -554,7 +554,7 @@ body {
   box-shadow: none;
   font-weight: 600;
   color: #1C1C1B;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-key-paste svg {
@@ -801,7 +801,7 @@ body {
   cursor: pointer;
   white-space: normal;
   text-align: center;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .popover-seg-btn:hover {
@@ -898,7 +898,7 @@ body {
   background-color: #F3F1EC;
   border: 1px solid #DEDBD3;
   color: #1C1C1B;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-share-neutral:hover:not(:disabled),
@@ -1392,7 +1392,7 @@ body {
   flex-direction: row;
   align-items: center;
   gap: 10px;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .sample-preset-item:hover {
@@ -1586,7 +1586,7 @@ body {
   flex-direction: row;
   align-items: center;
   gap: 10px;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .quick-style-item:hover {
@@ -1794,7 +1794,7 @@ body {
   gap: 5px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .capsule-btn:hover {
@@ -1885,7 +1885,7 @@ body {
   gap: 6px;
   cursor: pointer;
   min-width: 0;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .custom-select-trigger:hover {
@@ -1980,7 +1980,7 @@ body {
   white-space: nowrap;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .custom-select-option:hover,
@@ -2089,7 +2089,7 @@ body {
   justify-content: space-between;
   gap: 8px;
   text-align: left;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .font-option-item {
@@ -2174,7 +2174,7 @@ body {
   color: #575550 !important;
   gap: 6px;
   padding: 0 9px;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-sync-ctrl:hover:not(:disabled) {
@@ -2189,7 +2189,7 @@ body {
   border-radius: 50%;
   background-color: #B5B2A8;
   flex-shrink: 0;
-  transition: background-color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-sync-ctrl.btn-toggle-active {
@@ -2306,7 +2306,7 @@ body {
   box-shadow: none !important;
   font-weight: 500;
   color: var(--text-primary);
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .more-action-btn.more-action-stacked,
@@ -2356,7 +2356,7 @@ body {
   background-color: var(--bg-toolbar);
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .btn-reset-page-style:hover {
@@ -2413,7 +2413,7 @@ body {
 }
 
 .more-menu-popover .share-social-grid a {
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .more-menu-popover .share-social-grid a:hover,
@@ -2445,7 +2445,7 @@ body {
   border: 1px solid transparent;
   background-color: transparent;
   text-decoration: none;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
 .studio-tool-item:hover,

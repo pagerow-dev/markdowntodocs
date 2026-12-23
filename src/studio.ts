@@ -19,7 +19,6 @@ import {
 } from './ai-cleaner';
 import { CWS_COMING_SOON_MESSAGE, CWS_EXTENSION_URL } from './config/extension';
 import { copyRichTextToClipboard } from './clipboard-html';
-import { downloadDocxWithMedia } from './docx-export';
 import {
   copyPngBytesToClipboard,
   downloadDataUrl,
@@ -246,6 +245,7 @@ let draftTimer: number | undefined;
 let autoCopyTimer: number | undefined;
 let previewRenderTimer: number | null = null;
 let mermaidPreviewGen = 0;
+let initialMermaidHydrationDone = false;
 let currentSheetScale = 1;
 let currentExportScale: 2 | 3 = 2;
 
@@ -1269,7 +1269,19 @@ function renderPreview(): void {
   docStatsEl.title = `${stats.words} words · ${stats.readingMinutes} min read`;
   filenameEl.textContent = currentFilename;
   filenameEl.title = currentFilename;
-  void hydrateMermaidPreview(md);
+  if (isWebHub && !initialMermaidHydrationDone) {
+    initialMermaidHydrationDone = true;
+    const schedule = () => {
+      void hydrateMermaidPreview(md);
+    };
+    if (typeof window !== 'undefined' && typeof (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback === 'function') {
+      (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(schedule, { timeout: 1200 });
+    } else {
+      window.setTimeout(schedule, 150);
+    }
+  } else {
+    void hydrateMermaidPreview(md);
+  }
   if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
     window.requestAnimationFrame(() => {
       applySheetAutoFit();
@@ -3443,6 +3455,7 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
     openLicenseModal();
     return;
   }
+  const { downloadDocxWithMedia } = await import('./docx-export');
   await downloadDocxWithMedia(textarea.value, {
     filename: currentFilename,
     title: activeDocTitle || undefined,

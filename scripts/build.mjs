@@ -19,6 +19,7 @@ await build({
     charset: 'ascii',
   },
   build: {
+    target: 'es2022',
     outDir: 'dist',
     emptyOutDir: true,
     minify: 'esbuild',
@@ -47,6 +48,7 @@ await build({
     charset: 'ascii',
   },
   build: {
+    target: 'es2022',
     outDir: 'dist',
     emptyOutDir: false,
     minify: 'esbuild',

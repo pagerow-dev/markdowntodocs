@@ -320,6 +320,7 @@ export function sanitizeRenderedHtml(
       'xmlns',
       'display',
       'aria-label',
+      'tabindex',
       'align',
       'style',
       'data-mermaid-index',
@@ -327,6 +328,20 @@ export function sanitizeRenderedHtml(
     FORBID_TAGS: STRICT_FORBID_TAGS,
     FORBID_ATTR: STRICT_FORBID_ATTR,
     ALLOWED_URI_REGEXP: STRICT_ALLOWED_URI_REGEXP,
+  });
+}
+
+function addTaskCheckboxAccessibility(html: string): string {
+  return html.replace(/<input\b([^>]*\btype=["']checkbox["'][^>]*)>/gi, (_full, attrs: string) => {
+    let nextAttrs = attrs;
+    if (!/\baria-label=/i.test(nextAttrs)) {
+      const isChecked = /\bchecked\b/i.test(nextAttrs);
+      nextAttrs += ` aria-label="${isChecked ? 'Completed task' : 'Incomplete task'}"`;
+    }
+    if (!/\btabindex=/i.test(nextAttrs)) {
+      nextAttrs += ' tabindex="-1"';
+    }
+    return `<input${nextAttrs}>`;
   });
 }
 
@@ -367,6 +382,7 @@ export function renderMarkdownToHtml(
       `<div class="mermaid-block" data-mermaid-index="${mermaidIdx++}"><div class="mermaid-status">Rendering diagram…</div><pre class="mermaid-source"><code class="language-mermaid">${inner}</code></pre></div>`
   );
 
+  html = addTaskCheckboxAccessibility(html);
   return sanitizeRenderedHtml(html);
 }
 
