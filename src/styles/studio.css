@@ -5092,3 +5092,105 @@ select.select-ctrl::-ms-expand {
     padding: 1px 3px;
   }
 }
+
+/* Compact non-blocking draft protection bar (ephemeral demo / backup / save error) */
+.draft-safety-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #DCD6CC;
+  background-color: #F6F2EB;
+  color: #1C1C1B;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.draft-safety-bar.is-error {
+  border-bottom-color: #D6CEC0;
+  background-color: #F1ECE3;
+  color: #1C1C1B;
+}
+
+.draft-safety-text {
+  font-weight: 500;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.draft-safety-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.draft-safety-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #C9C3B8;
+  background-color: #FFFFFF;
+  color: #1C1C1B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.draft-safety-btn:hover {
+  background-color: #F1EFEA;
+}
+
+.draft-safety-btn-primary {
+  border-color: #991B1B;
+  color: #991B1B;
+}
+
+.draft-safety-btn-dismiss {
+  border-color: transparent;
+  background-color: transparent;
+  color: #575550;
+  padding: 0 7px;
+}
+
+.draft-safety-btn-dismiss:hover {
+  background-color: #EAE5DC;
+  color: #1C1C1B;
+}
+
+[data-theme='dark'] .draft-safety-bar,
+[data-theme='dark'] .draft-safety-bar.is-error {
+  border-bottom-color: #3E4756;
+  background-color: #232833;
+  color: #F3F4F6;
+}
+
+[data-theme='dark'] .draft-safety-btn {
+  border-color: #3E4756;
+  background-color: #1A1F28;
+  color: #F3F4F6;
+}
+
+[data-theme='dark'] .draft-safety-btn:hover {
+  background-color: #2A3342;
+}
+
+[data-theme='dark'] .draft-safety-btn-primary {
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .draft-safety-btn-dismiss {
+  border-color: transparent;
+  background-color: transparent;
+  color: #CBD5E1;
+}
+
+[data-theme='dark'] .draft-safety-btn-dismiss:hover {
+  background-color: #2A3342;
+  color: #FFFFFF;
+}

@@ -64,9 +64,18 @@ import {
   formatPdfButtonCaption,
 } from './lib/uiLabels';
 import {
+  createDraftBackup,
+  isKnownLegacySample,
+  LEGACY_BRAND_MARKER,
+  resolveDemoBoot,
   resolveInitialDraft,
+  sanitizeDownloadFilename,
   shouldProtectCurrentDraft,
+  stripDemoQueryParam,
   stripUtf8Bom,
+  UPDATED_BRAND_MARKER,
+  type DraftBackup,
+  type DraftBackupReason,
   type DraftSnapshot,
 } from './lib/draftUtils';
 import {
@@ -78,6 +87,7 @@ import {
   OFFICE_FONTS,
   PAGE_MARGINS,
   PAGE_SIZES,
+  persistStorageValues,
   QUICK_STYLES,
   resolveEffectiveTheme,
   setStorageValue,
@@ -233,7 +243,10 @@ let mmdActiveName = 'diagram';
 let currentFilename = 'q4-business-report.md';
 let currentStripSourceLinks = false;
 let draftIsMerged = false;
-let lastDraftBackup: DraftSnapshot | null = null;
+let isEphemeralDemoActive = false;
+let ephemeralSavedDraft: DraftSnapshot | null = null;
+let lastDraftBackup: DraftBackup | null = null;
+const draftSafetyBar = optEl<HTMLElement>('draft-safety-bar');
 let toastActionBtn: HTMLButtonElement | null = null;
 let toastActionHandler: (() => void) | null = null;
 let activeHeaderText = '';
@@ -1300,14 +1313,189 @@ function scheduleRenderPreview(delayMs = 150): void {
   }, delayMs);
 }
 
+function allBuiltInTemplates(): string[] {
+  return [
+    ...SAMPLE_PRESETS.map((p) => p.markdown),
+    ...Object.values(WEB_DEMO_TEMPLATES).map((t) => t.markdown),
+  ];
+}
+
+function downloadCurrentMarkdownFallback(): void {
+  downloadBlobText(
+    textarea.value,
+    sanitizeDownloadFilename(currentFilename),
+    'text/markdown;charset=utf-8'
+  );
+}
+
+function hideDraftSafetyBar(): void {
+  if (!draftSafetyBar) return;
+  draftSafetyBar.classList.add('hidden');
+  draftSafetyBar.classList.remove('is-error');
+  draftSafetyBar.innerHTML = '';
+}
+
+function showDraftSafetyBar(
+  message: string,
+  primaryLabel: string,
+  onPrimary: () => void,
+  isError = false
+): void {
+  if (!draftSafetyBar) return;
+  draftSafetyBar.innerHTML = '';
+  draftSafetyBar.classList.toggle('is-error', isError);
+
+  const textSpan = document.createElement('span');
+  textSpan.className = 'draft-safety-text';
+  textSpan.textContent = message;
+
+  const actions = document.createElement('div');
+  actions.className = 'draft-safety-actions';
+
+  const primaryBtn = document.createElement('button');
+  primaryBtn.type = 'button';
+  primaryBtn.className = 'draft-safety-btn draft-safety-btn-primary';
+  primaryBtn.textContent = primaryLabel;
+  primaryBtn.addEventListener('click', () => {
+    onPrimary();
+  });
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'draft-safety-btn draft-safety-btn-dismiss';
+  dismissBtn.textContent = 'Dismiss';
+  dismissBtn.setAttribute('aria-label', 'Dismiss notice');
+  dismissBtn.addEventListener('click', () => {
+    hideDraftSafetyBar();
+  });
+
+  actions.append(primaryBtn, dismissBtn);
+  draftSafetyBar.append(textSpan, actions);
+  draftSafetyBar.classList.remove('hidden');
+}
+
+function showEphemeralDemoBar(savedDraft: DraftSnapshot): void {
+  showDraftSafetyBar(
+    'Viewing demo preview — your saved draft is safe.',
+    'Restore my draft',
+    () => {
+      restoreDraftSnapshot(savedDraft);
+    }
+  );
+}
+
+function showDraftBackedUpBar(backup: DraftBackup): void {
+  showDraftSafetyBar('Draft backed up.', 'Restore my draft', () => {
+    restoreDraftSnapshot(backup);
+  });
+}
+
+function showStorageSaveErrorBar(): void {
+  showDraftSafetyBar(
+    'Could not save draft locally in browser storage.',
+    'Save .md',
+    () => {
+      downloadCurrentMarkdownFallback();
+    },
+    true
+  );
+}
+
+function restoreDraftSnapshot(snapshot?: DraftSnapshot | null): void {
+  const target = snapshot ?? lastDraftBackup;
+  if (!target) return;
+  isEphemeralDemoActive = false;
+  ephemeralSavedDraft = null;
+  lastDraftBackup = null;
+  textarea.value = target.markdown;
+  currentFilename = target.filename;
+  draftIsMerged = Boolean(target.isMerged);
+  activeHeaderText = '';
+  activeFooterText = '';
+  activeDocTitle = '';
+  const matchedPreset = SAMPLE_PRESETS.find((p) => p.markdown.trim() === textarea.value.trim());
+  syncActiveSamplePresetUi(matchedPreset?.id ?? null);
+  renderPreview();
+  resetDocumentScrollToTop();
+  hideDraftSafetyBar();
+  void saveDraftNow();
+  showToast(`Restored ${target.filename}`, 3500);
+}
+
+async function backupSnapshot(
+  snapshot: DraftSnapshot,
+  reason: DraftBackupReason
+): Promise<DraftBackup> {
+  const backup = createDraftBackup(snapshot, reason);
+  lastDraftBackup = backup;
+  showDraftBackedUpBar(backup);
+  const res = await persistStorageValues({ draftBackup: backup });
+  if (!res.ok) {
+    showStorageSaveErrorBar();
+  }
+  return backup;
+}
+
+function backupCurrentDraftBeforeReplace(reason: DraftBackupReason): DraftBackup | null {
+  if (isEphemeralDemoActive && ephemeralSavedDraft) {
+    const saved = ephemeralSavedDraft;
+    isEphemeralDemoActive = false;
+    ephemeralSavedDraft = null;
+    const backup = createDraftBackup(saved, reason);
+    lastDraftBackup = backup;
+    showDraftBackedUpBar(backup);
+    void persistStorageValues({ draftBackup: backup }).then((res) => {
+      if (!res.ok) showStorageSaveErrorBar();
+    });
+    return backup;
+  }
+
+  if (shouldProtectCurrentDraft(textarea.value, allBuiltInTemplates())) {
+    const backup = createDraftBackup(
+      {
+        markdown: textarea.value,
+        filename: currentFilename,
+        isMerged: draftIsMerged,
+      },
+      reason
+    );
+    lastDraftBackup = backup;
+    showDraftBackedUpBar(backup);
+    void persistStorageValues({ draftBackup: backup }).then((res) => {
+      if (!res.ok) showStorageSaveErrorBar();
+    });
+    return backup;
+  }
+  return null;
+}
+
+function promoteEphemeralDemoBeforeWrite(): void {
+  if (!isEphemeralDemoActive) return;
+  const saved = ephemeralSavedDraft;
+  isEphemeralDemoActive = false;
+  ephemeralSavedDraft = null;
+  if (saved) {
+    void backupSnapshot(saved, 'demo-edit');
+  }
+}
+
+async function saveDraftNow(): Promise<boolean> {
+  const res = await persistStorageValues({
+    draftMarkdown: textarea.value,
+    draftFilename: currentFilename,
+    draftIsMerged,
+  });
+  if (!res.ok) {
+    showStorageSaveErrorBar();
+    return false;
+  }
+  return true;
+}
+
 function scheduleSaveDraft(): void {
   if (draftTimer) window.clearTimeout(draftTimer);
   draftTimer = window.setTimeout(() => {
-    void setStorageValues({
-      draftMarkdown: textarea.value,
-      draftFilename: currentFilename,
-      draftIsMerged,
-    });
+    void saveDraftNow();
   }, 250);
 }
 
@@ -1468,19 +1656,7 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
   }
 
   if (loaded.length === 1 && !openMergeOnSingle) {
-    const protectDraft = shouldProtectCurrentDraft(
-      textarea.value,
-      SAMPLE_PRESETS.map((p) => p.markdown)
-    );
-    if (protectDraft) {
-      lastDraftBackup = {
-        markdown: textarea.value,
-        filename: currentFilename,
-        isMerged: draftIsMerged,
-      };
-    } else {
-      lastDraftBackup = null;
-    }
+    const backup = backupCurrentDraftBeforeReplace('open-file');
 
     currentFilename = loaded[0].name;
     draftIsMerged = false;
@@ -1491,19 +1667,11 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
     scheduleSaveDraft();
     setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', loaded[0].content, loaded[0].content));
 
-    if (protectDraft && lastDraftBackup) {
-      const backup = lastDraftBackup;
+    if (backup) {
       showToast(`Loaded ${loaded[0].name}`, 9000, {
         label: 'Undo',
         onClick: () => {
-          textarea.value = backup.markdown;
-          currentFilename = backup.filename;
-          draftIsMerged = backup.isMerged;
-          lastDraftBackup = null;
-          renderPreview();
-          resetDocumentScrollToTop();
-          scheduleSaveDraft();
-          showToast(`Restored ${backup.filename}`, 3500);
+          restoreDraftSnapshot(backup);
         },
       });
     } else {
@@ -1577,6 +1745,7 @@ function applyMarkdownFormat(fmt: string): void {
       return;
   }
 
+  promoteEphemeralDemoBeforeWrite();
   textarea.value = value.slice(0, start) + insertText + value.slice(end);
   textarea.focus();
   const nextPos = start + cursorOffset;
@@ -1794,7 +1963,31 @@ async function init(): Promise<void> {
   const demoKey = params.get('demo') || '';
 
   if (isWebHub && demoKey && demoKey in WEB_DEMO_TEMPLATES) {
-    loadWebDemoTemplate(demoKey, false);
+    try {
+      const cleanedUrl = stripDemoQueryParam(window.location.href);
+      window.history.replaceState(null, '', cleanedUrl);
+    } catch {
+      // Ignore history API errors in restricted contexts
+    }
+
+    const demoBoot = resolveDemoBoot(
+      {
+        draftMarkdown: stored.draftMarkdown,
+        draftFilename: stored.draftFilename,
+        draftIsMerged: stored.draftIsMerged,
+      },
+      WEB_DEMO_TEMPLATES[demoKey]
+    );
+    if (demoBoot.mode === 'ephemeral') {
+      isEphemeralDemoActive = true;
+      ephemeralSavedDraft = demoBoot.savedDraft;
+      loadWebDemoTemplate(demoKey, false, { ephemeral: true });
+      showEphemeralDemoBar(demoBoot.savedDraft);
+    } else {
+      isEphemeralDemoActive = false;
+      ephemeralSavedDraft = null;
+      loadWebDemoTemplate(demoKey, false, { ephemeral: true });
+    }
     window.setTimeout(() => {
       document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
@@ -1817,49 +2010,45 @@ async function init(): Promise<void> {
     );
 
     if (!resolved.usedFallback) {
-      const legacyBrand = '**PageRow** ([markdowntodocs.com](https://markdowntodocs.com/))';
-      const updatedBrand = '**Markdown Viewer, Editor & Converter** ([markdowntodocs.com](https://markdowntodocs.com/))';
-      const isSampleFile =
-        !resolved.isMerged &&
-        (!resolved.filename ||
-          resolved.filename === 'sample-ai-brief.md' ||
-          resolved.filename === 'quarterly-engineering-summary.md' ||
-          resolved.filename === 'q4-business-report.md');
       let restoredMarkdown = resolved.markdown;
       let restoredFilename = resolved.filename;
-      if (
-        isSampleFile &&
-        (restoredMarkdown.includes('data:image/svg+xml;base64,PHN2ZyB4bWxucz0') ||
-          restoredMarkdown.includes('Quarterly Product Brief') ||
-          restoredMarkdown.includes('Quarterly Engineering Summary') ||
-          restoredMarkdown.includes('3x Retina PNG') ||
-          restoredMarkdown.includes('P95 Latency') ||
-          restoredMarkdown.includes('Native OOXML'))
-      ) {
-        restoredMarkdown = SAMPLE_AI_DOC;
-        restoredFilename = 'q4-business-report.md';
-      } else if (isSampleFile && restoredMarkdown.includes(legacyBrand)) {
-        restoredMarkdown = restoredMarkdown.replace(legacyBrand, updatedBrand);
+      if (isKnownLegacySample(restoredMarkdown, restoredFilename, resolved.isMerged)) {
+        await backupSnapshot(
+          {
+            markdown: restoredMarkdown,
+            filename: restoredFilename,
+            isMerged: resolved.isMerged,
+          },
+          'legacy-migration'
+        );
+        if (restoredMarkdown.includes(LEGACY_BRAND_MARKER)) {
+          restoredMarkdown = restoredMarkdown.replace(LEGACY_BRAND_MARKER, UPDATED_BRAND_MARKER);
+        } else {
+          restoredMarkdown = SAMPLE_AI_DOC;
+          restoredFilename = 'q4-business-report.md';
+        }
       }
       textarea.value = restoredMarkdown;
       currentFilename = restoredFilename;
       draftIsMerged = resolved.isMerged;
       if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
-        await setStorageValues({
+        const saveRes = await persistStorageValues({
           draftMarkdown: restoredMarkdown,
           draftFilename: restoredFilename,
           draftIsMerged: resolved.isMerged,
         });
+        if (!saveRes.ok) showStorageSaveErrorBar();
       }
     } else {
       textarea.value = SAMPLE_AI_DOC;
       currentFilename = 'q4-business-report.md';
       draftIsMerged = false;
-      await setStorageValues({
+      const saveRes = await persistStorageValues({
         draftMarkdown: SAMPLE_AI_DOC,
         draftFilename: 'q4-business-report.md',
         draftIsMerged: false,
       });
+      if (!saveRes.ok) showStorageSaveErrorBar();
     }
   }
 
@@ -2136,9 +2325,17 @@ function syncActiveSamplePresetUi(activeId: SamplePresetId | null): void {
   });
 }
 
-function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
+function loadWebDemoTemplate(
+  demoKey: string,
+  scrollToStudio = true,
+  options?: { ephemeral?: boolean }
+): void {
   const tpl = WEB_DEMO_TEMPLATES[demoKey];
   if (!tpl) return;
+  const isEphemeral = Boolean(options?.ephemeral);
+  if (!isEphemeral) {
+    backupCurrentDraftBeforeReplace('sample');
+  }
   textarea.value = tpl.markdown;
   currentFilename = tpl.filename;
   draftIsMerged = false;
@@ -2147,20 +2344,28 @@ function loadWebDemoTemplate(demoKey: string, scrollToStudio = true): void {
   activeDocTitle = '';
   if (tpl.orientation && tpl.orientation !== currentOrientation) {
     currentOrientation = tpl.orientation;
-    void setStorageValue('orientation', currentOrientation);
+    if (!isEphemeral) {
+      void setStorageValue('orientation', currentOrientation);
+    }
   }
   if (tpl.paginationMode && tpl.paginationMode !== currentPaginationMode) {
     currentPaginationMode = tpl.paginationMode;
-    void setStorageValue('paginationMode', currentPaginationMode);
+    if (!isEphemeral) {
+      void setStorageValue('paginationMode', currentPaginationMode);
+    }
   }
   previewZoom = 'auto';
   previewScroll.scrollLeft = 0;
   syncActiveSamplePresetUi(null);
   applyPreviewSettings();
-  void setStorageValue('previewZoom', 'auto');
+  if (!isEphemeral) {
+    void setStorageValue('previewZoom', 'auto');
+  }
   renderPreview();
   resetDocumentScrollToTop();
-  scheduleSaveDraft();
+  if (!isEphemeral) {
+    scheduleSaveDraft();
+  }
   if (scrollToStudio) {
     document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setMobilePane('preview');
@@ -2201,6 +2406,7 @@ document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
 
 // Editor & Formatting bar listeners
 textarea.addEventListener('input', () => {
+  promoteEphemeralDemoBeforeWrite();
   syncActiveSamplePresetUi(null);
   scheduleRenderPreview(150);
   scheduleSaveDraft();
@@ -2218,6 +2424,7 @@ textarea.addEventListener('paste', (e) => {
   const cleanOptions = { stripSourceLinks: currentStripSourceLinks };
   if (hasAiArtifacts(clipText, cleanOptions)) {
     e.preventDefault();
+    promoteEphemeralDemoBeforeWrite();
     const { cleaned, stats } = cleanAiArtifactsWithStats(clipText, cleanOptions);
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? start;
@@ -2302,6 +2509,7 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
     const { cleaned, stats } = cleanAiArtifactsWithStats(clip, {
       stripSourceLinks: currentStripSourceLinks,
     });
+    backupCurrentDraftBeforeReplace('paste-ai');
     textarea.value = cleaned;
     currentFilename = 'ai-response.md';
     draftIsMerged = false;
@@ -2330,6 +2538,7 @@ function loadSamplePreset(
   }
 ): void {
   const preset = SAMPLE_PRESETS.find((p) => p.id === presetId) ?? SAMPLE_PRESETS[0];
+  backupCurrentDraftBeforeReplace('sample');
   textarea.value = preset.markdown;
   currentFilename = preset.filename;
   draftIsMerged = false;
@@ -2352,11 +2561,7 @@ function loadSamplePreset(
   resetPreviewToAutoFit(true);
   resetDocumentScrollToTop();
   syncActiveSamplePresetUi(preset.id);
-  void setStorageValues({
-    draftMarkdown: preset.markdown,
-    draftFilename: preset.filename,
-    draftIsMerged: false,
-  });
+  void saveDraftNow();
   setCleanupStatusSummary(formatStatusCleanupSummary('Loaded', preset.markdown, preset.markdown));
   if (options?.scrollToStudio) {
     document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2394,13 +2599,7 @@ function loadSamplePreset(
 
 el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   closeAllToolbarPopovers();
-  const protect = shouldProtectCurrentDraft(
-    textarea.value,
-    SAMPLE_PRESETS.map((p) => p.markdown)
-  );
-  const backup: DraftSnapshot | null = protect
-    ? { markdown: textarea.value, filename: currentFilename, isMerged: draftIsMerged }
-    : null;
+  const backup = backupCurrentDraftBeforeReplace('clear');
   textarea.value = '';
   currentFilename = 'untitled.md';
   draftIsMerged = false;
@@ -2412,17 +2611,10 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   renderPreview();
   scheduleSaveDraft();
   if (backup) {
-    lastDraftBackup = backup;
     showToast('Cleared editor', 9000, {
       label: 'Undo',
       onClick: () => {
-        textarea.value = backup.markdown;
-        currentFilename = backup.filename;
-        draftIsMerged = backup.isMerged;
-        lastDraftBackup = null;
-        renderPreview();
-        scheduleSaveDraft();
-        showToast(`Restored ${backup.filename}`, 3500);
+        restoreDraftSnapshot(backup);
       },
     });
   }
@@ -3652,6 +3844,7 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
     pageBreakBetweenFiles: mergePageBreak.checked,
   });
 
+  backupCurrentDraftBeforeReplace('merge');
   textarea.value = result.markdown;
   currentFilename = `${(result.title || 'merged-document').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
   draftIsMerged = true;

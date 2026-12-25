@@ -1,3 +1,5 @@
+import type { DraftBackup } from './lib/draftUtils';
+
 export type ThemeMode = 'light' | 'dark';
 export type ThemePreference = 'light' | 'dark' | 'system';
 
@@ -356,6 +358,7 @@ export interface StorageSchema {
   draftMarkdown: string;
   draftFilename: string;
   draftIsMerged: boolean;
+  draftBackup: DraftBackup | null;
   dismissedFileUrlHint: boolean;
   quickGuideDismissed: boolean;
   exportSuccessCount: number;
@@ -386,6 +389,7 @@ export const DEFAULT_STORAGE: StorageSchema = {
   draftMarkdown: '',
   draftFilename: 'q4-business-report.md',
   draftIsMerged: false,
+  draftBackup: null,
   dismissedFileUrlHint: false,
   quickGuideDismissed: false,
   exportSuccessCount: 0,
@@ -528,6 +532,23 @@ export function clearFallbackStorageForTests(): void {
   memoryFallback.clear();
 }
 
+export interface StorageWriteResult {
+  ok: boolean;
+  error?: string;
+  quotaExceeded?: boolean;
+}
+
+function getChromeLastErrorMessage(): string | null {
+  try {
+    const rt = (typeof chrome !== 'undefined' ? chrome.runtime : undefined) as
+      | { lastError?: { message?: string } }
+      | undefined;
+    return rt?.lastError?.message || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getStorageValues<K extends keyof StorageSchema>(
   keys: K[]
 ): Promise<Pick<StorageSchema, K>> {
@@ -537,11 +558,25 @@ export async function getStorageValues<K extends keyof StorageSchema>(
     for (const k of keys) {
       defaults[k] = DEFAULT_STORAGE[k];
     }
-    const stored = await chrome.storage.local.get(defaults);
-    for (const k of keys) {
-      result[k] = (stored[k] !== undefined ? stored[k] : DEFAULT_STORAGE[k]) as StorageSchema[K];
+    try {
+      const stored = await chrome.storage.local.get(defaults);
+      const lastErr = getChromeLastErrorMessage();
+      if (lastErr) {
+        for (const k of keys) {
+          result[k] = DEFAULT_STORAGE[k];
+        }
+        return result;
+      }
+      for (const k of keys) {
+        result[k] = (stored?.[k] !== undefined ? stored[k] : DEFAULT_STORAGE[k]) as StorageSchema[K];
+      }
+      return result;
+    } catch {
+      for (const k of keys) {
+        result[k] = DEFAULT_STORAGE[k];
+      }
+      return result;
     }
-    return result;
   }
 
   const ws = getWebStorage();
@@ -561,24 +596,67 @@ export async function getStorageValue<K extends keyof StorageSchema>(key: K): Pr
   return res[key];
 }
 
-export async function setStorageValues(partial: Partial<StorageSchema>): Promise<void> {
+export async function persistStorageValues(
+  partial: Partial<StorageSchema>
+): Promise<StorageWriteResult> {
   if (hasChromeStorage()) {
-    await chrome.storage.local.set(partial);
-    return;
+    try {
+      await chrome.storage.local.set(partial);
+      const lastErr = getChromeLastErrorMessage();
+      if (lastErr) {
+        return {
+          ok: false,
+          error: lastErr,
+          quotaExceeded: /quota/i.test(lastErr),
+        };
+      }
+      return { ok: true };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return {
+        ok: false,
+        error: message,
+        quotaExceeded: /quota/i.test(message),
+      };
+    }
   }
+
   const ws = getWebStorage();
+  let firstError: StorageWriteResult | null = null;
   for (const [k, v] of Object.entries(partial)) {
     const serialized = JSON.stringify(v);
     if (ws) {
       try {
         ws.setItem(LOCAL_PREFIX + k, serialized);
         continue;
-      } catch {
-        // Ignore storage quota / strict incognito errors and fall back to memory
+      } catch (err) {
+        const name = (err as { name?: string } | null)?.name || '';
+        const message = err instanceof Error ? err.message : String(err);
+        if (!firstError) {
+          firstError = {
+            ok: false,
+            error: message,
+            quotaExceeded:
+              name === 'QuotaExceededError' ||
+              name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+              /quota/i.test(message),
+          };
+        }
       }
+    } else if (!firstError) {
+      firstError = {
+        ok: false,
+        error: 'Browser storage is unavailable',
+        quotaExceeded: false,
+      };
     }
     memoryFallback.set(LOCAL_PREFIX + k, serialized);
   }
+  return firstError ?? { ok: true };
+}
+
+export async function setStorageValues(partial: Partial<StorageSchema>): Promise<void> {
+  await persistStorageValues(partial);
 }
 
 export async function setStorageValue<K extends keyof StorageSchema>(
