@@ -101,8 +101,10 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).toContain('support@markdowntodocs.com');
     expect(indexHtml).toContain('https://markdowntodocs.com/');
     expect(indexHtml).toContain('href="/favicon.svg"');
-    expect(indexHtml).toContain('Chrome Extension · Coming Soon');
-    expect(indexHtml).not.toContain('href="https://chromewebstore.google.com"');
+    expect(indexHtml).toContain('Add to Chrome — free');
+    expect(indexHtml).toContain('Get PRO free in Chrome');
+    expect(indexHtml).toContain('https://chromewebstore.google.com/detail/markdown-viewer-editor-co/fiabfcimmdnngmdhbgkokbhljffkcffk');
+    expect(indexHtml).not.toMatch(/Coming Soon/i);
     expect(indexHtml).toContain('id="sample-menu-popover"');
     expect(indexHtml).toContain('data-sample-preset="business-report"');
     expect(indexHtml).toContain('data-sample-preset="technical-spec"');
@@ -144,9 +146,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(indexHtml).not.toContain('class="hero-wing-pill');
     expect(indexHtml).not.toContain('class="btn btn-hero-studio"');
     expect(indexHtml).not.toContain('100% Local in Browser · Zero File Uploads');
-    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261222f"');
-    expect(indexHtml).toContain('href="./assets/landing.css?v=20261222f"');
-    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261222f"');
+    expect(indexHtml).toContain('href="./assets/studio-web.css?v=20261226a"');
+    expect(indexHtml).toContain('href="./assets/landing.css?v=20261226a"');
+    expect(indexHtml).toContain('src="./assets/studio-web.js?v=20261226a"');
     expect(indexHtml).toContain('class="hero-ai-row"');
     expect(indexHtml).toContain('<span class="nowrap">No sign-up</span>');
     expect(indexHtml).toContain('class="header-actions"');
@@ -351,7 +353,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(headerMatch![0]).toContain('Guides');
     expect(headerMatch![0]).toContain('Support');
     expect(headerMatch![0]).toContain('Privacy');
-    expect(headerMatch![0]).not.toContain('Chrome Extension · Coming Soon');
+    expect(headerMatch![0]).toContain('Add to Chrome — free');
+    expect(headerMatch![0]).toContain('utm_campaign=home_header');
+    expect(headerMatch![0]).not.toMatch(/Coming Soon/i);
 
     const tablesPage = fs.readFileSync(
       path.join(ROOT, 'docs', 'markdown-tables-to-excel', 'index.html'),
@@ -369,7 +373,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(tablesPage).toContain('Support &amp; Legal');
     expect(tablesPage).not.toContain('footer-contacts');
     expect(tablesPage).toContain('© 2026 PageRow');
-    expect(tablesPage).toContain('web-pages.css?v=20261222f');
+    expect(tablesPage).toContain('web-pages.css?v=20261226a');
     expect(tablesPage).toContain('class="nav header-nav"');
     expect(tablesPage).toContain('class="header-actions"');
     expect(tablesPage).toContain('chrome-cta-short');
@@ -535,8 +539,9 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
       expect(html).toContain('<meta name="referrer" content="strict-origin-when-cross-origin" />');
       expect(html).toContain('<meta http-equiv="Content-Security-Policy"');
       expect(html).not.toMatch(/DataDoc Lab|WebUtilityStudio|ZoroNext/i);
-      expect(html).not.toContain('href="https://chromewebstore.google.com"');
-      expect(html).toContain('Chrome Extension · Coming Soon');
+      expect(html).not.toMatch(/Coming Soon/i);
+      expect(html).toContain('https://chromewebstore.google.com/detail/markdown-viewer-editor-co/fiabfcimmdnngmdhbgkokbhljffkcffk');
+      expect(html).toContain('Add to Chrome — free');
       const titleText = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/&amp;/g, '&').trim();
       expect(titleText.length).toBeGreaterThanOrEqual(50);
       expect(titleText.length).toBeLessThanOrEqual(62);

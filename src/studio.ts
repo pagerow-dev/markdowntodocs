@@ -17,7 +17,7 @@ import {
   isExportedHtmlPayload,
   type CleanAiStats,
 } from './ai-cleaner';
-import { CWS_COMING_SOON_MESSAGE, CWS_EXTENSION_URL } from './config/extension';
+import { CWS_EXTENSION_URL } from './config/extension';
 import { copyRichTextToClipboard } from './clipboard-html';
 import {
   copyPngBytesToClipboard,
@@ -2063,29 +2063,18 @@ function initWebsiteCwsButtons(): void {
   if (!isWebHub || typeof document === 'undefined') return;
   const buttons = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-cws-cta]'));
   for (const btn of buttons) {
-    const fullSpan = btn.querySelector<HTMLElement>('.chrome-cta-full');
-    const shortSpan = btn.querySelector<HTMLElement>('.chrome-cta-short');
     if (CWS_EXTENSION_URL) {
-      btn.href = CWS_EXTENSION_URL;
+      const existingHref = btn.getAttribute('href') ?? '';
+      if (!existingHref.startsWith(CWS_EXTENSION_URL)) {
+        btn.href = CWS_EXTENSION_URL;
+      }
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
       btn.setAttribute('title', 'Install from Chrome Web Store');
-      btn.classList.remove('hidden', 'btn-chrome-soon');
-      btn.classList.add('btn-chrome');
-      if (fullSpan) fullSpan.textContent = btn.hasAttribute('data-cws-header-cta') ? 'Add to Chrome' : 'Get Chrome Extension';
-      if (shortSpan) shortSpan.textContent = 'Add';
-    } else if (btn.hasAttribute('data-cws-header-cta')) {
-      btn.classList.add('hidden');
-    } else {
-      btn.href = '#live-studio';
-      btn.removeAttribute('target');
-      btn.removeAttribute('rel');
-      btn.setAttribute('title', CWS_COMING_SOON_MESSAGE);
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        showToast(CWS_COMING_SOON_MESSAGE, 7000);
-        document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      btn.classList.remove('hidden');
+      if (!btn.classList.contains('btn-chrome-soon')) {
+        btn.classList.add('btn-chrome');
+      }
     }
   }
 }
@@ -2799,6 +2788,8 @@ for (const popover of TOOLBAR_POPOVERS) {
 
 let activePopoverEl: HTMLElement | null = null;
 let activePopoverTrigger: HTMLElement | null = null;
+let activePopoverAlign: 'left' | 'right' = 'left';
+let activePopoverBounds: HTMLElement | null = null;
 
 function isMobilePopoverViewport(): boolean {
   return (
@@ -2943,6 +2934,8 @@ function mountPopoverForViewport(
 ): void {
   activePopoverEl = popover;
   activePopoverTrigger = triggerEl ?? null;
+  activePopoverAlign = align;
+  activePopoverBounds = boundsEl ?? null;
   if (isMobilePopoverViewport()) {
     ensureMobileSheetHeader(popover);
     if (popover.parentNode !== document.body) {
@@ -2983,6 +2976,7 @@ function closeAllToolbarPopovers(returnFocus = false): void {
   const triggerToFocus = returnFocus ? activePopoverTrigger : null;
   activePopoverEl = null;
   activePopoverTrigger = null;
+  activePopoverBounds = null;
   for (const popover of TOOLBAR_POPOVERS) {
     popover.classList.add('hidden');
     restorePopoverHome(popover);
@@ -3902,10 +3896,13 @@ if (rateFeedbackLink) {
 const liveStudioEl = isWebHub ? document.getElementById('live-studio') : null;
 const btnStudioScrollTop = isWebHub ? optEl<HTMLButtonElement>('btn-studio-scroll-top') : null;
 let hasAutoScrolledStudio = false;
+let suppressPopoverScrollCloseUntil = 0;
 
 function scrollLiveStudioToTop(): void {
   if (!liveStudioEl) return;
+  suppressPopoverScrollCloseUntil = Date.now() + 900;
   window.requestAnimationFrame(() => {
+    suppressPopoverScrollCloseUntil = Date.now() + 900;
     liveStudioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
@@ -4196,6 +4193,17 @@ window.addEventListener(
     }
     if (!activePopoverEl || isMobilePopoverViewport()) return;
     if (e.target instanceof Node && activePopoverEl.contains(e.target)) return;
+    if (Date.now() < suppressPopoverScrollCloseUntil) {
+      if (activePopoverTrigger) {
+        positionPopoverFixed(
+          activePopoverEl,
+          activePopoverTrigger,
+          activePopoverAlign,
+          activePopoverBounds
+        );
+      }
+      return;
+    }
     closeAllToolbarPopovers();
   },
   true

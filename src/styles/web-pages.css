@@ -1882,3 +1882,11 @@ table.cmp tr:last-child td {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  [data-cws-cta],
+  .cws-desktop-only,
+  .footer-chrome-wrap {
+    display: none !important;
+  }
+}

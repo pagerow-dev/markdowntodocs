@@ -70,16 +70,16 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     for (const [rel, expectedFile] of CONVERTER_IMG_PAIRS) {
       const expectedLightFile = expectedFile.replace(/\.png$/, '-light.png');
       const html = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261222f`);
-      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261222f`);
+      expect(html, `${rel} must use dark ${expectedFile}`).toContain(`assets/img/${expectedFile}?v=20261226a`);
+      expect(html, `${rel} must use light ${expectedLightFile}`).toContain(`assets/img/${expectedLightFile}?v=20261226a`);
       expect(usedOnPages.has(expectedFile)).toBe(false);
       usedOnPages.add(expectedFile);
     }
     expect(usedOnPages.size).toBe(11);
 
     const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222f"/g)].map((m) => m[1]);
-    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261222f"/g)].map((m) => m[1]);
+    const darkThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-dark"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261226a"/g)].map((m) => m[1]);
+    const lightThumbs = [...indexHtml.matchAll(/class="tool-card-thumb guide-img-light"[^>]*src="\.\/assets\/img\/([^"?]+)\?v=20261226a"/g)].map((m) => m[1]);
     expect(darkThumbs.length).toBe(11);
     expect(lightThumbs.length).toBe(11);
     expect(new Set(darkThumbs).size).toBe(11);
@@ -152,8 +152,8 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
     expect(indexHtml).toContain('DeepSeek &amp; Kimi formulas in Word');
     expect(indexHtml).toContain('Clean rows keeping Cyrillic &amp; accents');
     expect(indexHtml).toContain('Paste cleanly into Gmail, Notion &amp; Slack');
-    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261222f');
-    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261222f');
+    expect(indexHtml).toContain('og-markdowntodocs-light-1200x630.png?v=20261226a');
+    expect(indexHtml).toContain('og-markdowntodocs-1200x630.png?v=20261226a');
 
     const allHtml = [
       'index.html',
@@ -168,7 +168,7 @@ describe('Step 3C: Dark custom Page dropdowns, 11 unique guide visuals, plain co
       const localImgs = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
       for (const src of localImgs) {
         if (src.startsWith('http') || src.startsWith('data:')) continue;
-        expect(src, `${rel} img missing ?v=20261222f: ${src}`).toContain('?v=20261222f');
+        expect(src, `${rel} img missing ?v=20261226a: ${src}`).toContain('?v=20261226a');
       }
       const visible = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
       expect(visible, `${rel} visible Updated 2026-12-21`).not.toContain('Updated 2026-12-21');

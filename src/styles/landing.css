@@ -2678,3 +2678,11 @@ picture.guide-img-dark { display: none; }
   :root:not([data-theme="light"]) picture.guide-img-light { display: none; }
   :root:not([data-theme="light"]) picture.guide-img-dark { display: block; }
 }
+
+@media (max-width: 768px) {
+  [data-cws-cta],
+  .cws-desktop-only,
+  .footer-chrome-wrap {
+    display: none !important;
+  }
+}

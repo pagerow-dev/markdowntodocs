@@ -9,23 +9,39 @@ import {
 
 const VIEWER_HOST_ID = 'md-studio-viewer-host';
 
+const MARKDOWN_EXT_RE = /\.(md|markdown|mdown|mkd)$/;
+
+export function shouldRenderRawGithubUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.toLowerCase() !== 'raw.githubusercontent.com') {
+      return false;
+    }
+    return MARKDOWN_EXT_RE.test(parsed.pathname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function isRawMarkdownDocument(): boolean {
   const ct = (document.contentType || '').toLowerCase();
+  const isRawGithubHost = window.location.hostname.toLowerCase() === 'raw.githubusercontent.com';
+  if (isRawGithubHost) {
+    return shouldRenderRawGithubUrl(window.location.href);
+  }
   if (ct === 'text/markdown' || ct === 'text/x-markdown') {
     return true;
   }
   if (ct === 'text/plain') {
     const path = window.location.pathname.toLowerCase();
-    const isMdExt = /\.(md|markdown|mdown|mkd)$/.test(path);
-    const isRawGithub = window.location.hostname === 'raw.githubusercontent.com';
-    if (isMdExt || isRawGithub) {
+    if (MARKDOWN_EXT_RE.test(path)) {
       return true;
     }
   }
   // Fallback check if browser exposed a single <pre> raw text document on .md URL
   const path = window.location.pathname.toLowerCase();
   if (
-    /\.(md|markdown|mdown|mkd)$/.test(path) &&
+    MARKDOWN_EXT_RE.test(path) &&
     document.body &&
     document.body.children.length === 1 &&
     document.body.firstElementChild?.tagName === 'PRE'
@@ -400,4 +416,6 @@ async function mountMarkdownViewer(): Promise<void> {
   void mode;
 }
 
-void mountMarkdownViewer();
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  void mountMarkdownViewer();
+}
