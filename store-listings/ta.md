@@ -26,9 +26,9 @@ Markdown பார்வையாளர் & எடிட்டர்: Google Do
 🎨 தொடரியல், PRO · Early Access
 ▸ அட்டவணை — லேண்ட்ஸ்கேப் குறிப்பு; Sheets / Excel-இல் 007 போன்ற ID நெடுவரிசைகளை Plain text வைத்தால் பூஜ்ஜியம் தங்கும்.
 ▸ LaTeX — $$...$$, $...$, \[...\], \(...\) Docs-இல் படம், டெஸ்க்டாப் Word-இல் திருத்தும் சமன்பாடு.
-▸ Mermaid — ஃப்ளோசார்ட், வரிசை, Gantt, பை PNG (Standard 2x அடிப்படை, High-res 3x PRO), வெக்டர் SVG (PRO), ☑ / ☐ பட்டியல்.
+▸ Mermaid — ஃப்ளோசார்ட், வரிசை, Gantt, பை PNG (Standard 2x அடிப்படை, High-res 3x PRO), வெக்டர் SVG, ☑ / ☐ பட்டியல்.
 ▸ குறியீடு, தீம் — மோனோஸ்பேஸ் இடைவெளி; Outline, Find, Auto / Light / Dark.
-▸ PRO · Early Access — Standard (2x) PNG அடிப்படை; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, தலைப்பு-அடிக்குறிப்பு, நிறச்சாய்வு, Styles தொடக்க அணுகலில் திறந்தவை (விருப்ப ஆஃப்லைன் விசை).
+▸ PRO · Early Access — Standard (2x) PNG அடிப்படை; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, தலைப்பு-அடிக்குறிப்பு, நிறச்சாய்வு, Styles தொடக்க அணுகலில் திறந்தவை (விருப்ப ஆஃப்லைன் விசை).
 
 ✓ பயன்பாடுகள்
 ✓ மென்பொருளாளர்களுக்கு README, API ஆவணம், வெளியீட்டுக் குறிப்புகளை வேகமாகப் படித்து பகிர உதவுகிறது.

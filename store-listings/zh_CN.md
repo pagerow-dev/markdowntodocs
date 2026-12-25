@@ -26,9 +26,9 @@ Markdown 查看器、编辑器与转换器：转 Google Docs、Word 与 PDF
 🎨 语法支持、图表与 PRO · Early Access
 ▸ 表格与电子表格兼容 — 呈现清晰边框并在表格偏宽时提示横向排版；向 Sheets 或 Excel 粘贴类似 007 的前导零编号列前，建议先将该列设为纯文本（Plain text），避免前导零被自动吞掉。
 ▸ LaTeX 数学公式支持 — 自动识别 $$...$$、$...$、\[...\]、\(...\) 语法，于 Google Docs 端转为高清公式图片，在桌面版 Word 文档中生成可点击编辑的公式对象。
-▸ Mermaid 图表与任务清单 — 流畅渲染流程图、时序图、甘特图、饼图，可导出白底或透明 PNG（标准 2x 为基础功能，高分辨率 3x 属 PRO），亦支持带平移缩放能力的矢量 SVG（PRO）及 ☑ / ☐ 清单。
+▸ Mermaid 图表与任务清单 — 流畅渲染流程图、时序图、甘特图、饼图，可导出白底或透明 PNG（标准 2x 为基础功能，高分辨率 3x 属 PRO），亦支持带平移缩放能力的矢量 SVG 及 ☑ / ☐ 清单。
 ▸ 代码块、大纲、查找与主题 — 等宽代码块严格保留缩进层次，搭配大纲 Outline、全文查找 Find 以及 Auto / Light / Dark 外观主题切换。
-▸ PRO · Early Access 说明 — 标准（2x）PNG 长期保留为基础功能；高分辨率（3x）PNG、SVG、Word（.docx）、合并 Merge、Single-Page Continuous PDF、页眉页脚、文档强调色与 Styles 样式均属 PRO 权益，抢先体验阶段开放使用，并支持可选离线密钥激活。
+▸ PRO · Early Access 说明 — 标准（2x）PNG 长期保留为基础功能；高分辨率（3x）PNG、Word（.docx）、合并 Merge、Single-Page Continuous PDF、页眉页脚、文档强调色与 Styles 样式均属 PRO 权益，抢先体验阶段开放使用，并支持可选离线密钥激活。
 
 💼 典型角色与实战场景
 ✓ 研发工程师与架构团队 — 快速美化接口文档、README 手册、故障复盘笔记，将含时序图的技术方案输出为可修订 Word（.docx）或横向 PDF 方便跨团队评审。
@@ -81,7 +81,7 @@ Markdown 查看器、编辑器与转换器：转 Google Docs、Word 与 PDF
 — 面对跨语言项目与多语种客户表格时，CSV 下载与表格复制都会完整保留特殊字符编码，减少跨国团队二次校对负担。
 
 11. 导出的 Mermaid 图表能否用于幻灯片或印刷材料？
-— 基础 2x PNG 满足日常汇报；需要更细腻边缘时，可选用 PRO 高分辨率 3x PNG 或无损缩放矢量 SVG，支持白底与透明背景灵活切换。
+— 基础 2x PNG 满足日常汇报；需要更细腻边缘时，可选用 PRO 高分辨率 3x PNG，或使用基础功能无损缩放矢量 SVG，支持白底与透明背景灵活切换。
 
 🔗 官方链接与支持
 — 官方网站: https://markdowntodocs.com/

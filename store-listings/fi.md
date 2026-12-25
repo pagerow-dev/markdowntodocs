@@ -26,9 +26,9 @@ Muunna raa’at .md-muistiinpanot & tekoälyvastaukset palveluista ChatGPT, Mist
 🎨 Syntaksi, kaaviot & PRO · Early Access
 ▸ Taulukot — Terävät reunaviivat vaakasuuntavihjeillä. Muotoile koodisarakkeet kuten 007 pelkäksi tekstiksi (Plain text) ennen Sheets- / Excel-liittämistä.
 ▸ Matematiikka & LaTeX — Kääntää $$...$$, $...$, \[...\], \(...\) teräviksi kuviksi Docsiin sekä muokattaviksi yhtälöiksi työpöytä-Wordiin.
-▸ Mermaid & tarkistuslistat — Vuo-, sekvenssi-, Gantt- & ympyräkaaviot valkoisena / läpinäkyvänä PNG:nä (Standard 2x perus, High-res 3x PRO), vektori-SVG panoroinnilla & zoomilla (PRO), ☑ / ☐ -listat.
+▸ Mermaid & tarkistuslistat — Vuo-, sekvenssi-, Gantt- & ympyräkaaviot valkoisena / läpinäkyvänä PNG:nä (Standard 2x perus, High-res 3x PRO), vektori-SVG panoroinnilla & zoomilla, ☑ / ☐ -listat.
 ▸ Koodi, jäsennys, haku & teemat — Tasalevyiset sisennykset, Outline-paneeli, Find-haku & Auto / Light / Dark -ulkoasut.
-▸ PRO · Early Access — Standard (2x) PNG pysyy perustasolla. High-res (3x), SVG, Word (.docx), yhdistäminen, Single-Page Continuous PDF, ylä- / alatunnisteet, Document Accent & Styles avautuvat varhaiskäytössä (valinnainen offline-avain).
+▸ PRO · Early Access — Standard (2x) PNG pysyy perustasolla. High-res (3x), Word (.docx), yhdistäminen, Single-Page Continuous PDF, ylä- / alatunnisteet, Document Accent & Styles avautuvat varhaiskäytössä (valinnainen offline-avain).
 
 ✓ Paikallinen etu — Luonnokset pysyvät selaimessa, pitkät vastaukset jäsentyvät hetkessä ilman tilejä tai lähetysrajoja.
 

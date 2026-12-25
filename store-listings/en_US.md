@@ -26,9 +26,9 @@ Turn raw .md notes & AI replies from ChatGPT, Claude, and Gemini (11+ more AI ch
 🎨 Syntax, Diagrams & PRO · Early Access
 ▸ Tables & Spreadsheets — Crisp borders with auto Landscape hints; set ID columns like 007 as Plain text before pasting into Sheets or Excel.
 ▸ Math & LaTeX Support — Built-in markdown to latex handling turns $$...$$, $...$, \[...\], & \(...\) into sharp Docs images alongside editable desktop Word equations.
-▸ Mermaid Diagrams & Checklists — Render flowcharts, sequence, Gantt, & pie charts as White or Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG with Pan & Zoom (PRO), and ☑ / ☐ checklists.
+▸ Mermaid Diagrams & Checklists — Render flowcharts, sequence, Gantt, & pie charts as White or Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG with Pan & Zoom, and ☑ / ☐ checklists.
 ▸ Code Blocks, Outline, Find & Themes — Monospace views keep indentation, paired with Outline navigation, Find search & Auto / Light / Dark themes.
-▸ PRO · Early Access — Standard (2x) PNG stays base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Accent color, and Styles are PRO tools open in early access with optional offline key activation.
+▸ PRO · Early Access — Standard (2x) PNG stays base; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Accent color, and Styles are PRO tools open in early access with optional offline key activation.
 
 🔒 Privacy-First Manifest V3 Design
 ◆ Local Processing Only — Runs offline using bundled libraries (marked, DOMPurify, KaTeX, Mermaid, fflate); your text never leaves your browser.

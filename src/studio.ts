@@ -18,7 +18,8 @@ import {
   type CleanAiStats,
 } from './ai-cleaner';
 import { CWS_EXTENSION_URL } from './config/extension';
-import { copyRichTextToClipboard } from './clipboard-html';
+import { copyRichTextToClipboard, getCopyShortcutCaption } from './clipboard-html';
+import { detectUnsupportedWordEquations } from './omml';
 import {
   copyPngBytesToClipboard,
   downloadDataUrl,
@@ -46,6 +47,7 @@ import {
 } from './print-document';
 import {
   clearLicenseKey,
+  EARLY_ACCESS_POLICY_COPY,
   getLicenseState,
   getPlanBadgeText,
   isProFeatureUnlocked,
@@ -244,6 +246,7 @@ let currentFilename = 'q4-business-report.md';
 let currentStripSourceLinks = false;
 let draftIsMerged = false;
 let isEphemeralDemoActive = false;
+let isDemoSessionActive = false;
 let ephemeralSavedDraft: DraftSnapshot | null = null;
 let lastDraftBackup: DraftBackup | null = null;
 const draftSafetyBar = optEl<HTMLElement>('draft-safety-bar');
@@ -338,9 +341,15 @@ const eaToastCtrl = createAutoDismissToast(eaToastEl, 'btn-ea-toast-close');
 function showToast(
   message: string,
   durationMs = 6000,
-  action?: { label: string; onClick: () => void }
+  action?: { label: string; onClick: () => void },
+  variant: 'default' | 'warning' = 'default'
 ): void {
   toastMessageEl.textContent = message;
+  toastEl.classList.toggle('toast-warning', variant === 'warning');
+  const iconEl = toastEl.querySelector<HTMLElement>('.toast-check');
+  if (iconEl) {
+    iconEl.textContent = variant === 'warning' ? '⚠' : '✓';
+  }
   if (action) {
     if (!toastActionBtn) {
       toastActionBtn = document.createElement('button');
@@ -1126,6 +1135,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
           await copyPngBytesToClipboard(png.pngBytes);
           const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
           showToast(`Copied ${scaleLabel} PNG diagram (${bgMode})`);
+          void trackExportSuccess();
         } catch {
           showToast('Image clipboard unavailable in this browser context');
         }
@@ -1145,6 +1155,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
         downloadDataUrl(png.dataUrl, `${baseSlug}-diagram-${idx + 1}.png`);
         const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
         showToast(`Downloaded ${scaleLabel} PNG diagram (${bgMode})`);
+        void trackExportSuccess();
       });
 
       const svgBtn = document.createElement('button');
@@ -1155,6 +1166,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       svgBtn.addEventListener('click', () => {
         downloadSvgMarkup(svgMarkup, `${baseSlug}-diagram-${idx + 1}.svg`);
         showToast('Downloaded vector SVG diagram');
+        void trackExportSuccess();
       });
 
       const zoomBtn = document.createElement('button');
@@ -1253,6 +1265,7 @@ function attachTableExportToolbars(): void {
     csvBtn.addEventListener('click', () => {
       downloadTableAsCsv(table, `${baseSlug}-table-${idx + 1}.csv`);
       showToast('Downloaded CSV table');
+      void trackExportSuccess();
     });
 
     toolbar.append(copyBtn, csvBtn);
@@ -1405,6 +1418,7 @@ function restoreDraftSnapshot(snapshot?: DraftSnapshot | null): void {
   const target = snapshot ?? lastDraftBackup;
   if (!target) return;
   isEphemeralDemoActive = false;
+  isDemoSessionActive = false;
   ephemeralSavedDraft = null;
   lastDraftBackup = null;
   textarea.value = target.markdown;
@@ -1470,9 +1484,11 @@ function backupCurrentDraftBeforeReplace(reason: DraftBackupReason): DraftBackup
 }
 
 function promoteEphemeralDemoBeforeWrite(): void {
+  isDemoSessionActive = false;
   if (!isEphemeralDemoActive) return;
   const saved = ephemeralSavedDraft;
   isEphemeralDemoActive = false;
+  isDemoSessionActive = false;
   ephemeralSavedDraft = null;
   if (saved) {
     void backupSnapshot(saved, 'demo-edit');
@@ -1500,6 +1516,7 @@ function scheduleSaveDraft(): void {
 }
 
 async function trackExportSuccess(): Promise<void> {
+  if (isEphemeralDemoActive || isDemoSessionActive) return;
   const { shouldShowWidget } = await recordSuccessfulAction();
   if (shouldShowWidget && ratingWidget) {
     ratingWidget.classList.remove('hidden');
@@ -1519,16 +1536,18 @@ function scheduleAutoRefreshClipboard(): void {
     void (async () => {
       try {
         const preRenderedMedia = await prepareDocumentMediaForExport(textarea.value);
-        await copyRichTextToClipboard(textarea.value, {
+        const res = await copyRichTextToClipboard(textarea.value, {
           docFont: currentDocFont,
           fontSizePt: currentFontSizePt,
           lineSpacing: currentLineSpacing,
           docAccent: currentDocAccent,
           preRenderedMedia,
         });
-        const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
-        copyNoticeText.textContent =
-          `✓ Updated in clipboard (${fontLabel} · ${currentFontSizePt} pt)! Ready to paste in Google Docs (Cmd+V / Ctrl+V)`;
+        if (res.mode === 'rich') {
+          const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
+          copyNoticeText.textContent =
+            `✓ Updated in clipboard (${fontLabel} · ${currentFontSizePt} pt)! Ready to paste in Google Docs (Cmd+V / Ctrl+V)`;
+        }
       } catch {
         // Ignore clipboard errors during un-focused auto-refresh
       }
@@ -1542,8 +1561,7 @@ function openLicenseModal(): void {
   void getLicenseState().then((st) => {
     licenseKeyInput.value = st.key ?? '';
   });
-  el<HTMLParagraphElement>('early-access-copy').textContent =
-    'Early Access: All PRO features above are unlocked free during launch. License activation will only be required after Early Access ends.';
+  el<HTMLParagraphElement>('early-access-copy').textContent = EARLY_ACCESS_POLICY_COPY;
   licenseModal.classList.remove('hidden');
 }
 
@@ -1656,6 +1674,7 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
   }
 
   if (loaded.length === 1 && !openMergeOnSingle) {
+    isDemoSessionActive = false;
     const backup = backupCurrentDraftBeforeReplace('open-file');
 
     currentFilename = loaded[0].name;
@@ -1837,13 +1856,39 @@ async function performRichCopy(): Promise<void> {
     const raw = textarea.value;
     const cleaned = cleanAiArtifacts(raw, { stripSourceLinks: currentStripSourceLinks });
     const preRenderedMedia = await prepareDocumentMediaForExport(cleaned);
-    await copyRichTextToClipboard(cleaned, {
+    const result = await copyRichTextToClipboard(cleaned, {
       docFont: currentDocFont,
       fontSizePt: currentFontSizePt,
       lineSpacing: currentLineSpacing,
       docAccent: currentDocAccent,
       preRenderedMedia,
     });
+
+    if (result.mode === 'plain') {
+      copyBtnTimer && window.clearTimeout(copyBtnTimer);
+      copyRichBtn.classList.remove('btn-copied');
+      hideCopyNoticeCard();
+      showToast(
+        'Copied as plain text — your browser blocked formatted paste. Check clipboard permissions or download Word (.docx) / PDF.',
+        8500,
+        undefined,
+        'warning'
+      );
+      return;
+    }
+
+    if (result.mode === 'failed') {
+      copyBtnTimer && window.clearTimeout(copyBtnTimer);
+      copyRichBtn.classList.remove('btn-copied');
+      hideCopyNoticeCard();
+      showToast(
+        `Copy failed: ${result.error || 'Clipboard unavailable'}`,
+        7000,
+        undefined,
+        'warning'
+      );
+      return;
+    }
 
     const copyLabelEl = copyRichBtn.querySelector<HTMLElement>('.btn-primary-main') || copyRichBtn;
     copyBtnTimer && window.clearTimeout(copyBtnTimer);
@@ -1854,7 +1899,7 @@ async function performRichCopy(): Promise<void> {
       copyLabelEl.textContent = 'Copy for Google Docs';
     }, 4000);
 
-    copyNoticeText.textContent = 'Copied! Paste with Ctrl+V / Cmd+V';
+    copyNoticeText.textContent = `Copied! ${getCopyShortcutCaption()}`;
     copyLandscapeHint.classList.toggle('hidden', currentOrientation !== 'landscape');
     showCopyNoticeCard();
     if (!isMobilePopoverViewport()) {
@@ -1862,12 +1907,16 @@ async function performRichCopy(): Promise<void> {
     }
     await trackExportSuccess();
   } catch (err) {
-    showToast(`Copy failed: ${err instanceof Error ? err.message : 'Clipboard unavailable'}`);
+    showToast(`Copy failed: ${err instanceof Error ? err.message : 'Clipboard unavailable'}`, 7000, undefined, 'warning');
   }
 }
 
 async function init(): Promise<void> {
   applyLocalizedTitle();
+  const copySubEl = optEl<HTMLElement>('copy-btn-sub');
+  if (copySubEl) {
+    copySubEl.textContent = getCopyShortcutCaption();
+  }
 
   const stored = await getStorageValues([
     'theme',
@@ -1980,11 +2029,13 @@ async function init(): Promise<void> {
     );
     if (demoBoot.mode === 'ephemeral') {
       isEphemeralDemoActive = true;
+      isDemoSessionActive = true;
       ephemeralSavedDraft = demoBoot.savedDraft;
       loadWebDemoTemplate(demoKey, false, { ephemeral: true });
       showEphemeralDemoBar(demoBoot.savedDraft);
     } else {
       isEphemeralDemoActive = false;
+      isDemoSessionActive = true;
       ephemeralSavedDraft = null;
       loadWebDemoTemplate(demoKey, false, { ephemeral: true });
     }
@@ -2498,6 +2549,7 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
     const { cleaned, stats } = cleanAiArtifactsWithStats(clip, {
       stripSourceLinks: currentStripSourceLinks,
     });
+    isDemoSessionActive = false;
     backupCurrentDraftBeforeReplace('paste-ai');
     textarea.value = cleaned;
     currentFilename = 'ai-response.md';
@@ -2588,6 +2640,7 @@ function loadSamplePreset(
 
 el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   closeAllToolbarPopovers();
+  isDemoSessionActive = false;
   const backup = backupCurrentDraftBeforeReplace('clear');
   textarea.value = '';
   currentFilename = 'untitled.md';
@@ -3618,13 +3671,15 @@ el<HTMLButtonElement>('btn-dismiss-copy-notice').addEventListener('click', () =>
 
 el<HTMLButtonElement>('btn-download-pdf').addEventListener('click', async () => {
   await printCleanDocument();
-  await trackExportSuccess();
+  showToast("Print dialog opened — choose 'Save as PDF' to save.", 6000);
 });
 
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
     e.preventDefault();
-    void printCleanDocument().then(() => trackExportSuccess());
+    void printCleanDocument().then(() => {
+      showToast("Print dialog opened — choose 'Save as PDF' to save.", 6000);
+    });
   }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f' && document.activeElement === textarea) {
     e.preventDefault();
@@ -3642,6 +3697,7 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
     return;
   }
   const { downloadDocxWithMedia } = await import('./docx-export');
+  const unsupported = detectUnsupportedWordEquations(textarea.value);
   await downloadDocxWithMedia(textarea.value, {
     filename: currentFilename,
     title: activeDocTitle || undefined,
@@ -3658,10 +3714,17 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
     docAccent: currentDocAccent,
     compactTables,
   });
-  if (await shouldShowEarlyAccessCard()) {
+  if (unsupported.count > 0) {
+    showToast(
+      `Word file downloaded. ${unsupported.count} complex formula(s) (e.g., matrix/cases) were kept as source text — supported fractions, roots, sums & integrals are editable. For complex matrices, use PDF or Google Docs.`,
+      9500,
+      undefined,
+      'warning'
+    );
+  } else if (await shouldShowEarlyAccessCard()) {
     showEarlyAccessCard(6000);
   } else {
-    showToast('Downloaded Word (.docx) with editable equations in Word', 6000);
+    showToast('Downloaded Word (.docx) with editable supported equations', 6000);
   }
   await trackExportSuccess();
 });
@@ -3838,6 +3901,7 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
     pageBreakBetweenFiles: mergePageBreak.checked,
   });
 
+  isDemoSessionActive = false;
   backupCurrentDraftBeforeReplace('merge');
   textarea.value = result.markdown;
   currentFilename = `${(result.title || 'merged-document').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;

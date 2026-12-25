@@ -26,9 +26,9 @@ Zamieniaj surowe notatki .md oraz odpowiedzi ChatGPT, Gemini, Perplexity (łącz
 🎨 Składnia, diagramy, PRO · Early Access
 ▸ Tabele, arkusze — ostre obramowania, podpowiedź układu poziomego; kolumny z kodami typu 007 oznacz jako zwykły tekst (Plain text) przed wklejeniem do Excel / Sheets.
 ▸ Matematyka, LaTeX — zapisy $$...$$, $...$, \[...\], \(...\) stają się ostrymi grafikami w Docs oraz edytowalnymi równaniami w stacjonarnym Word.
-▸ Diagramy Mermaid, listy zadań — blokowe, sekwencji, Gantt, kołowe jako biały lub przezroczysty PNG (Standard 2x bazowo, High-res 3x PRO), wektorowy SVG z zoomem/przesuwaniem (PRO), pola ☑ / ☐ zadań.
+▸ Diagramy Mermaid, listy zadań — blokowe, sekwencji, Gantt, kołowe jako biały lub przezroczysty PNG (Standard 2x bazowo, High-res 3x PRO), wektorowy SVG z zoomem/przesuwaniem, pola ☑ / ☐ zadań.
 ▸ Kod, spis treści, szukanie, motywy — bloki stałoszerokościowe zachowują wcięcia; obok panel Outline, wyszukiwarka Find, motywy Auto / Light / Dark.
-▸ PRO · Early Access — baza obejmuje PNG Standard (2x). Funkcje High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, nagłówki/stopki, akcent dokumentu, style (Styles) wchodzą w PRO wczesnego dostępu z opcjonalną aktywacją kluczem offline.
+▸ PRO · Early Access — baza obejmuje PNG Standard (2x). Funkcje High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, nagłówki/stopki, akcent dokumentu, style (Styles) wchodzą w PRO wczesnego dostępu z opcjonalną aktywacją kluczem offline.
 
 🔒 Prywatność, architektura Manifest V3
 ◆ Przetwarzanie lokalne — wbudowane biblioteki (marked, DOMPurify, KaTeX, Mermaid, fflate) działają offline; tekst nigdy nie opuszcza urządzenia.

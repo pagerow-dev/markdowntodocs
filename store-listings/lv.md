@@ -26,9 +26,9 @@ Pārvērtiet neapstrādātas .md piezīmes, mākslīgā intelekta atbildes no Ch
 🎨 Sintakse, diagrammas & PRO · Early Access
 ▸ Tabulas — Skaidras apmales, ainavas ieteikumi. Formatējiet ID kolonnas, piem., 007, par vienkāršu tekstu (Plain text) pirms ielīmēšanas Sheets / Excel lapā.
 ▸ Matemātika & LaTeX — Pārvērš $$...$$, $...$, \[...\], \(...\) asos attēlos Docs dokumentos, rediģējamos vienādojumos darbvirsmas Word programmā.
-▸ Mermaid & kontrolsaraksti — Blokshēmas, secību, Ganta, pīrāga diagrammas baltā / caurspīdīgā PNG (Standard 2x pamatā, High-res 3x PRO), vektoru SVG panoramēšanai & tālummaiņai (PRO), ☑ / ☐ saraksti.
+▸ Mermaid & kontrolsaraksti — Blokshēmas, secību, Ganta, pīrāga diagrammas baltā / caurspīdīgā PNG (Standard 2x pamatā, High-res 3x PRO), vektoru SVG panoramēšanai & tālummaiņai, ☑ / ☐ saraksti.
 ▸ Kods, saturs, meklēšana & motīvi — Fiksēta platuma atkāpes, Outline panelis, Find meklētājs, Auto / Light / Dark motīvi.
-▸ PRO · Early Access — Standard (2x) PNG paliek pamatfunkcija. High-res (3x), SVG, Word (.docx), apvienošana, Single-Page Continuous PDF, galvenes-kājenes, Document Accent, Styles atvērti agrīnajā piekļuvē ar neobligātu bezsaistes atslēgu.
+▸ PRO · Early Access — Standard (2x) PNG paliek pamatfunkcija. High-res (3x), Word (.docx), apvienošana, Single-Page Continuous PDF, galvenes-kājenes, Document Accent, Styles atvērti agrīnajā piekļuvē ar neobligātu bezsaistes atslēgu.
 
 ✓ Ikdienas ērtība — Melnraksti paliek pārlūka atmiņā, apjomīgi teksti sakārtojas uzreiz, eksports saglabā struktūru bez kontu veidošanas.
 

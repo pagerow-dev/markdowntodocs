@@ -26,9 +26,9 @@ Forvandl rå .md-noter & AI-svar fra ChatGPT, Mistral og Gemini (11+ andre AI-ch
 🎨 Syntaks, diagrammer & PRO · Early Access
 ▸ Tabeller & regneark — Skarpe kanter med tip om liggende retning; formatér koder som 007 som almindelig tekst (Plain text) før indsættelse i Sheets / Excel.
 ▸ Matematik & LaTeX — Notationerne $$...$$, $...$, \[...\], \(...\) bliver skarpe billeder i Docs samt redigerbare ligninger i skrivebords-Word.
-▸ Mermaid-diagrammer & tjeklister — Rutediagrammer, sekvens-, Gantt- & cirkeldiagrammer som hvid / gennemsigtig PNG (Standard 2x basis, High-res 3x PRO), vektor-SVG med zoom/panorering (PRO), ☑ / ☐ felter.
+▸ Mermaid-diagrammer & tjeklister — Rutediagrammer, sekvens-, Gantt- & cirkeldiagrammer som hvid / gennemsigtig PNG (Standard 2x basis, High-res 3x PRO), vektor-SVG med zoom/panorering, ☑ / ☐ felter.
 ▸ Kode, disposition, søgning & temaer — Monospace-blokke bevarer indrykning, suppleret med Outline-panel, Find-søgning & Auto / Light / Dark-temaer.
-▸ PRO · Early Access — Basisniveauet omfatter Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, sidehoved / sidefod, dokumentfarve & Styles er PRO-funktioner under tidlig adgang (valgfri offline aktivering).
+▸ PRO · Early Access — Basisniveauet omfatter Standard (2x) PNG; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, sidehoved / sidefod, dokumentfarve & Styles er PRO-funktioner under tidlig adgang (valgfri offline aktivering).
 
 🔒 Privatlivsbevidst Manifest V3-design
 ◆ Kun lokal behandling — Indbyggede biblioteker (marked, DOMPurify, KaTeX, Mermaid, fflate) kører offline; dine tekster forlader aldrig enheden.

@@ -342,11 +342,29 @@ export function buildRichTextHtml(
   return { html: fullHtml, plainText };
 }
 
+export type ClipboardCopyMode = 'rich' | 'plain' | 'failed';
+
+export interface ClipboardCopyResult {
+  ok: boolean;
+  mode: ClipboardCopyMode;
+  error?: string;
+}
+
+export function getCopyShortcutCaption(platformOrUa?: string): string {
+  const hint =
+    platformOrUa ??
+    (typeof navigator !== 'undefined'
+      ? `${navigator.platform || ''} ${navigator.userAgent || ''}`
+      : '');
+  return /mac|iphone|ipad|ipod/i.test(hint) ? 'Then ⌘V in your doc' : 'Then Ctrl+V in your doc';
+}
+
 export async function copyRichTextToClipboard(
   markdown: string,
   options: BuildRichTextOptions = {}
-): Promise<void> {
+): Promise<ClipboardCopyResult> {
   const { html, plainText } = buildRichTextHtml(markdown, options);
+  let lastError: string | undefined;
 
   if (
     typeof navigator !== 'undefined' &&
@@ -354,20 +372,32 @@ export async function copyRichTextToClipboard(
     typeof navigator.clipboard.write === 'function' &&
     typeof ClipboardItem !== 'undefined'
   ) {
-    const htmlBlob = new Blob([html], { type: 'text/html' });
-    const textBlob = new Blob([plainText], { type: 'text/plain' });
-    const item = new ClipboardItem({
-      'text/html': htmlBlob,
-      'text/plain': textBlob,
-    });
-    await navigator.clipboard.write([item]);
-    return;
+    try {
+      const htmlBlob = new Blob([html], { type: 'text/html' });
+      const textBlob = new Blob([plainText], { type: 'text/plain' });
+      const item = new ClipboardItem({
+        'text/html': htmlBlob,
+        'text/plain': textBlob,
+      });
+      await navigator.clipboard.write([item]);
+      return { ok: true, mode: 'rich' };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+    }
   }
 
-  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-    await navigator.clipboard.writeText(plainText);
-    return;
+  if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(plainText);
+      return { ok: true, mode: 'plain', error: lastError };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+    }
   }
 
-  throw new Error('Clipboard API unavailable in this context.');
+  return {
+    ok: false,
+    mode: 'failed',
+    error: lastError || 'Clipboard API unavailable in this context.',
+  };
 }

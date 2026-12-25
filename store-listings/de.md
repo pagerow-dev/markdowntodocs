@@ -26,9 +26,9 @@ Verwandle rohe .md-Notizen samt KI-Antworten von ChatGPT, Mistral und Gemini (11
 🎨 Syntax, Diagramme & PRO · Early Access
 ▸ Tabellen & Kalkulation — Klare Rahmen mit Querformat-Hinweis; formatiere ID-Spalten wie 007 vor dem Einfügen in Sheets / Excel als Klartext (Plain text).
 ▸ Mathematik & LaTeX — Wandle $$...$$, $...$, \[...\], \(...\) in scharfe Docs-Bilder sowie bearbeitbare Desktop-Word-Gleichungen um.
-▸ Mermaid-Diagramme & Checklisten — Fluss-, Sequenz-, Gantt- & Kreisdiagramme als weißes / transparentes PNG (Standard 2x Basis, High-res 3x PRO), SVG mit Pan & Zoom (PRO), ☑ / ☐ -Checklisten.
+▸ Mermaid-Diagramme & Checklisten — Fluss-, Sequenz-, Gantt- & Kreisdiagramme als weißes / transparentes PNG (Standard 2x Basis, High-res 3x PRO), SVG mit Pan & Zoom, ☑ / ☐ -Checklisten.
 ▸ Code, Gliederung, Suche & Designs — Monospace erhält Einrückungen, ergänzt durch Outline-Navigation, Find-Suche & Auto / Light / Dark.
-▸ PRO · Early Access — Standard-PNG (2x) bleibt Basis; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, Kopf- / Fußzeilen, Akzentfarbe & Styles sind PRO-Funktionen im frühen Zugang (optionale Offline-Aktivierung).
+▸ PRO · Early Access — Standard-PNG (2x) bleibt Basis; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, Kopf- / Fußzeilen, Akzentfarbe & Styles sind PRO-Funktionen im frühen Zugang (optionale Offline-Aktivierung).
 
 🔒 Datenschutzfreundliches Manifest V3
 ◆ Rein lokale Verarbeitung — Eingebettete Bibliotheken (marked, DOMPurify, KaTeX, Mermaid, fflate) arbeiten offline; dein Text verlässt niemals den Browser.

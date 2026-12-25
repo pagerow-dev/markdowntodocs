@@ -76,9 +76,11 @@ describe('Step 2 Polish & Regression Safeguards', () => {
     expect(studioHtml).not.toContain('class="star-btn"');
   });
 
-  it('wraps clipboard copy in try/catch inside content.ts without fake Copied state', () => {
+  it('checks explicit clipboard mode inside content.ts without fake Copied state', () => {
     const contentTs = fs.readFileSync(path.join(ROOT, 'src', 'content.ts'), 'utf8');
-    expect(contentTs).toMatch(/try\s*\{\s*await copyRichTextToClipboard[\s\S]*?btnCopy\.textContent = 'Copied!';[\s\S]*?\}\s*catch\s*\{[\s\S]*?btnCopy\.textContent = 'Copy failed';/);
+    expect(contentTs).toContain("res.mode === 'rich'");
+    expect(contentTs).toContain("res.mode === 'plain'");
+    expect(contentTs).toContain("btnCopy.textContent = 'Copy failed';");
   });
 
   it('keeps manifest.json free of wildcard web matches and release ZIP free of .DS_Store', () => {

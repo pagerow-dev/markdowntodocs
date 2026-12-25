@@ -26,9 +26,9 @@ Alakítsd nyers .md jegyzeteidet, ChatGPT, Gemini, Perplexity válaszaidat (öss
 🎨 Szintaxis, diagramok, PRO · Early Access
 ▸ Táblázatok, munkafüzetek — éles keret, okos fekvő javaslat; 007 típusú kódnál állítsd oszlopot egyszerű szövegre (Plain text) Sheets / Excel beillesztés előtt.
 ▸ Matematika, LaTeX — $$...$$, $...$, \[...\], \(...\) jelölések éles képpé válnak Docs alatt, szerkeszthető egyenletté asztali Word alatt.
-▸ Mermaid diagramok, teendők — folyamat-, szekvencia-, Gantt-, kördiagram fehér/átlátszó PNG-ként (Standard 2x alap, High-res 3x PRO), nagyítható/mozgatható vektoros SVG (PRO), ☑ / ☐ jelölők.
+▸ Mermaid diagramok, teendők — folyamat-, szekvencia-, Gantt-, kördiagram fehér/átlátszó PNG-ként (Standard 2x alap, High-res 3x PRO), nagyítható/mozgatható vektoros SVG, ☑ / ☐ jelölők.
 ▸ Kód, vázlat, keresés, témák — monospace blokkok őrzik behúzásaidat; elérhető Outline panel, Find kereső, Auto / Light / Dark témák.
-▸ PRO · Early Access — alapcsomag: Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, élőfej/élőláb, színkiemelés, stílusok (Styles) PRO elemek korai hozzáférésben opcionális offline kulccsal.
+▸ PRO · Early Access — alapcsomag: Standard (2x) PNG; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, élőfej/élőláb, színkiemelés, stílusok (Styles) PRO elemek korai hozzáférésben opcionális offline kulccsal.
 
 🔒 Adatvédelem, Manifest V3
 ◆ Helyi feldolgozás — beépített könyvtárak (marked, DOMPurify, KaTeX, Mermaid, fflate) offline futnak; szöveged sosem hagyja el gépedet.

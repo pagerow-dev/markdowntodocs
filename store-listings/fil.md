@@ -26,9 +26,9 @@ Gawing maayos dokumento sa Chrome hilaw .md notes pati tugon mula ChatGPT, DeepS
 🎨 Syntax, Diagram & PRO · Early Access
 ▸ Tables & Spreadsheets — Crisp border, automatic Landscape hint; i-format bilang Plain text ID column gaya 007 bago i-paste Sheets / Excel upang di mawala leading zero.
 ▸ Math & LaTeX — Binabago $$...$$, $...$, \[...\], \(...\) tungo matalas larawan Docs, editable equation desktop Word.
-▸ Mermaid Diagram & Checklist — Render flowchart, sequence, Gantt, pie chart bilang White / Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG Pan & Zoom (PRO), ☑ / ☐ checklist.
+▸ Mermaid Diagram & Checklist — Render flowchart, sequence, Gantt, pie chart bilang White / Transparent PNG (Standard 2x base, High-res 3x PRO), vector SVG Pan & Zoom, ☑ / ☐ checklist.
 ▸ Code Blocks, Outline, Find, Themes — Monospace indentation, Outline, Find, Auto / Light / Dark shells.
-▸ PRO · Early Access — Base Standard (2x) PNG; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Document Accent, Styles ay bukas sa early access (optional offline key).
+▸ PRO · Early Access — Base Standard (2x) PNG; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, Headers & Footers, Document Accent, Styles ay bukas sa early access (optional offline key).
 
 🔒 Privacy-First Manifest V3 Design
 ◆ Lokal Proseso Lamang — Tumatakbo offline gamit bundled libraries (marked, DOMPurify, KaTeX, Mermaid, fflate); di lumalabas teksto mo.

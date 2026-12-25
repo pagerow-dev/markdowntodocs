@@ -26,9 +26,9 @@ Markdown വ്യൂവറും എഡിറ്ററും: Google Docs, Word
 🎨 സിന്റാക്സും PRO · Early Access
 ▸ പട്ടിക, സ്പ്രെഡ്‌ഷീറ്റ് — ലാൻഡ്‌സ്‌കേപ്പ് സൂചന; Sheets / Excel-ൽ ഒട്ടിക്കും മുമ്പ് 007 പോലെ ID കോളങ്ങൾ Plain text ആക്കിയാൽ പൂജ്യം നഷ്ടപ്പെടില്ല.
 ▸ ഗണിതം, LaTeX — $$...$$, $...$, \[...\], \(...\) Docs-ൽ ചിത്രമായും ഡെസ്ക്ടോപ്പ് Word-ൽ തിരുത്താവുന്ന സമവാക്യമായും മാറും.
-▸ Mermaid, ചെക്ക്‌ലിസ്റ്റ് — ഫ്ലോചാർട്ട്, സീക്വൻസ്, Gantt, പൈ ചാർട്ട് PNG (Standard 2x ബേസ്, High-res 3x PRO), വെക്ടർ SVG (PRO), ☑ / ☐ ലിസ്റ്റ്.
+▸ Mermaid, ചെക്ക്‌ലിസ്റ്റ് — ഫ്ലോചാർട്ട്, സീക്വൻസ്, Gantt, പൈ ചാർട്ട് PNG (Standard 2x ബേസ്, High-res 3x PRO), വെക്ടർ SVG, ☑ / ☐ ലിസ്റ്റ്.
 ▸ കോഡ്, ഔട്ട്‌ലൈൻ, തീം — മോണോസ്പേസ് ഇൻഡന്റേഷൻ; Outline, Find, Auto / Light / Dark തീമുകൾ.
-▸ PRO · Early Access — Standard (2x) PNG ബേസ്; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, ഹെഡർ-ഫുട്ടർ, ആക്‌സെന്റ്, Styles ആദ്യകാല ആക്‌സസിൽ തുറന്നവയാണ് (ഓപ്ഷണൽ ഓഫ്‌ലൈൻ കീ).
+▸ PRO · Early Access — Standard (2x) PNG ബേസ്; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, ഹെഡർ-ഫുട്ടർ, ആക്‌സെന്റ്, Styles ആദ്യകാല ആക്‌സസിൽ തുറന്നവയാണ് (ഓപ്ഷണൽ ഓഫ്‌ലൈൻ കീ).
 
 ✓ ഉപയോഗങ്ങൾ
 ✓ ഡെവലപ്പർമാർക്ക് README, API രേഖകൾ, റിലീസ് നോട്ടുകൾ വേഗം വായിക്കാനും സഹപ്രവർത്തകരുമായി പങ്കിടാനും സഹായിക്കുന്നു.

@@ -26,9 +26,9 @@
 🎨 문법·다이어그램·PRO · Early Access
 ▸ 표와 스프레드시트 — 선명한 테두리와 자동 가로 권장 안내를 제공합니다. 007 같은 선행 0 코드 열은 Sheets·Excel 붙여넣기 전에 일반 텍스트(Plain text)로 지정하면 0 손실을 막을 수 있습니다.
 ▸ LaTeX 수학 수식 — $$...$$·$...$·\[...\]·\(...\) 수식을 자동 변환합니다. Google 문서는 선명한 이미지로, 데스크톱 Word(.docx)는 클릭 수정 가능한 수식 객체로 저장됩니다.
-▸ Mermaid 다이어그램·체크리스트 — 순서도·시퀀스·간트·원형 차트를 흰색/투명 PNG(표준 2x 기본, 고해상도 3x PRO) 및 확대·이동 벡터 SVG(PRO)로 렌더링하며 ☑ / ☐ 체크리스트도 지원합니다.
+▸ Mermaid 다이어그램·체크리스트 — 순서도·시퀀스·간트·원형 차트를 흰색/투명 PNG(표준 2x 기본, 고해상도 3x PRO) 및 확대·이동 벡터 SVG로 렌더링하며 ☑ / ☐ 체크리스트도 지원합니다.
 ▸ 코드 블록·개요·검색·테마 — 들여쓰기 보존 고정폭 코드, Outline, Find, Auto / Light / Dark 테마 전환 기능을 제공합니다.
-▸ PRO · Early Access — 표준(2x) PNG는 기본 유지됩니다. 고해상도(3x)·SVG·Word(.docx)·병합(Merge)·Single-Page Continuous PDF·머리글/바닥글·문서 강조색·Styles는 얼리 액세스 기간 열린 PRO 기능이며 선택형 오프라인 키 인증을 지원합니다.
+▸ PRO · Early Access — 표준(2x) PNG는 기본 유지됩니다. 고해상도(3x)·Word(.docx)·병합(Merge)·Single-Page Continuous PDF·머리글/바닥글·문서 강조색·Styles는 얼리 액세스 기간 열린 PRO 기능이며 선택형 오프라인 키 인증을 지원합니다.
 
 💼 직군별 활용 시나리오
 ✓ 소프트웨어 엔지니어 — 기술 명세서·API 가이드·회고 문서를 정리해 시퀀스 도표가 포함된 Word(.docx)나 가로 PDF로 공유합니다.
@@ -77,7 +77,7 @@
 — 상단 Auto / Light / Dark 테마 스위치로 화면을 바꾸고, Outline 개요 패널과 Find 검색으로 원하는 절로 바로 이동합니다.
 
 10. 수식이 포함된 Markdown 자료를 발표용 이미지로 활용할 수 있나요?
-— Mermaid 다이어그램은 흰색/투명 배경 PNG(표준 2x 기본, 3x PRO) 및 확대·이동 벡터 SVG(PRO)로 저장해 슬라이드에 바로 넣을 수 있습니다.
+— Mermaid 다이어그램은 흰색/투명 배경 PNG(표준 2x 기본, 3x PRO) 및 확대·이동 벡터 SVG로 저장해 슬라이드에 바로 넣을 수 있습니다.
 
 🔗 관련 링크 및 지원
 — 웹사이트: https://markdowntodocs.com/

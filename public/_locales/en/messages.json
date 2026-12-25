@@ -4,7 +4,7 @@
     "description": "Extension name for Chrome Web Store (<= 75 chars)"
   },
   "extDescription": {
-    "message": "Local .md viewer & editor. Convert Markdown & AI chats to Google Docs, Word, DOCX, PDF or clean Rich Text in 1 click.",
+    "message": "Open local .md files in Chrome and turn Markdown or AI answers into clean Google Docs, Word and PDF. Private, no uploads.",
     "description": "Extension short summary for Chrome Web Store (<= 132 chars)"
   }
 }

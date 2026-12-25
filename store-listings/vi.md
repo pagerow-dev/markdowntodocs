@@ -26,9 +26,9 @@ Biến ghi chú .md thô và câu trả lời từ ChatGPT, DeepSeek hay Gemini 
 🎨 Cú pháp, biểu đồ & PRO · Early Access
 ▸ Bảng biểu & bảng tính — Đường viền rõ ràng kèm gợi ý in ngang tự động; hãy định dạng cột mã như 007 thành văn bản thuần (Plain text) trước khi dán sang Sheets hay Excel nhằm tránh mất số 0 đầu.
 ▸ Hỗ trợ toán học & LaTeX — Xử lý $$...$$, $...$, \[...\], \(...\) thành ảnh nét cao trong Google Docs và công thức sửa trực tiếp trong Word máy tính.
-▸ Biểu đồ Mermaid & danh sách kiểm tra — Dựng lưu đồ, biểu đồ tuần tự, Gantt, biểu đồ tròn dạng PNG nền trắng hoặc trong suốt (Chuẩn 2x cơ bản, Cao cấp 3x PRO), SVG vector có kéo phóng (PRO) kèm ô kiểm ☑ / ☐ .
+▸ Biểu đồ Mermaid & danh sách kiểm tra — Dựng lưu đồ, biểu đồ tuần tự, Gantt, biểu đồ tròn dạng PNG nền trắng hoặc trong suốt (Chuẩn 2x cơ bản, Cao cấp 3x PRO), SVG vector có kéo phóng kèm ô kiểm ☑ / ☐.
 ▸ Khối mã, dàn ý, tìm kiếm & giao diện — Chữ đơn cách giữ nguyên thụt lề, đi kèm Outline, Find cùng chủ đề Auto / Light / Dark.
-▸ PRO · Early Access — PNG chuẩn (2x) nằm ở gói cơ bản; PNG 3x, SVG, Word (.docx), Gộp tệp Merge, PDF Single-Page Continuous, Đầu trang & Chân trang, màu nhấn tài liệu và Styles đều thuộc PRO đang mở trong giai đoạn truy cập sớm, hỗ trợ kích hoạt khóa ngoại tuyến tùy chọn.
+▸ PRO · Early Access — PNG chuẩn (2x) nằm ở gói cơ bản; PNG 3x, Word (.docx), Gộp tệp Merge, PDF Single-Page Continuous, Đầu trang & Chân trang, màu nhấn tài liệu và Styles đều thuộc PRO đang mở trong giai đoạn truy cập sớm, hỗ trợ kích hoạt khóa ngoại tuyến tùy chọn.
 
 🔒 Thiết kế Manifest V3 ưu tiên riêng tư
 ◆ Xử lý cục bộ hoàn toàn — Vận hành ngoại tuyến nhờ thư viện tích hợp sẵn (marked, DOMPurify, KaTeX, Mermaid, fflate); văn bản của bạn không rời khỏi thiết bị.

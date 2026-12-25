@@ -26,9 +26,9 @@ Zet ruwe .md-notities & AI-antwoorden uit ChatGPT, Mistral en Gemini (11+ andere
 🎨 Syntaxis, diagrammen & PRO · Early Access
 ▸ Tabellen & sheets — Strakke randen met een liggende tip; zet ID-kolommen zoals 007 vooraf op Platte tekst (Plain text) vóór plakken in Sheets / Excel.
 ▸ Wiskunde & LaTeX — Zet $$...$$, $...$, \[...\], \(...\) om naar scherpe Docs-afbeeldingen naast bewerkbare vergelijkingen in desktop Word.
-▸ Mermaid-diagrammen & checklists — Stroom-, sequentie-, Gantt- & taartdiagrammen als wit of transparant PNG (Standard 2x basis, High-res 3x PRO), vector-SVG met Pan & Zoom (PRO), ☑ / ☐ -checklists.
+▸ Mermaid-diagrammen & checklists — Stroom-, sequentie-, Gantt- & taartdiagrammen als wit of transparant PNG (Standard 2x basis, High-res 3x PRO), vector-SVG met Pan & Zoom, ☑ / ☐ -checklists.
 ▸ Code, overzicht, zoeken & thema's — Monospace behoudt inspringing, samen met Outline-paneel, Find-zoekfunctie & Auto / Light / Dark-weergave.
-▸ PRO · Early Access — Standard (2x) PNG blijft basis; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, kop- / voetteksten, accentkleur & Styles zijn PRO-opties in vroege toegang (optionele offline activatie).
+▸ PRO · Early Access — Standard (2x) PNG blijft basis; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, kop- / voetteksten, accentkleur & Styles zijn PRO-opties in vroege toegang (optionele offline activatie).
 
 🔒 Privacygericht Manifest V3-ontwerp
 ◆ Enkel lokale verwerking — Meegeleverde bibliotheken (marked, DOMPurify, KaTeX, Mermaid, fflate) draaien offline; jouw tekst verlaat nooit het apparaat.

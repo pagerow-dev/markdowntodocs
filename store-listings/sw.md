@@ -26,9 +26,9 @@ Geuza madokezo ghafi .md pamoja na majibu kutoka ChatGPT au Gemini (orodha kamil
 🎨 Sintaksia, Michoro & PRO · Early Access
 ▸ Majedwali — Mipaka mikali, vidokezo mlalo. Panga safu vitambulisho kama 007 ziwe maandishi wazi (Plain text) kabla kubandika Sheets / Excel.
 ▸ Hisabati & LaTeX — Hubadilisha $$...$$, $...$, \[...\], \(...\) kuwa picha safi Google Docs, milinganyo inayohaririwa Word ya kompyuta.
-▸ Mermaid & Orodha Hakiki — Chati mtiririko, mfuatano, Gantt, duara kama PNG nyeupe / angavu (Standard 2x msingi, High-res 3x PRO), SVG yenye kusogeza & kukuza (PRO), ☑ / ☐ .
+▸ Mermaid & Orodha Hakiki — Chati mtiririko, mfuatano, Gantt, duara kama PNG nyeupe / angavu (Standard 2x msingi, High-res 3x PRO), SVG yenye kusogeza & kukuza, ☑ / ☐.
 ▸ Msimbo, Muhtasari, Tafuta & Mandhari — Mwonekano upana sawa, paneli Outline, Tafuta (Find), mionekano Auto / Light / Dark.
-▸ PRO · Early Access — Standard (2x) PNG inabaki msingi. High-res (3x), SVG, Word (.docx), kuunganisha faili, Single-Page Continuous PDF, vichwa-vijachini, rangi mkazo (Document Accent), mitindo (Styles) ni vipengele PRO vilivyofunguliwa kipindi hiki cha ufikiaji mapema pamoja na uwezeshaji wa hiari nje ya mtandao.
+▸ PRO · Early Access — Standard (2x) PNG inabaki msingi. High-res (3x), Word (.docx), kuunganisha faili, Single-Page Continuous PDF, vichwa-vijachini, rangi mkazo (Document Accent), mitindo (Styles) ni vipengele PRO vilivyofunguliwa kipindi hiki cha ufikiaji mapema pamoja na uwezeshaji wa hiari nje ya mtandao.
 
 ✓ Urahisi Kila Siku — Rasimu hubaki salama kwenye kivinjari chako, majibu marefu ya kiufundi hupangika haraka, usafirishaji hukamilika kwa mpangilio safi bila kufungua akaunti au kutegemea wingu.
 

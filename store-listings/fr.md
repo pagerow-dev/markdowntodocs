@@ -26,9 +26,9 @@ Transformez vos notes .md brutes & réponses IA de ChatGPT, Mistral et Claude (1
 🎨 Syntaxe, diagrammes & PRO · Early Access
 ▸ Tableaux & tableurs — Bordures nettes avec alerte paysage auto ; passez les codes comme 007 en texte brut (Plain text) avant collage sous Sheets / Excel.
 ▸ Mathématiques & LaTeX — Transformez $$...$$, $...$, \[...\], \(...\) en images nettes pour Google Docs ainsi qu'en équations modifiables dans Word bureau.
-▸ Diagrammes Mermaid & cases — Organigrammes, séquences, Gantt & secteurs en PNG blanc / transparent (Standard 2x base, High-res 3x PRO), SVG vectoriel avec Pan & Zoom (PRO), cases ☑ / ☐ .
+▸ Diagrammes Mermaid & cases — Organigrammes, séquences, Gantt & secteurs en PNG blanc / transparent (Standard 2x base, High-res 3x PRO), SVG vectoriel avec Pan & Zoom, cases ☑ / ☐.
 ▸ Code, plan, recherche & thèmes — Blocs à chasse fixe fidèles à l'indentation, volet Outline, outil Find, habillages Auto / Light / Dark.
-▸ PRO · Early Access — PNG Standard (2x) reste inclus ; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, en-têtes / pieds, couleur d'accent & Styles sont PRO en accès anticipé (activation locale facultative).
+▸ PRO · Early Access — PNG Standard (2x) reste inclus ; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, en-têtes / pieds, couleur d'accent & Styles sont PRO en accès anticipé (activation locale facultative).
 
 🔒 Architecture Manifest V3 privée
 ◆ Traitement local uniquement — Bibliothèques intégrées (marked, DOMPurify, KaTeX, Mermaid, fflate) tournant hors ligne ; vos textes restent sur votre appareil.

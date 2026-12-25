@@ -26,9 +26,9 @@
 🎨 โค้ด แผนภาพ & PRO · Early Access
 ▸ ตาราง & สเปรดชีต — ขอบคมชัด แนะนำแนวนอนอัตโนมัติ ตั้งคอลัมน์รหัส 007 เป็น Plain text ก่อนวางลง Sheets/Excel กันเลขศูนย์หาย
 ▸ คณิตศาสตร์ & LaTeX — รองรับ $$...$$, $...$, \[...\], \(...\) ภาพคมชัดบน Docs สมการแก้ได้บน Word เดสก์ท็อป
-▸ Mermaid & เช็กลิสต์ — ผังงาน ผังลำดับ Gantt วงกลม PNG ขาว/โปร่งใส (2x พื้นฐาน, 3x PRO) เวกเตอร์ SVG ซูมเลื่อนได้ (PRO) เช็กลิสต์ ☑ / ☐ 
+▸ Mermaid & เช็กลิสต์ — ผังงาน ผังลำดับ Gantt วงกลม PNG ขาว/โปร่งใส (2x พื้นฐาน, 3x PRO) เวกเตอร์ SVG ซูมเลื่อนได้ เช็กลิสต์ ☑ / ☐ 
 ▸ บล็อกโค้ด เค้าโครง ค้นหา & ธีม — คงการเยื้อง monospace คู่ Outline, Find, ธีม Auto / Light / Dark
-▸ PRO · Early Access — PNG 2x อยู่ชุดพื้นฐาน ส่วน 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, ส่วนหัวท้าย, สีเน้น, Styles เป็น PRO ช่วงทดลองต้น มีคีย์ออฟไลน์ทางเลือก
+▸ PRO · Early Access — PNG 2x อยู่ชุดพื้นฐาน ส่วน 3x, Word (.docx), Merge, Single-Page Continuous PDF, ส่วนหัวท้าย, สีเน้น, Styles เป็น PRO ช่วงทดลองต้น มีคีย์ออฟไลน์ทางเลือก
 
 🔒 ความปลอดภัย Manifest V3
 ◆ ประมวลผลออฟไลน์ — ใช้ไลบรารีในแพ็กเกจ (marked, DOMPurify, KaTeX, Mermaid, fflate) ข้อความไม่เคยส่งออกเซิร์ฟเวอร์

@@ -26,9 +26,9 @@ Förvandla råa .md-anteckningar & AI-svar från ChatGPT, Mistral och Gemini (11
 🎨 Syntax, diagram & PRO · Early Access
 ▸ Tabeller & kalkyl — Skarpa ramar med liggande tips; formatera ID-koder som 007 som oformaterad text (Plain text) före inklistring i Sheets / Excel.
 ▸ Matematik & LaTeX — Omvandla $$...$$, $...$, \[...\], \(...\) till tydliga bilder i Docs samt redigerbara ekvationer i datorversionen av Word.
-▸ Mermaid-diagram & checklistor — Flödes-, sekvens-, Gantt- & cirkeldiagram som vit / transparent PNG (Standard 2x bas, High-res 3x PRO), skalbar SVG med Pan & Zoom (PRO), ☑ / ☐ -checklistor.
+▸ Mermaid-diagram & checklistor — Flödes-, sekvens-, Gantt- & cirkeldiagram som vit / transparent PNG (Standard 2x bas, High-res 3x PRO), skalbar SVG med Pan & Zoom, ☑ / ☐ -checklistor.
 ▸ Kod, översikt, sök & teman — Monospace behåller indrag tydligt, kombinerat med Outline-panel, Find-sökning & Auto / Light / Dark-teman.
-▸ PRO · Early Access — Standard (2x) PNG förblir bas; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, sidhuvuden / sidfötter, accentfärg & Styles ingår under tidig åtkomst (valfri offlineaktivering).
+▸ PRO · Early Access — Standard (2x) PNG förblir bas; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, sidhuvuden / sidfötter, accentfärg & Styles ingår under tidig åtkomst (valfri offlineaktivering).
 
 🔒 Integritetsskyddad Manifest V3
 ◆ Endast lokal bearbetning — Inbyggda bibliotek (marked, DOMPurify, KaTeX, Mermaid, fflate) körs offline; texterna lämnar aldrig datorn.

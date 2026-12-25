@@ -26,9 +26,9 @@ Ham .md notlarınız ile ChatGPT, DeepSeek, Gemini gibi 14+ yapay zeka platformu
 🎨 Sözdizimi, Diyagramlar & PRO · Early Access
 ▸ Tablolar — Net kenarlıklar, otomatik yatay sayfa ipuçları. Sheets / Excel öncesinde 007 gibi kimlik sütunlarını Düz metin (Plain text) ayarlayın.
 ▸ Matematik & LaTeX — $$...$$, $...$, \[...\], \(...\) ifadelerini Docs içinde keskin görsele, masaüstü Word içinde düzenlenebilir denkleme dönüştürür.
-▸ Mermaid & Onay Listeleri — Akış, sıra, Gantt, pasta grafikleri beyaz / şeffaf PNG (temelde Standard 2x, PRO’da High-res 3x), kaydırma & yakınlaştırmalı vektör SVG (PRO), ☑ / ☐ listeleri.
+▸ Mermaid & Onay Listeleri — Akış, sıra, Gantt, pasta grafikleri beyaz / şeffaf PNG (temelde Standard 2x, PRO’da High-res 3x), kaydırma & yakınlaştırmalı vektör SVG, ☑ / ☐ listeleri.
 ▸ Kod, Ana Hat, Bul & Temalar — Eş aralıklı girintiler, Outline paneli, Find araması, Auto / Light / Dark arayüzler.
-▸ PRO · Early Access — Standard (2x) PNG temel özellik kalır. High-res (3x), SVG, Word (.docx), birleştirme, Single-Page Continuous PDF, üstbilgi-altbilgi, Document Accent, Styles erken erişimde isteğe bağlı çevrimdışı anahtarla açılır.
+▸ PRO · Early Access — Standard (2x) PNG temel özellik kalır. High-res (3x), Word (.docx), birleştirme, Single-Page Continuous PDF, üstbilgi-altbilgi, Document Accent, Styles erken erişimde isteğe bağlı çevrimdışı anahtarla açılır.
 
 ✓ Günlük Pratiklik — Taslaklar tarayıcı belleğinde güvenle saklanır, uzun teknik çıktılar saniyeler içinde düzenlenir; dış hesap açmadan temiz, paylaşıma hazır belgeler elde edersiniz.
 

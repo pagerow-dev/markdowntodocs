@@ -26,9 +26,9 @@ Transforme notas .md brutas junto com respostas IA do ChatGPT, Gemini e Perplexi
 🎨 Sintaxe, diagramas & PRO · Early Access
 ▸ Tabelas & planilhas — Bordas nítidas mais dica automática em paisagem; formate códigos como 007 em texto simples (Plain text) antes da colagem no Sheets ou Excel.
 ▸ Matemática & LaTeX — Converta $$...$$, $...$, \[...\], \(...\) em imagens claras no Docs mais equações editáveis no Word desktop.
-▸ Diagramas Mermaid & tarefas — Renderize fluxos, sequências, Gantt, pizza como PNG branco / transparente (Standard 2x base, High-res 3x PRO), SVG vetorial com Pan & Zoom (PRO), caixas ☑ / ☐ .
+▸ Diagramas Mermaid & tarefas — Renderize fluxos, sequências, Gantt, pizza como PNG branco / transparente (Standard 2x base, High-res 3x PRO), SVG vetorial com Pan & Zoom, caixas ☑ / ☐.
 ▸ Código, sumário, busca, temas — Blocos monoespaçados mantendo recuos, painel Outline, busca Find, visual Auto / Light / Dark.
-▸ PRO · Early Access — Standard (2x) PNG segue base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, cabeçalhos/rodapés, cor destaque, Styles são recursos PRO liberados no acesso antecipado (ativação offline opcional via chave).
+▸ PRO · Early Access — Standard (2x) PNG segue base; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, cabeçalhos/rodapés, cor destaque, Styles são recursos PRO liberados no acesso antecipado (ativação offline opcional via chave).
 
 🔒 Privacidade Manifest V3
 ◆ Somente processamento local — Bibliotecas embarcadas (marked, DOMPurify, KaTeX, Mermaid, fflate) operam offline; seus textos jamais deixam seu computador ou navegador.

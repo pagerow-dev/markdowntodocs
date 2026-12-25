@@ -431,6 +431,76 @@ export function isSimpleInlineFormula(tex: string): boolean {
   return true;
 }
 
+const UNSUPPORTED_WORD_EQ_RE =
+  /\\(?:begin|end)\s*\{[^}]+\}|\\(?:substack|binom|choose|overset|underset|stackrel|overbrace|underbrace|cancel)(?![A-Za-z])/;
+
+export function isUnsupportedWordEquation(tex: string): boolean {
+  const trimmed = tex.trim();
+  if (!trimmed) return false;
+  return UNSUPPORTED_WORD_EQ_RE.test(trimmed);
+}
+
+export interface UnsupportedWordEquationsReport {
+  count: number;
+  samples: string[];
+}
+
+export function detectUnsupportedWordEquations(markdown: string): UnsupportedWordEquationsReport {
+  const samples: string[] = [];
+  let count = 0;
+
+  const inspect = (expr: string): void => {
+    const clean = expr.trim();
+    if (!clean) return;
+    if (isUnsupportedWordEquation(clean)) {
+      count++;
+      if (samples.length < 5) {
+        samples.push(clean.replace(/\s+/g, ' ').slice(0, 80));
+      }
+    }
+  };
+
+  const scanProse = (chunk: string): void => {
+    let rest = chunk.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr: string) => {
+      inspect(expr);
+      return ' ';
+    });
+    rest = rest.replace(/\\\[([\s\S]+?)\\\]/g, (_m, expr: string) => {
+      inspect(expr);
+      return ' ';
+    });
+    rest = rest.replace(/\\\(([^\n]+?)\\\)/g, (_m, expr: string) => {
+      inspect(expr);
+      return ' ';
+    });
+    rest.replace(
+      /(^|[^\\$])\$([^\s$][^$\n]*?[^\s$]|[^\s$\d])\$(?!\d)/g,
+      (full, _prefix: string, expr: string) => {
+        if (/^\d[\d,.\s]*$/.test(expr.trim())) {
+          return full;
+        }
+        inspect(expr);
+        return ' ';
+      }
+    );
+  };
+
+  const codePattern = /(^```[\s\S]*?^```|^~~~[\s\S]*?^~~~|`[^`\n]+`)/gm;
+  let lastIndex = 0;
+  for (const match of markdown.matchAll(codePattern)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      scanProse(markdown.slice(lastIndex, idx));
+    }
+    lastIndex = idx + match[0].length;
+  }
+  if (lastIndex < markdown.length) {
+    scanProse(markdown.slice(lastIndex));
+  }
+
+  return { count, samples };
+}
+
 export function latexToOmml(tex: string, displayMode: boolean): string {
   const ast = parseLatexAst(tex);
   const inner =

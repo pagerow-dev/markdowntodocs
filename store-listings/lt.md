@@ -26,9 +26,9 @@ Paverskite neapdorotus .md užrašus, dirbtinio intelekto atsakymus iš ChatGPT,
 🎨 Sintaksė, diagramos & PRO · Early Access
 ▸ Lentelės — Aiškūs rėmeliai, gulsčios padėties patarimai. ID stulpelius, pvz., 007, nustatykite kaip paprastą tekstą (Plain text) prieš įklijuojant Sheets / Excel lape.
 ▸ Matematika & LaTeX — Paverčia $$...$$, $...$, \[...\], \(...\) ryškiais vaizdais Google Docs bei redaguojamomis lygtimis kompiuterinėje Word programoje.
-▸ Mermaid & kontroliniai sąrašai — Blokinės, sekų, Ganto, skritulinės schemos kaip baltas / skaidrus PNG (Standard 2x bazinis, High-res 3x PRO), vektorinis SVG su slinkimu & masteliu (PRO), ☑ / ☐ sąrašai.
+▸ Mermaid & kontroliniai sąrašai — Blokinės, sekų, Ganto, skritulinės schemos kaip baltas / skaidrus PNG (Standard 2x bazinis, High-res 3x PRO), vektorinis SVG su slinkimu & masteliu, ☑ / ☐ sąrašai.
 ▸ Kodas, struktūra, paieška & temos — Vienodo pločio atitraukimai, Outline skydelis, Find paieška, Auto / Light / Dark temos.
-▸ PRO · Early Access — Standard (2x) PNG lieka bazinė funkcija. High-res (3x), SVG, Word (.docx), jungimas, Single-Page Continuous PDF, antraštės-poraštės, Document Accent, Styles atrakinami ankstyvos prieigos metu pasirinktiniu raktu neprisijungus.
+▸ PRO · Early Access — Standard (2x) PNG lieka bazinė funkcija. High-res (3x), Word (.docx), jungimas, Single-Page Continuous PDF, antraštės-poraštės, Document Accent, Styles atrakinami ankstyvos prieigos metu pasirinktiniu raktu neprisijungus.
 
 ✓ Vietinis patogumas — Juodraščiai lieka naršyklėje, ilgi tekstai apdorojami akimirksniu, eksportas išlaiko tvarką be paskyrų.
 

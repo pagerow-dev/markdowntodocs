@@ -26,9 +26,9 @@ Convierte notas .md sin formato junto con respuestas IA de ChatGPT, Gemini y Per
 🎨 Sintaxis, diagramas & PRO · Early Access
 ▸ Tablas & hojas — Bordes definidos más aviso horizontal automático; formatea códigos tipo 007 como texto sin formato (Plain text) antes del pegado en Sheets o Excel.
 ▸ Matemáticas & LaTeX — Convierte $$...$$, $...$, \[...\], \(...\) en imágenes nítidas para Docs además ecuaciones editables en Word escritorio.
-▸ Mermaid & tareas — Renderiza flujos, secuencias, Gantt, sectores como PNG blanco / transparente (Standard 2x base, High-res 3x PRO), SVG vectorial con Pan & Zoom (PRO), casillas ☑ / ☐ .
+▸ Mermaid & tareas — Renderiza flujos, secuencias, Gantt, sectores como PNG blanco / transparente (Standard 2x base, High-res 3x PRO), SVG vectorial con Pan & Zoom, casillas ☑ / ☐.
 ▸ Código, índice, búsqueda, temas — Monoespacio respetando sangrías, panel Outline, buscador Find, estilos Auto / Light / Dark.
-▸ PRO · Early Access — Standard (2x) PNG queda como base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, encabezados/pies, acento cromático (Document Accent), Styles integran PRO abierto durante el acceso temprano (activación local opcional con clave).
+▸ PRO · Early Access — Standard (2x) PNG queda como base; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, encabezados/pies, acento cromático (Document Accent), Styles integran PRO abierto durante el acceso temprano (activación local opcional con clave).
 
 🔒 Diseño Manifest V3 orientado a privacidad
 ◆ Solo proceso local — Librerías integradas (marked, DOMPurify, KaTeX, Mermaid, fflate) operan offline; tus textos jamás salen del equipo.

@@ -26,9 +26,9 @@ Converteix notes .md sense format junt amb respostes IA de ChatGPT, Gemini i Per
 🎨 Sintaxi, diagrames & PRO · Early Access
 ▸ Taules & fulls — Vores netes més suggeriment horitzontal automàtic; formata codis tipus 007 com a text pla (Plain text) abans d'enganxar-los dins Sheets o Excel.
 ▸ Matemàtiques & LaTeX — Transforma $$...$$, $...$, \[...\], \(...\) cap a imatges nítides per Docs més equacions editables al Word d'escriptori.
-▸ Diagrames Mermaid & caselles — Renderitza fluxos, seqüències, Gantt, sectors com PNG blanc / transparent (Standard 2x base, High-res 3x PRO), SVG vectorial amb Pan & Zoom (PRO), caselles ☑ / ☐ .
+▸ Diagrames Mermaid & caselles — Renderitza fluxos, seqüències, Gantt, sectors com PNG blanc / transparent (Standard 2x base, High-res 3x PRO), SVG vectorial amb Pan & Zoom, caselles ☑ / ☐.
 ▸ Codi, esquema, cerca, temes — Monoespai mantenint els sagnats intactes, panell Outline, cerca Find, estils Auto / Light / Dark.
-▸ PRO · Early Access — PNG Standard (2x) queda com a base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, capçaleres/peus, color accent, Styles són funcions PRO obertes durant accés anticipat (activació offline opcional via clau).
+▸ PRO · Early Access — PNG Standard (2x) queda com a base; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, capçaleres/peus, color accent, Styles són funcions PRO obertes durant accés anticipat (activació offline opcional via clau).
 
 🔒 Privadesa Manifest V3
 ◆ Només procés local — Biblioteques integrades (marked, DOMPurify, KaTeX, Mermaid, fflate) operen sense connexió; el teu text mai surt del dispositiu.

@@ -389,10 +389,12 @@ async function mountMarkdownViewer(): Promise<void> {
 
   btnCopy.addEventListener('click', async () => {
     const prev = btnCopy.textContent || 'Copy for Google Docs';
-    try {
-      await copyRichTextToClipboard(rawText, { docFont: 'arial', fontSizePt: 11 });
+    const res = await copyRichTextToClipboard(rawText, { docFont: 'arial', fontSizePt: 11 });
+    if (res.mode === 'rich') {
       btnCopy.textContent = 'Copied!';
-    } catch {
+    } else if (res.mode === 'plain') {
+      btnCopy.textContent = 'Copied (plain text)';
+    } else {
       btnCopy.textContent = 'Copy failed';
     }
     setTimeout(() => {

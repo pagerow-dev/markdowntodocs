@@ -4169,6 +4169,16 @@ select.select-ctrl::-ms-expand {
   flex-shrink: 0;
 }
 
+.toast.toast-warning {
+  background-color: #1F242D;
+  border-color: #D97706;
+  color: #FEF3C7;
+}
+
+.toast.toast-warning .toast-check {
+  color: #F59E0B;
+}
+
 .toast-close-btn {
   display: inline-flex;
   align-items: center;

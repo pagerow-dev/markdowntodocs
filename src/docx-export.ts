@@ -1,6 +1,10 @@
 import { marked, type Token, type Tokens } from 'marked';
 import { zipSync, strToU8 } from 'fflate';
-import { latexToOmml } from './omml';
+import {
+  detectUnsupportedWordEquations,
+  isUnsupportedWordEquation,
+  latexToOmml,
+} from './omml';
 import { cleanAiArtifacts } from './ai-cleaner';
 import {
   computeDocxImageDimensions,
@@ -26,7 +30,7 @@ import {
   type PageSizeOption,
 } from './storage';
 
-export { latexToOmml };
+export { latexToOmml, detectUnsupportedWordEquations, isUnsupportedWordEquation };
 
 export interface DocxExportOptions {
   title?: string;
@@ -180,7 +184,11 @@ function buildProseWithHighlightsAndMath(
     if (!part) continue;
     const found = mathMap.get(part);
     if (found) {
-      xml += latexToOmml(found.tex, false);
+      if (isUnsupportedWordEquation(found.tex)) {
+        xml += buildRunXml(found.tex, { ...style, code: true });
+      } else {
+        xml += latexToOmml(found.tex, false);
+      }
     } else if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
       xml += buildRunXml(part.slice(2, -2), { ...style, highlight: true });
     } else {
@@ -471,8 +479,11 @@ function renderBlockTokens(
         const trimmed = p.text.trim();
         const blockMath = mathMap.get(trimmed);
         if (blockMath && blockMath.displayMode) {
+          const content = isUnsupportedWordEquation(blockMath.tex)
+            ? buildRunXml(blockMath.tex, { code: true })
+            : latexToOmml(blockMath.tex, true);
           xml += buildParagraph(
-            latexToOmml(blockMath.tex, true),
+            content,
             '<w:jc w:val="center"/><w:spacing w:before="120" w:after="160"/>'
           );
           break;

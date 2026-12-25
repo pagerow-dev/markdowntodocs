@@ -24,8 +24,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/studio-web.css?v=20261226a" />
-  <link rel="stylesheet" href="./assets/landing.css?v=20261226a" />
+  <link rel="stylesheet" href="./assets/studio-web.css?v=20261227a" />
+  <link rel="stylesheet" href="./assets/landing.css?v=20261227a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -86,7 +86,7 @@
             "name": "Are Word (.docx) equations editable, and how do I merge multiple .md files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Word (.docx) creates genuine Word documents with editable equations and clean table columns matched to your page layout. To combine several files or AI answers into one report, click Merge, add your files in order, choose dividers or page breaks, and insert them straight into the editor."
+              "text": "Yes. Word (.docx) creates genuine Word documents where supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations; complex formulas (such as matrices or cases) are kept as source text with a warning. To combine several files or AI answers into one report, click Merge, add your files in order, choose dividers or page breaks, and insert them straight into the editor."
             }
           },
           {
@@ -210,7 +210,7 @@
     <section class="web-hero web-hero-light" aria-label="Product overview">
       <div class="web-hero-center">
         <h1>Turn AI chats &amp; Markdown into clean Google Docs, Word, and PDF</h1>
-        <p class="web-hero-sub"><span class="nowrap">Processed locally in your browser</span><span class="hero-sub-sep" aria-hidden="true"> · </span><span class="hero-sub-tail"><span class="nowrap">No uploads</span> · <span class="nowrap">No sign-up</span></span></p>
+        <p class="web-hero-sub">Paste your text, then paste the result into Google Docs or download Word / PDF. <span class="nowrap">Processed locally.</span> <span class="nowrap">No sign-up.</span></p>
         <div class="hero-ai-row" aria-label="Supported AI assistants">
           <span class="hero-ai-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/></svg>ChatGPT</span>
           <span class="hero-ai-sep" aria-hidden="true">·</span>
@@ -249,9 +249,9 @@
         <div class="actions-group">
           <button id="btn-copy-rich" class="btn btn-primary btn-copy-hero" type="button" title="Paste cleanly with Ctrl+V / Cmd+V">
             <span class="btn-primary-main">Copy for Google Docs</span>
-            <span class="btn-sub-caption">Then Ctrl+V in your doc</span>
+            <span id="copy-btn-sub" class="btn-sub-caption">Then Ctrl+V in your doc</span>
           </button>
-          <button id="btn-download-docx" class="btn btn-export btn-tier2" type="button" title="Free during Early Access. Later: $2.99/mo or $39 once">
+          <button id="btn-download-docx" class="btn btn-export btn-tier2" type="button" title="PRO is free for everyone during Early Access. No card, no sign-up.">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
@@ -260,7 +260,7 @@
             </svg>
             <span class="btn-tier2-copy">
               <span class="btn-tier2-top"><span>Word (.docx)</span><span class="pro-tag pro-badge" title="Free during Early Access">PRO</span></span>
-              <span class="btn-sub-caption">Editable equations</span>
+              <span class="btn-sub-caption">Edit supported equations</span>
             </span>
           </button>
           <button id="btn-download-pdf" class="btn btn-export btn-tier2" type="button" title="Export clean PDF without website URL header or footer">
@@ -820,8 +820,8 @@
         <p>Raw AI text turns into clean, ready-to-share documents in one click.</p>
       </div>
       <a class="ba-hero-showcase" href="#live-studio" aria-label="Scroll to Live Studio">
-        <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/og-showcase-light-640.webp?v=20261226a 640w, ./assets/img/og-showcase-light-1020.webp?v=20261226a 1020w" sizes="(max-width: 640px) 100vw, 1020px" /><img class="guide-img-light" src="./assets/og-markdowntodocs-light-1200x630.png?v=20261226a" width="1200" height="630" loading="lazy" decoding="async" alt="Before and after (light theme): raw AI Markdown with tables and math converted into a clean document for Google Docs, Word, and PDF" /></picture>
-        <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/og-showcase-dark-640.webp?v=20261226a 640w, ./assets/img/og-showcase-dark-1020.webp?v=20261226a 1020w" sizes="(max-width: 640px) 100vw, 1020px" /><img class="guide-img-dark" src="./assets/og-markdowntodocs-1200x630.png?v=20261226a" width="1200" height="630" loading="lazy" decoding="async" alt="Before and after (dark theme): raw AI Markdown with tables and math converted into a clean document for Google Docs, Word, and PDF" /></picture>
+        <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/og-showcase-light-640.webp?v=20261227a 640w, ./assets/img/og-showcase-light-1020.webp?v=20261227a 1020w" sizes="(max-width: 640px) 100vw, 1020px" /><img class="guide-img-light" src="./assets/og-markdowntodocs-light-1200x630.png?v=20261227a" width="1200" height="630" loading="lazy" decoding="async" alt="Before and after (light theme): raw AI Markdown with tables and math converted into a clean document for Google Docs, Word, and PDF" /></picture>
+        <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/og-showcase-dark-640.webp?v=20261227a 640w, ./assets/img/og-showcase-dark-1020.webp?v=20261227a 1020w" sizes="(max-width: 640px) 100vw, 1020px" /><img class="guide-img-dark" src="./assets/og-markdowntodocs-1200x630.png?v=20261227a" width="1200" height="630" loading="lazy" decoding="async" alt="Before and after (dark theme): raw AI Markdown with tables and math converted into a clean document for Google Docs, Word, and PDF" /></picture>
       </a>
     </section>
 
@@ -833,7 +833,7 @@
       </div>
       <div class="yt-facade" id="yt-demo-facade" data-video-id="X1f1HcHVFNw">
         <button type="button" class="yt-facade-btn" id="btn-play-demo-video" aria-label="Play 49-second demo video">
-          <img class="yt-facade-poster" src="./assets/img/demo-video-poster.webp?v=20261226a" srcset="./assets/img/demo-video-poster-640.webp?v=20261226a 640w, ./assets/img/demo-video-poster-960.webp?v=20261226a 960w, ./assets/img/demo-video-poster.webp?v=20261226a 1280w" sizes="(max-width: 640px) 100vw, 960px" width="1280" height="720" loading="lazy" decoding="async" alt="Demo video poster: Markdown to Docs cleaning AI citations, tables, math equations, and Mermaid diagrams in one click" />
+          <img class="yt-facade-poster" src="./assets/img/demo-video-poster.webp?v=20261227a" srcset="./assets/img/demo-video-poster-640.webp?v=20261227a 640w, ./assets/img/demo-video-poster-960.webp?v=20261227a 960w, ./assets/img/demo-video-poster.webp?v=20261227a 1280w" sizes="(max-width: 640px) 100vw, 960px" width="1280" height="720" loading="lazy" decoding="async" alt="Demo video poster: Markdown to Docs cleaning AI citations, tables, math equations, and Mermaid diagrams in one click" />
           <span class="yt-play-badge" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
               <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
@@ -1181,7 +1181,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
     <section id="pro-comparison" class="landing-section">
       <div class="section-head">
         <h2>Free forever vs. PRO</h2>
-        <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits — PRO Early Access unlocks power export &amp; multi-chapter tools free during launch.</p>
+        <p>Everything you need for daily writing and AI chats is free forever with zero accounts or file limits. PRO is free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.</p>
       </div>
       <div class="plans-compare-grid">
         <article class="plan-tier-card plan-tier-free">
@@ -1210,7 +1210,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
           </div>
           <p class="plan-tier-sub">Built for multi-chapter reports, native Word equations, custom branding &amp; high-res publishing.</p>
           <ul class="plan-tier-list">
-            <li><span class="plan-check-ruby">✓</span><span><strong>Word (.docx) Export</strong> — download Word files with editable equations, neat tables &amp; headers</span></li>
+            <li><span class="plan-check-ruby">✓</span><span><strong>Word (.docx) Export</strong> — download Word files with editable supported equations (complex formulas kept as source text with a warning), neat tables &amp; headers</span></li>
             <li><span class="plan-check-ruby">✓</span><span><strong>Batch Multi-File .md Merge</strong> — combine multiple <code>.md</code>/<code>.txt</code> files with ordering, headings &amp; page breaks</span></li>
             <li><span class="plan-check-ruby">✓</span><span><strong>Single-Page Continuous PDF &amp; Headers</strong> — one continuous tall PDF without cutting tables or diagrams + headers &amp; footers</span></li>
             <li><span class="plan-check-ruby">✓</span><span><strong>Styles, Document Accent &amp; High-res (3x)</strong> — 1-click document styles, accent palettes &amp; High-res (3x) PNG export</span></li>
@@ -1245,7 +1245,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
         <details class="faq-item">
           <summary><h3>Are Word (.docx) equations editable, and how do I merge multiple .md files?</h3></summary>
           <div class="faq-body">
-            Yes. <strong>Word (.docx)</strong> creates genuine Word documents with editable equations and clean table columns matched to your page layout. To combine several files or AI answers into one report, click <strong>Merge</strong>, add your files in order, choose dividers or page breaks, and insert them straight into the editor.
+            Yes. <strong>Word (.docx)</strong> creates genuine Word documents where supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations; complex formulas (such as matrices or cases) are kept as source text with a warning. To combine several files or AI answers into one report, click <strong>Merge</strong>, add your files in order, choose dividers or page breaks, and insert them straight into the editor.
           </div>
         </details>
         <details class="faq-item">
@@ -1283,64 +1283,64 @@ $$G = \frac{Q4 - Q3}{Q3}$$
       </div>
       <div class="tools-grid tools-grid-visual">
         <a class="tool-card tool-card-visual" href="./markdown-to-google-docs/" aria-label="Markdown to Google Docs converter">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-google-docs-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-google-docs-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown to clean Google Docs with table and formula" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-google-docs.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-google-docs.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown to clean Google Docs with table and formula" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-google-docs-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-google-docs-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown to clean Google Docs with table and formula" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-google-docs.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-google-docs.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown to clean Google Docs with table and formula" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Google Docs</strong><span class="tool-arrow">→</span></div>
             <span>Clean tables, bold text &amp; sharp formulas</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./markdown-to-word/" aria-label="Markdown to Word (.docx) converter">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-word-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-word-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown math converted to editable equations in Word docx" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-word.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-word.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown math converted to editable equations in Word docx" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-word-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-word-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown math converted to editable equations in Word docx" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-word.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-word.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown math converted to editable equations in Word docx" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Word (.docx)</strong><span class="tool-arrow">→</span></div>
             <span>Word files with formulas you can edit</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./markdown-to-pdf/" aria-label="Markdown to PDF formatting guide">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-pdf-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-pdf-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: clean PDF export without corner URLs or cut tables" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-pdf.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-pdf.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: clean PDF export without corner URLs or cut tables" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-pdf-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-pdf-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: clean PDF export without corner URLs or cut tables" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-pdf.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-pdf.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: clean PDF export without corner URLs or cut tables" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Clean PDF</strong><span class="tool-arrow">→</span></div>
             <span>PDFs without website links in corners</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./mermaid-to-png/" aria-label="Mermaid to PNG converter">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-png-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-mermaid-to-png-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid flowchart code rendered as crisp PNG" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-png.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-mermaid-to-png.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid flowchart code rendered as crisp PNG" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-png-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-mermaid-to-png-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid flowchart code rendered as crisp PNG" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-png.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-mermaid-to-png.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid flowchart code rendered as crisp PNG" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Mermaid to PNG</strong><span class="tool-arrow">→</span></div>
             <span>Turn AI flowcharts into crisp slide images</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./mermaid-to-svg/" aria-label="Mermaid to SVG converter">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-svg-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-mermaid-to-svg-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid diagram exported as razor sharp vector SVG at 400 percent zoom" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-svg.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-mermaid-to-svg.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid diagram exported as razor sharp vector SVG at 400 percent zoom" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-svg-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-mermaid-to-svg-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid diagram exported as razor sharp vector SVG at 400 percent zoom" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-mermaid-to-svg.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-mermaid-to-svg.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Mermaid diagram exported as razor sharp vector SVG at 400 percent zoom" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Mermaid to SVG</strong><span class="tool-arrow">→</span></div>
             <span>Scalable vector images with Pan &amp; Zoom</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./markdown-to-rich-text/" aria-label="Markdown to Rich Text for Gmail, Notion, and Slack">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-rich-text-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-rich-text-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown turned into clean formatted text for Gmail, Notion, and Slack" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-rich-text.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-rich-text.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown turned into clean formatted text for Gmail, Notion, and Slack" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-rich-text-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-rich-text-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown turned into clean formatted text for Gmail, Notion, and Slack" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-rich-text.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-rich-text.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown turned into clean formatted text for Gmail, Notion, and Slack" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Gmail &amp; Notion</strong><span class="tool-arrow">→</span></div>
             <span>Paste cleanly into Gmail, Notion &amp; Slack</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./markdown-to-html/" aria-label="Markdown to Clean HTML converter">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-html-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-html-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown converted into clean safe HTML for blogs and websites" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-html.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-html.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown converted into clean safe HTML for blogs and websites" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-html-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-markdown-to-html-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown converted into clean safe HTML for blogs and websites" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-markdown-to-html.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-markdown-to-html.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown converted into clean safe HTML for blogs and websites" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Clean HTML</strong><span class="tool-arrow">→</span></div>
             <span>Safe HTML ready for blogs and websites</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./markdown-tables-to-excel/" aria-label="Markdown tables to Excel and Google Sheets">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-tables-to-excel-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-tables-to-excel-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown pipe table copied into Excel and Sheets keeping Cyrillic and accents" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-tables-to-excel.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-tables-to-excel.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown pipe table copied into Excel and Sheets keeping Cyrillic and accents" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-tables-to-excel-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-tables-to-excel-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown pipe table copied into Excel and Sheets keeping Cyrillic and accents" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-tables-to-excel.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-tables-to-excel.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: Markdown pipe table copied into Excel and Sheets keeping Cyrillic and accents" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div>
             <span>Clean rows keeping Cyrillic &amp; accents</span>
@@ -1351,24 +1351,24 @@ $$G = \frac{Q4 - Q3}{Q3}$$
       <h3 class="more-guides-subhead">More workflow guides</h3>
       <div class="tools-grid tools-grid-three">
         <a class="tool-card tool-card-visual" href="./chatgpt-to-google-docs.html" aria-label="ChatGPT and AI chats to Google Docs guide">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-chatgpt-to-google-docs-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-chatgpt-to-google-docs-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: ChatGPT answer with citations cleaned for Google Docs" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-chatgpt-to-google-docs.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-chatgpt-to-google-docs.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: ChatGPT answer with citations cleaned for Google Docs" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-chatgpt-to-google-docs-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-chatgpt-to-google-docs-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: ChatGPT answer with citations cleaned for Google Docs" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-chatgpt-to-google-docs.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-chatgpt-to-google-docs.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: ChatGPT answer with citations cleaned for Google Docs" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>ChatGPT to Google Docs</strong><span class="tool-arrow">→</span></div>
             <span>Remove citation tags, stars &amp; raw hashes</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./deepseek-kimi-to-word.html" aria-label="DeepSeek, Kimi and Qwen to Word guide">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-deepseek-kimi-to-word-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-deepseek-kimi-to-word-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-deepseek-kimi-to-word.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-deepseek-kimi-to-word.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-deepseek-kimi-to-word-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-deepseek-kimi-to-word-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-deepseek-kimi-to-word.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-deepseek-kimi-to-word.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>DeepSeek &amp; Kimi to Word</strong><span class="tool-arrow">→</span></div>
             <span>DeepSeek &amp; Kimi formulas in Word</span>
           </div>
         </a>
         <a class="tool-card tool-card-visual" href="./offline-markdown-to-pdf.html" aria-label="Private offline Markdown to PDF guide">
-          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-offline-markdown-to-pdf-light.webp?v=20261226a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-offline-markdown-to-pdf-light.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: private local Markdown file converted to PDF offline with no upload" /></picture>
-          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-offline-markdown-to-pdf.webp?v=20261226a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-offline-markdown-to-pdf.png?v=20261226a" width="1200" height="750" loading="lazy" alt="Before and after: private local Markdown file converted to PDF offline with no upload" /></picture>
+          <picture class="guide-img-light"><source type="image/webp" srcset="./assets/img/thumbs/guide-offline-markdown-to-pdf-light.webp?v=20261227a" /><img class="tool-card-thumb guide-img-light" src="./assets/img/guide-offline-markdown-to-pdf-light.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: private local Markdown file converted to PDF offline with no upload" /></picture>
+          <picture class="guide-img-dark"><source type="image/webp" srcset="./assets/img/thumbs/guide-offline-markdown-to-pdf.webp?v=20261227a" /><img class="tool-card-thumb guide-img-dark" src="./assets/img/guide-offline-markdown-to-pdf.png?v=20261227a" width="1200" height="750" loading="lazy" alt="Before and after: private local Markdown file converted to PDF offline with no upload" /></picture>
           <div class="tool-card-body">
             <div class="tool-card-top"><strong>Private Offline PDF</strong><span class="tool-arrow">→</span></div>
             <span>Convert local .md files with no internet</span>
@@ -1471,7 +1471,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
       </div>
       <p class="modal-pro-note"><span class="pro-dot" aria-hidden="true"></span><span><strong class="modal-pro-word">PRO</strong> · Early Access — unlocked free during launch</span></p>
       <p id="early-access-copy" class="form-msg">
-        Early Access: All PRO features are unlocked free during launch. License activation will only be required after Early Access ends.
+        PRO is free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.
       </p>
       <div class="modal-footer" style="justify-content: flex-start;">
         <a class="btn btn-sm" href="#pro-comparison" id="btn-modal-view-plans">Compare Free vs PRO ↓</a>
@@ -1641,7 +1641,7 @@ $$G = \frac{Q4 - Q3}{Q3}$$
   </nav>
   <iframe id="print-frame" class="print-frame" aria-hidden="true" tabindex="-1"></iframe>
 
-  <script type="module" src="./assets/studio-web.js?v=20261226a"></script>
+  <script type="module" src="./assets/studio-web.js?v=20261227a"></script>
   <script>
     (function () {
       var facade = document.getElementById('yt-demo-facade');

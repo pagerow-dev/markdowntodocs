@@ -26,9 +26,9 @@ Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና 
 🎨 አገባብ፣ ንድፎች፣ PRO · Early Access
 ▸ ሰንጠረዦች፣ ስፕሬድሺቶች — ጥርት ያለ ጠርዝ፣ ራስ-ሰር አግድም ምክር፤ Sheets / Excel ላይ ከመለጠፍ በፊት እንደ 007 ያሉ መለያ ዓምዶችን Plain text ቢያደርጉ መነሻ ዜሮዎች ይጠበቃሉ።
 ▸ ሂሳብ፣ LaTeX — $$...$$, $...$, \[...\], \(...\) ቀመሮች Docs ላይ ግልጽ ምስል፣ ዴስክቶፕ Word ላይ የሚታረም ቀመር ይሆናሉ።
-▸ Mermaid ንድፎች፣ ቼክሊስት — ፍሰት ገበታ፣ ተከታታይ፣ Gantt፣ ፓይ ቻርት ነጭ/ግልጽ PNG (Standard 2x መሠረታዊ፣ High-res 3x PRO)፣ ፓን-ዙም ያለው ቬክተር SVG (PRO)፣ ☑ / ☐ ዝርዝሮች ይወጣሉ።
+▸ Mermaid ንድፎች፣ ቼክሊስት — ፍሰት ገበታ፣ ተከታታይ፣ Gantt፣ ፓይ ቻርት ነጭ/ግልጽ PNG (Standard 2x መሠረታዊ፣ High-res 3x PRO)፣ ፓን-ዙም ያለው ቬክተር SVG፣ ☑ / ☐ ዝርዝሮች ይወጣሉ።
 ▸ የኮድ ብሎኮች፣ አውትላይን፣ ፍለጋ፣ ገጽታ — ሞኖስፔስ ኮድ ገባታውን ይይዛል፤ Outline፣ Find፣ Auto / Light / Dark ገጽታዎች አሉ።
-▸ PRO · Early Access — Standard (2x) PNG መሠረታዊ ላይ ይቆያል፤ High-res (3x)፣ SVG፣ Word (.docx)፣ Merge፣ Single-Page Continuous PDF፣ ራስጌ-ግርጌ፣ የሰነድ ቀለም፣ Styles በቅድመ-መዳረሻ የተከፈቱ PRO ባህሪያት ናቸው (አማራጭ ከመስመር ውጭ ቁልፍ ማግበር ጋር)።
+▸ PRO · Early Access — Standard (2x) PNG መሠረታዊ ላይ ይቆያል፤ High-res (3x)፣ Word (.docx)፣ Merge፣ Single-Page Continuous PDF፣ ራስጌ-ግርጌ፣ የሰነድ ቀለም፣ Styles በቅድመ-መዳረሻ የተከፈቱ PRO ባህሪያት ናቸው (አማራጭ ከመስመር ውጭ ቁልፍ ማግበር ጋር)።
 
 ✓ ጠቃሚ የዕለት ተዕለት አጠቃቀሞች
 ✓ ገንቢዎች README፣ API ሰነዶች፣ የልቀት ማስታወሻዎችን በፍጥነት እንዲያነቡ፣ እንዲያጋሩ።
@@ -68,7 +68,7 @@ Markdown መመልከቻ እና አርታኢ፡ ወደ Google Docs, Word እና 
 — አዎ፣ 10 የቢሮ ቅርጸ-ቁምፊ፣ 10–24 pt (10 መጠኖች)፣ 5 ወረቀት (A4, Letter, Legal, A3, A5)፣ ቁም/አግድም፣ ህዳግ፣ ክፍተት ይምረጡ።
 
 10. የMermaid ንድፎችን በጥራት ማውጣት ይቻላል?
-— አዎ፣ ፍሰት ገበታ፣ ተከታታይ፣ Gantt፣ ፓይ ቻርት ነጭ ወይም ግልጽ PNG (Standard 2x መሠረታዊ፣ High-res 3x PRO) እንዲሁም SVG (PRO) መልክ ማስቀመጥ ይቻላል።
+— አዎ፣ ፍሰት ገበታ፣ ተከታታይ፣ Gantt፣ ፓይ ቻርት ነጭ ወይም ግልጽ PNG (Standard 2x መሠረታዊ፣ High-res 3x PRO) እንዲሁም SVG መልክ ማስቀመጥ ይቻላል።
 
 11. ከHTML ኤክስፖርት ስክሪፕት ይገባል?
 — አይገባም። DOMPurify አደገኛ ስክሪፕቶችን አጽድቶ ንጹህ HTML ያወጣል።

@@ -26,9 +26,9 @@ Proměňte syrové poznámky .md i odpovědi z nástrojů ChatGPT, Gemini, Perpl
 🎨 Zápis, diagramy, PRO · Early Access
 ▸ Tabulky, tabulkové procesory — ostré rámečky, rada otočit stranu na šířku; u kódů jako 007 nastavte sloupec předem jako prostý text (Plain text) před vložením do Excel / Sheets.
 ▸ Matematika, LaTeX — zápisy $$...$$, $...$, \[...\], \(...\) převedeme na ostré obrázky pro Google Docs i upravitelné rovnice ve stolním Word.
-▸ Diagramy Mermaid, úkoly — vývojové, sekvenční, Gantt, výsečové grafy jako bílý či průhledný PNG (Standard 2x základ, High-res 3x PRO), vektorový SVG s přibližováním/posunem (PRO), políčka ☑ / ☐ úkolů.
+▸ Diagramy Mermaid, úkoly — vývojové, sekvenční, Gantt, výsečové grafy jako bílý či průhledný PNG (Standard 2x základ, High-res 3x PRO), vektorový SVG s přibližováním/posunem, políčka ☑ / ☐ úkolů.
 ▸ Kód, osnova, hledání, motivy — neproporcionální bloky drží odsazení; panel Outline, hledání Find, vzhledy Auto / Light / Dark.
-▸ PRO · Early Access — základ obsahuje Standard (2x) PNG; funkce High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, záhlaví/zápatí, akcent dokumentu, styly (Styles) patří do PRO odemčeného při raném přístupu s volitelnou offline aktivací klíčem.
+▸ PRO · Early Access — základ obsahuje Standard (2x) PNG; funkce High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, záhlaví/zápatí, akcent dokumentu, styly (Styles) patří do PRO odemčeného při raném přístupu s volitelnou offline aktivací klíčem.
 
 🔒 Soukromí, Manifest V3
 ◆ Zpracování pouze lokálně — vestavěné knihovny (marked, DOMPurify, KaTeX, Mermaid, fflate) běží offline; vaše texty nikdy neopustí počítač.

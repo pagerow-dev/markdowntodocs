@@ -26,9 +26,9 @@ Pretvorite surove zapiske .md ter odgovore orodij ChatGPT, Gemini, Perplexity (s
 🎨 Skladnja, diagrami, PRO · Early Access
 ▸ Tabele, preglednice — ostri robovi, pametni namig ležeče postavitve; pri kodah kot 007 nastavite stolpec kot navadno besedilo (Plain text) pred lepljenjem v Sheets / Excel.
 ▸ Matematika, LaTeX — zapisi $$...$$, $...$, \[...\], \(...\) postanejo ostre slike za Google Docs ter uredljive enačbe v namiznem Word.
-▸ Diagrami Mermaid, opravila — diagrami poteka, zaporedja, Gantt, tortni grafikoni kot bel/prozoren PNG (Standard 2x osnova, High-res 3x PRO), vektorski SVG s približevanjem/premikanjem (PRO), polja ☑ / ☐ opravil.
+▸ Diagrami Mermaid, opravila — diagrami poteka, zaporedja, Gantt, tortni grafikoni kot bel/prozoren PNG (Standard 2x osnova, High-res 3x PRO), vektorski SVG s približevanjem/premikanjem, polja ☑ / ☐ opravil.
 ▸ Koda, oris, iskanje, teme — bloki enake širine ohranjajo zamike; dodani panel Outline, iskanje Find, videzi Auto / Light / Dark.
-▸ PRO · Early Access — osnova vsebuje Standard (2x) PNG; funkcije High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, glave/noge, poudarek dokumenta, slogi (Styles) sodijo v PRO zgodnjega dostopa z izbirno lokalno aktivacijo ključa.
+▸ PRO · Early Access — osnova vsebuje Standard (2x) PNG; funkcije High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, glave/noge, poudarek dokumenta, slogi (Styles) sodijo v PRO zgodnjega dostopa z izbirno lokalno aktivacijo ključa.
 
 🔒 Zasebnost, Manifest V3
 ◆ Samo lokalna obdelava — vgrajene knjižnice (marked, DOMPurify, KaTeX, Mermaid, fflate) tečejo brez mreže; vaša besedila nikoli ne zapustijo računalnika.

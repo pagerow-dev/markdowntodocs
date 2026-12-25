@@ -26,9 +26,9 @@ Muuda toored .md-märkmed & AI-vastused platvormidelt ChatGPT, Mistral ja Gemini
 🎨 Süntaks, diagrammid & PRO · Early Access
 ▸ Tabelid — Teravad äärised rõhtpaigutuse vihjetega. Vorminda ID-veerud nagu 007 lihttekstiks (Plain text) enne kleepimist Sheets- / Excel-tabelisse.
 ▸ Matemaatika & LaTeX — Teisendab $$...$$, $...$, \[...\], \(...\) teravateks piltideks Docsis ning muudetavateks võrranditeks töölaua Wordis.
-▸ Mermaid & kontrollnimekirjad — Vooskeemid, jada-, Gantt- & sektordiagrammid valge / läbipaistva PNG-na (Standard 2x baas, High-res 3x PRO), vektor-SVG panoraamimise & suumiga (PRO), ☑ / ☐ nimekirjad.
+▸ Mermaid & kontrollnimekirjad — Vooskeemid, jada-, Gantt- & sektordiagrammid valge / läbipaistva PNG-na (Standard 2x baas, High-res 3x PRO), vektor-SVG panoraamimise & suumiga, ☑ / ☐ nimekirjad.
 ▸ Kood, sisukord, otsing & teemad — Püsilaiusega taanded, Outline-paneel, Find-otsing & Auto / Light / Dark kujundused.
-▸ PRO · Early Access — Standard (2x) PNG jääb baaspaketti. High-res (3x), SVG, Word (.docx), liitmine, Single-Page Continuous PDF, päised-jalused, aktsentvärv (Document Accent) & stiilid (Styles) avanevad varajase ligipääsu ajal (valikuline võrguvaba võti).
+▸ PRO · Early Access — Standard (2x) PNG jääb baaspaketti. High-res (3x), Word (.docx), liitmine, Single-Page Continuous PDF, päised-jalused, aktsentvärv (Document Accent) & stiilid (Styles) avanevad varajase ligipääsu ajal (valikuline võrguvaba võti).
 
 ✓ Praktiline eelis — Mustandid püsivad brauseri mälus, pikad vastused muutuvad loetavaks kohe ilma registreerimiseta.
 

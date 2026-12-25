@@ -26,9 +26,9 @@ Ubah catatan .md mentah dan balasan ChatGPT, DeepSeek, Gemini plus 14+ aplikasi 
 🎨 Sintaks, Diagram & PRO · Early Access
 ▸ Tabel & Spreadsheet — Garis tepi tegas lengkap petunjuk mode Lanskap otomatis; atur kolom kode seperti 007 sebagai Teks biasa (Plain text) sebelum tempel ke Sheets / Excel agar nol awal utuh.
 ▸ Dukungan Matematika & LaTeX — Pengolah bawaan mengubah $$...$$, $...$, \[...\], \(...\) jadi gambar tajam di Google Docs serta persamaan dapat diedit pada Word desktop.
-▸ Diagram Mermaid & Daftar Periksa — Render bagan alur, urutan, Gantt, lingkaran ke PNG Putih/Transparan (Standar 2x dasar, 3x PRO), SVG vektor dengan Geser & Perbesar (PRO), plus kotak centang ☑ / ☐ .
+▸ Diagram Mermaid & Daftar Periksa — Render bagan alur, urutan, Gantt, lingkaran ke PNG Putih/Transparan (Standar 2x dasar, 3x PRO), SVG vektor dengan Geser & Perbesar, plus kotak centang ☑ / ☐.
 ▸ Blok Kode, Kerangka, Cari & Tema — Monospace menjaga indentasi, dilengkapi Outline, Find, tema Auto / Light / Dark.
-▸ PRO · Early Access — PNG Standar (2x) tetap dasar; 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, Header & Footer, Aksen Dokumen, Styles terbuka selama akses awal dengan kunci luring opsional.
+▸ PRO · Early Access — PNG Standar (2x) tetap dasar; 3x, Word (.docx), Merge, Single-Page Continuous PDF, Header & Footer, Aksen Dokumen, Styles terbuka selama akses awal dengan kunci luring opsional.
 
 🔒 Arsitektur Manifest V3 Ramah Privasi
 ◆ Pemrosesan Lokal Murni — Berjalan luring memakai pustaka bawaan (marked, DOMPurify, KaTeX, Mermaid, fflate); naskah tidak pernah diunggah.

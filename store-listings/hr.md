@@ -26,9 +26,9 @@ Pretvorite sirove bilješke .md uz odgovore alata ChatGPT, Gemini, Perplexity (u
 🎨 Sintaksa, dijagrami, PRO · Early Access
 ▸ Tablice, proračunske tablice — oštri rubovi, savjet vodoravnog prikaza; šifre poput 007 postavite kao običan tekst (Plain text) prije lijepljenja u Sheets / Excel.
 ▸ Matematika, LaTeX — zapisi $$...$$, $...$, \[...\], \(...\) postaju oštre slike za Google Docs te uredljive jednadžbe u stolnom Word.
-▸ Dijagrami Mermaid, liste zadataka — dijagrami toka, slijeda, Gantt, kružni grafikoni kao bijeli/prozirni PNG (Standard 2x baza, High-res 3x PRO), vektorski SVG s zumiranjem/pomicanjem (PRO), kvadratići ☑ / ☐ zadataka.
+▸ Dijagrami Mermaid, liste zadataka — dijagrami toka, slijeda, Gantt, kružni grafikoni kao bijeli/prozirni PNG (Standard 2x baza, High-res 3x PRO), vektorski SVG s zumiranjem/pomicanjem, kvadratići ☑ / ☐ zadataka.
 ▸ Kod, struktura, pretraga, teme — blokovi jednake širine čuvaju uvlačenja; tu su ploča Outline, pretraživanje Find, izgledi Auto / Light / Dark.
-▸ PRO · Early Access — baza sadrži Standard (2x) PNG; značajke High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, zaglavlja/podnožja, naglasak, stilovi (Styles) čine PRO otključan u ranom pristupu uz neobaveznu aktivaciju ključem offline.
+▸ PRO · Early Access — baza sadrži Standard (2x) PNG; značajke High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, zaglavlja/podnožja, naglasak, stilovi (Styles) čine PRO otključan u ranom pristupu uz neobaveznu aktivaciju ključem offline.
 
 🔒 Privatnost, Manifest V3
 ◆ Isključivo lokalna obrada — ugrađene biblioteke (marked, DOMPurify, KaTeX, Mermaid, fflate) rade offline; vaš tekst nikada ne napušta uređaj.

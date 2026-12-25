@@ -26,9 +26,9 @@ Tukar nota .md mentah plus balasan ChatGPT, DeepSeek, Gemini — bersama 14+ apl
 🎨 Sintaks, Rajah & PRO · Early Access
 ▸ Jadual & Hamparan — Sempadan jelas disertai cadangan Landskap automatik; formatkan lajur kod seperti 007 sebagai Teks biasa (Plain text) sebelum tampal ke Sheets / Excel agar sifar awalan kekal.
 ▸ Sokongan Matematik & LaTeX — Pengendali terbina menukar $$...$$, $...$, \[...\], \(...\) jadi imej tajam di Google Docs serta persamaan boleh disunting dalam Word desktop.
-▸ Rajah Mermaid & Senarai Semak — Paparkan carta alir, jujukan, Gantt, pai sebagai PNG Putih/Lut Sinar (Standard 2x asas, 3x PRO), SVG vektor bersama Geser & Zum (PRO), kotak semak ☑ / ☐ .
+▸ Rajah Mermaid & Senarai Semak — Paparkan carta alir, jujukan, Gantt, pai sebagai PNG Putih/Lut Sinar (Standard 2x asas, 3x PRO), SVG vektor bersama Geser & Zum, kotak semak ☑ / ☐.
 ▸ Blok Kod, Rangka, Cari & Tema — Monospace mengekalkan inden, berganding Outline, Find, tema Auto / Light / Dark.
-▸ PRO · Early Access — PNG Standard (2x) kekal asas; 3x, SVG, Word (.docx), Merge, Single-Page Continuous PDF, Pengepala & Pengaki, Aksen Dokumen, Styles dibuka sepanjang akses awal dengan kunci luar talian pilihan.
+▸ PRO · Early Access — PNG Standard (2x) kekal asas; 3x, Word (.docx), Merge, Single-Page Continuous PDF, Pengepala & Pengaki, Aksen Dokumen, Styles dibuka sepanjang akses awal dengan kunci luar talian pilihan.
 
 🔒 Reka Bentuk Manifest V3 Utamakan Privasi
 ◆ Pemprosesan Tempatan Sahaja — Beroperasi luar talian memakai pustaka terbenam (marked, DOMPurify, KaTeX, Mermaid, fflate); teks anda tidak pernah dihantar keluar.

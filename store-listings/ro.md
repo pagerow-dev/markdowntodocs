@@ -26,9 +26,9 @@ Transformă notițele .md, răspunsurile oferite de ChatGPT, Gemini, Perplexity 
 🎨 Sintaxă, diagrame, PRO · Early Access
 ▸ Tabele, foi calcul — chenare clare, indiciu automat peisaj; pentru coduri precum 007 setează coloana anterior ca text simplu (Plain text) înainte de lipire în Sheets / Excel.
 ▸ Matematică, LaTeX — notațiile $$...$$, $...$, \[...\], \(...\) devin imagini clare în Docs plus ecuații editabile reale în Word desktop.
-▸ Diagrame Mermaid, liste sarcini — diagrame flux, secvență, Gantt, circulare ca PNG alb ori transparent (Standard 2x bază, High-res 3x PRO), SVG vectorial cu zoom/panoramare (PRO), casete ☑ / ☐ pentru sarcini.
+▸ Diagrame Mermaid, liste sarcini — diagrame flux, secvență, Gantt, circulare ca PNG alb ori transparent (Standard 2x bază, High-res 3x PRO), SVG vectorial cu zoom/panoramare, casete ☑ / ☐ pentru sarcini.
 ▸ Cod, schiță, căutare, teme — blocurile monospace păstrează indentarea; panou Outline, căutare Find, teme Auto / Light / Dark.
-▸ PRO · Early Access — nivelul bază include Standard (2x) PNG; opțiunile High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, antet/subsol, accent document, stiluri (Styles) fac parte din PRO deblocat în accesul timpuriu cu activare opțională offline prin cheie.
+▸ PRO · Early Access — nivelul bază include Standard (2x) PNG; opțiunile High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, antet/subsol, accent document, stiluri (Styles) fac parte din PRO deblocat în accesul timpuriu cu activare opțională offline prin cheie.
 
 🔒 Confidențialitate, arhitectură Manifest V3
 ◆ Procesare exclusiv locală — bibliotecile încorporate (marked, DOMPurify, KaTeX, Mermaid, fflate) rulează offline; textul tău nu părăsește niciodată dispozitivul.

@@ -26,9 +26,9 @@ Trasforma note .md grezze insieme alle risposte IA di ChatGPT, Gemini e Perplexi
 🎨 Sintassi, diagrammi & PRO · Early Access
 ▸ Tabelle & fogli — Bordi precisi più avviso orizzontale automatico; imposta codici come 007 come testo semplice (Plain text) prima dell'incolla su Sheets o Excel.
 ▸ Matematica & LaTeX — Trasforma $$...$$, $...$, \[...\], \(...\) in immagini nitide per Docs nonché equazioni modificabili in Word desktop.
-▸ Diagrammi Mermaid & checklist — Genera flussi, sequenze, Gantt, torte come PNG bianco / trasparente (Standard 2x base, High-res 3x PRO), SVG vettoriale con Pan & Zoom (PRO), caselle ☑ / ☐ .
+▸ Diagrammi Mermaid & checklist — Genera flussi, sequenze, Gantt, torte come PNG bianco / trasparente (Standard 2x base, High-res 3x PRO), SVG vettoriale con Pan & Zoom, caselle ☑ / ☐.
 ▸ Codice, struttura, ricerca, temi — Blocchi monospazio fedeli ai rientri, pannello Outline, ricerca Find, temi Auto / Light / Dark.
-▸ PRO · Early Access — PNG Standard (2x) resta base; High-res (3x), SVG, Word (.docx), Merge, Single-Page Continuous PDF, intestazioni/piè di pagina, accento documento, Styles sono opzioni PRO sbloccate durante accesso anticipato (attivazione offline facoltativa tramite chiave).
+▸ PRO · Early Access — PNG Standard (2x) resta base; High-res (3x), Word (.docx), Merge, Single-Page Continuous PDF, intestazioni/piè di pagina, accento documento, Styles sono opzioni PRO sbloccate durante accesso anticipato (attivazione offline facoltativa tramite chiave).
 
 🔒 Design Manifest V3 riservato
 ◆ Solo elaborazione locale — Librerie integrate (marked, DOMPurify, KaTeX, Mermaid, fflate) operano offline; i tuoi testi restano sul computer.

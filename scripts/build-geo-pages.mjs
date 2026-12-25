@@ -24,7 +24,7 @@ const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word &
 const extConfigSrc = fs.readFileSync(path.join(ROOT, 'src', 'config', 'extension.ts'), 'utf8');
 const CWS_URL = (extConfigSrc.match(/export const CWS_EXTENSION_URL\s*=\s*'([^']*)';/) || [])[1] ?? '';
 const TODAY = '2026-12-21';
-const ASSET_VER = '20261226a';
+const ASSET_VER = '20261227a';
 
 function buildCwsUrl(campaign) {
   if (!CWS_URL) return '/#live-studio';
@@ -394,7 +394,7 @@ const ROOT_PAGES = [
     ],
     testedNotes: [
       ['Verified in Google Docs:', 'Every table cell stays editable after pasting, leading zeros (007) and umlauts (München) remain unchanged, and equations appear as sharp images.'],
-      ['When you need editable formulas:', 'Switch to Word (.docx) export so Word opens every equation as clickable, editable math instead of an image.'],
+      ['When you need editable formulas:', 'Switch to Word (.docx) export. Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
       ['Why not just built-in Paste from Markdown?', 'Google Docs Paste from Markdown handles simple headings, bold/italic, and links cleanly. Live Studio goes further by cleaning AI citation markers and converting math equations, wide tables, and Mermaid diagrams.'],
       ['Spreadsheet tip:', 'If you paste codes like 007 into Google Sheets or Excel, set the column format to Plain text first so leading zeros are kept.'],
     ],
@@ -426,7 +426,7 @@ const ROOT_PAGES = [
     title: 'DeepSeek, Kimi, Mistral & Qwen to Word: Editable Math & Landscape Tables',
     desc: 'Convert DeepSeek, Kimi, Mistral, and Qwen answers to Word (.docx) locally with editable Word equations and wide tables that fit the page.',
     h1: 'DeepSeek, Kimi &amp; Qwen to Word: editable equations and clean tables',
-    answer: 'Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Word (.docx). Every math formula becomes a clickable, editable equation inside desktop Microsoft Word, and wide tables automatically match your chosen paper size, margins, and Portrait or Landscape layout.',
+    answer: 'Paste DeepSeek, Kimi, Mistral, or Qwen output into Live Studio and click Word (.docx). Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning. Wide tables automatically match your chosen paper size, margins, and Portrait or Landscape layout.',
     images: [
       ['guide-deepseek-kimi-to-word.png', 'Before and after: DeepSeek and Kimi bracket LaTeX math exported to editable Word docx', 'Editable equations inside Word (.docx)'],
     ],
@@ -439,7 +439,7 @@ const ROOT_PAGES = [
       ['Download Word (.docx)', 'The file is built right inside your browser and saved straight to disk. Open it in desktop Word to click and edit any equation.'],
     ],
     testedNotes: [
-      ['Verified in desktop Word:', 'Display and inline equations open as native editable equations you can click and revise directly — not flat screenshots.'],
+      ['Verified in desktop Word:', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) open as editable equations you can click and revise directly. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
       ['Table readability:', 'Columns are sized to fit the page width for your chosen orientation, keeping words intact without mid-word breaks.'],
       ['Currency safety:', 'Ordinary dollar prices like $100 remain plain text and are not mistaken for math formulas.'],
       ['Google Docs vs. Word:', 'Use Word (.docx) whenever you need editable equations; use Copy for Google Docs for quick editable tables with sharp formula images.'],
@@ -447,15 +447,15 @@ const ROOT_PAGES = [
     table: {
       head: ['Element in the AI answer', 'Result in Word (.docx)', 'Editable'],
       rows: [
-        ['Display formula in \\[...\\] or $$...$$', 'Centered editable equation in Word', 'Yes'],
-        ['Inline formula in \\(...\\) or $...$', 'Inline editable equation in Word', 'Yes'],
+        ['Display formula in \\[...\\] or $$...$$', 'Supported formulas become centered editable Word equations; complex matrices/cases kept as source text', 'Supported'],
+        ['Inline formula in \\(...\\) or $...$', 'Supported formulas become inline editable Word equations', 'Supported'],
         ['Markdown or pasted table', 'Tables that fit the page without split words', 'Yes'],
         ['Code block', 'Monospace block with soft background shading', 'Yes'],
         ['Multiple AI answers', 'Merge into one report with page breaks & headers', 'Yes'],
       ],
     },
     faq: [
-      ['How do I convert a DeepSeek answer to Word with editable formulas?', 'Paste the answer into Live Studio at markdowntodocs.com and click Word (.docx). Every equation converts into an editable equation inside Microsoft Word instead of a flat image.'],
+      ['How do I convert a DeepSeek answer to Word with editable formulas?', 'Paste the answer into Live Studio at markdowntodocs.com and click Word (.docx). Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
       ['Does Kimi, Mistral, or Qwen output work the same way?', 'Yes. All 14+ AI platforms — including DeepSeek, Kimi, Mistral, Qwen, ChatGPT, Claude, and Gemini — convert cleanly into Word documents.'],
       ['How do I keep a wide table readable in Word?', 'Switch Orientation to Landscape inside Page ▾ before downloading. Column widths adapt automatically to the wider printable area.'],
       ['Can I combine several AI answers into one Word file?', 'Yes. Click Merge in Live Studio, arrange your drafts in order, choose page breaks or dividers, and export the combined .docx file locally.'],
@@ -557,7 +557,7 @@ const LANDING_PAGES = [
       ['Does it require Google Drive login?', 'No. It uses your local browser clipboard only — zero Google Drive permissions or accounts needed.'],
       ['How do I paste wide tables cleanly?', 'Switch Orientation to Landscape in Page ▾, click Copy for Google Docs, and set File → Page setup → Landscape in Google Docs before pasting.'],
       ['How are Markdown and LaTeX formulas ($...$, $$...$$, \\[...\\]) handled in Google Docs?', 'Every inline ($...$, \\(...\\)) and display ($$...$$, \\[...\\]) formula is rendered locally and pasted as a sharp image (Standard 2x free, High-res 3x in Early Access) inside Google Docs, with no raw code left behind.'],
-      ['What if I need to edit a formula inside the document?', 'Download Word (.docx) from Live Studio instead — desktop Microsoft Word opens every equation as real editable math.'],
+      ['What if I need to edit a formula inside the document?', 'Download Word (.docx) from Live Studio instead. Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
     ],
   },
   {
@@ -570,7 +570,7 @@ const LANDING_PAGES = [
     title: 'Markdown to Word (.docx) Converter — Editable Equations & Clean Tables',
     desc: 'Export Markdown and DeepSeek, ChatGPT, or Mistral answers to Word (.docx) locally with editable equations, clean tables, and custom margins.',
     h1: 'Markdown to Word (.docx) with editable equations',
-    answer: 'Create real Microsoft Word (.docx) files completely locally in your browser. Every math formula converts into an editable equation you can click and modify inside Word, and tables automatically match your paper format, orientation, and margins.',
+    answer: 'Create real Microsoft Word (.docx) files completely locally in your browser. Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning. Tables automatically match your paper format, orientation, and margins.',
     images: [
       ['guide-markdown-to-word.png', 'Before and after: Markdown math converted into editable Microsoft Word equations', 'Click and edit formulas in desktop Word'],
     ],
@@ -583,7 +583,7 @@ const LANDING_PAGES = [
       ['Download Word (.docx)', 'Your .docx file builds locally inside browser memory and saves immediately — your text is never uploaded.'],
     ],
     testedNotes: [
-      ['Verified in desktop Word (T02):', 'Math equations open as genuine editable equations in desktop Word, not static pictures.'],
+      ['Verified in desktop Word (T02):', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) open as editable equations in desktop Word. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
       ['Tables that fit the page:', 'Column widths match your selected paper width and margins so words wrap cleanly instead of breaking mid-word.'],
       ['Google Docs vs. Word:', 'Use Copy for Google Docs for instant browser pasting with sharp formula images; use Word (.docx) when recipients must edit equations directly.'],
       ['Leading zeros & accents:', 'Characters like 007 and München stay intact across both tables and paragraphs.'],
@@ -598,8 +598,8 @@ const LANDING_PAGES = [
       ],
     },
     faq: [
-      ['Are Word equations actually editable?', 'Yes. Live Studio saves real editable equations inside Microsoft Word so you can click, edit, and restyle them instead of replacing flat pictures.'],
-      ['Which Markdown and LaTeX math delimiters convert into native Word equations?', 'Inline $...$ and \\(...\\) as well as display $$...$$ and \\[...\\] formulas convert directly into editable equations in Word, while dollar amounts like $100 and code blocks stay untouched.'],
+      ['Are Word equations actually editable?', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
+      ['Which Markdown and LaTeX math delimiters convert into native Word equations?', 'Inline $...$ and \\(...\\) as well as display $$...$$ and \\[...\\] formulas are supported for fractions, roots, sums, integrals, and sub/superscripts. Complex formulas (such as matrices or cases) are kept as source text with a warning, while dollar amounts like $100 and code blocks stay untouched.'],
       ['Are table words broken in the middle?', 'No. Columns adjust to text length and page width so whole words wrap cleanly between spaces.'],
       ['Does creating the .docx file upload my document?', 'No. Every step runs locally in your browser. Your text is never uploaded.'],
     ],
@@ -1250,12 +1250,12 @@ const caps = [
   'Actual Chrome permissions (manifest.json): Only "storage" is requested. Auto-viewing of raw Markdown files runs strictly on local file:///*.{md,markdown,mdown,mkd} (after the user turns on "Allow access to file URLs") and https://raw.githubusercontent.com/*. It does not request access to all websites.',
   '14+ AI platforms supported: Cleans citation markers, reference tokens, dead sandbox links, and tab-separated tables copied from ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, and Doubao.',
   'Markdown to Google Docs: One-click Copy for Google Docs preserves headings, checklists, tables that fit the page (editable cells, leading zeros like 007 and umlauts like München kept), and sharp formula images (Standard 2x free, High-res 3x in Early Access).',
-  'Word (.docx) export: Builds real Word files locally with editable equations in Word, matched paper dimensions (A4, Letter, Legal, A3, A5), and tables that fit the page.',
+  'Word (.docx) export: Builds real Word files locally where supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning. Includes matched paper dimensions (A4, Letter, Legal, A3, A5) and tables that fit the page.',
   'Markdown to PDF: Clean PDF without website URLs in the corners; supports Multi-Page and Single-Page Continuous modes, Portrait & Landscape orientation, 10 office fonts, 10–24 pt (10 sizes), and A4, Letter, Legal, A3, and A5 paper sizes.',
-  'Mermaid diagrams: Auto-repairs common AI syntax mistakes (unquoted parentheses, colons, arrows, unclosed subgraphs) and exports Standard (2x) PNG (White or Transparent), High-res (3x) PNG (Early Access), vector SVG, and interactive Pan & Zoom.',
+  'Mermaid diagrams: Auto-repairs common AI syntax mistakes (unquoted parentheses, colons, arrows, unclosed subgraphs) and exports Standard (2x) PNG (Free, White or Transparent), vector SVG with interactive Pan & Zoom (Free), and High-res (3x) PNG (PRO Early Access).',
   'Excel, Google Sheets & Rich Text / HTML: 1-click Copy for Sheets / Excel or Excel & Sheets CSV download (keeps Cyrillic & accents), clean light-background paste for Gmail, Notion, Confluence, and Slack, plus sanitized semantic HTML.',
   'Batch multi-file .md merge: Combine multiple .md or .txt files into one document with custom ordering, optional filename headings, horizontal dividers, page breaks, and Word headers/footers.',
-  'Plans & Early Access: Core workflows (viewer, Paste AI, Google Docs paste, Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard 2x PNG & SVG, Excel/Sheets copy & CSV) are Free Forever ($0). PRO features (Word .docx with editable equations, Batch Merge, Single-Page Continuous PDF & headers/footers, Quick Styles, Document Accent, High-res 3x PNG) are unlocked free during Early Access.',
+  "Plans & Early Access: Core workflows (viewer, Paste AI, Google Docs paste, Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard 2x PNG & vector SVG with Pan & Zoom, Excel/Sheets copy & CSV) are Free Forever ($0). PRO features (Word .docx with editable supported equations, Batch Merge, Single-Page Continuous PDF & headers/footers, Quick Styles, Document Accent, High-res 3x PNG) are free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.",
   `Publisher & Support: Published by PageRow (${BASE}/) · Updated ${TODAY} · Support email: ${SUPPORT_EMAIL} · Support Form: ${SUPPORT_FORM_URL} · Uninstall Feedback Form: ${UNINSTALL_FORM_URL}.`,
 ];
 
@@ -1269,7 +1269,7 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   path.join(DOCS, 'llms-full.txt'),
-  `${llmsHead}## Core Capabilities & Verified Permissions\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Privacy, Security & Architecture\nAll Markdown parsing, HTML safety cleanup, math rendering, Mermaid diagramming, and Word/CSV file building run locally inside browser memory using bundled libraries with zero external CDNs, zero remote scripts, and zero analytics or tracking in v1.0. Extension manifest permissions are strictly ["storage"], with content scripts limited to file:///*.{md,markdown,mdown,mkd} (opt-in "Allow access to file URLs") and https://raw.githubusercontent.com/*.\n\n## Supported AI Platforms & Notation\n- AI assistants (14+): ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, Doubao\n- Typography: 10 office fonts, 10–24 pt (10 sizes)\n- Paper sizes: A4, Letter, Legal, A3, A5 (Portrait or Landscape)\n- Math delimiters: $...$, $$...$$, \\(...\\), \\[...\\]\n- Tables: GFM pipe tables and pasted Gemini / Excel tab-separated tables\n- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie charts\n\n## Plans: Free Forever vs. PRO · Early Access\n- Free Forever ($0): Markdown viewer & split editor, opt-in local .md auto-open, Paste AI cleanup, Copy for Google Docs (Standard 2x formulas & tables that fit the page), Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard (2x) PNG & SVG, Excel/Sheets copy & CSV (keeps Cyrillic & accents).\n- PRO · Early Access (Unlocked Free): Word (.docx) export with editable equations in Word, Batch Multi-File .md Merge, Single-Page Continuous PDF & running headers/footers, Quick Styles, Document Accent colors, and High-res (3x) PNG export.\n\n${[...LANDING_PAGES, ...ROOT_PAGES].map(
+  `${llmsHead}## Core Capabilities & Verified Permissions\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Privacy, Security & Architecture\nAll Markdown parsing, HTML safety cleanup, math rendering, Mermaid diagramming, and Word/CSV file building run locally inside browser memory using bundled libraries with zero external CDNs, zero remote scripts, and zero analytics or tracking in v1.0. Extension manifest permissions are strictly ["storage"], with content scripts limited to file:///*.{md,markdown,mdown,mkd} (opt-in "Allow access to file URLs") and https://raw.githubusercontent.com/*.\n\n## Supported AI Platforms & Notation\n- AI assistants (14+): ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, Doubao\n- Typography: 10 office fonts, 10–24 pt (10 sizes)\n- Paper sizes: A4, Letter, Legal, A3, A5 (Portrait or Landscape)\n- Math delimiters: $...$, $$...$$, \\(...\\), \\[...\\]\n- Tables: GFM pipe tables and pasted Gemini / Excel tab-separated tables\n- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie charts\n\n## Plans: Free Forever vs. PRO · Early Access\n- Free Forever ($0): Markdown viewer & split editor, opt-in local .md auto-open, Paste AI cleanup, Copy for Google Docs (Standard 2x formulas & tables that fit the page), Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard (2x) PNG & vector SVG (with Pan & Zoom), Excel/Sheets copy & CSV (keeps Cyrillic & accents).\n- PRO · Early Access (PRO is free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.): Word (.docx) export with editable supported equations (complex formulas kept as source text with a warning), Batch Multi-File .md Merge, Single-Page Continuous PDF & running headers/footers, Quick Styles, Document Accent colors, and High-res (3x) PNG export.\n\n${[...LANDING_PAGES, ...ROOT_PAGES].map(
     (p) =>
       `## ${p.title}\nURL: ${BASE}/${p.path || p.slug}\nSummary: ${p.answer}\n\nSteps:\n${p.steps.map(([n, s], i) => `${i + 1}. ${n}: ${s}`).join('\n')}\n\nFAQ:\n${p.faq.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}\n`
   ).join('\n')}\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Voluntary Feedback Forms (No Document Text Sent)\n- Support / Feedback: ${SUPPORT_FORM_URL}\n- Uninstall Feedback: ${UNINSTALL_FORM_URL}\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Updated: ${TODAY}\n- Support Email: ${SUPPORT_EMAIL}\n`,
