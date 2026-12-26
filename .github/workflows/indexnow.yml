@@ -1,0 +1,56 @@
+# Path: .github/workflows/indexnow.yml
+name: IndexNow Submit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit all URLs from docs/sitemap.xml'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Submit changed sitemap URLs to IndexNow
+        env:
+          INDEXNOW_KEY: '74032b8df3c801ce6aaecc0aec7209e3'
+          INDEXNOW_HOST: 'markdowntodocs.com'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            export SUBMIT_ALL="${{ inputs.submit_all }}"
+            export CHANGED_FILES=""
+            export PREV_SITEMAP_XML=""
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            export SUBMIT_ALL="false"
+            export CHANGED_FILES="$(git diff --name-only HEAD~1 HEAD -- docs/)"
+            export PREV_SITEMAP_XML="$(git show HEAD~1:docs/sitemap.xml 2>/dev/null || true)"
+          else
+            export SUBMIT_ALL="true"
+            export CHANGED_FILES=""
+            export PREV_SITEMAP_XML=""
+          fi
+          node scripts/submit-indexnow.mjs
