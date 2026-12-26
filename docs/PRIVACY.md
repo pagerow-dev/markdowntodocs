@@ -13,6 +13,8 @@ Your text is never uploaded. Both the Chrome Manifest V3 extension and [markdown
 - **Zero analytics or trackers (v1.0):** Neither the Chrome extension nor markdowntodocs.com includes telemetry, analytics, cookies, or tracking scripts.
 - **Zero external CDNs:** All libraries (`marked`, `DOMPurify`, `KaTeX`, `Mermaid`, `fflate`) are bundled locally.
 
+Aggregated, anonymized storefront statistics for the Chrome Web Store listing itself (such as store listing views and installations) are collected by Google on the Chrome Web Store platform side under Google's own privacy policy — never by the extension or this website.
+
 ## Actual Chrome Permissions (`public/manifest.json`)
 
 - **`permissions`:** Strictly `["storage"]` (`chrome.storage.local`) to store your theme, preview font/size, zoom level, draft text, dismissed banners, and optional locally stored PRO activation key.

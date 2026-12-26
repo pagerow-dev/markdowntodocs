@@ -2341,7 +2341,7 @@ Hover over the table below and click **Copy for Sheets / Excel** or **CSV** (kee
 | Region | City | Q3 Sales | Q4 Sales | Target | Growth | Manager | Status |
 |---|---|---|---|---|---|---|---|
 | Central Europe | München | €120,000 | €148,000 | €135,000 | +23.3% | Anna | On Track |
-| Slovenia | Celje | €84,000 | €96,500 | €90,000 | +14.9% | Luka | On Track |
+| Western Europe | London | €84,000 | €96,500 | €90,000 | +14.9% | Claire | On Track |
 | North America | Toronto | €210,000 | €245,000 | €230,000 | +16.7% | Maya | Exceeded |
 | Eastern Europe | Київ | €72,000 | €88,000 | €80,000 | +22.2% | Olena | Exceeded |`,
   },
@@ -2388,7 +2388,7 @@ $$
 | Region | Office | Q3 Revenue | Q4 Revenue | Target | Retention | Status |
 |:---|:---|---:|---:|---:|---:|:---|
 | Central Europe | München | €840k | €980k | €920k | 114% | On Track |
-| Slovenia | Celje | €310k | €365k | €340k | 112% | On Track |
+| Western Europe | London | €310k | €365k | €340k | 112% | On Track |
 | North America | New York | €1.22M | €1.42M | €1.30M | 118% | Exceeded |
 | Asia-Pacific | Tokyo | €510k | €620k | €560k | 115% | Exceeded |
 
