@@ -233,7 +233,11 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     const tokensCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'tokens.css'), 'utf8');
     expect(tokensCss).not.toMatch(forbiddenPinkRegex);
 
-    const landingCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'landing.css'), 'utf8');
+    const landingCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), 'utf8');
+    const builtLandingCss = fs.readFileSync(path.join(ROOT, 'docs', 'assets', 'landing.css'), 'utf8');
+    expect(builtLandingCss.length).toBeLessThan(landingCss.length);
+    expect(builtLandingCss).toMatch(/--showcase-width:\s*1020px/);
+    expect(builtLandingCss).toContain('.yt-facade-card');
     expect(landingCss).toContain('.nav-text-link');
     expect(landingCss).toContain('.feature-row');
     expect(landingCss).toContain('.btn-sample-load');

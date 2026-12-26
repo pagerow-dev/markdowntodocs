@@ -26,3 +26,15 @@ export function formatPdfButtonCaption(pageSize: PageSizeOption): string {
   const paper = PAGE_SIZES[pageSize]?.shortLabel ?? pageSize.toUpperCase();
   return `Clean ${paper} · No URL`;
 }
+
+/**
+ * Formats the platform-aware paste hint caption under the Copy for Google Docs button.
+ */
+export function getCopyShortcutCaption(platformOrUa?: string): string {
+  const hint =
+    platformOrUa ??
+    (typeof navigator !== 'undefined'
+      ? `${navigator.platform || ''} ${navigator.userAgent || ''}`
+      : '');
+  return /mac|iphone|ipad|ipod/i.test(hint) ? 'Then ⌘V in your doc' : 'Then Ctrl+V in your doc';
+}

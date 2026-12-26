@@ -15,6 +15,12 @@ await build({
   root: ROOT,
   base: './',
   publicDir: 'public',
+  resolve: {
+    dedupe: ['marked'],
+    alias: {
+      marked: path.join(ROOT, 'node_modules', 'marked'),
+    },
+  },
   esbuild: {
     charset: 'ascii',
   },
@@ -44,6 +50,12 @@ console.log('Building self-contained content.js (IIFE)...');
 await build({
   root: ROOT,
   publicDir: false,
+  resolve: {
+    dedupe: ['marked'],
+    alias: {
+      marked: path.join(ROOT, 'node_modules', 'marked'),
+    },
+  },
   esbuild: {
     charset: 'ascii',
   },

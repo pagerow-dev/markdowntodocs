@@ -157,6 +157,7 @@ export async function renderMermaidToSvg(
       if (!mermaidInitialized) {
         mermaid.initialize({
           startOnLoad: false,
+          layout: 'dagre',
           theme: 'base',
           themeVariables: {
             primaryColor: '#F8FAFC',
@@ -177,6 +178,7 @@ export async function renderMermaidToSvg(
             nodeSpacing: 44,
             rankSpacing: 56,
           },
+          state: { layout: 'dagre' },
           sequence: { useMaxWidth: true },
         });
         mermaidInitialized = true;

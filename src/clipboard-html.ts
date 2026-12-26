@@ -350,14 +350,7 @@ export interface ClipboardCopyResult {
   error?: string;
 }
 
-export function getCopyShortcutCaption(platformOrUa?: string): string {
-  const hint =
-    platformOrUa ??
-    (typeof navigator !== 'undefined'
-      ? `${navigator.platform || ''} ${navigator.userAgent || ''}`
-      : '');
-  return /mac|iphone|ipad|ipod/i.test(hint) ? 'Then ⌘V in your doc' : 'Then Ctrl+V in your doc';
-}
+export { getCopyShortcutCaption } from './lib/uiLabels';
 
 export async function copyRichTextToClipboard(
   markdown: string,

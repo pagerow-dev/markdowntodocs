@@ -18,8 +18,11 @@ import {
   type CleanAiStats,
 } from './ai-cleaner';
 import { CWS_EXTENSION_URL } from './config/extension';
-import { copyRichTextToClipboard, getCopyShortcutCaption } from './clipboard-html';
-import { detectUnsupportedWordEquations } from './omml';
+import {
+  formatPageSettingsLabel,
+  formatPdfButtonCaption,
+  getCopyShortcutCaption,
+} from './lib/uiLabels';
 import {
   copyPngBytesToClipboard,
   downloadDataUrl,
@@ -61,10 +64,6 @@ import {
   recordRatingLinkClick,
   recordSuccessfulAction,
 } from './rating';
-import {
-  formatPageSettingsLabel,
-  formatPdfButtonCaption,
-} from './lib/uiLabels';
 import {
   createDraftBackup,
   isKnownLegacySample,
@@ -262,7 +261,82 @@ let autoCopyTimer: number | undefined;
 let previewRenderTimer: number | null = null;
 let mermaidPreviewGen = 0;
 let initialMermaidHydrationDone = false;
+let pendingInitialMermaid = false;
+let pendingMermaidObserver: IntersectionObserver | null = null;
+let pendingMermaidIdleId: number | null = null;
+let pendingMermaidTimerId: number | null = null;
 let currentSheetScale = 1;
+
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window !== 'undefined') {
+      window.setTimeout(resolve, 0);
+    } else {
+      resolve();
+    }
+  });
+}
+
+function clearPendingMermaidSchedule(): void {
+  if (pendingMermaidObserver) {
+    pendingMermaidObserver.disconnect();
+    pendingMermaidObserver = null;
+  }
+  if (pendingMermaidIdleId !== null) {
+    const win = window as unknown as { cancelIdleCallback?: (id: number) => void };
+    if (typeof win.cancelIdleCallback === 'function') {
+      win.cancelIdleCallback(pendingMermaidIdleId);
+    }
+    pendingMermaidIdleId = null;
+  }
+  if (pendingMermaidTimerId !== null) {
+    window.clearTimeout(pendingMermaidTimerId);
+    pendingMermaidTimerId = null;
+  }
+}
+
+function flushPendingMermaidHydration(): void {
+  if (!pendingInitialMermaid) return;
+  pendingInitialMermaid = false;
+  clearPendingMermaidSchedule();
+  void hydrateMermaidPreview(textarea.value);
+}
+
+function scheduleInitialMermaidHydration(md: string): void {
+  const firstBlock = previewBody.querySelector<HTMLElement>('.mermaid-block');
+  if (!firstBlock) {
+    initialMermaidHydrationDone = true;
+    return;
+  }
+  pendingInitialMermaid = true;
+  initialMermaidHydrationDone = true;
+
+  const scheduleIdle = () => {
+    if (!pendingInitialMermaid) return;
+    const run = () => {
+      if (!pendingInitialMermaid) return;
+      pendingInitialMermaid = false;
+      clearPendingMermaidSchedule();
+      void hydrateMermaidPreview(textarea.value || md);
+    };
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      pendingMermaidIdleId = win.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      pendingMermaidTimerId = window.setTimeout(run, 300);
+    }
+  };
+
+  // Hidden pane (e.g., mobile Editor-only tab) — skip Mermaid until user opens Preview/Split
+  if (firstBlock.offsetParent === null) {
+    return;
+  }
+
+  // Defer past first paint & LCP via requestIdleCallback without stalling inside overflow:auto panes
+  scheduleIdle();
+}
 let currentExportScale: 2 | 3 = 2;
 
 const ZOOM_STEPS = [50, 65, 75, 85, 90, 100, 110, 125, 140, 150, 175, 200];
@@ -620,6 +694,9 @@ function applyViewMode(mode: ViewMode): void {
     window.requestAnimationFrame(() => {
       applySheetAutoFit();
       renderPageBreakGuides();
+      if (mode === 'split' || mode === 'preview') {
+        flushPendingMermaidHydration();
+      }
     });
   }
 }
@@ -1280,9 +1357,6 @@ function renderPreview(): void {
   }
   const md = textarea.value;
   previewBody.innerHTML = renderMarkdownToHtml(md);
-  applySmartColgroupToPreviewTables();
-  attachTableExportToolbars();
-  renderOutline(md);
   const stats = computeDocStats(md);
   docStatsEl.textContent = '';
   const wordsSpan = document.createElement('span');
@@ -1295,24 +1369,40 @@ function renderPreview(): void {
   docStatsEl.title = `${stats.words} words · ${stats.readingMinutes} min read`;
   filenameEl.textContent = currentFilename;
   filenameEl.title = currentFilename;
-  if (isWebHub && !initialMermaidHydrationDone) {
-    initialMermaidHydrationDone = true;
-    const schedule = () => {
-      void hydrateMermaidPreview(md);
-    };
-    if (typeof window !== 'undefined' && typeof (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback === 'function') {
-      (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(schedule, { timeout: 1200 });
+
+  const finishLayout = () => {
+    applySmartColgroupToPreviewTables();
+    attachTableExportToolbars();
+    renderOutline(md);
+    applySheetAutoFit();
+    renderPageBreakGuides();
+  };
+
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(finishLayout);
+  } else {
+    finishLayout();
+  }
+
+  if (!initialMermaidHydrationDone) {
+    if (isWebHub) {
+      scheduleInitialMermaidHydration(md);
     } else {
-      window.setTimeout(schedule, 150);
+      initialMermaidHydrationDone = true;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            void hydrateMermaidPreview(textarea.value || md);
+          }, 0);
+        });
+      } else {
+        void hydrateMermaidPreview(md);
+      }
     }
   } else {
+    clearPendingMermaidSchedule();
+    pendingInitialMermaid = false;
     void hydrateMermaidPreview(md);
-  }
-  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-    window.requestAnimationFrame(() => {
-      applySheetAutoFit();
-      renderPageBreakGuides();
-    });
   }
 }
 
@@ -1535,7 +1625,10 @@ function scheduleAutoRefreshClipboard(): void {
   autoCopyTimer = window.setTimeout(() => {
     void (async () => {
       try {
-        const preRenderedMedia = await prepareDocumentMediaForExport(textarea.value);
+        const [preRenderedMedia, { copyRichTextToClipboard }] = await Promise.all([
+          prepareDocumentMediaForExport(textarea.value),
+          import('./clipboard-html'),
+        ]);
         const res = await copyRichTextToClipboard(textarea.value, {
           docFont: currentDocFont,
           fontSizePt: currentFontSizePt,
@@ -1855,7 +1948,10 @@ async function performRichCopy(): Promise<void> {
   try {
     const raw = textarea.value;
     const cleaned = cleanAiArtifacts(raw, { stripSourceLinks: currentStripSourceLinks });
-    const preRenderedMedia = await prepareDocumentMediaForExport(cleaned);
+    const [preRenderedMedia, { copyRichTextToClipboard }] = await Promise.all([
+      prepareDocumentMediaForExport(cleaned),
+      import('./clipboard-html'),
+    ]);
     const result = await copyRichTextToClipboard(cleaned, {
       docFont: currentDocFont,
       fontSizePt: currentFontSizePt,
@@ -2106,6 +2202,7 @@ async function init(): Promise<void> {
   initWebsiteCwsButtons();
   const matchedPreset = SAMPLE_PRESETS.find((p) => p.markdown.trim() === textarea.value.trim());
   syncActiveSamplePresetUi(matchedPreset?.id ?? null);
+  await yieldToMain();
   renderPreview();
   resetDocumentScrollToTop();
 }
@@ -3644,6 +3741,7 @@ function setMobilePane(pane: 'editor' | 'preview'): void {
       if (pane === 'preview') {
         applySheetAutoFit();
         renderPageBreakGuides();
+        flushPendingMermaidHydration();
         if (scrollRatio !== null) {
           const maxPr = Math.max(0, previewScroll.scrollHeight - previewScroll.clientHeight);
           previewScroll.scrollTop = Math.round(scrollRatio * maxPr);
@@ -3696,7 +3794,10 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
     openLicenseModal();
     return;
   }
-  const { downloadDocxWithMedia } = await import('./docx-export');
+  const [{ downloadDocxWithMedia }, { detectUnsupportedWordEquations }] = await Promise.all([
+    import('./docx-export'),
+    import('./omml'),
+  ]);
   const unsupported = detectUnsupportedWordEquations(textarea.value);
   await downloadDocxWithMedia(textarea.value, {
     filename: currentFilename,
