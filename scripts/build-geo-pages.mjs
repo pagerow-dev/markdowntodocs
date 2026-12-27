@@ -420,7 +420,65 @@ const ROOT_PAGES = [
       ['Does it work for Claude, Gemini, DeepSeek, Mistral Le Chat and DeepL Write?', 'Yes. The cleaner strips citation markers and normalizes formatting across 14+ AI platforms, including ChatGPT, Claude, Gemini, DeepSeek, Mistral (Le Chat), DeepL Write, Perplexity, Qwen, Kimi, Copilot, Grok, Cursor, NotebookLM, and Doubao.'],
       ['Why do tables break when I paste straight from a chat?', 'Chats often copy raw pipe characters or tab-separated rows. Live Studio turns them into real HTML tables sized to fit the page so words stay whole instead of breaking letter by letter.'],
       ['Can I paste Markdown into Google Docs without symbols like # and **?', 'Yes. Copy for Google Docs converts headings, bold, italic, checklists, and links into real document styles with no raw symbols left behind.'],
+      ['How do I keep a wide AI comparison table readable in Google Docs?', 'Switch Orientation to Landscape inside Page ▾ before clicking Copy for Google Docs, then open File → Page setup → Landscape in Google Docs before pressing Ctrl+V or Cmd+V.'],
+      ['Are Google Docs equations editable, or should I use Word (.docx)?', 'Inside Google Docs, equations arrive as sharp formula images so they stay crisp when zoomed or printed. When you need clickable editable math, download Word (.docx) — supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations, while complex matrices stay as source text with a warning.'],
       ['Is my AI chat text uploaded anywhere?', 'No. Your text is processed locally in your browser and is never uploaded to any server or external service.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Before / After walkthrough: cleaning a real AI response for Google Docs',
+        paragraphs: [
+          'When you click Copy inside ChatGPT, Claude, Gemini, or DeepSeek, the clipboard often contains more than plain prose. It mixes Markdown headings with internal citation tags, broken sandbox file links, dark-mode inline styles, raw pipe tables, LaTeX math delimiters, and unquoted Mermaid diagram labels. Pasting that directly into Google Docs leaves messy symbols that take minutes to fix by hand.',
+          'The neutral benchmark example below shows a typical quarterly update using London, Berlin, and München, a leading-zero account code (007), a display growth formula, and a short Mermaid flowchart. Clicking Paste AI cleans every artifact locally inside your browser tab before Copy for Google Docs builds fresh, light-background rich HTML for Ctrl+V or Cmd+V.',
+        ],
+        codeBlock: {
+          label: 'Before · Raw AI Markdown with citations & dead link',
+          code: '## Q4 Regional Brief :contentReference[oaicite:0]{index=0}\nDownload [Summary](sandbox:/mnt/data/q4.pdf)\n\n| Region | City | Code | Q3 | Q4 |\n|:---|:---|---:|---:|---:|\n| Western Europe | London | 007 | €120k | €148k |\n| Central Europe | Berlin | 042 | €96k | €114k |\n| Central Europe | München | 019 | €84k | €98k |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[Raw Chat (v1)] --> B[Google Docs (Clean)]\n```',
+        },
+        bullets: [
+          ['Citation & link cleanup:', 'Internal tokens like :contentReference[oaicite:0]{index=0}, inline citation badges, and dead sandbox:/mnt/data/ links are removed cleanly while your real sentences and valid web links remain intact.'],
+          ['Live editable Google Docs table:', 'London, Berlin, and München land inside genuine Google Docs table cells that you can resize, sort, edit, or comment on right away. Leading zeros such as 007 and German umlauts stay untouched.'],
+          ['Crisp formula image:', 'The display equation G = (Q4 − Q3) / Q3 renders locally into a high-contrast formula image (Standard 2x free, High-res 3x in Early Access) instead of dumping raw LaTeX text into the document.'],
+          ['Repaired Mermaid flowchart:', 'Unquoted parentheses in AI-generated diagram labels are wrapped safely so the flowchart renders instead of crashing with a syntax error, and can be exported as 2x PNG or vector SVG.'],
+        ],
+      },
+      {
+        heading: 'How Paste AI normalizes 14+ AI platforms without cloud processing',
+        paragraphs: [
+          'Different assistants export different clipboard dialects. ChatGPT wraps references inside bracketed citation markers and sandbox paths; Gemini and Perplexity copy footnote numbers or tab-separated tables; DeepSeek and Kimi prefer bracket math delimiters (\\[...\\] and \\(...\\)); dark-mode web apps attach black or charcoal inline background colors that look broken on a white Google Doc.',
+          'Live Studio runs its entire cleanup pipeline in browser memory across 14+ platforms: ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, and Doubao. Nothing is sent to an external API, and no Google Drive login or OAuth token is ever requested because pasting happens through your local clipboard.',
+        ],
+        bullets: [
+          ['Typography matched to office docs:', 'Choose any of 10 office fonts (including Arial, Calibri, Times New Roman, and Georgia) and 10–24 pt (10 sizes) before copying so pasted headings and body text immediately blend into your team template.'],
+          ['Dark-mode background stripping:', 'Pasting into Google Docs, Gmail, Notion, Confluence, or Slack produces clean light-document styles with zero dark chat bubbles behind your paragraphs or code blocks.'],
+          ['Tab-separated table repair:', 'Copied spreadsheet rows from Gemini, Excel, or Google Sheets are automatically converted into structured Markdown tables so you can format and re-export them seamlessly.'],
+          ['Safe local sanitization:', 'All rendered HTML is cleaned locally inside your browser before touching the clipboard, stripping unsafe script tags and stray attributes.'],
+        ],
+      },
+      {
+        heading: 'Wide tables, Landscape setup & honest limitations',
+        paragraphs: [
+          'Most Google Docs formatting frustration happens when a five- or eight-column comparison table is forced into a narrow Portrait page. Words wrap awkwardly mid-syllable and numeric columns stack into unreadable strips. Switching Orientation to Landscape in Page ▾ adjusts the calculated column widths to the wider printable width before copying. Open File → Page setup → Landscape inside Google Docs before pasting to match the two layouts cleanly.',
+          'It is equally important to be transparent about what Google Docs clipboard pasting can and cannot do, and when a different export target works better:',
+        ],
+        table: {
+          head: ['Workflow edge case', 'What happens in Google Docs', 'Recommended option'],
+          rows: [
+            ['Math formula editing', 'Pastes as a sharp image (not clickable text inside Docs)', 'Download Word (.docx) for editable supported equations'],
+            ['Complex LaTeX (matrices, cases, align)', 'Displays cleanly as a rendered image in Google Docs', 'In Word (.docx), kept as source text with a warning'],
+            ['Spreadsheet codes (007)', 'Preserved in Google Docs tables automatically', 'Format target Excel/Sheets columns as Plain text first'],
+            ['Local file:// .md auto-open', 'Requires manual opt-in in Chrome extension settings', 'Enable Allow access to file URLs in chrome://extensions'],
+            ['Google Drive / account access', 'Not requested — works with local clipboard only', 'Paste with Ctrl+V / Cmd+V in any open doc'],
+          ],
+        },
+      },
+      {
+        heading: 'Zero-upload privacy for workplace and academic drafts',
+        paragraphs: [
+          'Internal product specs, legal summaries, financial forecasts, and university papers often cannot be pasted into third-party online converters that store text on remote servers. Both markdowntodocs.com and the companion Chrome extension bundle their Markdown, math, diagram, and safety libraries directly inside the app — zero external CDNs, zero analytics scripts, zero cookies, and zero document uploads.',
+          'In the Chrome extension, manifest permissions are limited strictly to storage (to save your local theme, font, zoom level, and draft) plus opt-in viewing of local file:///*.{md,markdown,mdown,mkd} files and raw Markdown on https://raw.githubusercontent.com/*. That makes it practical for teams that need clean Google Docs formatting without broadening browser permissions across every website they visit.',
+        ],
+      },
     ],
   },
   {
@@ -607,7 +665,60 @@ const LANDING_PAGES = [
       ['Are Word equations actually editable?', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning.'],
       ['Which Markdown and LaTeX math delimiters convert into native Word equations?', 'Inline $...$ and \\(...\\) as well as display $$...$$ and \\[...\\] formulas are supported for fractions, roots, sums, integrals, and sub/superscripts. Complex formulas (such as matrices or cases) are kept as source text with a warning, while dollar amounts like $100 and code blocks stay untouched.'],
       ['Are table words broken in the middle?', 'No. Columns adjust to text length and page width so whole words wrap cleanly between spaces.'],
+      ['Can I merge several Markdown chapters into one Word (.docx) file?', 'Yes. Click Merge in Live Studio, add multiple .md or .txt files in order, choose optional filename headings, horizontal dividers, or page breaks, add running headers/footers, and export one combined .docx file locally.'],
+      ['How do I keep a wide table readable when converting Markdown to Word?', 'Open Page ▾ and switch Orientation to Landscape (and choose A4, Letter, Legal, A3, or A5 if needed) before clicking Word (.docx). Column widths recalculate automatically to match the wider printable area.'],
+      ['What happens to complex matrices or multi-line align blocks in .docx export?', 'They are intentionally kept as readable source text with a warning notification so nothing is silently distorted or dropped. For visual display of matrices, export PDF or Copy for Google Docs.'],
       ['Does creating the .docx file upload my document?', 'No. Every step runs locally in your browser. Your text is never uploaded.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Before / After: converting Markdown to Word (.docx) with a real example',
+        paragraphs: [
+          'Converting Markdown to Word sounds simple until you open the resulting .docx file and discover collapsed table columns, broken Unicode letters, or raw LaTeX dollar signs sitting in the middle of a report. Generic copy-paste drops page margins and leaves equations uneditable, while server-side upload converters force you to send confidential notes to an unknown backend.',
+          'The neutral benchmark below tests the parts that usually break first in a real Markdown to Word workflow: European city names with accents (London, Berlin, München), leading-zero account codes (007, 042, 019), a display growth equation, an inline square-root formula, a task checklist, and a Mermaid diagram.',
+        ],
+        codeBlock: {
+          label: 'Before · Neutral Markdown source (London / Berlin / 007)',
+          code: '# Q4 Engineering & Revenue Summary\n\n| Region | City | Code | Q3 | Q4 |\n|:---|:---|---:|---:|---:|\n| Western Europe | London | 007 | €120,000 | €148,000 |\n| Central Europe | Berlin | 042 | €96,000 | €114,500 |\n| Central Europe | München | 019 | €84,000 | €98,200 |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\nInline factor: $\\alpha = \\sqrt{\\Delta}$\n\n- [x] Export locally to Word (.docx)\n- [x] Keep leading zeros and umlauts intact',
+        },
+        bullets: [
+          ['Native Word table geometry:', 'The generated .docx sets explicit page dimensions, margins, and proportional column widths so London, Berlin, and München wrap cleanly across words rather than breaking letter by letter.'],
+          ['Editable Word equations (OMML):', 'The fraction G = (Q4 − Q3) / Q3 and inline √Δ become real Microsoft Word equation objects you can click, revise, and restyle inside desktop Word, Office 365, or compatible viewers.'],
+          ['Preserved characters & currency:', 'Leading zeros like 007 remain text strings, umlauts like München survive intact, and ordinary prices such as $100 are left as plain text rather than parsed as math.'],
+          ['Embedded diagrams & code styling:', 'Mermaid flowcharts convert locally into crisp embedded images inside the .docx archive, and fenced code blocks receive monospace fonts with subtle shading.'],
+        ],
+      },
+      {
+        heading: 'Editable equations vs. honest fallback rules in Word (.docx)',
+        paragraphs: [
+          'Not every LaTeX environment maps cleanly to Microsoft Word native OMML without losing structure. Rather than pretending every possible LaTeX macro converts flawlessly, Live Studio draws a clear line between supported math and complex edge cases — and warns you automatically when a document contains an unsupported environment.',
+          'Supported delimiters include inline $...$ and \\(...\\) plus display $$...$$ and \\[...\\]. Fractions, square and nth roots, summations, integrals, Greek letters, and subscripts/superscripts build into editable Word equations. Complex environments such as matrices (pmatrix, bmatrix), piecewise cases, and multi-line align blocks are kept as source text with a clear warning so reviewers immediately see what needs manual adjustment.',
+        ],
+        table: {
+          head: ['Math or Markdown construct', 'Result inside downloaded .docx', 'Honest caveat'],
+          rows: [
+            ['Fractions, roots, sums, integrals', 'Editable native Word equation (OMML)', 'Click directly in Word to revise'],
+            ['Inline $...$ and \\(...\\) math', 'Inline editable equation run', 'Currency amounts like $100 stay untouched'],
+            ['Matrices, cases, align blocks', 'Kept as source text + warning notice', 'Prevents silently corrupted equation layout'],
+            ['Wide GFM & AI pipe tables', 'Sized to page width and margins', 'Use Landscape in Page ▾ for 6+ columns'],
+            ['Code blocks & checklists', 'Shaded monospace blocks & neat lists', 'Works offline with no external fonts'],
+          ],
+        },
+      },
+      {
+        heading: 'Paper formats, 10 office fonts, headers & multi-file Batch Merge',
+        paragraphs: [
+          'Teams switch between regional office standards daily. Before clicking Word (.docx), open Page ▾ to pick A4 (210 × 297 mm), Letter (8.5 × 11 in), Legal, A3, or A5, choose Portrait or Landscape orientation, adjust margins, and pick from 10 classic office fonts (including Arial, Calibri, Times New Roman, and Georgia) across 10–24 pt (10 sizes). The Word file mirrors those exact dimensions inside its XML section properties.',
+          'When you are assembling a multi-chapter specification, thesis section, or weekly report from separate AI responses, click Merge to combine multiple .md or .txt files in one pass. Reorder files, optionally insert filename headings as H2 sections, place horizontal dividers or explicit page breaks between chapters, add running Word headers and footers, and download a single polished .docx — all built in browser memory using bundled fflate ZIP compression with zero server uploads.',
+        ],
+      },
+      {
+        heading: 'Local permissions, Early Access & Word (.docx) limitations',
+        paragraphs: [
+          'The web Live Studio at markdowntodocs.com runs without sign-up, cookies, or trackers. If you also install the companion Chrome extension to view local .md files directly, manifest permissions stay strictly limited to storage plus opt-in access to file:///*.{md,markdown,mdown,mkd} (only after you manually enable Allow access to file URLs in chrome://extensions) and https://raw.githubusercontent.com/*.',
+          'During Early Access, PRO features — including native Word (.docx) export with editable supported equations, Batch Multi-File .md Merge, headers/footers, Quick Styles, Document Accent colors, and Single-Page Continuous PDF — are unlocked free for everyone with no card or sign-up. Any future pricing change will be announced at least 14 days ahead, while core viewer, Paste AI, Google Docs copy, Multi-Page PDF, Mermaid 2x PNG & vector SVG, and Excel/CSV tools remain Free Forever ($0).',
+        ],
+      },
     ],
   },
   {
@@ -657,7 +768,60 @@ const LANDING_PAGES = [
       ['How can I save a long ChatGPT conversation to PDF without cut-off tables or diagrams?', 'Paste the conversation into Live Studio with Paste AI, open Page ▾, switch PDF Mode to Single-Page Continuous (or Landscape for wide tables), and click PDF. Everything saves as one clean PDF with no website URLs in the corners.'],
       ['Should I turn on Background graphics when saving as PDF?', 'Yes. In the Chrome Print dialog, turn Background graphics ON so shaded table headers, callouts, and code blocks appear correctly, and leave Headers and footers OFF.'],
       ['Why do other web converters shrink PDF text?', 'Many sites print directly from narrow scrolling panels. Live Studio prints from a dedicated full-scale document frame so fonts and margins stay accurate.'],
+      ['How do I switch between A4, Letter, Legal, A3, and A5 paper sizes?', 'Open Page ▾ above the preview pane, select your target paper size and Portrait or Landscape orientation, adjust margins, and click PDF. The print stylesheet updates immediately to match your choice.'],
+      ['Can I remove the date and markdowntodocs.com URL from the PDF corners?', 'Yes. In the browser Print dialog, simply uncheck Headers and footers. Live Studio also uses explicit @page print rules for clean margins without clipped borders.'],
+      ['Can I merge several .md files into one continuous PDF report?', 'Yes. Click Merge in Live Studio, order your .md or .txt files, select dividers or page breaks between sections, and export them together as one clean PDF without uploading anything.'],
       ['Where should I go for private offline .md files without internet?', 'Read our Offline Markdown to PDF guide for Chrome extension setup and local file:// access details.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Before / After: clean A4 & Letter PDF output without cut tables',
+        paragraphs: [
+          'Printing a Markdown document or long AI thread directly from a chat interface rarely looks publishable. Narrow sidebars squeeze tables into skinny columns, browser defaults stamp timestamps and website URLs into the corners, dark-mode bubbles waste ink, and tall Mermaid diagrams slice straight across page boundaries.',
+          'The neutral benchmark document below combines London, Berlin, and München rows, a leading-zero account code (007), a display formula, and a Mermaid workflow. Instead of printing a cramped web panel, Live Studio builds a dedicated full-scale print frame sized exactly to A4, Letter, Legal, A3, or A5 paper with repeating table headers and zero corner URLs.',
+        ],
+        codeBlock: {
+          label: 'Before · Neutral Markdown report ready for PDF export',
+          code: '# Q4 Operations Report (A4 / Letter PDF)\n\n| Region | City | Code | Q3 Revenue | Q4 Revenue | Status |\n|:---|:---|---:|---:|---:|:---|\n| Western Europe | London | 007 | €120,000 | €148,000 | On Track |\n| Central Europe | Berlin | 042 | €96,000 | €114,500 | On Track |\n| Central Europe | München | 019 | €84,000 | €98,200 | Exceeded |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[Local .md / AI Chat] --> B[Clean Print Frame]\n  B --> C[A4 / Letter PDF]\n```',
+        },
+        bullets: [
+          ['No shrunken typography:', 'Because rendering happens inside a full-scale hidden print frame matching your chosen paper width, 11 pt Arial or 12 pt Georgia prints at true physical point size instead of getting auto-shrunk.'],
+          ['Intact tables & repeating headers:', 'In Multi-Page mode, long tables avoid slicing individual rows and repeat their column header row at the top of continuation pages.'],
+          ['No website URLs or dates in corners:', 'Turning off Headers and footers in Chrome Print removes automatic URL and timestamp stamps, keeping reports ready for clients or print binders.'],
+          ['Crisp shaded blocks & math:', 'Turning on Background graphics preserves light table header tints, callout accents, and shaded code blocks alongside sharp locally rendered KaTeX formulas and Mermaid diagrams.'],
+        ],
+      },
+      {
+        heading: 'Multi-Page vs. Single-Page Continuous PDF: which mode to choose?',
+        paragraphs: [
+          'Different reading contexts need different pagination. Multi-Page mode is designed for physical printing, formal submissions, university papers, and PDF attachments that people view page by page on A4 or Letter sheets. You can control margins (Normal, Narrow, Wide, or Borderless), paper orientation, optional page breaks between merged chapters, and running headers or footers.',
+          'Single-Page Continuous mode solves a different problem: saving a long ChatGPT conversation to PDF, archiving technical specs with tall architecture diagrams, or sharing a scrollable executive memo on screens. Because the entire document exports onto one continuous tall sheet, no diagram or wide comparison table ever gets sliced awkwardly in half between pages.',
+        ],
+        table: {
+          head: ['Mode / Setting', 'Best for', 'Key tip'],
+          rows: [
+            ['Multi-Page (A4 / Letter)', 'Printed reports, invoices, academic papers', 'Enable Background graphics; disable Headers/footers'],
+            ['Single-Page Continuous', 'Long AI chats & tall Mermaid diagrams', 'Zero page-break cuts across tables or flowcharts'],
+            ['Landscape orientation', 'Wide 6–10 column comparison tables', 'Matches wider horizontal printable area automatically'],
+            ['Margins (Normal/Narrow/Wide)', 'Balancing density vs. clean whitespace', 'Normal uses classic 25.4 mm (1.0 in) print spacing'],
+            ['10 office fonts (10–24 pt)', 'Matching corporate or school style guides', 'Pick from Arial, Calibri, Georgia, Times New Roman & more'],
+          ],
+        },
+      },
+      {
+        heading: 'Exact Chrome Print checklist for reliable PDF export',
+        paragraphs: [
+          'Because PDF creation runs locally through your browser print engine with zero server uploads, two quick switches inside the Save as PDF dialog make the biggest visual difference. First, choose Destination: Save as PDF (not a physical printer with restrictive defaults). Second, open More settings and set Background graphics to ON while leaving Headers and footers set to OFF.',
+          'Leave Scale at Default (100%) and Margins at Default inside Chrome Print so they do not double-stack on top of the exact @page margins configured in Page ▾. On macOS, Windows, Linux, and ChromeOS, those exact settings produce consistent, sharp vector text, legible math formulas, and clean table borders without clipping.',
+        ],
+      },
+      {
+        heading: 'Honest limitations, privacy & local file:// access',
+        paragraphs: [
+          'No web page can bypass the browser print dialog silently — you click PDF, confirm the two dialog settings once (Chrome remembers them for future exports), and save directly to disk. If you need recipients to edit text or formulas after export rather than read a locked PDF, switch to Copy for Google Docs or download Word (.docx). Note that in Word (.docx), complex LaTeX environments like matrices or cases stay as source text with a warning, whereas PDF displays them visually using KaTeX.',
+          'Everything executes strictly in local browser memory with zero uploads, zero cookies, and zero tracking scripts. When using the companion Chrome extension to auto-open local .md files offline, access to file:///*.{md,markdown,mdown,mkd} is strictly opt-in: Chrome only grants it after you manually turn on Allow access to file URLs in chrome://extensions.',
+        ],
+      },
     ],
   },
   {
@@ -1044,7 +1208,19 @@ function renderPage(p, isNestedDir) {
       </div>
     </section>
 
-    <section class="section-block">
+    ${p.deepSections?.length ? p.deepSections
+      .map(
+        (sec) => `<section class="section-block">
+      <h2>${esc(sec.heading)}</h2>
+      <div class="surface-card">
+        ${(sec.paragraphs || []).map((para, idx) => `<p${idx === 0 ? ' style="margin-top: 0;"' : ''}>${esc(para)}</p>`).join('\n        ')}
+        ${sec.codeBlock ? `<div class="seo-demo-src" style="margin: 14px 0;"><span class="seo-demo-label">${esc(sec.codeBlock.label)}</span><pre>${esc(sec.codeBlock.code)}</pre></div>` : ''}
+        ${sec.bullets ? `<ul class="tested-notes-list">\n          ${sec.bullets.map(([lead, body]) => `<li><strong>${esc(lead)}</strong> ${esc(body)}</li>`).join('\n          ')}\n        </ul>` : ''}
+        ${sec.table ? `<div style="overflow-x: auto; margin-top: 12px;"><table class="cmp"><thead><tr>${sec.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>\n          ${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}\n        </tbody></table></div>` : ''}
+      </div>
+    </section>`
+      )
+      .join('\n\n    ') + '\n\n    ' : ''}<section class="section-block">
       <h2>${esc(p.extraTitle || 'Comparison')}</h2>
       <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
         <table class="cmp"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
@@ -1212,6 +1388,393 @@ function render404Page() {
 `;
 }
 
+const HREFLANG_LINKS_HTML = `<link rel="alternate" hreflang="en" href="${BASE}/" />
+  <link rel="alternate" hreflang="ru" href="${BASE}/ru/" />
+  <link rel="alternate" hreflang="de" href="${BASE}/de/" />
+  <link rel="alternate" hreflang="ja" href="${BASE}/ja/" />
+  <link rel="alternate" hreflang="x-default" href="${BASE}/" />`;
+
+const LOCALIZED_HUB_PAGES = [
+  {
+    lang: 'ru',
+    ogLocale: 'ru_RU',
+    slug: 'ru/index.html',
+    path: 'ru/',
+    seoTitle: 'Markdown в Google Docs, Word и PDF | markdowntodocs.com',
+    desc: 'Перенесите ответы ChatGPT, DeepSeek и файлы .md в Google Docs, редактируемый Word (.docx) и чистый PDF локально в браузере без загрузок и регистрации.',
+    h1: 'Markdown и ответы ИИ в Google Docs, Word и PDF — локально в браузере',
+    answer: 'Вставьте ответ ChatGPT, DeepSeek, Claude, Gemini или локальный файл .md в Live Studio и нажмите кнопку нужного формата: таблицы, списки и формулы аккуратно перенесутся в Google Docs, редактируемый Word (.docx) и чистый PDF на A4 без обрезки и лишних URL в углах. Вся обработка идёт строго локально в вашем браузере — без регистрации, cookies и загрузки текста на сервер.',
+    ctaLabel: 'Открыть Live Studio →',
+    chromeLabel: 'Установить в Chrome',
+    navLabels: { studio: 'Live Studio', how: 'Как работает', guides: 'Гайды', support: 'Поддержка', privacy: 'Приватность' },
+    scenariosTitle: 'Пошаговые сценарии',
+    scenarios: [
+      {
+        title: '1. Таблицы и текст из ChatGPT / DeepSeek в Google Docs',
+        steps: [
+          'Откройте Live Studio и вставьте ответ ИИ через «Paste AI» — очистятся метки цитирований, битые sandbox-ссылки и тёмный фон чата.',
+          'Выберите шрифт (10 офисных шрифтов, 10–24 pt) и ориентацию Landscape, если таблица широкая.',
+          'Нажмите «Copy for Google Docs» и вставьте через Ctrl+V или Cmd+V: ячейки останутся редактируемыми, ведущие нули (007) и символы вроде München сохранятся.',
+        ],
+      },
+      {
+        title: '2. Формулы в редактируемый Word (.docx)',
+        steps: [
+          'Поддерживаются разделители $...$, $$...$$, \\(...\\) и \\[...\\].',
+          'Выберите формат страницы (A4, Letter, Legal, A3, A5) и поля в меню Page ▾.',
+          'Нажмите «Word (.docx)»: дроби, корни, суммы, интегралы и индексы станут настоящими редактируемыми формулами Microsoft Word.',
+        ],
+      },
+      {
+        title: '3. Чистый PDF на A4 без обрезки таблиц и угловых URL',
+        steps: [
+          'Для печати по страницам выберите Multi-Page (повторяющиеся заголовки таблиц); для длинных чатов ИИ — Single-Page Continuous.',
+          'Нажмите «PDF» и выберите «Сохранить как PDF».',
+          'В окне печати Chrome включите «Фоновая графика» и отключите «Верхние и нижние колонтитулы», чтобы в углах не было адресов сайта и дат.',
+        ],
+      },
+    ],
+    sampleHeading: 'Тестовый пример Markdown (нейтральные данные)',
+    sampleLabel: 'Исходный Markdown (London / Berlin / 007)',
+    sampleCode: '# Отчёт по продажам Q4\n\n| Регион | Город | Код | Q3 | Q4 |\n|:---|:---|---:|---:|---:|\n| Западная Европа | London | 007 | €120,000 | €148,000 |\n| Центральная Европа | Berlin | 042 | €96,000 | €114,500 |\n| Центральная Европа | München | 019 | €84,000 | €98,200 |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[Ответ ИИ / .md] --> B[Очистка локально]\n  B --> C[Docs / Word / PDF]\n```',
+    sampleNote: 'Этот пример проверяет сохранение ведущих нулей (007), умляутов (München), отображение формулы роста и автоматическую починку Mermaid-диаграммы со скобками.',
+    limitsHeading: 'Честные ограничения и приватность',
+    limitsHead: ['Что важно знать', 'Как работает на практике', 'Рекомендация'],
+    limitsRows: [
+      ['Сложные формулы в Word (.docx)', 'Матрицы (pmatrix), системы (cases) и многострочный align остаются исходным текстом с предупреждением', 'Для визуального вида матриц используйте PDF или Google Docs'],
+      ['Локальные файлы file:// в Chrome', 'Автооткрытие .md отключено браузером по умолчанию (opt-in)', 'Включите «Разрешить доступ к URL файлов» в chrome://extensions вручную'],
+      ['Ведущие нули (007) в Excel / Sheets', 'Таблицы могут автоматически превратить 007 в 7 при прямой вставке', 'Заранее задайте столбцу формат «Обычный текст» (Plain text)'],
+      ['Счётчики и хранение данных', '0 трекеров, 0 cookies на сайте, текст никуда не отправляется', 'Только разрешение storage для локальных настроек и черновика'],
+    ],
+    faqHeading: 'Частые вопросы (FAQ)',
+    faq: [
+      ['Как перенести ответ ChatGPT или DeepSeek в Google Docs без звёздочек и мусора?', 'Вставьте ответ в Live Studio, нажмите Paste AI для удаления меток цитирований и неработающих ссылок, затем нажмите Copy for Google Docs и вставьте в документ через Ctrl+V / Cmd+V.'],
+      ['Станут ли формулы редактируемыми в Microsoft Word (.docx)?', 'Поддерживаемые формулы (дроби, корни, суммы, интегралы, верхние и нижние индексы) конвертируются в редактируемые формулы Word. Сложные матрицы, cases и align остаются исходным текстом с предупреждением.'],
+      ['Как сохранить длинный чат ИИ в PDF на A4 без обрезки таблиц?', 'Откройте меню Page ▾, выберите A4 (или Landscape для широких таблиц) и режим Single-Page Continuous или Multi-Page, затем нажмите PDF. В окне печати отключите колонтитулы и включите фоновую графику.'],
+      ['Уходит ли мой текст на сторонний сервер?', 'Нет. И веб-версия markdowntodocs.com, и расширение для Chrome обрабатывают весь текст локально в памяти браузера. Регистрация и вход в Google Drive не требуются.'],
+      ['Почему расширение не открывает локальные .md-файлы сразу после установки?', 'Chrome запрещает расширениям доступ к file:// по умолчанию. Откройте chrome://extensions → «Сведения» → включите «Разрешить доступ к URL файлов» вручную.'],
+      ['Сколько стоит инструмент?', 'Базовый просмотрщик, Paste AI, вставка в Google Docs, многостраничный PDF, Mermaid PNG 2x и векторный SVG, а также копирование таблиц в Excel/Sheets и CSV бесплатны навсегда. Функции PRO (Word .docx, объединение файлов, Single-Page PDF, 3x PNG) открыты бесплатно на время Early Access.'],
+    ],
+    guidesHeading: 'Подробные руководства (EN)',
+    footerNote: '© 2026 PageRow · markdowntodocs.com · Локальная обработка в браузере',
+  },
+  {
+    lang: 'de',
+    ogLocale: 'de_DE',
+    slug: 'de/index.html',
+    path: 'de/',
+    seoTitle: 'Markdown-Dateien in Chrome, Word & PDF | markdowntodocs.com',
+    desc: 'Lokale .md-Dateien in Chrome öffnen und KI-Antworten DSGVO-freundlich ohne Cloud-Upload in Google Docs, Word (.docx) und saubere A4-PDFs umwandeln.',
+    h1: 'Markdown in Chrome öffnen, Word (.docx) und sauberes A4-PDF — 100 % lokal',
+    answer: 'Öffnen Sie lokale .md-Dateien direkt in Chrome oder fügen Sie Antworten von ChatGPT, Claude, DeepSeek, Mistral oder Gemini in Live Studio ein. Mit einem Klick exportieren Sie saubere Google Docs, bearbeitbare Word-Dateien (.docx) und druckfertige A4-PDFs ohne URL-Fußzeilen — vollständig lokal im Browser ohne Cloud-Upload.',
+    ctaLabel: 'Live Studio öffnen →',
+    chromeLabel: 'Zu Chrome hinzufügen',
+    navLabels: { studio: 'Live Studio', how: 'So funktioniert’s', guides: 'Anleitungen', support: 'Support', privacy: 'Datenschutz' },
+    scenariosTitle: 'Schritt-für-Schritt-Szenarien',
+    scenarios: [
+      {
+        title: '1. Lokale .md-Dateien in Chrome automatisch darstellen (Opt-in)',
+        steps: [
+          'Installieren Sie die Chrome-Erweiterung (nur die Berechtigung „storage“ wird angefordert).',
+          'Öffnen Sie chrome://extensions → Details und aktivieren Sie manuell „Zugriff auf Datei-URLs zulassen“.',
+          'Lokale .md-, .markdown-, .mdown- und .mkd-Dateien sowie raw.githubusercontent.com öffnen sich formatiert mit Umschalter Gerendert / Roh.',
+        ],
+      },
+      {
+        title: '2. Markdown & KI-Formeln in Word (.docx)',
+        steps: [
+          'Fügen Sie KI-Antworten oder Markdown mit $...$, $$...$$, \\(...\\) oder \\[...\\] ein.',
+          'Wählen Sie A4, Letter, Legal, A3 oder A5, Ausrichtung (Hoch-/Querformat) sowie eine von 10 Büroschriftarten (10–24 pt).',
+          'Laden Sie Word (.docx) herunter: Brüche, Wurzeln, Summen, Integrale und Indizes werden zu direkt bearbeitbaren Word-Gleichungen.',
+        ],
+      },
+      {
+        title: '3. Sauberes A4-PDF ohne abgeschnittene Tabellen',
+        steps: [
+          'Wählen Sie unter Page ▾ „Multi-Page“ für klassische Druckseiten oder „Single-Page Continuous“ für lange KI-Chats.',
+          'Klicken Sie auf PDF und wählen Sie „Als PDF speichern“.',
+          'Aktivieren Sie „Hintergrundgrafiken“ und deaktivieren Sie „Kopf- und Fußzeilen“, damit keine Seiten-URLs in den Ecken erscheinen.',
+        ],
+      },
+    ],
+    sampleHeading: 'Neutrales Markdown-Beispiel',
+    sampleLabel: 'Quelltext (London / Berlin / München / 007)',
+    sampleCode: '# Q4-Bericht Europa\n\n| Region | Stadt | Code | Q3 | Q4 |\n|:---|:---|---:|---:|---:|\n| Westeuropa | London | 007 | €120.000 | €148.000 |\n| Mitteleuropa | Berlin | 042 | €96.000 | €114.500 |\n| Mitteleuropa | München | 019 | €84.000 | €98.200 |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[Lokale .md-Datei] --> B[Verarbeitung lokal]\n  B --> C[Word / A4-PDF]\n```',
+    sampleNote: 'Prüft Umlaute (München), führende Nullen (007), eine editierbare Wachstumsformel sowie die automatische Reparatur von Mermaid-Diagrammen.',
+    limitsHeading: 'Ehrliche Grenzen & Datenschutz',
+    limitsHead: ['Punkt', 'Verhalten in der Praxis', 'Empfehlung'],
+    limitsRows: [
+      ['Komplexe Formeln in Word', 'Matrizen (pmatrix), Fallunterscheidungen (cases) und align bleiben mit Hinweis als Quelltext erhalten', 'Für visuelle Darstellung PDF oder Google Docs nutzen'],
+      ['Lokaler file://-Zugriff', 'Standardmäßig deaktiviert (reines Opt-in im Browser)', 'Manuell in chrome://extensions unter Details aktivieren'],
+      ['Führende Nullen in Excel', 'Tabellenkalkulationen kürzen 007 häufig zu 7', 'Spalte vor dem Einfügen auf „Nur Text“ formatieren'],
+      ['DSGVO & Telemetrie', '0 Tracker, 0 Cookies auf der Website, kein Cloud-Upload', 'Verarbeitung ausschließlich im lokalen Arbeitsspeicher'],
+    ],
+    faqHeading: 'Häufige Fragen (FAQ)',
+    faq: [
+      ['Werden meine Dokumente in eine Cloud hochgeladen?', 'Nein. Die gesamte Umwandlung — inklusive Markdown, Formeln, Mermaid-Diagrammen, PDF und Word (.docx) — läuft vollständig lokal im Browser ohne Server-Upload.'],
+      ['Wie öffne ich lokale .md-Dateien direkt in Chrome?', 'Aktivieren Sie nach der Installation einmalig in chrome://extensions unter Details den Schalter „Zugriff auf Datei-URLs zulassen“. Andere Websites werden nicht ausgelesen.'],
+      ['Sind Formeln in der Word-Datei (.docx) wirklich bearbeitbar?', 'Unterstützte Formeln wie Brüche, Wurzeln, Summen, Integrale sowie Hoch-/Tiefstellungen werden zu echten Word-Formeln. Komplexe Matrizen oder cases bleiben mit Warnhinweis als Quelltext stehen.'],
+      ['Wie vermeide ich abgeschnittene Tabellen im A4-PDF?', 'Schalten Sie unter Page ▾ für breite Tabellen auf Querformat (Landscape) oder auf den fortlaufenden Modus Single-Page Continuous um und deaktivieren Sie im Druckdialog die Kopf- und Fußzeilen.'],
+      ['Welche KI-Assistenten werden bereinigt?', 'Über 14 Plattformen, darunter ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat, DeepL Write, Perplexity, Qwen, Kimi und Copilot.'],
+    ],
+    guidesHeading: 'Ausführliche Guides (EN)',
+    footerNote: '© 2026 PageRow · markdowntodocs.com · Lokal im Browser verarbeitet',
+  },
+  {
+    lang: 'ja',
+    ogLocale: 'ja_JP',
+    slug: 'ja/index.html',
+    path: 'ja/',
+    seoTitle: 'MarkdownをA4 PDF・Word・Google Docsへ変換 | markdowntodocs.com',
+    desc: 'ChatGPTやDeepSeekの回答、ローカルの.mdファイルをアップロードなしでA4 PDF（表の切れなし）・編集可能なWord（.docx）・Google Docsへ変換します。',
+    h1: 'Markdown・AI回答をA4 PDF・Word・Google Docsへ（ローカル処理）',
+    answer: 'ChatGPT・Claude・Gemini・DeepSeekなどの回答やローカルの.mdファイルをLive Studioに貼り付けるだけで、表が切れないきれいなA4 PDF、編集可能な数式付きWord（.docx）、整形済みGoogle Docsへ変換できます。処理はすべてブラウザ内で完結し、サーバーへのアップロードや会員登録は不要です。',
+    ctaLabel: 'Live Studioを開く →',
+    chromeLabel: 'Chromeに追加',
+    navLabels: { studio: 'Live Studio', how: '使い方', guides: 'ガイド', support: 'サポート', privacy: 'プライバシー' },
+    scenariosTitle: '主な使い方（ステップ別）',
+    scenarios: [
+      {
+        title: '1. 表が切れないきれいなA4 PDF出力',
+        steps: [
+          'Page ▾ メニューから用紙サイズ（A4 / Letter / Legal / A3 / A5）と向き（縦 / 横）を選びます。',
+          '印刷向けには Multi-Page（見出し行を繰り返し表示）、長いAIチャットには Single-Page Continuous を選びます。',
+          'PDFボタン →「PDFに保存」で、「背景のグラフィック」をオン・「ヘッダーとフッター」をオフにすると角のURLなしで保存できます。',
+        ],
+      },
+      {
+        title: '2. 編集可能な数式付きWord（.docx）書き出し',
+        steps: [
+          '$...$、$$...$$、\\(...\\)、\\[...\\] 形式の数式に対応しています。',
+          '10種類のオフィスフォントと10〜24 pt（10サイズ）から見やすい体裁を選択します。',
+          '「Word (.docx)」をクリックすると、分数・平方根・総和・積分・添字がWord上で編集可能な数式として出力されます。',
+        ],
+      },
+      {
+        title: '3. AIチャットをGoogle Docsへそのまま貼り付け',
+        steps: [
+          '「Paste AI」で引用タグや壊れたリンク、ダーク背景を自動除去します。',
+          '「Copy for Google Docs」を押し、Ctrl+V / Cmd+Vで貼り付けると表や見出しが崩れずに再現されます。',
+        ],
+      },
+    ],
+    sampleHeading: '検証用Markdownサンプル',
+    sampleLabel: '元のMarkdown（London / Berlin / 007）',
+    sampleCode: '# Q4 売上レポート\n\n| 地域 | 都市 | コード | Q3 | Q4 |\n|:---|:---|---:|---:|---:|\n| 西欧 | London | 007 | €120,000 | €148,000 |\n| 中欧 | Berlin | 042 | €96,000 | €114,500 |\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[AI回答 / .md] --> B[ブラウザ内で整形]\n  B --> C[A4 PDF / Word]\n```',
+    sampleNote: '先頭ゼロ（007）、数式、Mermaid図の自動補正をまとめて確認できる中立サンプルです。',
+    limitsHeading: '制限事項とプライバシー（正直なご案内）',
+    limitsHead: ['項目', '実際の動作', 'おすすめの対処'],
+    limitsRows: [
+      ['Wordの複雑な数式', '行列（pmatrix）・cases・align等は警告付きで元のテキストのまま保持されます', '見た目重視の場合はPDFまたはGoogle Docs出力を利用してください'],
+      ['Chromeのローカルfile://閲覧', 'ブラウザ仕様により既定ではオフ（任意有効化）です', 'chrome://extensions の詳細画面で手動オンにしてください'],
+      ['Excel / Sheetsの先頭ゼロ', '007が7に変換されることがあります', '貼り付け前に対象列を「書式なしテキスト」に設定してください'],
+      ['データ送信・トラッキング', 'サーバーアップロードなし、トラッカー0・Cookie 0', '保存されるのはブラウザ内の設定と下書きのみです'],
+    ],
+    faqHeading: 'よくある質問（FAQ）',
+    faq: [
+      ['長いChatGPTの会話を表が切れないA4 PDFに保存できますか？', 'はい。Paste AIで貼り付けた後、Page ▾ でA4（横長の表ならLandscape）または Single-Page Continuous を選び、ヘッダーとフッターをオフにしてPDFに保存してください。'],
+      ['Word（.docx）の数式は編集できますか？', '分数・ルート・総和・積分・上付き／下付き文字などの対応数式はWord上で編集可能な数式として書き出されます。行列やcases等の複雑な数式は警告付きでソーステキストのまま残ります。'],
+      ['テキストやファイルが外部サーバーに送信されますか？', 'いいえ。マークダウン解析・数式描画・Mermaid変換・Word/PDF生成はすべてブラウザ内のメモリでローカル処理されます。'],
+      ['拡張機能でローカルの.mdファイルを自動で開くには？', 'chrome://extensions で拡張機能の「詳細」を開き、「ファイルのURLへのアクセスを許可する」を手動でオンにしてください。'],
+      ['利用料金はかかりますか？', 'ビューア、Paste AI、Google Docsコピー、Multi-Page PDF、Mermaid PNG(2x)・SVG、Excel/CSV出力は永久無料です。PRO機能（Word .docx・ファイル結合・Single-Page PDF・3x PNG）はEarly Access期間中すべて無料で利用できます。'],
+    ],
+    guidesHeading: '詳細ガイド（英語）',
+    footerNote: '© 2026 PageRow · markdowntodocs.com · ブラウザ内でローカル処理',
+  },
+];
+
+function renderLocalizedHubPage(page) {
+  const url = `${BASE}/${page.path}`;
+  const headerCampaign = `hub_${page.lang}_header`;
+  const footerCampaign = `hub_${page.lang}_footer`;
+  const langSwitcher = [
+    ['EN', '/', false],
+    ['RU', '/ru/', page.lang === 'ru'],
+    ['DE', '/de/', page.lang === 'de'],
+    ['JA', '/ja/', page.lang === 'ja'],
+  ]
+    .map(([code, href, active]) =>
+      active
+        ? `<span class="nav-text-link nav-text-link-strong" aria-current="page">${code}</span>`
+        : `<a class="nav-text-link" href="${href}">${code}</a>`
+    )
+    .join('\n        ');
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: PRODUCT_NAME,
+        url,
+        inLanguage: page.lang,
+        operatingSystem: 'Web, Chrome, Windows, macOS, Linux, ChromeOS',
+        applicationCategory: 'ProductivityApplication',
+        description: page.desc,
+        dateModified: TODAY,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: org,
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      {
+        '@type': 'HowTo',
+        name: page.h1,
+        step: page.scenarios.map((s, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: s.title,
+          text: s.steps.join(' '),
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Live Studio', item: `${BASE}/` },
+          { '@type': 'ListItem', position: 2, name: page.lang.toUpperCase(), item: url },
+        ],
+      },
+      org,
+    ],
+  };
+
+  return `<!DOCTYPE html>
+<html lang="${page.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self' https://forms.gle https://docs.google.com; base-uri 'self'; object-src 'none';" />
+  <title>${esc(page.seoTitle)}</title>
+  <meta name="description" content="${escAttr(page.desc)}" />
+  <link rel="canonical" href="${url}" />
+  ${HREFLANG_LINKS_HTML}
+  <meta property="og:locale" content="${page.ogLocale}" />
+  ${renderOgMeta({ title: page.seoTitle, desc: page.desc, url })}
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../assets/web-pages.css?v=${ASSET_VER}" />
+  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+  <div class="web-header-wrap">
+    <header class="site-header">
+      <a class="brand" href="/" title="Markdown Viewer, Editor &amp; Converter — Live Studio">
+        <span class="mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="128" height="128" rx="26" fill="#C62828"/>
+            <path d="M14 98V30H33L46 60L59 30H78V98H62V58L46 90L30 58V98H14Z" fill="#FFFFFF"/>
+            <path d="M90 28H108V69H120L99 101L78 69H90V28Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <div class="brand-title-wrap">
+          <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
+          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
+        </div>
+      </a>
+      <nav class="nav header-nav" aria-label="Language and primary navigation">
+        <a class="nav-text-link nav-text-link-strong" href="/#live-studio"><span>←</span> ${MINI_STUDIO_BADGE_HTML}<span>${esc(page.navLabels.studio)}</span></a>
+        <a class="nav-text-link" href="../support.html">${esc(page.navLabels.support)}</a>
+        <a class="nav-text-link" href="../privacy.html">${esc(page.navLabels.privacy)}</a>
+        ${langSwitcher}
+      </nav>
+      <div class="header-actions">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+          <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
+          <span data-theme-label="true">System</span>
+        </button>
+        <a class="btn btn-sm btn-chrome cws-desktop-only" data-cws-cta="true" href="${escAttr(buildCwsUrl(headerCampaign))}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">${esc(page.chromeLabel)}</span><span class="chrome-cta-short" aria-hidden="true">${esc(page.chromeLabel)}</span></a>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <section class="page-hero">
+      <h1>${esc(page.h1)}</h1>
+      <p style="margin-bottom: 16px;">${esc(page.answer)}</p>
+      <div class="nav">
+        <a class="btn btn-primary" href="/#live-studio">${MINI_STUDIO_BADGE_HTML}<span>${esc(page.ctaLabel)}</span></a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>${esc(page.scenariosTitle)}</h2>
+      <div class="steps-row">
+        ${page.scenarios
+          .map(
+            (s) => `<div class="step-open"><h3>${esc(s.title)}</h3><ul class="tested-notes-list">${s.steps.map((st) => `<li>${esc(st)}</li>`).join('')}</ul></div>`
+          )
+          .join('\n        ')}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>${esc(page.sampleHeading)}</h2>
+      <div class="surface-card">
+        <div class="seo-demo-src" style="margin-bottom: 12px;">
+          <span class="seo-demo-label">${esc(page.sampleLabel)}</span>
+          <pre>${esc(page.sampleCode)}</pre>
+        </div>
+        <p style="margin: 0;">${esc(page.sampleNote)}</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>${esc(page.limitsHeading)}</h2>
+      <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
+        <table class="cmp">
+          <thead><tr>${page.limitsHead.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${page.limitsRows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n            ')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>${esc(page.faqHeading)}</h2>
+      <div class="faq-accordion">
+        ${page.faq
+          .map(
+            ([q, a], i) =>
+              `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><h3>${esc(q)}</h3></summary><div class="faq-body">${esc(a)}</div></details>`
+          )
+          .join('\n        ')}
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>${esc(page.guidesHeading)}</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="../markdown-to-google-docs/">
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Clean tables, bold text &amp; sharp formulas</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-word/">
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Editable equations &amp; clean tables</span></div>
+        </a>
+        <a class="tool-card" href="../markdown-to-pdf/">
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>A4/Letter PDF without corner URLs</span></div>
+        </a>
+        <a class="tool-card" href="../chatgpt-to-google-docs.html">
+          <div class="tool-card-body"><div class="tool-card-top"><strong>ChatGPT to Google Docs</strong><span class="tool-arrow">→</span></div><span>AI citation cleanup for 14+ platforms</span></div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  ${renderSiteFooter('../', footerCampaign)}
+  <script>
+    ${THREE_STATE_THEME_SCRIPT}
+  </script>
+  <script src="../assets/cws-utm.js?v=${ASSET_VER}" defer></script>
+</body>
+</html>
+`;
+}
+
 for (const p of ROOT_PAGES) {
   fs.writeFileSync(path.join(DOCS, p.slug), renderPage(p, false), 'utf8');
 }
@@ -1219,6 +1782,11 @@ for (const p of LANDING_PAGES) {
   const outPath = path.join(DOCS, p.slug);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, renderPage(p, true), 'utf8');
+}
+for (const lp of LOCALIZED_HUB_PAGES) {
+  const outPath = path.join(DOCS, lp.slug);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, renderLocalizedHubPage(lp), 'utf8');
 }
 fs.writeFileSync(path.join(DOCS, '404.html'), render404Page(), 'utf8');
 
@@ -1230,6 +1798,7 @@ const sitemapUrls = [
   { loc: `${BASE}/`, prio: '1.0' },
   ...LANDING_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.9' })),
   ...ROOT_PAGES.map((p) => ({ loc: `${BASE}/${p.slug}`, prio: '0.9' })),
+  ...LOCALIZED_HUB_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.8' })),
   { loc: `${BASE}/support.html`, prio: '0.6' },
   { loc: `${BASE}/privacy.html`, prio: '0.5' },
 ];
@@ -1271,7 +1840,7 @@ const llmsHead = `# ${PRODUCT_NAME}\n\n> ${BASE}/ — Processed locally in your 
 
 fs.writeFileSync(
   path.join(DOCS, 'llms.txt'),
-  `${llmsHead}## Core Facts & Privacy\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Specialized Converters & Pages\n${ALL_HUB_LINKS.map(([n, u]) => `- [${n}](${u})`).join('\n')}\n\n## Full Reference\n- ${BASE}/llms-full.txt\n`,
+  `${llmsHead}## Core Facts & Privacy\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Specialized Converters & Pages\n${ALL_HUB_LINKS.map(([n, u]) => `- [${n}](${u})`).join('\n')}\n\n## Multilingual Guides\n- [Русский (RU) — Markdown в Google Docs, Word и PDF](${BASE}/ru/)\n- [Deutsch (DE) — Markdown in Chrome, Word & A4-PDF](${BASE}/de/)\n- [日本語 (JA) — MarkdownをA4 PDF・Word・Google Docsへ変換](${BASE}/ja/)\n\n## Full Reference\n- ${BASE}/llms-full.txt\n`,
   'utf8'
 );
 
@@ -1280,7 +1849,7 @@ fs.writeFileSync(
   `${llmsHead}## Core Capabilities & Verified Permissions\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Privacy, Security & Architecture\nAll Markdown parsing, HTML safety cleanup, math rendering, Mermaid diagramming, and Word/CSV file building run locally inside browser memory using bundled libraries with zero external CDNs, zero remote scripts, and zero analytics or tracking in v1.0. Extension manifest permissions are strictly ["storage"], with content scripts limited to file:///*.{md,markdown,mdown,mkd} (opt-in "Allow access to file URLs") and https://raw.githubusercontent.com/*.\n\n## Supported AI Platforms & Notation\n- AI assistants (14+): ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, Doubao\n- Typography: 10 office fonts, 10–24 pt (10 sizes)\n- Paper sizes: A4, Letter, Legal, A3, A5 (Portrait or Landscape)\n- Math delimiters: $...$, $$...$$, \\(...\\), \\[...\\]\n- Tables: GFM pipe tables and pasted Gemini / Excel tab-separated tables\n- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie charts\n\n## Plans: Free Forever vs. PRO · Early Access\n- Free Forever ($0): Markdown viewer & split editor, opt-in local .md auto-open, Paste AI cleanup, Copy for Google Docs (Standard 2x formulas & tables that fit the page), Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard (2x) PNG & vector SVG (with Pan & Zoom), Excel/Sheets copy & CSV (keeps Cyrillic & accents).\n- PRO · Early Access (PRO is free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.): Word (.docx) export with editable supported equations (complex formulas kept as source text with a warning), Batch Multi-File .md Merge, Single-Page Continuous PDF & running headers/footers, Quick Styles, Document Accent colors, and High-res (3x) PNG export.\n\n${[...LANDING_PAGES, ...ROOT_PAGES].map(
     (p) =>
       `## ${p.title}\nURL: ${BASE}/${p.path || p.slug}\nSummary: ${p.answer}\n\nSteps:\n${p.steps.map(([n, s], i) => `${i + 1}. ${n}: ${s}`).join('\n')}\n\nFAQ:\n${p.faq.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}\n`
-  ).join('\n')}\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Voluntary Feedback Forms (No Document Text Sent)\n- Support / Feedback: ${SUPPORT_FORM_URL}\n- Uninstall Feedback: ${UNINSTALL_FORM_URL}\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Updated: ${TODAY}\n- Support Email: ${SUPPORT_EMAIL}\n`,
+  ).join('\n')}\n## Multilingual Hubs (RU / DE / JA)\n- Russian (RU): ${BASE}/ru/ — Перенос ответов ChatGPT / DeepSeek и файлов .md в Google Docs, редактируемый Word (.docx) и чистый A4 PDF локально.\n- German (DE): ${BASE}/de/ — Lokale .md-Dateien in Chrome öffnen, Word (.docx) mit bearbeitbaren Formeln und sauberes A4-PDF ohne Cloud-Upload.\n- Japanese (JA): ${BASE}/ja/ — 表が切れないA4 PDF・編集可能な数式付きWord（.docx）・Google Docsへブラウザ内でローカル変換。\n\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Voluntary Feedback Forms (No Document Text Sent)\n- Support / Feedback: ${SUPPORT_FORM_URL}\n- Uninstall Feedback: ${UNINSTALL_FORM_URL}\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Updated: ${TODAY}\n- Support Email: ${SUPPORT_EMAIL}\n`,
   'utf8'
 );
 

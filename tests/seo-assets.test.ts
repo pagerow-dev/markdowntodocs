@@ -516,9 +516,12 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(sitemap).toContain('https://markdowntodocs.com/offline-markdown-to-pdf.html');
     expect(sitemap).toContain('https://markdowntodocs.com/support.html');
     expect(sitemap).toContain('https://markdowntodocs.com/privacy.html');
+    expect(sitemap).toContain('https://markdowntodocs.com/ru/');
+    expect(sitemap).toContain('https://markdowntodocs.com/de/');
+    expect(sitemap).toContain('https://markdowntodocs.com/ja/');
     expect(sitemap).not.toContain('uninstall.html');
     expect(sitemap).not.toContain('/index.html');
-    expect(sitemap.match(/<url>/g)?.length).toBe(14);
+    expect(sitemap.match(/<url>/g)?.length).toBe(17);
 
     // Uninstall noindex + security headers & SEO/heading checks across all 14 indexable HTML pages
     expect(uninstallHtml).toContain('<meta name="robots" content="noindex, follow" />');

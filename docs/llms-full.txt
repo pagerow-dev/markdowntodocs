@@ -73,6 +73,15 @@ A: Inline $...$ and \(...\) as well as display $$...$$ and \[...\] formulas are 
 Q: Are table words broken in the middle?
 A: No. Columns adjust to text length and page width so whole words wrap cleanly between spaces.
 
+Q: Can I merge several Markdown chapters into one Word (.docx) file?
+A: Yes. Click Merge in Live Studio, add multiple .md or .txt files in order, choose optional filename headings, horizontal dividers, or page breaks, add running headers/footers, and export one combined .docx file locally.
+
+Q: How do I keep a wide table readable when converting Markdown to Word?
+A: Open Page ▾ and switch Orientation to Landscape (and choose A4, Letter, Legal, A3, or A5 if needed) before clicking Word (.docx). Column widths recalculate automatically to match the wider printable area.
+
+Q: What happens to complex matrices or multi-line align blocks in .docx export?
+A: They are intentionally kept as readable source text with a warning notification so nothing is silently distorted or dropped. For visual display of matrices, export PDF or Copy for Google Docs.
+
 Q: Does creating the .docx file upload my document?
 A: No. Every step runs locally in your browser. Your text is never uploaded.
 
@@ -95,6 +104,15 @@ A: Yes. In the Chrome Print dialog, turn Background graphics ON so shaded table 
 
 Q: Why do other web converters shrink PDF text?
 A: Many sites print directly from narrow scrolling panels. Live Studio prints from a dedicated full-scale document frame so fonts and margins stay accurate.
+
+Q: How do I switch between A4, Letter, Legal, A3, and A5 paper sizes?
+A: Open Page ▾ above the preview pane, select your target paper size and Portrait or Landscape orientation, adjust margins, and click PDF. The print stylesheet updates immediately to match your choice.
+
+Q: Can I remove the date and markdowntodocs.com URL from the PDF corners?
+A: Yes. In the browser Print dialog, simply uncheck Headers and footers. Live Studio also uses explicit @page print rules for clean margins without clipped borders.
+
+Q: Can I merge several .md files into one continuous PDF report?
+A: Yes. Click Merge in Live Studio, order your .md or .txt files, select dividers or page breaks between sections, and export them together as one clean PDF without uploading anything.
 
 Q: Where should I go for private offline .md files without internet?
 A: Read our Offline Markdown to PDF guide for Chrome extension setup and local file:// access details.
@@ -224,6 +242,12 @@ A: Chats often copy raw pipe characters or tab-separated rows. Live Studio turns
 Q: Can I paste Markdown into Google Docs without symbols like # and **?
 A: Yes. Copy for Google Docs converts headings, bold, italic, checklists, and links into real document styles with no raw symbols left behind.
 
+Q: How do I keep a wide AI comparison table readable in Google Docs?
+A: Switch Orientation to Landscape inside Page ▾ before clicking Copy for Google Docs, then open File → Page setup → Landscape in Google Docs before pressing Ctrl+V or Cmd+V.
+
+Q: Are Google Docs equations editable, or should I use Word (.docx)?
+A: Inside Google Docs, equations arrive as sharp formula images so they stay crisp when zoomed or printed. When you need clickable editable math, download Word (.docx) — supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations, while complex matrices stay as source text with a warning.
+
 Q: Is my AI chat text uploaded anywhere?
 A: No. Your text is processed locally in your browser and is never uploaded to any server or external service.
 
@@ -281,6 +305,11 @@ A: Yes. Use Merge inside Live Studio to order local files, add page breaks or di
 
 Q: How is this different from the main Markdown to PDF guide?
 A: This page focuses on private offline conversion of local .md files in Chrome. For paper sizes, margins, Landscape layout, and print dialog settings, read the Markdown to PDF formatting guide.
+
+## Multilingual Hubs (RU / DE / JA)
+- Russian (RU): https://markdowntodocs.com/ru/ — Перенос ответов ChatGPT / DeepSeek и файлов .md в Google Docs, редактируемый Word (.docx) и чистый A4 PDF локально.
+- German (DE): https://markdowntodocs.com/de/ — Lokale .md-Dateien in Chrome öffnen, Word (.docx) mit bearbeitbaren Formeln und sauberes A4-PDF ohne Cloud-Upload.
+- Japanese (JA): https://markdowntodocs.com/ja/ — 表が切れないA4 PDF・編集可能な数式付きWord（.docx）・Google Docsへブラウザ内でローカル変換。
 
 ## Setup for Local .md Auto-Open
 Open chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.

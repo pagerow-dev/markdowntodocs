@@ -31,5 +31,10 @@
 - [Support](https://markdowntodocs.com/support.html)
 - [Privacy Policy](https://markdowntodocs.com/privacy.html)
 
+## Multilingual Guides
+- [Русский (RU) — Markdown в Google Docs, Word и PDF](https://markdowntodocs.com/ru/)
+- [Deutsch (DE) — Markdown in Chrome, Word & A4-PDF](https://markdowntodocs.com/de/)
+- [日本語 (JA) — MarkdownをA4 PDF・Word・Google Docsへ変換](https://markdowntodocs.com/ja/)
+
 ## Full Reference
 - https://markdowntodocs.com/llms-full.txt
