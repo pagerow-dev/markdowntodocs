@@ -599,7 +599,7 @@ const GUIDES = [
 <span class="tok">**</span>Total:<span class="tok">**</span> €120K
 <span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span>
 <span class="dim">|---------|------|</span>
-| Celje   | 007  |
+| London  | 007  |
 | München | 042  |
 <span class="tok">$$</span>G = \\frac{Q4-Q3}{Q3}<span class="tok">$$</span></pre></div>`,
     rightKicker: 'After · Google Docs',
@@ -608,7 +608,7 @@ const GUIDES = [
 <table class="doc-table">
   <thead><tr><th>City</th><th class="num">Code</th></tr></thead>
   <tbody>
-    <tr><td>Celje</td><td class="num">007</td></tr>
+    <tr><td>London</td><td class="num">007</td></tr>
     <tr><td>München</td><td class="num">042</td></tr>
   </tbody>
 </table>
@@ -796,15 +796,15 @@ Visit [Docs](url)
     leftKicker: 'Before · Pipe Table',
     leftBody: `<div class="raw-box"><pre class="code-inner"><span class="tok">|</span> City    <span class="tok">|</span> Code <span class="tok">|</span>
 <span class="dim">|---------|------|</span>
-| München | 007  |
-| Celje   | 042  |</pre></div>`,
+| London  | 007  |
+| München | 042  |</pre></div>`,
     rightKicker: 'After · Excel & Sheets',
     rightBody: `<table class="excel-grid">
   <thead><tr><th class="rh"></th><th>A</th><th>B</th></tr></thead>
   <tbody>
     <tr><td class="rh">1</td><td class="hdr">City</td><td class="hdr">Code</td></tr>
-    <tr><td class="rh">2</td><td>München</td><td>007</td></tr>
-    <tr><td class="rh">3</td><td>Celje</td><td>042</td></tr>
+    <tr><td class="rh">2</td><td>London</td><td>007</td></tr>
+    <tr><td class="rh">3</td><td>München</td><td>042</td></tr>
   </tbody>
 </table>`,
     rightFoot: `<span class="pill">Excel · Sheets</span><span class="pill">CSV Export</span>`,
@@ -857,9 +857,14 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const executablePath = findChromeExecutable();
 const browser = await chromium.launch({ executablePath, headless: true });
 
+const onlySet = process.env.ONLY
+  ? new Set(process.env.ONLY.split(',').map((s) => s.trim()).filter(Boolean))
+  : null;
+const targetGuides = onlySet ? GUIDES.filter((g) => onlySet.has(g.file)) : GUIDES;
+
 try {
   for (const mode of ['dark', 'light']) {
-    for (const g of GUIDES) {
+    for (const g of targetGuides) {
       const html = renderFrame(g, mode);
       const outFile = mode === 'light' ? g.file.replace(/\.png$/, '-light.png') : g.file;
       const page = await browser.newPage({
