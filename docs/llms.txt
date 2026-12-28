@@ -1,6 +1,6 @@
 # Markdown Viewer, Editor & Converter to Google Docs, Word & PDF
 
-> https://markdowntodocs.com/ — Processed locally in your browser. Your text is never uploaded. Markdown viewer, editor, AI chat cleaner, and document converter published by PageRow. Supports 14+ AI platforms, 10 office fonts, 10–24 pt (10 sizes), and local .md files. Updated 2026-12-21. Support: support@markdowntodocs.com.
+> https://markdowntodocs.com/ — Processed locally in your browser. Your text is never uploaded. Markdown viewer, editor, AI chat cleaner, and document converter published by PageRow. Supports 14+ AI platforms, 10 office fonts, 10–24 pt (10 sizes), and local .md files. Updated 2026-12-28. Support: support@markdowntodocs.com.
 
 ## Core Facts & Privacy
 - Processed locally in your browser: Live Studio (https://markdowntodocs.com/) and the Chrome Manifest V3 extension run strictly in browser memory. Your text is never uploaded, with zero Google Drive login and zero analytics or tracking in v1.0.
@@ -13,7 +13,7 @@
 - Excel, Google Sheets & Rich Text / HTML: 1-click Copy for Sheets / Excel or Excel & Sheets CSV download (keeps Cyrillic & accents), clean light-background paste for Gmail, Notion, Confluence, and Slack, plus sanitized semantic HTML.
 - Batch multi-file .md merge: Combine multiple .md or .txt files into one document with custom ordering, optional filename headings, horizontal dividers, page breaks, and Word headers/footers.
 - Plans & Early Access: Core workflows (viewer, Paste AI, Google Docs paste, Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard 2x PNG & vector SVG with Pan & Zoom, Excel/Sheets copy & CSV) are Free Forever ($0). PRO features (Word .docx with editable supported equations, Batch Merge, Single-Page Continuous PDF & headers/footers, Quick Styles, Document Accent, High-res 3x PNG) are free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.
-- Publisher & Support: Published by PageRow (https://markdowntodocs.com/) · Updated 2026-12-21 · Support email: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8 · Uninstall Feedback Form: https://forms.gle/gJb8syKJEdGC7fV6A.
+- Publisher & Support: Published by PageRow (https://markdowntodocs.com/) · Updated 2026-12-28 · Support email: support@markdowntodocs.com · Support Form: https://forms.gle/zqfSjAYLtBGDnu7j8 · Uninstall Feedback Form: https://forms.gle/gJb8syKJEdGC7fV6A.
 
 ## Specialized Converters & Pages
 - [Live Studio (Home)](https://markdowntodocs.com/)

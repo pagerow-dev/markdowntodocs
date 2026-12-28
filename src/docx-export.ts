@@ -135,13 +135,19 @@ function preprocessDocxMarkdown(markdown: string): {
     });
 
     out = out.replace(
-      /(^|[^\\$])\$([^\s$][^$\n]*?[^\s$]|[^\s$\d])\$(?!\d)/g,
+      /(^|[^\\$\d])\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$(?![\dA-Za-z])/g,
       (full, prefix: string, expr: string) => {
-        if (/^\d[\d,.\s]*$/.test(expr.trim())) {
+        const trimmed = expr.trim();
+        if (
+          /^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(trimmed) ||
+          /^\d[\d,.\s]*[,\s]$/.test(expr) ||
+          /^\d+\s+and\s+/i.test(trimmed) ||
+          /^\d+\s*[–-]\s*\$/.test(trimmed)
+        ) {
           return full;
         }
         const token = `@@DOCX_MATH_INLINE_${counter++}@@`;
-        mathMap.set(token, { token, tex: expr.trim(), displayMode: false });
+        mathMap.set(token, { token, tex: trimmed, displayMode: false });
         return `${prefix}${token}`;
       }
     );

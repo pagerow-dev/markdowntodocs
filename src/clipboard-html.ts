@@ -1,3 +1,4 @@
+import { cleanAiArtifacts } from './ai-cleaner';
 import { renderMarkdownToHtml, sanitizeRenderedHtml } from './markdown-engine';
 import { isSimpleInlineFormula, isSimpleSingleVariable, latexToRichHtml, parseLatexAst } from './omml';
 import { renderFormulaToRetinaPng, type FormulaPngRenderer } from './math-png';
@@ -238,14 +239,26 @@ export interface BuildRichTextOptions {
   fontSizePt?: FontSizePt;
   lineSpacing?: LineSpacingOption;
   docAccent?: DocAccent;
+  stripSourceLinks?: boolean;
   formulaPngRenderer?: FormulaPngRenderer;
   preRenderedMedia?: PreparedDocumentMedia;
+}
+
+export function prepareMarkdownForRichCopy(
+  markdown: string,
+  stripSourceLinks = false
+): string {
+  return cleanAiArtifacts(markdown, { stripSourceLinks });
 }
 
 export function buildRichTextHtml(
   markdown: string,
   options: BuildRichTextOptions = {}
 ): { html: string; plainText: string } {
+  const cleanedMarkdown = prepareMarkdownForRichCopy(
+    markdown,
+    Boolean(options.stripSourceLinks)
+  );
   const docFont = options.docFont || 'arial';
   const fontSizePt = options.fontSizePt || 11;
   const lineSpacing = options.lineSpacing || '1.15';
@@ -256,6 +269,9 @@ export function buildRichTextHtml(
   let eqCounter = 0;
 
   const clipboardMathRenderer = (tex: string, displayMode: boolean): string => {
+    if (!displayMode && /^-?\d+(?:\.\d+)?$/.test(tex.trim())) {
+      return tex.trim();
+    }
     if (!displayMode && isSimpleSingleVariable(tex)) {
       return renderSimpleVarHtml(tex);
     }
@@ -267,7 +283,10 @@ export function buildRichTextHtml(
     if (png) {
       const marker = `eq-${eqCounter++}`;
       plainMap.set(marker, rich.plain);
-      const imgTag = `<img src="${escAttr(png.dataUrl)}" alt="${escAttr(png.alt)}" data-eq-id="${marker}" style="vertical-align: middle; height: ${png.cssHeight}px; width: ${png.cssWidth}px;" />`;
+      const valignCss = displayMode
+        ? 'vertical-align: middle;'
+        : `vertical-align: -${png.baselineOffsetPx ?? 0}px;`;
+      const imgTag = `<img src="${escAttr(png.dataUrl)}" alt="${escAttr(png.alt)}" data-eq-id="${marker}" style="${valignCss} height: ${png.cssHeight}px; width: ${png.cssWidth}px;" />`;
       if (displayMode) {
         return `<div style="margin: 10px 0; text-align: center;">${imgTag}</div>`;
       }
@@ -276,7 +295,7 @@ export function buildRichTextHtml(
     return rich.html;
   };
 
-  const rawHtml = renderMarkdownToHtml(markdown, clipboardMathRenderer);
+  const rawHtml = renderMarkdownToHtml(cleanedMarkdown, clipboardMathRenderer);
   const wrapper = document.createElement('div');
   wrapper.innerHTML = rawHtml;
 
@@ -321,6 +340,17 @@ export function buildRichTextHtml(
       }
     });
   }
+
+  // Always strip transient .mermaid-status ("Rendering diagram…") even when preRenderedMedia is omitted (e.g. Viewer copy).
+  wrapper.querySelectorAll('.mermaid-block').forEach((blockEl) => {
+    const codeEl = blockEl.querySelector('pre');
+    if (codeEl) {
+      blockEl.replaceWith(codeEl);
+    } else {
+      blockEl.querySelectorAll('.mermaid-status').forEach((s) => s.remove());
+    }
+  });
+  wrapper.querySelectorAll('.mermaid-status, [data-viewer-ui="true"]').forEach((el) => el.remove());
 
   const fontFamily = OFFICE_FONTS[docFont]?.cssStack || OFFICE_FONTS.arial.cssStack;
   styleElements(wrapper, fontFamily, fontSizePt, lineSpacing, accentHex);

@@ -62,6 +62,9 @@ const SYMBOL_MAP: Record<string, string> = {
   '\\ ': ' ',
   '\\,': ' ',
   '\\;': ' ',
+  '\\:': ' ',
+  '\\quad': '  ',
+  '\\qquad': '    ',
   '\\!': '',
   // Lowercase Greek
   '\\alpha': 'α',
@@ -107,6 +110,9 @@ const SYMBOL_MAP: Record<string, string> = {
   '\\Omega': 'Ω',
 };
 
+export type AccentKind = 'vec' | 'hat' | 'bar' | 'tilde' | 'dot' | 'ddot';
+export type MatrixDelim = '(' | '[' | '{' | '|' | '||' | '';
+
 export type MathNode =
   | { type: 'run'; text: string; normal?: boolean }
   | { type: 'group'; children: MathNode[] }
@@ -114,7 +120,38 @@ export type MathNode =
   | { type: 'rad'; deg: MathNode | null; base: MathNode }
   | { type: 'sup'; base: MathNode; sup: MathNode }
   | { type: 'sub'; base: MathNode; sub: MathNode }
-  | { type: 'subsup'; base: MathNode; sub: MathNode; sup: MathNode };
+  | { type: 'subsup'; base: MathNode; sub: MathNode; sup: MathNode }
+  | { type: 'accent'; accent: AccentKind; base: MathNode }
+  | { type: 'matrix'; delim: MatrixDelim; rows: MathNode[][] };
+
+const UPRIGHT_OPERATORS = new Set([
+  '\\det', '\\sin', '\\cos', '\\tan', '\\cot', '\\sec', '\\csc',
+  '\\log', '\\ln', '\\lim', '\\exp', '\\min', '\\max', '\\arg',
+  '\\deg', '\\dim', '\\ker', '\\gcd', '\\sup', '\\inf', '\\tr',
+]);
+
+const ACCENT_MAP: Record<string, AccentKind> = {
+  '\\vec': 'vec',
+  '\\hat': 'hat',
+  '\\widehat': 'hat',
+  '\\bar': 'bar',
+  '\\overline': 'bar',
+  '\\tilde': 'tilde',
+  '\\widetilde': 'tilde',
+  '\\dot': 'dot',
+  '\\ddot': 'ddot',
+};
+
+const MATRIX_DELIM_MAP: Record<string, MatrixDelim> = {
+  pmatrix: '(',
+  bmatrix: '[',
+  Bmatrix: '{',
+  vmatrix: '|',
+  Vmatrix: '||',
+  matrix: '',
+  smallmatrix: '',
+  cases: '{',
+};
 
 function escXml(str: string): string {
   return str
@@ -238,6 +275,24 @@ class LatexParser {
         return { type: 'run', text: txt, normal: true };
       }
 
+      if (UPRIGHT_OPERATORS.has(cmd)) {
+        return { type: 'run', text: cmd.slice(1), normal: true };
+      }
+
+      if (ACCENT_MAP[cmd]) {
+        const base = this.parseBracedGroup();
+        return { type: 'accent', accent: ACCENT_MAP[cmd], base };
+      }
+
+      if (cmd === '\\begin') {
+        const envName = this.readRawBracedText().trim();
+        const matrixNode = this.parseMatrixEnvironment(envName);
+        if (matrixNode) {
+          return matrixNode;
+        }
+        return { type: 'run', text: `\\begin{${envName}}`, normal: true };
+      }
+
       if (cmd === '\\left' || cmd === '\\right') {
         this.skipSpaces();
         const delim = this.src[this.pos] || '';
@@ -258,7 +313,7 @@ class LatexParser {
         return { type: 'run', text: SYMBOL_MAP[cmd] };
       }
 
-      return { type: 'run', text: cmd.slice(1) };
+      return { type: 'run', text: cmd };
     }
 
     // Read simple single character or contiguous digits/operators cleanly
@@ -272,6 +327,29 @@ class LatexParser {
 
     this.pos++;
     return { type: 'run', text: ch };
+  }
+
+  private parseMatrixEnvironment(envName: string): MathNode | null {
+    const delim = MATRIX_DELIM_MAP[envName];
+    if (delim === undefined) {
+      return null;
+    }
+    const endMarker = `\\end{${envName}}`;
+    const endIdx = this.src.indexOf(endMarker, this.pos);
+    const body = endIdx >= 0 ? this.src.slice(this.pos, endIdx) : this.src.slice(this.pos);
+    this.pos = endIdx >= 0 ? endIdx + endMarker.length : this.src.length;
+
+    const rawRows = body
+      .split(/\\\\(?:\[[^\]]*\])?/)
+      .map((r) => r.trim())
+      .filter((r) => r.length > 0);
+    const rows: MathNode[][] = rawRows.map((rowStr) =>
+      rowStr.split('&').map((cellStr) => new LatexParser(cellStr.trim()).parseExpression())
+    );
+    if (rows.length === 0) {
+      return { type: 'run', text: '' };
+    }
+    return { type: 'matrix', delim, rows };
   }
 
   private parseAtomWithScripts(): MathNode | null {
@@ -334,6 +412,21 @@ function nodeToOmml(node: MathNode): string {
         `<m:sub>${nodeToOmml(node.sub)}</m:sub>` +
         `<m:sup>${nodeToOmml(node.sup)}</m:sup></m:sSubSup>`
       );
+    case 'accent': {
+      const chrMap: Record<AccentKind, string> = {
+        vec: '&#x20D7;',
+        hat: '&#x0302;',
+        bar: '&#x0304;',
+        tilde: '&#x0303;',
+        dot: '&#x0307;',
+        ddot: '&#x0308;',
+      };
+      return `<m:acc><m:accPr><m:chr m:val="${chrMap[node.accent]}"/></m:accPr><m:e>${nodeToOmml(node.base)}</m:e></m:acc>`;
+    }
+    case 'matrix': {
+      const fallback = nodeToHtmlAndPlain(node).plain;
+      return `<m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/></w:rPr><m:t xml:space="preserve">${escXml(fallback)}</m:t></m:r>`;
+    }
   }
 }
 
@@ -406,6 +499,44 @@ function nodeToHtmlAndPlain(node: MathNode): { html: string; plain: string } {
         plain: `${b.plain}_${sb.plain}^${sp.plain}`,
       };
     }
+    case 'accent': {
+      const combining: Record<AccentKind, string> = {
+        vec: '\u20D7',
+        hat: '\u0302',
+        bar: '\u0304',
+        tilde: '\u0303',
+        dot: '\u0307',
+        ddot: '\u0308',
+      };
+      const b = nodeToHtmlAndPlain(node.base);
+      const mark = combining[node.accent];
+      return {
+        html: `${b.html}${mark}`,
+        plain: `${b.plain}${mark}`,
+      };
+    }
+    case 'matrix': {
+      const closeMap: Record<MatrixDelim, string> = {
+        '(': ')',
+        '[': ']',
+        '{': '}',
+        '|': '|',
+        '||': '||',
+        '': '',
+      };
+      const openD = node.delim;
+      const closeD = closeMap[node.delim];
+      const rowHtml = node.rows
+        .map((row) => row.map((cell) => nodeToHtmlAndPlain(cell).html).join(', '))
+        .join('; ');
+      const rowPlain = node.rows
+        .map((row) => row.map((cell) => nodeToHtmlAndPlain(cell).plain).join(', '))
+        .join('; ');
+      return {
+        html: `${escHtml(openD)}${rowHtml}${escHtml(closeD)}`,
+        plain: `${openD}${rowPlain}${closeD}`,
+      };
+    }
   }
 }
 
@@ -425,7 +556,7 @@ export function isSimpleSingleVariable(tex: string): boolean {
 export function isSimpleInlineFormula(tex: string): boolean {
   const trimmed = tex.trim();
   if (!trimmed) return true;
-  if (/\\(?:frac|dfrac|tfrac|sqrt|sum|prod|int|iint|oint|lim|binom|matrix|begin)(?![A-Za-z])/.test(trimmed)) {
+  if (/\\(?:frac|dfrac|tfrac|sqrt|sum|prod|int|iint|oint|lim|binom|matrix|begin|end|vec|hat|widehat|bar|overline|tilde|widetilde|dot|ddot)(?![A-Za-z])|cases/.test(trimmed)) {
     return false;
   }
   return true;
@@ -474,12 +605,18 @@ export function detectUnsupportedWordEquations(markdown: string): UnsupportedWor
       return ' ';
     });
     rest.replace(
-      /(^|[^\\$])\$([^\s$][^$\n]*?[^\s$]|[^\s$\d])\$(?!\d)/g,
+      /(^|[^\\$\d])\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$(?![\dA-Za-z])/g,
       (full, _prefix: string, expr: string) => {
-        if (/^\d[\d,.\s]*$/.test(expr.trim())) {
+        const trimmed = expr.trim();
+        if (
+          /^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(trimmed) ||
+          /^\d[\d,.\s]*[,\s]$/.test(expr) ||
+          /^\d+\s+and\s+/i.test(trimmed) ||
+          /^\d+\s*[–-]\s*\$/.test(trimmed)
+        ) {
           return full;
         }
-        inspect(expr);
+        inspect(trimmed);
         return ' ';
       }
     );

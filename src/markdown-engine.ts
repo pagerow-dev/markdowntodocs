@@ -14,13 +14,19 @@ export interface OutlineHeading {
 
 export function katexMathRenderer(tex: string, displayMode: boolean): string {
   try {
-    return katex.renderToString(tex, {
+    const raw = katex.renderToString(tex, {
       output: 'mathml',
       displayMode,
       throwOnError: false,
       strict: 'ignore',
       trust: false,
     });
+    // Strip KaTeX <annotation> TeX source and unwrap <semantics> so DOMPurify (mathMl profile)
+    // does not leave raw LaTeX text nodes visible inside <math> in Gecko/Firefox.
+    return raw
+      .replace(/<annotation-xml\b[^>]*>[\s\S]*?<\/annotation-xml>/gi, '')
+      .replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/gi, '')
+      .replace(/<\/?semantics\b[^>]*>/gi, '');
   } catch {
     const escaped = tex
       .replace(/&/g, '&amp;')
@@ -211,13 +217,19 @@ function preprocessMarkdownOutsideCode(markdown: string): {
     });
 
     out = out.replace(
-      /(^|[^\\$])\$([^\s$][^$\n]*?[^\s$]|[^\s$\d])\$(?!\d)/g,
+      /(^|[^\\$\d])\$([^\s$][^$\n]*?[^\s$]|[^\s$])\$(?![\dA-Za-z])/g,
       (full, prefix: string, expr: string) => {
-        if (/^\d[\d,.\s]*$/.test(expr.trim())) {
+        const trimmed = expr.trim();
+        if (
+          /^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(trimmed) ||
+          /^\d[\d,.\s]*[,\s]$/.test(expr) ||
+          /^\d+\s+and\s+/i.test(trimmed) ||
+          /^\d+\s*[–-]\s*\$/.test(trimmed)
+        ) {
           return full;
         }
         const token = `@@MATH_INLINE_${counter++}@@`;
-        items.push({ token, tex: expr.trim(), displayMode: false });
+        items.push({ token, tex: trimmed, displayMode: false });
         return `${prefix}${token}`;
       }
     );
@@ -561,7 +573,7 @@ export function computeSmartPageBreakPositions(
     );
 
     if (crossing) {
-      breakY = Math.max(minProgress, crossing.top - 8);
+      breakY = Math.max(minProgress, crossing.top - 16);
     }
 
     const rounded = Math.round(breakY);

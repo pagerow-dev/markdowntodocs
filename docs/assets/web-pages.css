@@ -10,7 +10,7 @@
   --border-strong: #DFDDD7;
   --text: #1C1C1B;
   --muted: #4A4945;
-  --subtle-text: #78756E;
+  --subtle-text: #625F59;
 }
 
 html[data-theme='dark'],
@@ -1518,6 +1518,110 @@ table.cmp tr:last-child td {
   gap: 12px;
   font-size: 13px;
   color: var(--subtle-text);
+}
+
+/* Footer Language Switcher (pure HTML <details>/<summary>, opens upward, scales to 10+ languages) */
+.footer-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+details.lang-switcher {
+  position: relative;
+  display: inline-block;
+}
+
+details.lang-switcher > summary.lang-switcher-btn {
+  list-style: none;
+  user-select: none;
+}
+
+details.lang-switcher > summary.lang-switcher-btn::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switcher-caret {
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.72;
+  transition: transform 0.14s ease;
+}
+
+details.lang-switcher[open] .lang-switcher-caret {
+  transform: rotate(180deg);
+}
+
+.lang-switcher-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 176px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-theme='dark'] .lang-switcher-menu {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.lang-switcher-item,
+.lang-switcher-item:link,
+.lang-switcher-item:visited {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.lang-switcher-item:hover {
+  background-color: var(--toolbar);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lang-switcher-item.is-current,
+.lang-switcher-item.is-current:link,
+.lang-switcher-item.is-current:visited {
+  background-color: var(--toolbar);
+  font-weight: 600;
+}
+
+.lang-switcher-check {
+  font-size: 12px;
+  color: #C62828;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .lang-switcher-check {
+  color: #F3F4F6;
+}
+
+@media (max-width: 640px) {
+  .footer-bottom-bar .lang-switcher-menu {
+    left: 0;
+    right: auto;
+    max-width: calc(100vw - 32px);
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {

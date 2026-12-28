@@ -13,27 +13,58 @@ export function extractTableMatrix(table: HTMLTableElement): string[][] {
   return rows;
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\n\r]/.test(value)) {
-    return `"${value.replace(/"/g, '""')}"`;
+const SAFE_NEGATIVE_NUMBER_RE =
+  /^-(?:\d+(?:,\d{3})*(?:\.\d+)?%?|\$\d+(?:,\d{3})*(?:\.\d+)?|€\d+(?:,\d{3})*(?:\.\d+)?)$/;
+
+/**
+ * Guards cells that spreadsheets (Excel / Google Sheets) might evaluate as formulas
+ * (`=`, `+`, `@`, leading tab/CR, or non-numeric `-...`) by prefixing with `'`.
+ * Preserves leading-zero identifiers (`007`) and normal negative numbers (`-5`, `-12.34`).
+ */
+export function escapeSpreadsheetFormulaCell(value: string): string {
+  if (!value) return value;
+  const first = value[0];
+  if (first === '=' || first === '+' || first === '@' || first === '\t' || first === '\r') {
+    return `'${value}`;
+  }
+  if (first === '-' && !SAFE_NEGATIVE_NUMBER_RE.test(value.trim())) {
+    return `'${value}`;
   }
   return value;
 }
 
+function escapeCsvCell(value: string, escapeFormulas: boolean): string {
+  const safe = escapeFormulas ? escapeSpreadsheetFormulaCell(value) : value;
+  if (/[",\n\r]/.test(safe)) {
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+  return safe;
+}
+
 export function matrixToCsv(
   rows: string[][],
-  options: { bom?: boolean } = {}
+  options: { bom?: boolean; escapeFormulas?: boolean } = {}
 ): string {
-  const csv = rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  const escapeFormulas = options.escapeFormulas !== false;
+  const csv = rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, escapeFormulas)).join(','))
+    .join('\r\n');
   const useBom = options.bom !== false;
   return useBom ? `\uFEFF${csv}` : csv;
 }
 
-export function matrixToTsv(rows: string[][]): string {
+export function matrixToTsv(
+  rows: string[][],
+  options: { escapeFormulas?: boolean } = {}
+): string {
+  const escapeFormulas = options.escapeFormulas !== false;
   return rows
     .map((row) =>
       row
-        .map((cell) => cell.replace(/\t/g, ' ').replace(/\r?\n/g, ' '))
+        .map((cell) => {
+          const guarded = escapeFormulas ? escapeSpreadsheetFormulaCell(cell) : cell;
+          return guarded.replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
+        })
         .join('\t')
     )
     .join('\n');

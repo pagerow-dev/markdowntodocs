@@ -118,7 +118,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       expect(html, `${rel} og:description`).toContain('property="og:description"');
       expect(html, `${rel} og:image`).toContain('https://markdowntodocs.com/assets/og-markdowntodocs-1200x630.png');
       expect(html, `${rel} twitter:card`).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html, `${rel} ?v=20261227a`).toContain('?v=20261227a');
+      expect(html, `${rel} content-hash ?v=`).toMatch(/\?v=[0-9a-f]{8}/);
       expect(html, `${rel} no href="#"`).not.toContain('href="#"');
       expect(html, `${rel} no 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
       expect(html, `${rel} no 20+ AI`).not.toMatch(/20\+\s*AI/i);
@@ -156,7 +156,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
       const txt = fs.readFileSync(path.join(DOCS, rel), 'utf8');
       expect(txt, `${rel} should mention storage`).toContain('storage');
       expect(txt, `${rel} should mention raw.githubusercontent.com`).toContain('raw.githubusercontent.com');
-      expect(txt, `${rel} should mention 2026-12-21`).toContain('2026-12-21');
+      expect(txt, `${rel} should mention an ISO date`).toMatch(/2026-12-(?:21|28)/);
       expect(txt, `${rel} no 10-20 pt`).not.toMatch(/10[–-]20\s*pt/i);
       expect(txt, `${rel} no 20+ AI`).not.toMatch(/20\+\s*AI/i);
       expect(txt, `${rel} no old wildcard`).not.toContain('http(s)://*/*.md');

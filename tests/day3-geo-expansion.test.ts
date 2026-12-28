@@ -37,7 +37,7 @@ describe('Day 3 SEO/GEO expansion: 3 EN guides (1,200+ words), RU/DE/JA hubs, hr
       expect(html, `docs/${rel} should contain 007`).toContain('007');
       expect(html, `docs/${rel} should contain formula G =`).toContain('G = \\frac{Q4 - Q3}{Q3}');
       expect(html, `docs/${rel} must not contain Celje`).not.toMatch(/Celje/i);
-      expect(html, `docs/${rel} must include cws-utm.js`).toContain('assets/cws-utm.js?v=20261227a');
+      expect(html, `docs/${rel} must include cws-utm.js`).toMatch(/assets\/cws-utm\.js\?v=[0-9a-f]{8}/);
       expect(html, `docs/${rel} must include cws-desktop-only`).toContain('cws-desktop-only');
 
       const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
@@ -79,8 +79,8 @@ describe('Day 3 SEO/GEO expansion: 3 EN guides (1,200+ words), RU/DE/JA hubs, hr
       expect(html).toContain('London');
       expect(html).toContain('007');
       expect(html).not.toMatch(/Celje/i);
-      expect(html).toContain('../assets/web-pages.css?v=20261227a');
-      expect(html).toContain('../assets/cws-utm.js?v=20261227a');
+      expect(html).toMatch(/\.\.\/assets\/web-pages\.css\?v=[0-9a-f]{8}/);
+      expect(html).toMatch(/\.\.\/assets\/cws-utm\.js\?v=[0-9a-f]{8}/);
       expect(html).toContain('cws-desktop-only');
 
       const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);

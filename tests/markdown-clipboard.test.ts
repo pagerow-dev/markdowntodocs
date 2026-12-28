@@ -362,7 +362,7 @@ describe('Markdown Engine & Rich Text Clipboard', () => {
       { top: 180, bottom: 380 },
       { top: 860, bottom: 1040 },
     ]);
-    expect(breaks).toEqual([852]);
+    expect(breaks).toEqual([844]);
   });
 
   it('adds aria-label and tabindex="-1" to disabled task-list checkboxes', () => {

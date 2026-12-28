@@ -1,4 +1,34 @@
+import DOMPurify from 'dompurify';
 import { normalizeMermaidSyntax } from '../ai-cleaner';
+
+export function sanitizeMermaidSvg(svgMarkup: string): string {
+  if (!svgMarkup) return '';
+  return DOMPurify.sanitize(svgMarkup, {
+    USE_PROFILES: { svg: true, svgFilters: true },
+    HTML_INTEGRATION_POINTS: { foreignobject: true },
+    ADD_TAGS: ['style', 'foreignObject', 'div', 'span', 'p', 'br'],
+    ADD_ATTR: [
+      'xmlns',
+      'viewBox',
+      'preserveAspectRatio',
+      'marker-start',
+      'marker-mid',
+      'marker-end',
+      'markerWidth',
+      'markerHeight',
+      'markerUnits',
+      'refX',
+      'refY',
+      'orient',
+      'dominant-baseline',
+      'text-anchor',
+      'data-pill-padded',
+      'style',
+    ],
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form'],
+    FORBID_ATTR: ['onload', 'onerror', 'onclick', 'onmouseover', 'onfocus', 'autofocus'],
+  });
+}
 
 let mermaidLoader: Promise<typeof import('mermaid')['default']> | null = null;
 async function getMermaid() {
@@ -185,7 +215,7 @@ export async function renderMermaidToSvg(
       }
       const id = `md_mmd_${++mermaidCounter}`;
       const res = await mermaid.render(id, trimmed);
-      return res?.svg ? applyOpaqueEdgeLabelPills(res.svg, '#F4F3EF', '#1C1C1B') : null;
+      return res?.svg ? sanitizeMermaidSvg(applyOpaqueEdgeLabelPills(res.svg, '#F4F3EF', '#1C1C1B')) : null;
     } catch {
       return null;
     }

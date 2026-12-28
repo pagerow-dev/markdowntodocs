@@ -90,6 +90,41 @@
     }
   }
 
+  function initLangSwitchers() {
+    if (window.__mtdLangSwitcherBound) return;
+    window.__mtdLangSwitcherBound = true;
+
+    document.addEventListener('click', function (e) {
+      var openMenus = document.querySelectorAll('details.lang-switcher[open]');
+      if (!openMenus.length) return;
+      for (var i = 0; i < openMenus.length; i++) {
+        if (!openMenus[i].contains(e.target)) {
+          openMenus[i].removeAttribute('open');
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      var openMenus = document.querySelectorAll('details.lang-switcher[open]');
+      for (var i = 0; i < openMenus.length; i++) {
+        var menu = openMenus[i];
+        var shouldFocus = menu.contains(document.activeElement);
+        menu.removeAttribute('open');
+        if (shouldFocus) {
+          var summary = menu.querySelector('summary');
+          if (summary && typeof summary.focus === 'function') summary.focus();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLangSwitchers);
+  } else {
+    initLangSwitchers();
+  }
+
   var active = readIncomingUtm();
   if (active) {
     saveUtm(active);

@@ -51,6 +51,7 @@ export type DemoBootResolution =
 export const ALL_DEMO_KEYS = [
   'google-docs',
   'word',
+  'word-benchmark',
   'pdf',
   'mermaid',
   'mermaid-svg',

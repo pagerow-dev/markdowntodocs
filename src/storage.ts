@@ -330,11 +330,19 @@ export interface LicenseState {
 }
 
 export interface ViewerHandoff {
+  id: string;
   markdown: string;
   filename: string;
-  sourceUrl: string;
   isFileUrl: boolean;
   timestamp: number;
+}
+
+export interface AtomicWebDraft {
+  text: string;
+  fileName: string;
+  isMerged: boolean;
+  rev: number;
+  updatedAt: number;
 }
 
 export interface StorageSchema {
@@ -358,6 +366,7 @@ export interface StorageSchema {
   draftMarkdown: string;
   draftFilename: string;
   draftIsMerged: boolean;
+  draftRev: number;
   draftBackup: DraftBackup | null;
   dismissedFileUrlHint: boolean;
   quickGuideDismissed: boolean;
@@ -366,6 +375,7 @@ export interface StorageSchema {
   ratingGiven: number | null;
   licenseState: LicenseState;
   viewerHandoff: ViewerHandoff | null;
+  viewerHandoffs: Record<string, ViewerHandoff>;
 }
 
 export const DEFAULT_STORAGE: StorageSchema = {
@@ -389,6 +399,7 @@ export const DEFAULT_STORAGE: StorageSchema = {
   draftMarkdown: '',
   draftFilename: 'q4-business-report.md',
   draftIsMerged: false,
+  draftRev: 0,
   draftBackup: null,
   dismissedFileUrlHint: false,
   quickGuideDismissed: false,
@@ -397,6 +408,7 @@ export const DEFAULT_STORAGE: StorageSchema = {
   ratingGiven: null,
   licenseState: { key: null, activatedAt: null },
   viewerHandoff: null,
+  viewerHandoffs: {},
 };
 
 export function resolveEffectiveTheme(pref: ThemePreference): ThemeMode {
@@ -504,6 +516,12 @@ function hasChromeStorage(): boolean {
 }
 
 const LOCAL_PREFIX = 'md_studio_';
+export const ATOMIC_WEB_DRAFT_KEY = 'md_studio_draft_v2';
+const LEGACY_DRAFT_MARKDOWN_KEY = LOCAL_PREFIX + 'draftMarkdown';
+const LEGACY_DRAFT_FILENAME_KEY = LOCAL_PREFIX + 'draftFilename';
+const LEGACY_DRAFT_IS_MERGED_KEY = LOCAL_PREFIX + 'draftIsMerged';
+const DRAFT_FIELDS = new Set(['draftMarkdown', 'draftFilename', 'draftIsMerged', 'draftRev']);
+export const VIEWER_HANDOFF_TTL_MS = 15 * 60 * 1000;
 const memoryFallback = new Map<string, string>();
 
 function getWebStorage(): Storage | null {
@@ -518,6 +536,407 @@ function getWebStorage(): Storage | null {
     return null;
   }
   return null;
+}
+
+function isQuotaError(err: unknown): boolean {
+  const name = (err as { name?: string } | null)?.name || '';
+  const message = err instanceof Error ? err.message : String(err);
+  return (
+    name === 'QuotaExceededError' ||
+    name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    /quota/i.test(message)
+  );
+}
+
+function readRawWebItem(key: string): string | null {
+  const ws = getWebStorage();
+  if (ws) {
+    try {
+      return ws.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  return memoryFallback.get(key) ?? null;
+}
+
+function removeRawWebItem(key: string): void {
+  const ws = getWebStorage();
+  if (ws) {
+    try {
+      ws.removeItem(key);
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+  memoryFallback.delete(key);
+}
+
+function parseAtomicWebDraft(raw: string | null): AtomicWebDraft | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<AtomicWebDraft> | null;
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (typeof parsed.text !== 'string') return null;
+    if (typeof parsed.fileName !== 'string') return null;
+    if (typeof parsed.isMerged !== 'boolean') return null;
+    const rev =
+      typeof parsed.rev === 'number' && Number.isFinite(parsed.rev) && parsed.rev >= 0
+        ? Math.floor(parsed.rev)
+        : 0;
+    const updatedAt =
+      typeof parsed.updatedAt === 'number' && Number.isFinite(parsed.updatedAt)
+        ? parsed.updatedAt
+        : 0;
+    return {
+      text: parsed.text,
+      fileName: parsed.fileName,
+      isMerged: parsed.isMerged,
+      rev,
+      updatedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function hasAnyLegacyWebDraftKey(): boolean {
+  return (
+    readRawWebItem(LEGACY_DRAFT_MARKDOWN_KEY) !== null ||
+    readRawWebItem(LEGACY_DRAFT_FILENAME_KEY) !== null ||
+    readRawWebItem(LEGACY_DRAFT_IS_MERGED_KEY) !== null
+  );
+}
+
+function removeLegacyWebDraftKeys(): void {
+  removeRawWebItem(LEGACY_DRAFT_MARKDOWN_KEY);
+  removeRawWebItem(LEGACY_DRAFT_FILENAME_KEY);
+  removeRawWebItem(LEGACY_DRAFT_IS_MERGED_KEY);
+}
+
+function parseLegacyJsonField<T>(raw: string | null, fallback: T): T {
+  if (raw === null) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Reads the atomic single-key web draft (`md_studio_draft_v2`).
+ * Safely migrates legacy separate keys ONLY after writing and verifying the new object.
+ */
+export function readAtomicWebDraft(): AtomicWebDraft | null {
+  const existing = parseAtomicWebDraft(readRawWebItem(ATOMIC_WEB_DRAFT_KEY));
+  if (existing) {
+    // Only remove legacy keys after we successfully parsed the new atomic object.
+    if (hasAnyLegacyWebDraftKey()) {
+      removeLegacyWebDraftKeys();
+    }
+    return existing;
+  }
+
+  if (!hasAnyLegacyWebDraftKey()) {
+    return null;
+  }
+
+  const migrated: AtomicWebDraft = {
+    text: parseLegacyJsonField<string>(
+      readRawWebItem(LEGACY_DRAFT_MARKDOWN_KEY),
+      DEFAULT_STORAGE.draftMarkdown
+    ),
+    fileName: parseLegacyJsonField<string>(
+      readRawWebItem(LEGACY_DRAFT_FILENAME_KEY),
+      DEFAULT_STORAGE.draftFilename
+    ),
+    isMerged: parseLegacyJsonField<boolean>(
+      readRawWebItem(LEGACY_DRAFT_IS_MERGED_KEY),
+      DEFAULT_STORAGE.draftIsMerged
+    ),
+    rev: 1,
+    updatedAt: Date.now(),
+  };
+
+  const serialized = JSON.stringify(migrated);
+  const ws = getWebStorage();
+  if (ws) {
+    try {
+      ws.setItem(ATOMIC_WEB_DRAFT_KEY, serialized);
+      const verified = parseAtomicWebDraft(ws.getItem(ATOMIC_WEB_DRAFT_KEY));
+      if (
+        verified &&
+        verified.text === migrated.text &&
+        verified.fileName === migrated.fileName &&
+        verified.isMerged === migrated.isMerged
+      ) {
+        removeLegacyWebDraftKeys();
+        return verified;
+      }
+    } catch {
+      // Keep legacy keys intact when migration write fails (e.g., quota exceeded).
+      return migrated;
+    }
+  } else {
+    memoryFallback.set(ATOMIC_WEB_DRAFT_KEY, serialized);
+    removeLegacyWebDraftKeys();
+  }
+  return migrated;
+}
+
+export interface DraftWriteInput {
+  text: string;
+  fileName: string;
+  isMerged: boolean;
+  expectedRev?: number;
+  force?: boolean;
+  updatedAt?: number;
+}
+
+export interface DraftWriteResult extends StorageWriteResult {
+  rev?: number;
+  conflict?: boolean;
+  currentDraft?: AtomicWebDraft | null;
+}
+
+export function saveAtomicDraftSync(input: DraftWriteInput): DraftWriteResult {
+  const current = readAtomicWebDraft();
+  if (
+    input.expectedRev !== undefined &&
+    !input.force &&
+    current &&
+    current.rev !== input.expectedRev
+  ) {
+    return {
+      ok: false,
+      conflict: true,
+      currentDraft: current,
+      error: 'Draft was modified in another tab.',
+    };
+  }
+
+  const nextRev = Math.max(current?.rev ?? 0, input.expectedRev ?? 0) + 1;
+  const payload: AtomicWebDraft = {
+    text: input.text,
+    fileName: input.fileName,
+    isMerged: Boolean(input.isMerged),
+    rev: nextRev,
+    updatedAt: input.updatedAt ?? Date.now(),
+  };
+  const serialized = JSON.stringify(payload);
+  const ws = getWebStorage();
+
+  if (ws) {
+    try {
+      ws.setItem(ATOMIC_WEB_DRAFT_KEY, serialized);
+      removeLegacyWebDraftKeys();
+      return { ok: true, rev: nextRev };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return {
+        ok: false,
+        error: message,
+        quotaExceeded: isQuotaError(err),
+        currentDraft: current,
+      };
+    }
+  }
+
+  memoryFallback.set(ATOMIC_WEB_DRAFT_KEY, serialized);
+  removeLegacyWebDraftKeys();
+  return {
+    ok: false,
+    rev: nextRev,
+    error: 'Browser storage is unavailable',
+    quotaExceeded: false,
+  };
+}
+
+export async function saveAtomicDraft(input: DraftWriteInput): Promise<DraftWriteResult> {
+  if (!hasChromeStorage()) {
+    return saveAtomicDraftSync(input);
+  }
+
+  try {
+    const stored = await getStorageValues([
+      'draftMarkdown',
+      'draftFilename',
+      'draftIsMerged',
+      'draftRev',
+    ]);
+    const currentRev = stored.draftRev ?? 0;
+    const currentDraft: AtomicWebDraft = {
+      text: stored.draftMarkdown,
+      fileName: stored.draftFilename,
+      isMerged: stored.draftIsMerged,
+      rev: currentRev,
+      updatedAt: Date.now(),
+    };
+    if (
+      input.expectedRev !== undefined &&
+      !input.force &&
+      currentRev > 0 &&
+      currentRev !== input.expectedRev
+    ) {
+      return {
+        ok: false,
+        conflict: true,
+        currentDraft,
+        error: 'Draft was modified in another tab.',
+      };
+    }
+
+    const nextRev = Math.max(currentRev, input.expectedRev ?? 0) + 1;
+    const res = await persistStorageValues({
+      draftMarkdown: input.text,
+      draftFilename: input.fileName,
+      draftIsMerged: Boolean(input.isMerged),
+      draftRev: nextRev,
+    });
+    if (!res.ok) {
+      return { ...res, currentDraft };
+    }
+    return { ok: true, rev: nextRev };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { ok: false, error: message, quotaExceeded: isQuotaError(err) };
+  }
+}
+
+export async function deleteDraftAndBackup(): Promise<DraftWriteResult> {
+  if (hasChromeStorage()) {
+    try {
+      await chrome.storage.local.remove([
+        'draftMarkdown',
+        'draftFilename',
+        'draftIsMerged',
+        'draftRev',
+        'draftBackup',
+      ]);
+      const lastErr = getChromeLastErrorMessage();
+      if (lastErr) {
+        return {
+          ok: false,
+          error: lastErr,
+          quotaExceeded: /quota/i.test(lastErr),
+        };
+      }
+      return { ok: true, rev: 0 };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return { ok: false, error: message, quotaExceeded: isQuotaError(err) };
+    }
+  }
+
+  removeRawWebItem(ATOMIC_WEB_DRAFT_KEY);
+  removeLegacyWebDraftKeys();
+  removeRawWebItem(LOCAL_PREFIX + 'draftBackup');
+  return { ok: true, rev: 0 };
+}
+
+export function createViewerHandoffId(now = Date.now()): string {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+  } catch {
+    // Fallback below
+  }
+  return `vh_${now.toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function pruneExpiredViewerHandoffs(
+  handoffs: Record<string, ViewerHandoff> | null | undefined,
+  now = Date.now(),
+  ttlMs = VIEWER_HANDOFF_TTL_MS
+): Record<string, ViewerHandoff> {
+  const next: Record<string, ViewerHandoff> = {};
+  if (!handoffs || typeof handoffs !== 'object') return next;
+  for (const [id, entry] of Object.entries(handoffs)) {
+    if (!entry || typeof entry !== 'object') continue;
+    if (typeof entry.timestamp !== 'number' || !Number.isFinite(entry.timestamp)) continue;
+    if (now - entry.timestamp > ttlMs) continue;
+    next[id] = {
+      id: typeof entry.id === 'string' && entry.id ? entry.id : id,
+      markdown: typeof entry.markdown === 'string' ? entry.markdown : '',
+      filename: typeof entry.filename === 'string' ? entry.filename : 'document.md',
+      isFileUrl: Boolean(entry.isFileUrl),
+      timestamp: entry.timestamp,
+    };
+  }
+  return next;
+}
+
+export interface SaveViewerHandoffResult extends StorageWriteResult {
+  id?: string;
+}
+
+export async function saveViewerHandoff(
+  input: { markdown: string; filename: string; isFileUrl: boolean; id?: string },
+  now = Date.now()
+): Promise<SaveViewerHandoffResult> {
+  const id = input.id || createViewerHandoffId(now);
+  const existing = await getStorageValue('viewerHandoffs');
+  const next = pruneExpiredViewerHandoffs(existing, now);
+  // Explicitly omit sourceUrl for privacy.
+  next[id] = {
+    id,
+    markdown: input.markdown,
+    filename: input.filename || 'document.md',
+    isFileUrl: Boolean(input.isFileUrl),
+    timestamp: now,
+  };
+  const writeRes = await persistStorageValues({ viewerHandoffs: next });
+  if (!writeRes.ok) {
+    return { ...writeRes };
+  }
+  return { ok: true, id };
+}
+
+export async function consumeViewerHandoff(
+  handoffId?: string | null,
+  now = Date.now()
+): Promise<ViewerHandoff | null> {
+  const stored = await getStorageValues(['viewerHandoffs', 'viewerHandoff']);
+  const pruned = pruneExpiredViewerHandoffs(stored.viewerHandoffs, now);
+  let selected: ViewerHandoff | null = null;
+  let dirty = Object.keys(pruned).length !== Object.keys(stored.viewerHandoffs || {}).length;
+
+  if (handoffId && handoffId in pruned) {
+    selected = pruned[handoffId];
+    delete pruned[handoffId];
+    dirty = true;
+  } else if (!handoffId) {
+    const entries = Object.values(pruned).sort((a, b) => b.timestamp - a.timestamp);
+    if (entries.length > 0) {
+      selected = entries[0];
+      delete pruned[selected.id];
+      dirty = true;
+    }
+  }
+
+  let clearLegacy = false;
+  if (!selected && stored.viewerHandoff && typeof stored.viewerHandoff === 'object') {
+    const legacy = stored.viewerHandoff;
+    if (typeof legacy.timestamp === 'number' && now - legacy.timestamp <= VIEWER_HANDOFF_TTL_MS) {
+      selected = {
+        id: legacy.id || 'legacy',
+        markdown: typeof legacy.markdown === 'string' ? legacy.markdown : '',
+        filename: typeof legacy.filename === 'string' ? legacy.filename : 'document.md',
+        isFileUrl: Boolean(legacy.isFileUrl),
+        timestamp: legacy.timestamp,
+      };
+    }
+    clearLegacy = true;
+  }
+
+  if (dirty || clearLegacy) {
+    const patch: Partial<StorageSchema> = { viewerHandoffs: pruned };
+    if (clearLegacy) patch.viewerHandoff = null;
+    await persistStorageValues(patch);
+  }
+
+  return selected;
 }
 
 export function clearFallbackStorageForTests(): void {
@@ -579,8 +998,26 @@ export async function getStorageValues<K extends keyof StorageSchema>(
     }
   }
 
+  const wantsDraft = keys.some((k) => DRAFT_FIELDS.has(k));
+  const atomicDraft = wantsDraft ? readAtomicWebDraft() : null;
   const ws = getWebStorage();
   for (const k of keys) {
+    if (atomicDraft && k === 'draftMarkdown') {
+      result[k] = atomicDraft.text as StorageSchema[K];
+      continue;
+    }
+    if (atomicDraft && k === 'draftFilename') {
+      result[k] = atomicDraft.fileName as StorageSchema[K];
+      continue;
+    }
+    if (atomicDraft && k === 'draftIsMerged') {
+      result[k] = atomicDraft.isMerged as StorageSchema[K];
+      continue;
+    }
+    if (atomicDraft && k === 'draftRev') {
+      result[k] = atomicDraft.rev as StorageSchema[K];
+      continue;
+    }
     try {
       const raw = ws ? ws.getItem(LOCAL_PREFIX + k) : (memoryFallback.get(LOCAL_PREFIX + k) ?? null);
       result[k] = raw !== null ? (JSON.parse(raw) as StorageSchema[K]) : DEFAULT_STORAGE[k];
@@ -623,25 +1060,46 @@ export async function persistStorageValues(
 
   const ws = getWebStorage();
   let firstError: StorageWriteResult | null = null;
+  const draftTouches =
+    'draftMarkdown' in partial ||
+    'draftFilename' in partial ||
+    'draftIsMerged' in partial ||
+    'draftRev' in partial;
+
+  if (draftTouches) {
+    const current = readAtomicWebDraft();
+    const draftRes = saveAtomicDraftSync({
+      text: partial.draftMarkdown ?? current?.text ?? DEFAULT_STORAGE.draftMarkdown,
+      fileName: partial.draftFilename ?? current?.fileName ?? DEFAULT_STORAGE.draftFilename,
+      isMerged: partial.draftIsMerged ?? current?.isMerged ?? DEFAULT_STORAGE.draftIsMerged,
+      force: true,
+    });
+    if (!draftRes.ok) {
+      firstError = {
+        ok: false,
+        error: draftRes.error,
+        quotaExceeded: draftRes.quotaExceeded,
+      };
+    }
+  }
+
   for (const [k, v] of Object.entries(partial)) {
+    if (DRAFT_FIELDS.has(k)) continue;
     const serialized = JSON.stringify(v);
     if (ws) {
       try {
         ws.setItem(LOCAL_PREFIX + k, serialized);
         continue;
       } catch (err) {
-        const name = (err as { name?: string } | null)?.name || '';
         const message = err instanceof Error ? err.message : String(err);
         if (!firstError) {
           firstError = {
             ok: false,
             error: message,
-            quotaExceeded:
-              name === 'QuotaExceededError' ||
-              name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
-              /quota/i.test(message),
+            quotaExceeded: isQuotaError(err),
           };
         }
+        continue;
       }
     } else if (!firstError) {
       firstError = {

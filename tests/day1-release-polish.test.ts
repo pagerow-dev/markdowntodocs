@@ -55,8 +55,8 @@ describe('Day 1 release polish: audit, privacy, smart UTM, IndexNow & Edge check
       if (rel !== 'uninstall.html') {
         expect(html, `uninstall.html linked in docs/${rel}`).not.toContain('uninstall.html');
       }
-      expect(html, `Missing cws-utm.js?v=20261227a in docs/${rel}`).toContain(
-        'assets/cws-utm.js?v=20261227a'
+      expect(html, `Missing versioned cws-utm.js in docs/${rel}`).toMatch(
+        /assets\/cws-utm\.js\?v=[0-9a-f]{8}/
       );
     }
 

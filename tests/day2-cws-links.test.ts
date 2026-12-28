@@ -154,7 +154,7 @@ describe('Day 2 release v1.0.1: live CWS links, UTM, raw GitHub & Bing alt', () 
         /["']\.\.\/studio-web\.js["']/
       );
       if (content.includes('../studio-web.js')) {
-        expect(content, `Expected ?v=20261227a in ${file}`).toContain('../studio-web.js?v=20261227a');
+        expect(content, `Expected version hash in ${file}`).toMatch(/\.\.\/studio-web\.js\?v=[0-9a-f]{8}/);
       }
     }
   });

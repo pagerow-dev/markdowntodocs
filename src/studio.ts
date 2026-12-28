@@ -32,6 +32,7 @@ import {
   rasterizeSvgToRetinaPng,
   renderMermaidToSvg,
   renderMermaidToSvgWithMeta,
+  sanitizeMermaidSvg,
 } from './lib/mediaExport';
 import {
   downloadTableAsCsv,
@@ -80,6 +81,8 @@ import {
   type DraftSnapshot,
 } from './lib/draftUtils';
 import {
+  consumeViewerHandoff,
+  deleteDraftAndBackup,
   detectDefaultPageSize,
   DOC_ACCENTS,
   getEffectivePageMm,
@@ -90,9 +93,13 @@ import {
   PAGE_SIZES,
   persistStorageValues,
   QUICK_STYLES,
+  readAtomicWebDraft,
   resolveEffectiveTheme,
+  saveAtomicDraft,
+  saveAtomicDraftSync,
   setStorageValue,
   setStorageValues,
+  type AtomicWebDraft,
   type DocAccent,
   type DocFont,
   type FontSizePt,
@@ -132,6 +139,7 @@ const dropOverlay = el<HTMLDivElement>('drop-overlay');
 const fileUrlHint = el<HTMLDivElement>('file-url-hint');
 const copyNoticeBar = el<HTMLDivElement>('copy-notice-bar');
 const copyNoticeText = el<HTMLSpanElement>('copy-notice-text');
+const copyAgainBtn = optEl<HTMLButtonElement>('btn-copy-again');
 const copyLandscapeHint = el<HTMLSpanElement>('copy-landscape-hint');
 const quickGuideCard = el<HTMLElement>('quick-guide-card');
 const planBadgeLabel = optEl<HTMLSpanElement>('plan-badge-label');
@@ -257,7 +265,7 @@ let activeDocTitle = '';
 let mergeFiles: MergeFileItem[] = [];
 let copyBtnTimer: number | undefined;
 let draftTimer: number | undefined;
-let autoCopyTimer: number | undefined;
+let currentDraftRev = 0;
 let previewRenderTimer: number | null = null;
 let mermaidPreviewGen = 0;
 let initialMermaidHydrationDone = false;
@@ -805,7 +813,7 @@ function renderPageBreakGuides(): void {
 
   const spans: BlockSpan[] = [];
   const indivisible = previewBody.querySelectorAll<HTMLElement>(
-    '.mermaid-block, .mermaid-card, table, blockquote, pre, .katex-display'
+    'h2, h3, .mermaid-block, .mermaid-card, table, blockquote, pre, .katex-display, .md-math-block'
   );
   indivisible.forEach((node) => {
     const rect = node.getBoundingClientRect();
@@ -1046,7 +1054,7 @@ async function buildLightRenderedHtmlForPrint(markdown: string): Promise<string>
       wrap.className = 'mermaid-block mermaid-ready';
       const inner = document.createElement('div');
       inner.className = 'mermaid';
-      inner.innerHTML = svg;
+      inner.innerHTML = sanitizeMermaidSvg(svg);
       wrap.appendChild(inner);
       blockEl.replaceWith(wrap);
     }
@@ -1143,7 +1151,7 @@ function openMermaidZoomModal(svgMarkup: string, name: string): void {
   mmdZoomScale = 1;
   mmdPanX = 0;
   mmdPanY = 0;
-  mermaidZoomCanvas.innerHTML = svgMarkup;
+  mermaidZoomCanvas.innerHTML = sanitizeMermaidSvg(svgMarkup);
   applyMermaidZoomTransform();
   mermaidZoomModal.classList.remove('hidden');
 }
@@ -1177,7 +1185,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
         renderSlot.className = 'mermaid';
         blockEl.prepend(renderSlot);
       }
-      renderSlot.innerHTML = result.svg;
+      renderSlot.innerHTML = sanitizeMermaidSvg(result.svg);
       blockEl.classList.remove('mermaid-error');
       blockEl.classList.add('mermaid-ready');
 
@@ -1442,7 +1450,8 @@ function showDraftSafetyBar(
   message: string,
   primaryLabel: string,
   onPrimary: () => void,
-  isError = false
+  isError = false,
+  secondary?: { label: string; onClick: () => void }
 ): void {
   if (!draftSafetyBar) return;
   draftSafetyBar.innerHTML = '';
@@ -1463,6 +1472,19 @@ function showDraftSafetyBar(
     onPrimary();
   });
 
+  actions.append(primaryBtn);
+
+  if (secondary) {
+    const secBtn = document.createElement('button');
+    secBtn.type = 'button';
+    secBtn.className = 'draft-safety-btn';
+    secBtn.textContent = secondary.label;
+    secBtn.addEventListener('click', () => {
+      secondary.onClick();
+    });
+    actions.append(secBtn);
+  }
+
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
   dismissBtn.className = 'draft-safety-btn draft-safety-btn-dismiss';
@@ -1472,7 +1494,7 @@ function showDraftSafetyBar(
     hideDraftSafetyBar();
   });
 
-  actions.append(primaryBtn, dismissBtn);
+  actions.append(dismissBtn);
   draftSafetyBar.append(textSpan, actions);
   draftSafetyBar.classList.remove('hidden');
 }
@@ -1585,22 +1607,110 @@ function promoteEphemeralDemoBeforeWrite(): void {
   }
 }
 
-async function saveDraftNow(): Promise<boolean> {
-  const res = await persistStorageValues({
-    draftMarkdown: textarea.value,
-    draftFilename: currentFilename,
-    draftIsMerged,
+function showDraftConflictBar(remote: AtomicWebDraft): void {
+  showDraftSafetyBar(
+    `This draft was updated in another tab (${remote.fileName || 'untitled.md'}). Save paused to avoid overwriting.`,
+    'Load newer version',
+    () => {
+      textarea.value = remote.text;
+      currentFilename = remote.fileName || 'untitled.md';
+      draftIsMerged = Boolean(remote.isMerged);
+      currentDraftRev = remote.rev;
+      syncActiveSamplePresetUi(null);
+      renderPreview();
+      hideDraftSafetyBar();
+      showToast('Loaded newer draft from other tab', 3500);
+    },
+    true,
+    {
+      label: 'Keep this tab',
+      onClick: () => {
+        void saveDraftNow({ force: true }).then((ok) => {
+          if (ok) {
+            hideDraftSafetyBar();
+            showToast('Saved this tab version', 3000);
+          }
+        });
+      },
+    }
+  );
+}
+
+async function handleDeleteDraftAndBackup(): Promise<void> {
+  closeAllToolbarPopovers();
+  if (draftTimer) {
+    window.clearTimeout(draftTimer);
+    draftTimer = undefined;
+  }
+  isEphemeralDemoActive = false;
+  isDemoSessionActive = false;
+  ephemeralSavedDraft = null;
+  lastDraftBackup = null;
+  const res = await deleteDraftAndBackup();
+  if (!res.ok) {
+    showStorageSaveErrorBar();
+    return;
+  }
+  currentDraftRev = res.rev ?? 0;
+  textarea.value = '';
+  currentFilename = 'untitled.md';
+  draftIsMerged = false;
+  activeHeaderText = '';
+  activeFooterText = '';
+  activeDocTitle = '';
+  syncActiveSamplePresetUi(null);
+  setCleanupStatusSummary(null);
+  hideDraftSafetyBar();
+  renderPreview();
+  showToast('Draft and local backup deleted (theme & formatting kept)', 5000);
+}
+
+async function saveDraftNow(options?: { force?: boolean }): Promise<boolean> {
+  const res = await saveAtomicDraft({
+    text: textarea.value,
+    fileName: currentFilename,
+    isMerged: draftIsMerged,
+    expectedRev: options?.force ? undefined : currentDraftRev,
+    force: options?.force,
   });
+  if (res.conflict && res.currentDraft) {
+    showDraftConflictBar(res.currentDraft);
+    return false;
+  }
   if (!res.ok) {
     showStorageSaveErrorBar();
     return false;
   }
+  if (typeof res.rev === 'number') {
+    currentDraftRev = res.rev;
+  }
   return true;
+}
+
+function flushPendingDraftSave(): void {
+  if (draftTimer === undefined) return;
+  window.clearTimeout(draftTimer);
+  draftTimer = undefined;
+  if (isEphemeralDemoActive) return;
+  if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+    void saveDraftNow();
+    return;
+  }
+  const res = saveAtomicDraftSync({
+    text: textarea.value,
+    fileName: currentFilename,
+    isMerged: draftIsMerged,
+    expectedRev: currentDraftRev,
+  });
+  if (res.ok && typeof res.rev === 'number') {
+    currentDraftRev = res.rev;
+  }
 }
 
 function scheduleSaveDraft(): void {
   if (draftTimer) window.clearTimeout(draftTimer);
   draftTimer = window.setTimeout(() => {
+    draftTimer = undefined;
     void saveDraftNow();
   }, 250);
 }
@@ -1619,33 +1729,20 @@ async function refreshPlanBadge(): Promise<void> {
   }
 }
 
-function scheduleAutoRefreshClipboard(): void {
+function markCopyNoticeStale(): void {
   if (copyNoticeBar.classList.contains('hidden')) return;
-  if (autoCopyTimer) window.clearTimeout(autoCopyTimer);
-  autoCopyTimer = window.setTimeout(() => {
-    void (async () => {
-      try {
-        const [preRenderedMedia, { copyRichTextToClipboard }] = await Promise.all([
-          prepareDocumentMediaForExport(textarea.value),
-          import('./clipboard-html'),
-        ]);
-        const res = await copyRichTextToClipboard(textarea.value, {
-          docFont: currentDocFont,
-          fontSizePt: currentFontSizePt,
-          lineSpacing: currentLineSpacing,
-          docAccent: currentDocAccent,
-          preRenderedMedia,
-        });
-        if (res.mode === 'rich') {
-          const fontLabel = OFFICE_FONTS[currentDocFont]?.label || 'Arial';
-          copyNoticeText.textContent =
-            `✓ Updated in clipboard (${fontLabel} · ${currentFontSizePt} pt)! Ready to paste in Google Docs (Cmd+V / Ctrl+V)`;
-        }
-      } catch {
-        // Ignore clipboard errors during un-focused auto-refresh
-      }
-    })();
-  }, 220);
+  if (copyNoticeHideTimer !== null) {
+    window.clearTimeout(copyNoticeHideTimer);
+    copyNoticeHideTimer = null;
+  }
+  copyNoticeText.textContent = 'Document changed — copy again';
+  copyAgainBtn?.classList.remove('hidden');
+  scheduleCopyNoticeAutoHide(10000);
+}
+
+function scheduleAutoRefreshClipboard(): void {
+  // Never overwrite the user's clipboard in the background after manual Copy.
+  markCopyNoticeStale();
 }
 
 function openLicenseModal(): void {
@@ -1944,10 +2041,13 @@ copyNoticeBar.addEventListener('mouseleave', () => {
   }
 });
 
+function prepareMarkdownForRichCopy(raw: string, stripSourceLinks: boolean): string {
+  return cleanAiArtifacts(raw, { stripSourceLinks });
+}
+
 async function performRichCopy(): Promise<void> {
   try {
-    const raw = textarea.value;
-    const cleaned = cleanAiArtifacts(raw, { stripSourceLinks: currentStripSourceLinks });
+    const cleaned = prepareMarkdownForRichCopy(textarea.value, currentStripSourceLinks);
     const [preRenderedMedia, { copyRichTextToClipboard }] = await Promise.all([
       prepareDocumentMediaForExport(cleaned),
       import('./clipboard-html'),
@@ -1957,6 +2057,7 @@ async function performRichCopy(): Promise<void> {
       fontSizePt: currentFontSizePt,
       lineSpacing: currentLineSpacing,
       docAccent: currentDocAccent,
+      stripSourceLinks: currentStripSourceLinks,
       preRenderedMedia,
     });
 
@@ -1996,6 +2097,7 @@ async function performRichCopy(): Promise<void> {
     }, 4000);
 
     copyNoticeText.textContent = `Copied! ${getCopyShortcutCaption()}`;
+    copyAgainBtn?.classList.add('hidden');
     copyLandscapeHint.classList.toggle('hidden', currentOrientation !== 'landscape');
     showCopyNoticeCard();
     if (!isMobilePopoverViewport()) {
@@ -2035,10 +2137,14 @@ async function init(): Promise<void> {
     'draftMarkdown',
     'draftFilename',
     'draftIsMerged',
+    'draftRev',
     'dismissedFileUrlHint',
     'quickGuideDismissed',
-    'viewerHandoff',
   ]);
+  currentDraftRev =
+    (typeof chrome !== 'undefined' && chrome.storage?.local
+      ? stored.draftRev
+      : readAtomicWebDraft()?.rev ?? stored.draftRev) ?? 0;
 
   currentDocFont = stored.docFont;
   currentFontSizePt = stored.fontSizePt;
@@ -2138,14 +2244,16 @@ async function init(): Promise<void> {
     window.setTimeout(() => {
       document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
-  } else if (params.get('source') === 'viewer' && stored.viewerHandoff) {
-    textarea.value = stripUtf8Bom(stored.viewerHandoff.markdown);
-    currentFilename = stored.viewerHandoff.filename || 'document.md';
-    draftIsMerged = false;
-    if (stored.viewerHandoff.isFileUrl && !stored.dismissedFileUrlHint) {
-      fileUrlHint.classList.remove('hidden');
+  } else if (params.get('source') === 'viewer') {
+    const handoff = await consumeViewerHandoff(params.get('handoff'));
+    if (handoff) {
+      textarea.value = stripUtf8Bom(handoff.markdown);
+      currentFilename = handoff.filename || 'document.md';
+      draftIsMerged = false;
+      if (handoff.isFileUrl && !stored.dismissedFileUrlHint) {
+        fileUrlHint.classList.remove('hidden');
+      }
     }
-    await setStorageValue('viewerHandoff', null);
   } else {
     const resolved = resolveInitialDraft(
       {
@@ -2179,23 +2287,33 @@ async function init(): Promise<void> {
       currentFilename = restoredFilename;
       draftIsMerged = resolved.isMerged;
       if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
-        const saveRes = await persistStorageValues({
-          draftMarkdown: restoredMarkdown,
-          draftFilename: restoredFilename,
-          draftIsMerged: resolved.isMerged,
+        const saveRes = await saveAtomicDraft({
+          text: restoredMarkdown,
+          fileName: restoredFilename,
+          isMerged: resolved.isMerged,
+          force: true,
         });
-        if (!saveRes.ok) showStorageSaveErrorBar();
+        if (saveRes.ok && typeof saveRes.rev === 'number') {
+          currentDraftRev = saveRes.rev;
+        } else if (!saveRes.ok) {
+          showStorageSaveErrorBar();
+        }
       }
     } else {
       textarea.value = SAMPLE_AI_DOC;
       currentFilename = 'q4-business-report.md';
       draftIsMerged = false;
-      const saveRes = await persistStorageValues({
-        draftMarkdown: SAMPLE_AI_DOC,
-        draftFilename: 'q4-business-report.md',
-        draftIsMerged: false,
+      const saveRes = await saveAtomicDraft({
+        text: SAMPLE_AI_DOC,
+        fileName: 'q4-business-report.md',
+        isMerged: false,
+        force: true,
       });
-      if (!saveRes.ok) showStorageSaveErrorBar();
+      if (saveRes.ok && typeof saveRes.rev === 'number') {
+        currentDraftRev = saveRes.rev;
+      } else if (!saveRes.ok) {
+        showStorageSaveErrorBar();
+      }
     }
   }
 
@@ -2295,6 +2413,26 @@ E(N) \\le C \\cdot \\frac{\\sqrt{\\Delta t}}{1 - \\lambda} + \\int_{0}^{T} \\alp
 | \`$$...$$\` & \`\\[...\\]\` | Real Word equation | Yes |
 | \`$...$\` & \`\\(...\\)\` | Inline Word equation | Yes |
 | Markdown Tables | Clean columns that fit the page | Yes |`,
+  },
+  'word-benchmark': {
+    label: 'Word Benchmark (London / Berlin / München)',
+    filename: 'word-benchmark.md',
+    orientation: 'portrait',
+    markdown: `## Q4 Performance Summary
+
+| City | Code | Sales |
+|:---|---:|---:|
+| London | 007 | €500K |
+| Berlin | 019 | €630K |
+| München | 042 | €890K |
+
+**Total:** €2,020K
+
+$$G = \\frac{Q4 - Q3}{Q3}$$
+
+$$\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}$$
+
+$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$`,
   },
   mermaid: {
     label: 'Mermaid → 2x PNG & SVG',
@@ -2750,13 +2888,31 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   renderPreview();
   scheduleSaveDraft();
   if (backup) {
-    showToast('Cleared editor', 9000, {
+    showDraftSafetyBar(
+      'Editor cleared — a temporary local draftBackup is kept for Undo until you delete it.',
+      'Undo',
+      () => {
+        restoreDraftSnapshot(backup);
+      },
+      false,
+      {
+        label: 'Delete draft & backup',
+        onClick: () => {
+          void handleDeleteDraftAndBackup();
+        },
+      }
+    );
+    showToast('Cleared editor (temporary backup kept for Undo)', 7000, {
       label: 'Undo',
       onClick: () => {
         restoreDraftSnapshot(backup);
       },
     });
   }
+});
+
+optEl<HTMLButtonElement>('btn-delete-draft-backup')?.addEventListener('click', () => {
+  void handleDeleteDraftAndBackup();
 });
 
 const fileInput = el<HTMLInputElement>('file-input');
@@ -3763,9 +3919,23 @@ if (mobileEditorTab && mobilePreviewTab) {
 copyRichBtn.addEventListener('click', () => {
   void performRichCopy();
 });
+copyAgainBtn?.addEventListener('click', () => {
+  void performRichCopy();
+});
 el<HTMLButtonElement>('btn-dismiss-copy-notice').addEventListener('click', () => {
   hideCopyNoticeCard();
 });
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flushPendingDraftSave);
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushPendingDraftSave();
+    }
+  });
+}
 
 el<HTMLButtonElement>('btn-download-pdf').addEventListener('click', async () => {
   await printCleanDocument();

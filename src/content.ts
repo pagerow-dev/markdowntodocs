@@ -1,9 +1,12 @@
-import { renderMarkdownToHtml } from './markdown-engine';
 import { copyRichTextToClipboard } from './clipboard-html';
+import { sanitizeDownloadFilename } from './lib/draftUtils';
+import { renderViewerMarkdown, stripViewerHelperUi } from './lib/viewerRender';
 import {
   getStorageValues,
   resolveEffectiveTheme,
+  saveViewerHandoff,
   setStorageValue,
+  type SaveViewerHandoffResult,
   type ThemeMode,
 } from './storage';
 
@@ -57,6 +60,56 @@ function getRawMarkdownText(): { rawText: string; rawPre: HTMLPreElement | null 
     return { rawText: pre.textContent ?? '', rawPre: pre };
   }
   return { rawText: document.body?.textContent ?? '', rawPre: null };
+}
+
+export interface ViewerHandoffDispatchOptions {
+  markdown: string;
+  filename: string;
+  isFileUrl: boolean;
+  saveHandoff?: (input: {
+    markdown: string;
+    filename: string;
+    isFileUrl: boolean;
+  }) => Promise<SaveViewerHandoffResult>;
+  sendOpenMessage?: (message: { type: 'OPEN_IN_STUDIO'; handoffId: string }) => void;
+  onError?: (result: SaveViewerHandoffResult) => void;
+}
+
+export async function triggerViewerHandoffToStudio(
+  options: ViewerHandoffDispatchOptions
+): Promise<SaveViewerHandoffResult> {
+  const saveFn = options.saveHandoff ?? saveViewerHandoff;
+  const res = await saveFn({
+    markdown: options.markdown,
+    filename: options.filename,
+    isFileUrl: options.isFileUrl,
+  });
+  if (!res.ok || !res.id) {
+    options.onError?.(res);
+    return res;
+  }
+  const sendFn =
+    options.sendOpenMessage ??
+    ((msg: { type: 'OPEN_IN_STUDIO'; handoffId: string }) => {
+      if (typeof chrome !== 'undefined' && chrome.runtime?.sendMessage) {
+        chrome.runtime.sendMessage(msg);
+      }
+    });
+  sendFn({ type: 'OPEN_IN_STUDIO', handoffId: res.id });
+  return res;
+}
+
+function downloadMarkdownFile(markdown: string, filename: string): void {
+  const safeName = sanitizeDownloadFilename(filename);
+  const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = safeName;
+  document.body?.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function buildViewerStyles(theme: ThemeMode): string {
@@ -180,6 +233,90 @@ function buildViewerStyles(theme: ThemeMode): string {
       justify-content: space-between;
       gap: 12px;
       font-size: 13.5px;
+    }
+    .handoff-error-banner {
+      max-width: 860px;
+      margin: 14px auto 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #C62828;
+      background-color: ${isDark ? '#2D1B1B' : '#FEF2F2'};
+      color: ${isDark ? '#FECACA' : '#7F1D1D'};
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .handoff-error-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .viewer-mermaid-card {
+      margin: 1em 0;
+      border: 1.5px solid ${border};
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: ${bgElevated};
+    }
+    .viewer-mermaid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid ${border};
+      font-size: 12.5px;
+      font-weight: 600;
+      color: ${muted};
+    }
+    .viewer-mermaid-studio-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid ${borderStrong};
+      background-color: ${bgSurface};
+      color: ${text};
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .viewer-mermaid-studio-btn:hover {
+      border-color: #C62828;
+      color: #C62828;
+    }
+    .viewer-mermaid-card pre.mermaid-source {
+      margin: 0;
+      border: none;
+      border-radius: 0;
+    }
+    .viewer-placeholder-row {
+      margin: 0.9em 0;
+    }
+    .viewer-media-placeholder {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px dashed ${borderStrong};
+      background-color: ${bgElevated};
+      color: ${muted};
+      font-size: 13px;
+    }
+    .viewer-media-placeholder strong {
+      color: ${text};
+    }
+    .viewer-rel-link {
+      font-weight: 500;
+      color: ${text};
+    }
+    .viewer-asset-note {
+      font-size: 12.5px;
+      color: ${muted};
     }
     .container {
       max-width: 860px;
@@ -346,9 +483,55 @@ async function mountMarkdownViewer(): Promise<void> {
   });
   fileBanner.append(bannerText, btnDismissBanner);
 
+  const handoffErrorBanner = document.createElement('div');
+  handoffErrorBanner.className = 'handoff-error-banner hidden';
+  handoffErrorBanner.setAttribute('role', 'alert');
+  const handoffErrorMsg = document.createElement('span');
+  const handoffErrorActions = document.createElement('div');
+  handoffErrorActions.className = 'handoff-error-actions';
+  const btnDownloadFallback = document.createElement('button');
+  btnDownloadFallback.type = 'button';
+  btnDownloadFallback.className = 'btn btn-primary';
+  btnDownloadFallback.textContent = 'Download .md';
+  btnDownloadFallback.addEventListener('click', () => {
+    downloadMarkdownFile(rawText, filename);
+  });
+  const btnDismissHandoffErr = document.createElement('button');
+  btnDismissHandoffErr.type = 'button';
+  btnDismissHandoffErr.className = 'btn';
+  btnDismissHandoffErr.textContent = '✕ Dismiss';
+  btnDismissHandoffErr.addEventListener('click', () => {
+    handoffErrorBanner.classList.add('hidden');
+  });
+  handoffErrorActions.append(btnDownloadFallback, btnDismissHandoffErr);
+  handoffErrorBanner.append(handoffErrorMsg, handoffErrorActions);
+
+  const openInStudioSafe = async (): Promise<void> => {
+    handoffErrorBanner.classList.add('hidden');
+    await triggerViewerHandoffToStudio({
+      markdown: rawText,
+      filename,
+      isFileUrl,
+      onError: (res) => {
+        const reason = res.quotaExceeded
+          ? 'Could not open in Studio: browser storage quota exceeded. This tab stayed open — download your .md file or open Studio manually.'
+          : `Could not open in Studio: ${res.error || 'browser storage write failed'}. This tab stayed open — download your .md file instead.`;
+        handoffErrorMsg.textContent = reason;
+        handoffErrorBanner.classList.remove('hidden');
+      },
+    });
+  };
+
   const container = document.createElement('article');
   container.className = 'container';
-  container.innerHTML = renderMarkdownToHtml(rawText);
+  const viewerRendered = renderViewerMarkdown(rawText);
+  container.innerHTML = viewerRendered.html;
+  container.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-open-mermaid-studio]')) {
+      void openInStudioSafe();
+    }
+  });
 
   const rawFallbackPre = document.createElement('pre');
   rawFallbackPre.className = 'container hidden';
@@ -389,6 +572,7 @@ async function mountMarkdownViewer(): Promise<void> {
 
   btnCopy.addEventListener('click', async () => {
     const prev = btnCopy.textContent || 'Copy for Google Docs';
+    void stripViewerHelperUi;
     const res = await copyRichTextToClipboard(rawText, { docFont: 'arial', fontSizePt: 11 });
     if (res.mode === 'rich') {
       btnCopy.textContent = 'Copied!';
@@ -402,18 +586,11 @@ async function mountMarkdownViewer(): Promise<void> {
     }, 2200);
   });
 
-  btnStudio.addEventListener('click', async () => {
-    await setStorageValue('viewerHandoff', {
-      markdown: rawText,
-      filename,
-      sourceUrl: window.location.href,
-      isFileUrl,
-      timestamp: Date.now(),
-    });
-    chrome.runtime.sendMessage({ type: 'OPEN_IN_STUDIO' });
+  btnStudio.addEventListener('click', () => {
+    void openInStudioSafe();
   });
 
-  shadow.append(styleEl, toolbar, fileBanner, container, rawFallbackPre);
+  shadow.append(styleEl, toolbar, fileBanner, handoffErrorBanner, container, rawFallbackPre);
   document.body?.prepend(host);
   void mode;
 }

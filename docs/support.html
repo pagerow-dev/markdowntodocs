@@ -24,7 +24,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css?v=20261227a" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=98c0cef5" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +78,7 @@
     </header>
   </div>
 
-  <div class="wrap">
+  <main class="wrap">
     <!-- Quick Solutions First Hero -->
     <section class="page-hero">
       <h1>Support &amp; help center</h1>
@@ -197,7 +197,7 @@
         </p>
       </div>
     </section>
-  </div>
+  </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
@@ -274,10 +274,25 @@
 
       <div class="footer-bottom-bar">
         <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
-        <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
-          <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-          <span data-theme-label="true">System</span>
-        </button>
+        <div class="footer-controls">
+          <details class="lang-switcher">
+            <summary class="btn-theme-pill lang-switcher-btn" aria-label="Choose language">
+              <span class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+              <span>EN</span>
+              <span class="lang-switcher-caret" aria-hidden="true">▾</span>
+            </summary>
+            <nav class="lang-switcher-menu" aria-label="Language">
+              <a class="lang-switcher-item is-current" href="/" lang="en" hreflang="en" aria-current="page"><span>English (EN)</span><span class="lang-switcher-check" aria-hidden="true">✓</span></a>
+              <a class="lang-switcher-item" href="/ru/" lang="ru" hreflang="ru"><span>Русский (RU)</span></a>
+              <a class="lang-switcher-item" href="/de/" lang="de" hreflang="de"><span>Deutsch (DE)</span></a>
+              <a class="lang-switcher-item" href="/ja/" lang="ja" hreflang="ja"><span>日本語 (JA)</span></a>
+            </nav>
+          </details>
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+            <span data-theme-label="true">System</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -347,6 +362,6 @@
       updateMailto();
     })();
   </script>
-  <script src="./assets/cws-utm.js?v=20261227a" defer></script>
+  <script src="./assets/cws-utm.js?v=39bdd326" defer></script>
 </body>
 </html>

@@ -224,14 +224,14 @@ describe('Day 3 release v1.0.1: Free/PRO parity, honesty & P1 fixes', () => {
 
     for (const rel of ALL_SITE_HTML) {
       const html = fs.readFileSync(path.join(DOCS_DIR, rel), 'utf8');
-      expect(html, `docs/${rel} missing ?v=20261227a`).toContain('?v=20261227a');
+      expect(html, `docs/${rel} missing content-hash ?v=`).toMatch(/\?v=[0-9a-f]{8}/);
     }
     const chunksDir = path.join(DOCS_DIR, 'assets', 'chunks');
     for (const file of fs.readdirSync(chunksDir)) {
       if (!file.endsWith('.js')) continue;
       const content = fs.readFileSync(path.join(chunksDir, file), 'utf8');
       if (content.includes('../studio-web.js')) {
-        expect(content, `${file} missing ?v=20261227a`).toContain('../studio-web.js?v=20261227a');
+        expect(content, `${file} missing content-hash ?v=`).toMatch(/\.\.\/studio-web\.js\?v=[0-9a-f]{8}/);
       }
     }
   });

@@ -4044,12 +4044,13 @@ select.select-ctrl::-ms-expand {
 .rating-widget {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 52px;
   width: 340px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
   z-index: 900;
   display: flex;
   flex-direction: column;

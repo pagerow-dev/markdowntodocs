@@ -6,6 +6,7 @@
 // Usage: node scripts/build-geo-pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { Resvg } from '@resvg/resvg-js';
 import { build as viteBuild } from 'vite';
 import { transform as esbuildTransform } from 'esbuild';
@@ -24,8 +25,43 @@ const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const extConfigSrc = fs.readFileSync(path.join(ROOT, 'src', 'config', 'extension.ts'), 'utf8');
 const CWS_URL = (extConfigSrc.match(/export const CWS_EXTENSION_URL\s*=\s*'([^']*)';/) || [])[1] ?? '';
-const TODAY = '2026-12-21';
-const ASSET_VER = '20261227a';
+const SITE_UPDATED_DATE = '2026-12-28';
+
+function loadExistingSitemapLastmod(sitemapPath) {
+  const map = new Map();
+  if (!fs.existsSync(sitemapPath)) return map;
+  const xml = fs.readFileSync(sitemapPath, 'utf8');
+  for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/gi)) {
+    map.set(m[1].trim(), m[2].trim());
+  }
+  return map;
+}
+
+const PREVIOUS_LASTMOD = loadExistingSitemapLastmod(path.join(DOCS, 'sitemap.xml'));
+const EXPLICIT_LASTMOD = {
+  [`${BASE}/`]: '2026-12-28',
+  [`${BASE}/markdown-to-word/`]: '2026-12-28',
+  [`${BASE}/markdown-to-pdf/`]: '2026-12-28',
+  [`${BASE}/chatgpt-to-word-editable-equations/`]: '2026-12-28',
+  [`${BASE}/pandoc-alternative-no-install/`]: '2026-12-28',
+  [`${BASE}/for-teams/`]: '2026-12-28',
+  [`${BASE}/chatgpt-to-google-docs.html`]: '2026-12-28',
+  [`${BASE}/privacy.html`]: '2026-12-28',
+};
+
+function getPageLastmod(url, explicitFallback) {
+  return EXPLICIT_LASTMOD[url] || explicitFallback || PREVIOUS_LASTMOD.get(url) || '2026-12-21';
+}
+
+function sha256Short(content) {
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
+}
+
+function getAssetHash(relFromAssets) {
+  const full = path.join(DOCS_ASSETS, relFromAssets);
+  if (!fs.existsSync(full)) return '00000000';
+  return sha256Short(fs.readFileSync(full));
+}
 
 function buildCwsUrl(campaign) {
   if (!CWS_URL) return '/#live-studio';
@@ -118,7 +154,34 @@ function renderFooterChromeCta(utmCampaign) {
   return `<a class="btn btn-sm btn-chrome-soon cws-desktop-only" data-cws-cta="true" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span></a>`;
 }
 
-function renderSiteFooter(prefix, footerCampaign, includeForTeams = true) {
+const SITE_LANGUAGES = [
+  { code: 'en', label: 'EN', nativeName: 'English (EN)', href: '/' },
+  { code: 'ru', label: 'RU', nativeName: 'Русский (RU)', href: '/ru/' },
+  { code: 'de', label: 'DE', nativeName: 'Deutsch (DE)', href: '/de/' },
+  { code: 'ja', label: 'JA', nativeName: '日本語 (JA)', href: '/ja/' },
+];
+
+const GLOBE_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`;
+
+function renderLangSwitcher(currentLang = 'en') {
+  const current = SITE_LANGUAGES.find((l) => l.code === currentLang) || SITE_LANGUAGES[0];
+  const items = SITE_LANGUAGES.map((l) => {
+    const isCurrent = l.code === current.code;
+    return `<a class="lang-switcher-item${isCurrent ? ' is-current' : ''}" href="${l.href}" lang="${l.code}" hreflang="${l.code}"${isCurrent ? ' aria-current="page"' : ''}><span>${esc(l.nativeName)}</span>${isCurrent ? '<span class="lang-switcher-check" aria-hidden="true">✓</span>' : ''}</a>`;
+  }).join('\n              ');
+  return `<details class="lang-switcher">
+            <summary class="btn-theme-pill lang-switcher-btn" aria-label="Choose language">
+              <span class="btn-svg-icon" aria-hidden="true">${GLOBE_ICON_SVG}</span>
+              <span>${current.label}</span>
+              <span class="lang-switcher-caret" aria-hidden="true">▾</span>
+            </summary>
+            <nav class="lang-switcher-menu" aria-label="Language">
+              ${items}
+            </nav>
+          </details>`;
+}
+
+function renderSiteFooter(prefix, footerCampaign, includeForTeams = true, currentLang = 'en') {
   return `<footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-grid">
@@ -184,10 +247,13 @@ function renderSiteFooter(prefix, footerCampaign, includeForTeams = true) {
 
       <div class="footer-bottom-bar">
         <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
-        <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
-          <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
-          <span data-theme-label="true">System</span>
-        </button>
+        <div class="footer-controls">
+          ${renderLangSwitcher(currentLang)}
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
+            <span data-theme-label="true">System</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>`;
@@ -304,6 +370,123 @@ fs.writeFileSync(path.join(DOCS_ASSETS, 'landing.css'), landingCssMin.code, 'utf
 const cwsUtmSource = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'cws-utm.js'), 'utf8');
 const cwsUtmMin = await esbuildTransform(cwsUtmSource, { loader: 'js', minify: true });
 fs.writeFileSync(path.join(DOCS_ASSETS, 'cws-utm.js'), cwsUtmMin.code, 'utf8');
+
+// Bundle full-width extension Studio as code-split ES modules BEFORE hashing and HTML generation
+// so every ?v=<hash> query param matches the exact built asset content.
+const docsChunksDir = path.join(DOCS_ASSETS, 'chunks');
+if (fs.existsSync(docsChunksDir)) {
+  fs.rmSync(docsChunksDir, { recursive: true, force: true });
+}
+for (const entry of fs.readdirSync(DOCS_ASSETS)) {
+  if (entry.endsWith('.map')) {
+    fs.unlinkSync(path.join(DOCS_ASSETS, entry));
+  }
+}
+
+await viteBuild({
+  root: ROOT,
+  base: './',
+  publicDir: false,
+  resolve: {
+    dedupe: ['marked'],
+    alias: {
+      marked: path.join(ROOT, 'node_modules', 'marked'),
+    },
+  },
+  build: {
+    target: 'es2022',
+    outDir: DOCS_ASSETS,
+    emptyOutDir: false,
+    minify: 'esbuild',
+    sourcemap: true,
+    cssCodeSplit: false,
+    rollupOptions: {
+      input: {
+        'studio-web': path.join(ROOT, 'src', 'web-studio-entry.ts'),
+      },
+      output: {
+        format: 'es',
+        entryFileNames: 'studio-web.js',
+        chunkFileNames: 'chunks/[name]-[hash].js',
+        assetFileNames: (assetInfo) => {
+          const names = assetInfo.names || (assetInfo.name ? [assetInfo.name] : []);
+          if (names.some((n) => n.endsWith('.css'))) {
+            return 'studio-web.css';
+          }
+          return 'chunks/[name]-[hash][extname]';
+        },
+      },
+    },
+  },
+});
+
+const ASSET_HASH_MAP = new Map();
+function computeAssetVer(relFromAssets) {
+  if (!ASSET_HASH_MAP.has(relFromAssets)) {
+    ASSET_HASH_MAP.set(relFromAssets, getAssetHash(relFromAssets));
+  }
+  return ASSET_HASH_MAP.get(relFromAssets);
+}
+
+const WEB_PAGES_CSS_VER = computeAssetVer('web-pages.css');
+const CWS_UTM_JS_VER = computeAssetVer('cws-utm.js');
+const STUDIO_WEB_JS_VER = computeAssetVer('studio-web.js');
+
+// Keep ES module identity consistent with docs/index.html (<script src="./assets/studio-web.js?v=...">)
+// so dynamically imported chunks never load and execute a second copy of studio-web.js.
+if (fs.existsSync(docsChunksDir)) {
+  const versionedRef = `../studio-web.js?v=${STUDIO_WEB_JS_VER}`;
+  for (const file of fs.readdirSync(docsChunksDir)) {
+    if (!file.endsWith('.js')) continue;
+    const fullPath = path.join(docsChunksDir, file);
+    const src = fs.readFileSync(fullPath, 'utf8');
+    const updated = src
+      .replaceAll('"../studio-web.js"', `"${versionedRef}"`)
+      .replaceAll("'../studio-web.js'", `'${versionedRef}'`);
+    if (updated !== src) {
+      fs.writeFileSync(fullPath, updated, 'utf8');
+    }
+  }
+}
+
+// Keep ?v=<content-hash> synchronized inside static hand-authored HTML files without touching inline scripts.
+function syncAssetVersionsInStaticHtml(relFile) {
+  const fullPath = path.join(DOCS, relFile);
+  if (!fs.existsSync(fullPath)) return;
+  const html = fs.readFileSync(fullPath, 'utf8');
+  // Split around <script>...</script> blocks so inline script text (CSP sha256) is never touched.
+  const parts = html.split(/(<script\b[^>]*>[\s\S]*?<\/script>)/gi);
+  const updated = parts
+    .map((part, idx) => {
+      if (idx % 2 === 1) {
+        // Only update src="...assets/...?v=..." on external <script src="..."> opening tag.
+        return part.replace(
+          /(<script\b[^>]*\bsrc="[^"]*?assets\/([^"?#\s,]+))\?v=[a-zA-Z0-9_-]+/i,
+          (full, prefix, relAsset) => {
+            const target = path.join(DOCS_ASSETS, relAsset);
+            if (!fs.existsSync(target)) return full;
+            return `${prefix}?v=${computeAssetVer(relAsset)}`;
+          }
+        );
+      }
+      return part.replace(
+        /(assets\/([^"?#\s,]+))\?v=[a-zA-Z0-9_-]+/g,
+        (full, prefix, relAsset) => {
+          const target = path.join(DOCS_ASSETS, relAsset);
+          if (!fs.existsSync(target)) return full;
+          return `${prefix}?v=${computeAssetVer(relAsset)}`;
+        }
+      );
+    })
+    .join('');
+  if (updated !== html) {
+    fs.writeFileSync(fullPath, updated, 'utf8');
+  }
+}
+
+for (const staticHtml of ['index.html', 'privacy.html', 'support.html', 'uninstall.html']) {
+  syncAssetVersionsInStaticHtml(staticHtml);
+}
 
 // Ensure docs/assets/img/ exists (11 unique Before -> After visuals generated by scripts/generate-guide-visuals.mjs)
 
@@ -754,6 +937,11 @@ const LANDING_PAGES = [
     desc: 'Export Markdown and DeepSeek, ChatGPT, or Mistral answers to Word (.docx) locally with editable equations, clean tables, and custom margins.',
     h1: 'Markdown to Word (.docx) with editable equations',
     answer: 'Create real Microsoft Word (.docx) files completely locally in your browser. Supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations. Complex formulas (such as matrices or cases) are kept as source text with a warning. Tables automatically match your paper format, orientation, and margins.',
+    crossLink: {
+      label: 'Working with bracket LaTeX math from DeepSeek, Kimi, or Qwen?',
+      href: '../deepseek-kimi-to-word.html',
+      text: 'Export DeepSeek and Kimi answers to Word →',
+    },
     images: [
       ['guide-markdown-to-word.png', 'Before and after: Markdown math converted into editable Microsoft Word equations', 'Click and edit formulas in desktop Word'],
     ],
@@ -1196,7 +1384,8 @@ const LANDING_PAGES = [
         ],
         links: [
           { label: 'Inspect public benchmark fixtures (GitHub)', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
-          { label: 'Try in Live Studio (Word demo) →', href: '/?demo=word#live-studio' },
+          { label: 'Export DeepSeek and Kimi answers to Word →', href: '../deepseek-kimi-to-word.html' },
+          { label: 'Try this benchmark in Live Studio →', href: '/?demo=word-benchmark#live-studio' },
         ],
       },
       {
@@ -1293,7 +1482,7 @@ const LANDING_PAGES = [
         ],
         links: [
           { label: 'View markdown-ai-export-benchmarks on GitHub', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
-          { label: 'Open Live Studio →', href: '/?demo=word#live-studio' },
+          { label: 'Try this benchmark in Live Studio →', href: '/?demo=word-benchmark#live-studio' },
         ],
       },
       {
@@ -1399,8 +1588,8 @@ const LANDING_PAGES = [
           mobileCards: true,
           head: ['Surface', 'Analytics / cookies', 'Local storage / external links'],
           rows: [
-            ['Chrome extension (v1.0.2)', 'Zero analytics, zero telemetry, zero cookies', 'chrome.storage.local stores UI theme, font, zoom, draft, and optional offline key'],
-            ['markdowntodocs.com (static site)', 'Zero Google Analytics (GA4), zero tracking scripts, zero cookies (CSP connect-src \'self\')', 'localStorage holds theme/draft; cws-utm.js stores incoming UTM only in tab-scoped sessionStorage (no network calls)'],
+            ['Chrome extension (v1.0.2)', 'Zero analytics, zero telemetry, zero cookies', 'chrome.storage.local stores UI theme, font, zoom, draft, temporary draftBackup for Undo (removable via Delete draft & backup), and optional offline key'],
+            ['markdowntodocs.com (static site)', 'Zero Google Analytics (GA4), zero tracking scripts, zero cookies (CSP connect-src \'self\')', 'localStorage holds theme/draft (plus temporary draftBackup after Clear until Delete draft & backup); cws-utm.js stores incoming UTM only in tab-scoped sessionStorage (no network calls)'],
             ['Homepage walkthrough video', 'Zero third-party cookies until Play is clicked', 'Uses youtube-nocookie.com facade loaded only on explicit user click'],
             ['Optional feedback forms', 'External Google Forms linked only when user clicks', 'Never attaches document text, filenames, or paths automatically'],
             ['Chrome Web Store listing', 'Aggregated views/installs collected by Google on the store side', 'Subject to Google\'s platform privacy policy — never accessed by the app'],
@@ -1440,7 +1629,7 @@ const LANDING_PAGES = [
       ],
     },
     faq: [
-      ['What data is stored locally by the extension or website?', 'Only your UI preferences (Light/Dark/System theme, selected font and size, zoom level), your current editor draft, dismissed helper banners, and an optional locally stored PRO activation key. No document history is sent to any server.'],
+      ['What data is stored locally by the extension or website?', 'Only your UI preferences (Light/Dark/System theme, selected font and size, zoom level), your current editor draft, a temporary local draftBackup created when clicking Clear for Undo (removable anytime via More → Delete draft & backup), dismissed helper banners, and an optional locally stored PRO activation key. No document history is sent to any server.'],
       ['Is there any cloud backend that receives document text?', 'No. All Markdown parsing, HTML sanitization, KaTeX math rendering, Mermaid diagram generation, DOCX packaging, and CSV export execute strictly in browser memory with zero upload endpoints.'],
       ['Does it work offline after loading or installing the extension?', 'Yes. Because marked, DOMPurify, KaTeX, Mermaid, and fflate are bundled directly inside the app with zero external CDNs, local formatting and exports work without an internet connection.'],
       ['Can IT teams verify network traffic and permissions before rollout?', 'Yes. Open DevTools → Network while testing a sample file to confirm zero outbound document requests, and review manifest.json to confirm only the "storage" permission is declared.'],
@@ -1490,17 +1679,26 @@ function renderPage(p, isNestedDir) {
         ${renderChromeCta(true, `guide_${utmSlug}_header`)}
       </div>`;
 
+  const pageLastmod = getPageLastmod(url, p.lastmod);
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        name: pageTitle,
+        url,
+        description: p.desc,
+        dateModified: pageLastmod,
+        publisher: org,
+      },
       {
         '@type': 'SoftwareApplication',
         name: PRODUCT_NAME,
         url: `${BASE}/`,
         operatingSystem: 'Web, Chrome, Windows, macOS, Linux, ChromeOS',
         applicationCategory: 'ProductivityApplication',
+        softwareVersion: '1.0.2',
         description: p.desc,
-        dateModified: TODAY,
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -1537,8 +1735,8 @@ function renderPage(p, isNestedDir) {
             ([file, alt, caption]) => {
               const lightFile = file.replace(/\.png$/, '-light.png');
               return `<figure class="visual-shot-card">
-          <img class="guide-img-light" src="${prefix}assets/img/${lightFile}?v=${ASSET_VER}" width="1200" height="750" loading="lazy" alt="${escAttr(alt)}" />
-          <img class="guide-img-dark" src="${prefix}assets/img/${file}?v=${ASSET_VER}" width="1200" height="750" loading="lazy" alt="${escAttr(alt)}" />
+          <img class="guide-img-light" src="${prefix}assets/img/${lightFile}?v=${computeAssetVer(`img/${lightFile}`)}" width="1200" height="750" loading="lazy" alt="${escAttr(alt)}" />
+          <img class="guide-img-dark" src="${prefix}assets/img/${file}?v=${computeAssetVer(`img/${file}`)}" width="1200" height="750" loading="lazy" alt="${escAttr(alt)}" />
           <figcaption>${esc(caption)}</figcaption>
         </figure>`;
             }
@@ -1565,7 +1763,7 @@ function renderPage(p, isNestedDir) {
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="${prefix}assets/web-pages.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="${prefix}assets/web-pages.css?v=${WEB_PAGES_CSS_VER}" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -1587,7 +1785,7 @@ function renderPage(p, isNestedDir) {
       ${nav}
     </header>
   </div>
-  <div class="wrap">
+  <main class="wrap">
     <section class="page-hero">
       <h1>${p.h1}</h1>
       <p style="margin-bottom: 0;">${esc(p.answer)}</p>
@@ -1699,12 +1897,12 @@ function renderPage(p, isNestedDir) {
       </div>
     </section>
 
-  </div>
+  </main>
   ${renderSiteFooter(prefix, `guide_${utmSlug}_footer`)}
   <script>
     ${THREE_STATE_THEME_SCRIPT}
   </script>
-  <script src="${prefix}assets/cws-utm.js?v=${ASSET_VER}" defer></script>
+  <script src="${prefix}assets/cws-utm.js?v=${CWS_UTM_JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -1729,7 +1927,7 @@ function render404Page() {
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/assets/web-pages.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="/assets/web-pages.css?v=${WEB_PAGES_CSS_VER}" />
 </head>
 <body>
   <div class="web-header-wrap">
@@ -1764,7 +1962,7 @@ function render404Page() {
     </header>
   </div>
 
-  <div class="wrap">
+  <main class="wrap">
     <section class="surface-card not-found-card">
       <span class="not-found-code">ERROR 404</span>
       <h1 style="margin: 0 0 12px;">We could not find that page</h1>
@@ -1796,13 +1994,13 @@ function render404Page() {
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   ${renderSiteFooter('/', '404_footer')}
   <script>
     ${THREE_STATE_THEME_SCRIPT}
   </script>
-  <script src="/assets/cws-utm.js?v=${ASSET_VER}" defer></script>
+  <script src="/assets/cws-utm.js?v=${CWS_UTM_JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -2020,9 +2218,19 @@ function renderLocalizedHubPage(page) {
     )
     .join('\n        ');
 
+  const hubLastmod = getPageLastmod(url, page.lastmod);
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        name: page.seoTitle,
+        url,
+        inLanguage: page.lang,
+        description: page.desc,
+        dateModified: hubLastmod,
+        publisher: org,
+      },
       {
         '@type': 'SoftwareApplication',
         name: PRODUCT_NAME,
@@ -2030,8 +2238,8 @@ function renderLocalizedHubPage(page) {
         inLanguage: page.lang,
         operatingSystem: 'Web, Chrome, Windows, macOS, Linux, ChromeOS',
         applicationCategory: 'ProductivityApplication',
+        softwareVersion: '1.0.2',
         description: page.desc,
-        dateModified: TODAY,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         publisher: org,
       },
@@ -2076,7 +2284,7 @@ function renderLocalizedHubPage(page) {
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../assets/web-pages.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="../assets/web-pages.css?v=${WEB_PAGES_CSS_VER}" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -2111,7 +2319,7 @@ function renderLocalizedHubPage(page) {
     </header>
   </div>
 
-  <div class="wrap">
+  <main class="wrap">
     <section class="page-hero">
       <h1>${esc(page.h1)}</h1>
       <p style="margin-bottom: 16px;">${esc(page.answer)}</p>
@@ -2183,13 +2391,13 @@ function renderLocalizedHubPage(page) {
         </a>
       </div>
     </section>
-  </div>
+  </main>
 
-  ${renderSiteFooter('../', footerCampaign, false)}
+  ${renderSiteFooter('../', footerCampaign, false, page.lang)}
   <script>
     ${THREE_STATE_THEME_SCRIPT}
   </script>
-  <script src="../assets/cws-utm.js?v=${ASSET_VER}" defer></script>
+  <script src="../assets/cws-utm.js?v=${CWS_UTM_JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -2215,12 +2423,21 @@ fs.writeFileSync(path.join(DOCS, 'CNAME'), 'markdowntodocs.com\n', 'utf8');
 
 // --- machine-readable files (Sitemap, Robots, llms.txt & llms-full.txt) ---
 const sitemapUrls = [
-  { loc: `${BASE}/`, prio: '1.0', lastmod: TODAY },
-  ...LANDING_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.9', lastmod: p.lastmod || TODAY })),
-  ...ROOT_PAGES.map((p) => ({ loc: `${BASE}/${p.slug}`, prio: '0.9', lastmod: p.lastmod || TODAY })),
-  ...LOCALIZED_HUB_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.8', lastmod: p.lastmod || TODAY })),
-  { loc: `${BASE}/support.html`, prio: '0.6', lastmod: TODAY },
-  { loc: `${BASE}/privacy.html`, prio: '0.5', lastmod: TODAY },
+  { loc: `${BASE}/`, prio: '1.0', lastmod: getPageLastmod(`${BASE}/`) },
+  ...LANDING_PAGES.map((p) => {
+    const loc = `${BASE}/${p.path}`;
+    return { loc, prio: '0.9', lastmod: getPageLastmod(loc, p.lastmod) };
+  }),
+  ...ROOT_PAGES.map((p) => {
+    const loc = `${BASE}/${p.slug}`;
+    return { loc, prio: '0.9', lastmod: getPageLastmod(loc, p.lastmod) };
+  }),
+  ...LOCALIZED_HUB_PAGES.map((p) => {
+    const loc = `${BASE}/${p.path}`;
+    return { loc, prio: '0.8', lastmod: getPageLastmod(loc, p.lastmod) };
+  }),
+  { loc: `${BASE}/support.html`, prio: '0.6', lastmod: getPageLastmod(`${BASE}/support.html`) },
+  { loc: `${BASE}/privacy.html`, prio: '0.5', lastmod: getPageLastmod(`${BASE}/privacy.html`) },
 ];
 
 fs.writeFileSync(
@@ -2253,10 +2470,10 @@ const caps = [
   'Excel, Google Sheets & Rich Text / HTML: 1-click Copy for Sheets / Excel or Excel & Sheets CSV download (keeps Cyrillic & accents), clean light-background paste for Gmail, Notion, Confluence, and Slack, plus sanitized semantic HTML.',
   'Batch multi-file .md merge: Combine multiple .md or .txt files into one document with custom ordering, optional filename headings, horizontal dividers, page breaks, and Word headers/footers.',
   "Plans & Early Access: Core workflows (viewer, Paste AI, Google Docs paste, Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard 2x PNG & vector SVG with Pan & Zoom, Excel/Sheets copy & CSV) are Free Forever ($0). PRO features (Word .docx with editable supported equations, Batch Merge, Single-Page Continuous PDF & headers/footers, Quick Styles, Document Accent, High-res 3x PNG) are free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.",
-  `Publisher & Support: Published by PageRow (${BASE}/) · Updated ${TODAY} · Support email: ${SUPPORT_EMAIL} · Support Form: ${SUPPORT_FORM_URL} · Uninstall Feedback Form: ${UNINSTALL_FORM_URL}.`,
+  `Publisher & Support: Published by PageRow (${BASE}/) · Updated ${SITE_UPDATED_DATE} · Support email: ${SUPPORT_EMAIL} · Support Form: ${SUPPORT_FORM_URL} · Uninstall Feedback Form: ${UNINSTALL_FORM_URL}.`,
 ];
 
-const llmsHead = `# ${PRODUCT_NAME}\n\n> ${BASE}/ — Processed locally in your browser. Your text is never uploaded. Markdown viewer, editor, AI chat cleaner, and document converter published by PageRow. Supports 14+ AI platforms, 10 office fonts, 10–24 pt (10 sizes), and local .md files. Updated ${TODAY}. Support: ${SUPPORT_EMAIL}.\n\n`;
+const llmsHead = `# ${PRODUCT_NAME}\n\n> ${BASE}/ — Processed locally in your browser. Your text is never uploaded. Markdown viewer, editor, AI chat cleaner, and document converter published by PageRow. Supports 14+ AI platforms, 10 office fonts, 10–24 pt (10 sizes), and local .md files. Updated ${SITE_UPDATED_DATE}. Support: ${SUPPORT_EMAIL}.\n\n`;
 
 fs.writeFileSync(
   path.join(DOCS, 'llms.txt'),
@@ -2269,73 +2486,8 @@ fs.writeFileSync(
   `${llmsHead}## Core Capabilities & Verified Permissions\n${caps.map((c) => `- ${c}`).join('\n')}\n\n## Privacy, Security & Architecture\nAll Markdown parsing, HTML safety cleanup, math rendering, Mermaid diagramming, and Word/CSV file building run locally inside browser memory using bundled libraries with zero external CDNs, zero remote scripts, and zero analytics or tracking in v1.0. Extension manifest permissions are strictly ["storage"], with content scripts limited to file:///*.{md,markdown,mdown,mkd} (opt-in "Allow access to file URLs") and https://raw.githubusercontent.com/*.\n\n## Supported AI Platforms & Notation\n- AI assistants (14+): ChatGPT, Claude, Mistral Le Chat, DeepSeek, Gemini, Perplexity, Qwen, Kimi, DeepL Write, Microsoft Copilot, Grok, Cursor, NotebookLM, Doubao\n- Typography: 10 office fonts, 10–24 pt (10 sizes)\n- Paper sizes: A4, Letter, Legal, A3, A5 (Portrait or Landscape)\n- Math delimiters: $...$, $$...$$, \\(...\\), \\[...\\]\n- Tables: GFM pipe tables and pasted Gemini / Excel tab-separated tables\n- Diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie charts\n\n## Plans: Free Forever vs. PRO · Early Access\n- Free Forever ($0): Markdown viewer & split editor, opt-in local .md auto-open, Paste AI cleanup, Copy for Google Docs (Standard 2x formulas & tables that fit the page), Multi-Page PDF, 10 office fonts, 10–24 pt (10 sizes), Mermaid Standard (2x) PNG & vector SVG (with Pan & Zoom), Excel/Sheets copy & CSV (keeps Cyrillic & accents).\n- PRO · Early Access (PRO is free for everyone during Early Access. No card, no sign-up. We'll announce pricing at least 14 days ahead.): Word (.docx) export with editable supported equations (complex formulas kept as source text with a warning), Batch Multi-File .md Merge, Single-Page Continuous PDF & running headers/footers, Quick Styles, Document Accent colors, and High-res (3x) PNG export.\n\n${[...LANDING_PAGES, ...ROOT_PAGES].map(
     (p) =>
       `## ${p.title}\nURL: ${BASE}/${p.path || p.slug}\nSummary: ${p.answer}\n\nSteps:\n${p.steps.map(([n, s], i) => `${i + 1}. ${n}: ${s}`).join('\n')}\n\nFAQ:\n${p.faq.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n')}\n`
-  ).join('\n')}\n## Multilingual Hubs (RU / DE / JA)\n- Russian (RU): ${BASE}/ru/ — Перенос ответов ChatGPT / DeepSeek и файлов .md в Google Docs, редактируемый Word (.docx) и чистый A4 PDF локально.\n- German (DE): ${BASE}/de/ — Lokale .md-Dateien in Chrome öffnen, Word (.docx) mit bearbeitbaren Formeln und sauberes A4-PDF ohne Cloud-Upload.\n- Japanese (JA): ${BASE}/ja/ — 表が切れないA4 PDF・編集可能な数式付きWord（.docx）・Google Docsへブラウザ内でローカル変換。\n\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Voluntary Feedback Forms (No Document Text Sent)\n- Support / Feedback: ${SUPPORT_FORM_URL}\n- Uninstall Feedback: ${UNINSTALL_FORM_URL}\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Updated: ${TODAY}\n- Support Email: ${SUPPORT_EMAIL}\n`,
+  ).join('\n')}\n## Multilingual Hubs (RU / DE / JA)\n- Russian (RU): ${BASE}/ru/ — Перенос ответов ChatGPT / DeepSeek и файлов .md в Google Docs, редактируемый Word (.docx) и чистый A4 PDF локально.\n- German (DE): ${BASE}/de/ — Lokale .md-Dateien in Chrome öffnen, Word (.docx) mit bearbeitbaren Formeln und sauberes A4-PDF ohne Cloud-Upload.\n- Japanese (JA): ${BASE}/ja/ — 表が切れないA4 PDF・編集可能な数式付きWord（.docx）・Google Docsへブラウザ内でローカル変換。\n\n## Setup for Local .md Auto-Open\nOpen chrome://extensions, click Details on Markdown Viewer, Editor & Converter to Google Docs, Word & PDF, and enable Allow access to file URLs.\n\n## Voluntary Feedback Forms (No Document Text Sent)\n- Support / Feedback: ${SUPPORT_FORM_URL}\n- Uninstall Feedback: ${UNINSTALL_FORM_URL}\n\n## Links & Contact\n${ALL_HUB_LINKS.map(([n, u]) => `- ${n}: ${u}`).join('\n')}\n- Publisher: PageRow\n- Updated: ${SITE_UPDATED_DATE}\n- Support Email: ${SUPPORT_EMAIL}\n`,
   'utf8'
 );
 
-// Bundle full-width extension Studio as code-split ES modules into docs/assets/studio-web.js + chunks/ + studio-web.css
-const docsChunksDir = path.join(DOCS_ASSETS, 'chunks');
-if (fs.existsSync(docsChunksDir)) {
-  fs.rmSync(docsChunksDir, { recursive: true, force: true });
-}
-for (const entry of fs.readdirSync(DOCS_ASSETS)) {
-  if (entry.endsWith('.map')) {
-    fs.unlinkSync(path.join(DOCS_ASSETS, entry));
-  }
-}
-
-await viteBuild({
-  root: ROOT,
-  base: './',
-  publicDir: false,
-  resolve: {
-    dedupe: ['marked'],
-    alias: {
-      marked: path.join(ROOT, 'node_modules', 'marked'),
-    },
-  },
-  build: {
-    target: 'es2022',
-    outDir: DOCS_ASSETS,
-    emptyOutDir: false,
-    minify: 'esbuild',
-    sourcemap: true,
-    cssCodeSplit: false,
-    rollupOptions: {
-      input: {
-        'studio-web': path.join(ROOT, 'src', 'web-studio-entry.ts'),
-      },
-      output: {
-        format: 'es',
-        entryFileNames: 'studio-web.js',
-        chunkFileNames: 'chunks/[name]-[hash].js',
-        assetFileNames: (assetInfo) => {
-          const names = assetInfo.names || (assetInfo.name ? [assetInfo.name] : []);
-          if (names.some((n) => n.endsWith('.css'))) {
-            return 'studio-web.css';
-          }
-          return 'chunks/[name]-[hash][extname]';
-        },
-      },
-    },
-  },
-});
-
-// Keep ES module identity consistent with docs/index.html (<script src="./assets/studio-web.js?v=...">)
-// so dynamically imported chunks never load and execute a second copy of studio-web.js.
-if (fs.existsSync(docsChunksDir)) {
-  const versionedRef = `../studio-web.js?v=${ASSET_VER}`;
-  for (const file of fs.readdirSync(docsChunksDir)) {
-    if (!file.endsWith('.js')) continue;
-    const fullPath = path.join(docsChunksDir, file);
-    const src = fs.readFileSync(fullPath, 'utf8');
-    const updated = src
-      .replaceAll('"../studio-web.js"', `"${versionedRef}"`)
-      .replaceAll("'../studio-web.js'", `'${versionedRef}'`);
-    if (updated !== src) {
-      fs.writeFileSync(fullPath, updated, 'utf8');
-    }
-  }
-}
-
-console.log('GEO pages (8 visual converters + 3 guides + 404.html) + docs/assets/img/ + apple-touch-icon.png + llms.txt + web Studio generated cleanly.');
+console.log(`GEO pages + docs/assets/img/ + llms.txt + web Studio generated cleanly (web-pages.css?v=${WEB_PAGES_CSS_VER}, studio-web.js?v=${STUDIO_WEB_JS_VER}).`);

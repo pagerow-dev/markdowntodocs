@@ -14,7 +14,7 @@ async function openOrFocusStudio(query = ''): Promise<void> {
   if (!query && tabs.length > 0 && tabs[0].id !== undefined) {
     await chrome.tabs.update(tabs[0].id, { active: true });
     if (tabs[0].windowId !== undefined) {
-      await chrome.windows.update(tabs[0].windowId, { focused: true });
+      await chrome.windows?.update?.(tabs[0].windowId, { focused: true });
     }
     return;
   }
@@ -38,7 +38,14 @@ chrome.action.onClicked.addListener(() => {
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message && message.type === 'OPEN_IN_STUDIO') {
-    void openOrFocusStudio('?source=viewer').then(() => sendResponse({ ok: true }));
+    const handoffId =
+      typeof message.handoffId === 'string' && message.handoffId.trim()
+        ? message.handoffId.trim()
+        : '';
+    const query = handoffId
+      ? `?source=viewer&handoff=${encodeURIComponent(handoffId)}`
+      : '?source=viewer';
+    void openOrFocusStudio(query).then(() => sendResponse({ ok: true }));
     return true;
   }
   return false;

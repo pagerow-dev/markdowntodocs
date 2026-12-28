@@ -97,7 +97,7 @@ describe('B2B EN pages, Step 0 audit fixes, sitemap & internal links', () => {
       expect(html.match(/<h1\b/gi)?.length).toBe(1);
       expect(html).toContain('property="og:title"');
       expect(html).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html).toContain('../assets/cws-utm.js?v=20261227a');
+      expect(html).toMatch(/\.\.\/assets\/cws-utm\.js\?v=[0-9a-f]{8}/);
       expect(html).toContain('cws-desktop-only');
 
       const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
