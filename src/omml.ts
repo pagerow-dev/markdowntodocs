@@ -122,7 +122,13 @@ export type MathNode =
   | { type: 'sub'; base: MathNode; sub: MathNode }
   | { type: 'subsup'; base: MathNode; sub: MathNode; sup: MathNode }
   | { type: 'accent'; accent: AccentKind; base: MathNode }
-  | { type: 'matrix'; delim: MatrixDelim; rows: MathNode[][] };
+  | {
+      type: 'matrix';
+      delim: MatrixDelim;
+      endDelim?: string;
+      align?: 'left' | 'center';
+      rows: MathNode[][];
+    };
 
 const UPRIGHT_OPERATORS = new Set([
   '\\det', '\\sin', '\\cos', '\\tan', '\\cot', '\\sec', '\\csc',
@@ -142,16 +148,21 @@ const ACCENT_MAP: Record<string, AccentKind> = {
   '\\ddot': 'ddot',
 };
 
-const MATRIX_DELIM_MAP: Record<string, MatrixDelim> = {
-  pmatrix: '(',
-  bmatrix: '[',
-  Bmatrix: '{',
-  vmatrix: '|',
-  Vmatrix: '||',
-  matrix: '',
-  smallmatrix: '',
-  cases: '{',
+const MATRIX_ENV_SPEC: Record<
+  string,
+  { delim: MatrixDelim; endDelim: string; align: 'left' | 'center' }
+> = {
+  pmatrix: { delim: '(', endDelim: ')', align: 'center' },
+  bmatrix: { delim: '[', endDelim: ']', align: 'center' },
+  Bmatrix: { delim: '{', endDelim: '}', align: 'center' },
+  vmatrix: { delim: '|', endDelim: '|', align: 'center' },
+  Vmatrix: { delim: '||', endDelim: '||', align: 'center' },
+  matrix: { delim: '', endDelim: '', align: 'center' },
+  smallmatrix: { delim: '', endDelim: '', align: 'center' },
+  cases: { delim: '{', endDelim: '', align: 'left' },
 };
+
+export const SUPPORTED_WORD_MATRIX_ENVS = new Set(Object.keys(MATRIX_ENV_SPEC));
 
 function escXml(str: string): string {
   return str
@@ -330,8 +341,8 @@ class LatexParser {
   }
 
   private parseMatrixEnvironment(envName: string): MathNode | null {
-    const delim = MATRIX_DELIM_MAP[envName];
-    if (delim === undefined) {
+    const spec = MATRIX_ENV_SPEC[envName];
+    if (!spec) {
       return null;
     }
     const endMarker = `\\end{${envName}}`;
@@ -349,7 +360,13 @@ class LatexParser {
     if (rows.length === 0) {
       return { type: 'run', text: '' };
     }
-    return { type: 'matrix', delim, rows };
+    return {
+      type: 'matrix',
+      delim: spec.delim,
+      endDelim: spec.endDelim,
+      align: spec.align,
+      rows,
+    };
   }
 
   private parseAtomWithScripts(): MathNode | null {
@@ -424,8 +441,50 @@ function nodeToOmml(node: MathNode): string {
       return `<m:acc><m:accPr><m:chr m:val="${chrMap[node.accent]}"/></m:accPr><m:e>${nodeToOmml(node.base)}</m:e></m:acc>`;
     }
     case 'matrix': {
-      const fallback = nodeToHtmlAndPlain(node).plain;
-      return `<m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/></w:rPr><m:t xml:space="preserve">${escXml(fallback)}</m:t></m:r>`;
+      const colCount = Math.max(1, ...node.rows.map((r) => r.length));
+      const align = node.align ?? 'center';
+      const rowsXml = node.rows
+        .map((row) => {
+          const cells: string[] = [];
+          for (let c = 0; c < colCount; c++) {
+            const cellXml = row[c] ? nodeToOmml(row[c]) : '';
+            cells.push(cellXml ? `<m:e>${cellXml}</m:e>` : '<m:e/>');
+          }
+          return `<m:mr>${cells.join('')}</m:mr>`;
+        })
+        .join('');
+      const mXml =
+        `<m:m>` +
+        `<m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="${colCount}"/><m:mcJc m:val="${align}"/></m:mcPr></m:mc></m:mcs></m:mPr>` +
+        rowsXml +
+        `</m:m>`;
+      if (!node.delim) {
+        return mXml;
+      }
+      const mapOmmlChr = (d: string): string => {
+        if (d === '||') return '&#x2016;';
+        return escXml(d);
+      };
+      const begChr = mapOmmlChr(node.delim);
+      const endChr =
+        node.endDelim !== undefined
+          ? mapOmmlChr(node.endDelim)
+          : mapOmmlChr(
+              node.delim === '('
+                ? ')'
+                : node.delim === '['
+                  ? ']'
+                  : node.delim === '{'
+                    ? '}'
+                    : node.delim
+            );
+      // ECMA-376 order inside <m:dPr>: begChr, endChr, grow
+      return (
+        `<m:d>` +
+        `<m:dPr><m:begChr m:val="${begChr}"/><m:endChr m:val="${endChr}"/><m:grow m:val="1"/></m:dPr>` +
+        `<m:e>${mXml}</m:e>` +
+        `</m:d>`
+      );
     }
   }
 }
@@ -562,13 +621,24 @@ export function isSimpleInlineFormula(tex: string): boolean {
   return true;
 }
 
-const UNSUPPORTED_WORD_EQ_RE =
-  /\\(?:begin|end)\s*\{[^}]+\}|\\(?:substack|binom|choose|overset|underset|stackrel|overbrace|underbrace|cancel)(?![A-Za-z])/;
+const UNSUPPORTED_WORD_MACRO_RE =
+  /\\(?:substack|binom|choose|overset|underset|stackrel|overbrace|underbrace|cancel)(?![A-Za-z])/;
 
 export function isUnsupportedWordEquation(tex: string): boolean {
   const trimmed = tex.trim();
   if (!trimmed) return false;
-  return UNSUPPORTED_WORD_EQ_RE.test(trimmed);
+  if (UNSUPPORTED_WORD_MACRO_RE.test(trimmed)) return true;
+
+  const beginMatches = [...trimmed.matchAll(/\\begin\s*\{([^}]+)\}/g)].map((m) => m[1].trim());
+  const endMatches = [...trimmed.matchAll(/\\end\s*\{([^}]+)\}/g)].map((m) => m[1].trim());
+  for (const env of beginMatches) {
+    if (!SUPPORTED_WORD_MATRIX_ENVS.has(env)) return true;
+  }
+  for (const env of endMatches) {
+    if (!SUPPORTED_WORD_MATRIX_ENVS.has(env)) return true;
+  }
+  if (beginMatches.length !== endMatches.length) return true;
+  return false;
 }
 
 export interface UnsupportedWordEquationsReport {

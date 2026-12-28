@@ -24,6 +24,7 @@ import {
   matrixToTsv,
 } from '../src/lib/tableExport';
 import { sanitizeMermaidSvg } from '../src/lib/mediaExport';
+import { isUnsupportedWordEquation, latexToOmml } from '../src/omml';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -384,5 +385,123 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
     expect(matchesAny('file:///Users/demo/notes.md')).toBe(true);
     expect(matchesAny('https://raw.githubusercontent.com/org/repo/main/package.json')).toBe(false);
     expect(matchesAny('https://raw.githubusercontent.com/org/repo/main/app.py')).toBe(false);
+  });
+
+  it('v1.0.3: generates valid ECMA-376 OMML matrices/cases and localizes /ru/, /de/, /ja/ shells with header switcher', () => {
+    const pmat = latexToOmml('A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}\\qquad \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}', true);
+    expect(pmat).toContain('<m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/><m:grow m:val="1"/></m:dPr><m:e><m:m>');
+    expect(pmat).toContain('<m:mcPr><m:count m:val="2"/><m:mcJc m:val="center"/></m:mcPr>');
+    expect(pmat).toContain('<m:mcPr><m:count m:val="1"/><m:mcJc m:val="center"/></m:mcPr>');
+    expect(pmat).not.toContain('\\qquad');
+    expect(pmat).not.toContain('\\quad');
+
+    const bmat = latexToOmml('\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}', true);
+    expect(bmat).toContain('<m:begChr m:val="["/><m:endChr m:val="]"/>');
+
+    const Bmat = latexToOmml('\\begin{Bmatrix} a & b \\end{Bmatrix}', true);
+    expect(Bmat).toContain('<m:begChr m:val="{"/><m:endChr m:val="}"/>');
+
+    const vmat = latexToOmml('\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}', true);
+    expect(vmat).toContain('<m:begChr m:val="|"/><m:endChr m:val="|"/>');
+
+    const Vmat = latexToOmml('\\begin{Vmatrix} x \\end{Vmatrix}', true);
+    expect(Vmat).toContain('<m:begChr m:val="&#x2016;"/><m:endChr m:val="&#x2016;"/>');
+
+    const plainMat = latexToOmml('\\begin{matrix} 1 & 2 \\\\ 3 & 4 \\end{matrix}', true);
+    expect(plainMat).not.toContain('<m:d>');
+    expect(plainMat).toContain('<m:m>');
+
+    const casesXml = latexToOmml('\\begin{cases} x & x > 0 \\\\ 0 & x \\le 0 \\end{cases}', true);
+    expect(casesXml).toContain('<m:begChr m:val="{"/><m:endChr m:val=""/><m:grow m:val="1"/>');
+    expect(casesXml).toContain('<m:mcJc m:val="left"/>');
+
+    // align* and gather remain honest fallback warnings
+    expect(isUnsupportedWordEquation('\\begin{align*} a &= b \\end{align*}')).toBe(true);
+    expect(isUnsupportedWordEquation('\\begin{gather} a = b \\end{gather}')).toBe(true);
+
+    // Header switcher on /, /ru/, /de/, /ja/ and fully localized footers on /ru/, /de/, /ja/
+    const homeHtml = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
+    expect(homeHtml).toContain('class="lang-switcher lang-switcher--header"');
+
+    const expectedOrder = ['English (EN)', 'Deutsch (DE)', 'Русский (RU)', '日本語 (JA)'];
+    const assertLangOrder = (html: string, label: string) => {
+      const menus = [...html.matchAll(/<nav class="lang-switcher-menu"[\s\S]*?<\/nav>/g)];
+      expect(menus.length, `${label} has lang-switcher-menu`).toBeGreaterThan(0);
+      for (const m of menus) {
+        const positions = expectedOrder.map((name) => m[0].indexOf(name));
+        expect(positions.every((pos) => pos > -1), `${label} contains all 4 languages`).toBe(true);
+        expect(positions, `${label} order EN -> DE -> RU -> JA`).toEqual(
+          [...positions].sort((a, b) => a - b)
+        );
+      }
+    };
+
+    assertLangOrder(homeHtml, 'docs/index.html');
+    for (const staticFile of ['privacy.html', 'support.html', 'uninstall.html']) {
+      const sHtml = fs.readFileSync(path.join(ROOT, 'docs', staticFile), 'utf8');
+      assertLangOrder(sHtml, `docs/${staticFile}`);
+    }
+
+    const hubs = [
+      {
+        rel: 'ru/index.html',
+        theme: 'Система',
+        forTeams: 'Для команд и ИБ',
+        forbidden: 'CONVERTERS',
+        guidesLangNote: 'Подробные инструкции сейчас открываются на английском языке.',
+        footerLangNote: 'Гайды, поддержка и правовые страницы — на английском.',
+      },
+      {
+        rel: 'de/index.html',
+        theme: 'Hell',
+        forTeams: 'Für Teams &amp; Sicherheit',
+        forbidden: 'DIAGRAMS &amp; TABLES',
+        guidesLangNote: 'Ausführliche Anleitungen sind derzeit auf Englisch.',
+        footerLangNote: 'Anleitungen, Hilfe und Rechtliches sind auf Englisch.',
+      },
+      {
+        rel: 'ja/index.html',
+        theme: 'システム',
+        forTeams: 'チーム・セキュリティ向け',
+        forbidden: 'PRODUCT &amp; GUIDES',
+        guidesLangNote: '詳細ガイドは現在英語で提供しています。',
+        footerLangNote: 'ガイド・サポート・規約は英語で提供しています。',
+      },
+    ];
+    for (const h of hubs) {
+      const html = fs.readFileSync(path.join(ROOT, 'docs', h.rel), 'utf8');
+      assertLangOrder(html, h.rel);
+      expect(html, h.rel).toContain('class="lang-switcher lang-switcher--header"');
+      expect(html, `${h.rel} theme`).toContain(h.theme);
+      expect(html, `${h.rel} for-teams`).toContain('for-teams/');
+      expect(html, `${h.rel} for-teams label`).toContain(h.forTeams);
+      expect(html, `${h.rel} guides lang note`).toContain(h.guidesLangNote);
+      expect(html, `${h.rel} footer lang note`).toContain(h.footerLangNote);
+      expect(html, `${h.rel} no raw EN link strip`).not.toContain('aria-label="Language and primary navigation"');
+      expect(html, `${h.rel} no untranslated ${h.forbidden}`).not.toContain(h.forbidden);
+      expect(html, `${h.rel} no Get Chrome Extension`).not.toContain('Get Chrome Extension');
+      expect(html, `${h.rel} no Processed locally`).not.toContain('Processed locally in your browser');
+
+      // Zero visible (EN) suffixes in header nav, guides heading/cards, or footer links
+      const headerNav = html.match(/<nav class="nav header-nav"[\s\S]*?<\/nav>/)?.[0] || '';
+      const footerEl = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] || '';
+      const guidesSec = html.match(/<section class="section-block">\s*<h2>[\s\S]*?tools-grid[\s\S]*?<\/section>/)?.[0] || '';
+      expect(headerNav, `${h.rel} header nav no (EN)`).not.toContain('(EN)');
+      expect(guidesSec, `${h.rel} guides no (EN)`).not.toContain('(EN)');
+      expect(guidesSec, `${h.rel} guides no （英語 / EN）`).not.toContain('英語 / EN');
+      // Only language switcher keeps "English (EN)"; rest of footer must have zero "(EN)"
+      const footerWithoutSwitcher = footerEl.replace(/<details class="lang-switcher"[\s\S]*?<\/details>/g, '');
+      expect(footerWithoutSwitcher, `${h.rel} footer links no (EN)`).not.toContain('(EN)');
+
+      // Header right-hand button order matches homepage: [Chrome CTA] [Theme] [Language]
+      const headerActions = html.match(/<div class="header-actions">[\s\S]*?<\/header>/)?.[0] || '';
+      const chromeIdx = headerActions.indexOf('data-cws-cta="true"');
+      const themeIdx = headerActions.indexOf('id="theme-btn"');
+      const langIdx = headerActions.indexOf('class="lang-switcher lang-switcher--header"');
+      expect(chromeIdx, `${h.rel} chrome btn present`).toBeGreaterThan(-1);
+      expect(themeIdx, `${h.rel} theme btn present`).toBeGreaterThan(-1);
+      expect(langIdx, `${h.rel} lang btn present`).toBeGreaterThan(-1);
+      expect(chromeIdx < themeIdx && themeIdx < langIdx, `${h.rel} button order [Chrome][Theme][Lang]`).toBe(true);
+    }
   });
 });

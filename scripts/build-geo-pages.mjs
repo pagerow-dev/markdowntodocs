@@ -104,14 +104,171 @@ function renderOgMeta({ title, desc, url }) {
   <meta name="twitter:image" content="${OG_IMAGE_URL}" />`;
 }
 
-const THREE_STATE_THEME_SCRIPT = `(function(){
+const LOCALIZED_SHELL = {
+  en: {
+    brandSub: 'to Google Docs, Word & PDF',
+    langAria: 'Choose language',
+    langNavAria: 'Language',
+    navAria: 'Primary navigation',
+    theme: { system: 'System', light: 'Light', dark: 'Dark', titlePrefix: 'Theme: ', titleSuffix: ' (click to cycle System -> Light -> Dark)' },
+    footer: {
+      brandDesc: 'Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.',
+      chromeCta: 'Get Chrome Extension',
+      chromeTitle: 'Install from Chrome Web Store',
+      colConverters: 'Converters',
+      colDiagrams: 'Diagrams & Tables',
+      colProduct: 'Product & Guides',
+      colSupport: 'Support & Legal',
+      mdToDocs: 'Markdown to Google Docs',
+      mdToWord: 'Markdown to Word (.docx)',
+      mdToPdf: 'Markdown to PDF',
+      mdToRich: 'Markdown to Rich Text',
+      mdToHtml: 'Markdown to Clean HTML',
+      mmdPng: 'Mermaid to 2x PNG',
+      mmdSvg: 'Mermaid to Vector SVG',
+      tablesExcel: 'Tables to Excel & Sheets',
+      batchMerge: 'Batch Merge .md Files',
+      liveStudio: 'Live Studio',
+      howItWorks: 'How It Works',
+      localSetup: 'Local .md Auto-Open Setup',
+      forTeams: 'For Teams',
+      supportFaq: 'Support & FAQ',
+      supportCenter: 'Support Center',
+      sendFeedback: 'Send Feedback',
+      privacyPolicy: 'Privacy Policy',
+      publisher: 'Published by PageRow',
+      bottomNote: '© 2026 PageRow · markdowntodocs.com · Processed locally in your browser',
+    },
+  },
+  ru: {
+    brandSub: 'в Google Docs, Word и PDF',
+    langAria: 'Выбрать язык',
+    langNavAria: 'Язык',
+    navAria: 'Основная навигация',
+    theme: { system: 'Система', light: 'Светлая', dark: 'Тёмная', titlePrefix: 'Тема: ', titleSuffix: ' (нажмите для смены: Система → Светлая → Тёмная)' },
+    footer: {
+      brandDesc: 'Локальная студия Markdown и очистка ответов ИИ для Chrome и браузера. Ваш текст остаётся локально и никуда не загружается.',
+      chromeCta: 'Установить расширение Chrome',
+      chromeTitle: 'Установить из Chrome Web Store',
+      colConverters: 'Конвертеры',
+      colDiagrams: 'Схемы и таблицы',
+      colProduct: 'Продукт и гайды',
+      colSupport: 'Поддержка и право',
+      enLinkTitle: 'Открывается на английском языке',
+      footerLangNote: 'Гайды, поддержка и правовые страницы — на английском.',
+      mdToDocs: 'Markdown в Google Docs',
+      mdToWord: 'Markdown в Word (.docx)',
+      mdToPdf: 'Markdown в PDF',
+      mdToRich: 'Markdown в Rich Text',
+      mdToHtml: 'Markdown в чистый HTML',
+      mmdPng: 'Mermaid в 2x PNG',
+      mmdSvg: 'Mermaid в векторный SVG',
+      tablesExcel: 'Таблицы в Excel и Sheets',
+      batchMerge: 'Объединение файлов .md',
+      liveStudio: 'Live Studio',
+      howItWorks: 'Как это работает',
+      localSetup: 'Автооткрытие локальных .md',
+      forTeams: 'Для команд и ИБ',
+      supportFaq: 'Поддержка и FAQ',
+      supportCenter: 'Центр поддержки',
+      sendFeedback: 'Оставить отзыв',
+      privacyPolicy: 'Политика приватности',
+      publisher: 'Издатель: PageRow',
+      bottomNote: '© 2026 PageRow · markdowntodocs.com · Локальная обработка в браузере',
+    },
+  },
+  de: {
+    brandSub: 'für Google Docs, Word & PDF',
+    langAria: 'Sprache wählen',
+    langNavAria: 'Sprache',
+    navAria: 'Hauptnavigation',
+    theme: { system: 'System', light: 'Hell', dark: 'Dunkel', titlePrefix: 'Design: ', titleSuffix: ' (Klicken: System → Hell → Dunkel)' },
+    footer: {
+      brandDesc: 'Lokales Markdown-Studio und KI-Textbereinigung für Chrome und den Browser. Ihre Texte bleiben lokal und werden nie hochgeladen.',
+      chromeCta: 'Chrome-Erweiterung installieren',
+      chromeTitle: 'Im Chrome Web Store installieren',
+      colConverters: 'Konverter',
+      colDiagrams: 'Diagramme & Tabellen',
+      colProduct: 'Produkt & Guides',
+      colSupport: 'Hilfe & Rechtliches',
+      enLinkTitle: 'Öffnet auf Englisch',
+      footerLangNote: 'Anleitungen, Hilfe und Rechtliches sind auf Englisch.',
+      mdToDocs: 'Markdown zu Google Docs',
+      mdToWord: 'Markdown zu Word (.docx)',
+      mdToPdf: 'Markdown zu PDF',
+      mdToRich: 'Markdown zu Rich Text',
+      mdToHtml: 'Markdown zu sauberem HTML',
+      mmdPng: 'Mermaid zu 2x PNG',
+      mmdSvg: 'Mermaid zu Vektor-SVG',
+      tablesExcel: 'Tabellen zu Excel & Sheets',
+      batchMerge: 'Mehrere .md-Dateien verbinden',
+      liveStudio: 'Live Studio',
+      howItWorks: 'So funktioniert’s',
+      localSetup: 'Lokale .md-Dateien öffnen',
+      forTeams: 'Für Teams & Sicherheit',
+      supportFaq: 'Hilfe & FAQ',
+      supportCenter: 'Hilfe-Center',
+      sendFeedback: 'Feedback senden',
+      privacyPolicy: 'Datenschutz',
+      publisher: 'Herausgeber: PageRow',
+      bottomNote: '© 2026 PageRow · markdowntodocs.com · Lokal im Browser verarbeitet',
+    },
+  },
+  ja: {
+    brandSub: 'Google Docs・Word・PDF変換',
+    langAria: '言語を選択',
+    langNavAria: '言語',
+    navAria: 'メインナビゲーション',
+    theme: { system: 'システム', light: 'ライト', dark: 'ダーク', titlePrefix: 'テーマ: ', titleSuffix: '（クリックで切替: システム → ライト → ダーク）' },
+    footer: {
+      brandDesc: 'Chromeおよびブラウザ向けのローカルMarkdownスタジオ＆AI回答クリーナー。テキストは外部にアップロードされません。',
+      chromeCta: 'Chrome拡張機能を追加',
+      chromeTitle: 'Chromeウェブストアから追加',
+      colConverters: '変換ツール',
+      colDiagrams: '図表・テーブル',
+      colProduct: '製品・ガイド',
+      colSupport: 'サポート・規約',
+      enLinkTitle: '英語ページが開きます',
+      footerLangNote: 'ガイド・サポート・規約は英語で提供しています。',
+      mdToDocs: 'MarkdownをGoogle Docsへ',
+      mdToWord: 'MarkdownをWord (.docx)へ',
+      mdToPdf: 'MarkdownをPDFへ',
+      mdToRich: 'Markdownをリッチテキストへ',
+      mdToHtml: 'MarkdownをクリーンHTMLへ',
+      mmdPng: 'Mermaidを2x PNGへ',
+      mmdSvg: 'MermaidをSVGへ',
+      tablesExcel: '表をExcel / Sheetsへ',
+      batchMerge: '.mdファイル結合',
+      liveStudio: 'Live Studio',
+      howItWorks: '仕組み',
+      localSetup: 'ローカル.md自動表示設定',
+      forTeams: 'チーム・セキュリティ向け',
+      supportFaq: 'サポート・FAQ',
+      supportCenter: 'サポートセンター',
+      sendFeedback: 'フィードバック送信',
+      privacyPolicy: 'プライバシーポリシー',
+      publisher: '提供: PageRow',
+      bottomNote: '© 2026 PageRow · markdowntodocs.com · ブラウザ内でローカル処理',
+    },
+  },
+};
+
+function renderThemeScript(themeCfg = LOCALIZED_SHELL.en.theme) {
+  const labelsJson = JSON.stringify({
+    system: themeCfg.system,
+    light: themeCfg.light,
+    dark: themeCfg.dark,
+  });
+  return `(function(){
       var wk='markdowntodocs_web_theme_v1',sk='md_studio_theme';
       var icons={
         system:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>',
         light:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>',
         dark:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
       };
-      var labels={system:'System',light:'Light',dark:'Dark'};
+      var labels=${labelsJson};
+      var tp=${JSON.stringify(themeCfg.titlePrefix)};
+      var ts=${JSON.stringify(themeCfg.titleSuffix)};
       var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
       function valid(v){return v==='system'||v==='light'||v==='dark';}
       function readPref(){
@@ -132,7 +289,7 @@ const THREE_STATE_THEME_SCRIPT = `(function(){
           var lb=btn.querySelector('[data-theme-label]');
           if(ic)ic.innerHTML=icons[p];
           if(lb)lb.textContent=labels[p];
-          btn.setAttribute('title','Theme: '+labels[p]+' (click to cycle System -> Light -> Dark)');
+          btn.setAttribute('title',tp+labels[p]+ts);
         });
       }
       var cur=readPref();
@@ -148,40 +305,52 @@ const THREE_STATE_THEME_SCRIPT = `(function(){
         });
       });
     })();`;
+}
 
-function renderFooterChromeCta(utmCampaign) {
+const THREE_STATE_THEME_SCRIPT = renderThemeScript(LOCALIZED_SHELL.en.theme);
+
+function renderFooterChromeCta(utmCampaign, shellFooter = LOCALIZED_SHELL.en.footer) {
   const href = buildCwsUrl(utmCampaign);
-  return `<a class="btn btn-sm btn-chrome-soon cws-desktop-only" data-cws-cta="true" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span></a>`;
+  return `<a class="btn btn-sm btn-chrome-soon cws-desktop-only" data-cws-cta="true" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" title="${escAttr(shellFooter.chromeTitle)}">${CHROME_ICON_SVG}<span class="chrome-cta-full">${esc(shellFooter.chromeCta)}</span></a>`;
 }
 
 const SITE_LANGUAGES = [
   { code: 'en', label: 'EN', nativeName: 'English (EN)', href: '/' },
-  { code: 'ru', label: 'RU', nativeName: 'Русский (RU)', href: '/ru/' },
   { code: 'de', label: 'DE', nativeName: 'Deutsch (DE)', href: '/de/' },
+  { code: 'ru', label: 'RU', nativeName: 'Русский (RU)', href: '/ru/' },
   { code: 'ja', label: 'JA', nativeName: '日本語 (JA)', href: '/ja/' },
 ];
 
 const GLOBE_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`;
 
-function renderLangSwitcher(currentLang = 'en') {
+function renderLangSwitcher(currentLang = 'en', placement = 'footer') {
   const current = SITE_LANGUAGES.find((l) => l.code === currentLang) || SITE_LANGUAGES[0];
+  const shell = LOCALIZED_SHELL[current.code] || LOCALIZED_SHELL.en;
+  const headerClass = placement === 'header' ? ' lang-switcher--header' : '';
   const items = SITE_LANGUAGES.map((l) => {
     const isCurrent = l.code === current.code;
     return `<a class="lang-switcher-item${isCurrent ? ' is-current' : ''}" href="${l.href}" lang="${l.code}" hreflang="${l.code}"${isCurrent ? ' aria-current="page"' : ''}><span>${esc(l.nativeName)}</span>${isCurrent ? '<span class="lang-switcher-check" aria-hidden="true">✓</span>' : ''}</a>`;
   }).join('\n              ');
-  return `<details class="lang-switcher">
-            <summary class="btn-theme-pill lang-switcher-btn" aria-label="Choose language">
+  return `<details class="lang-switcher${headerClass}">
+            <summary class="btn-theme-pill lang-switcher-btn" aria-label="${escAttr(shell.langAria)}">
               <span class="btn-svg-icon" aria-hidden="true">${GLOBE_ICON_SVG}</span>
               <span>${current.label}</span>
               <span class="lang-switcher-caret" aria-hidden="true">▾</span>
             </summary>
-            <nav class="lang-switcher-menu" aria-label="Language">
+            <nav class="lang-switcher-menu" aria-label="${escAttr(shell.langNavAria)}">
               ${items}
             </nav>
           </details>`;
 }
 
 function renderSiteFooter(prefix, footerCampaign, includeForTeams = true, currentLang = 'en') {
+  const shell = LOCALIZED_SHELL[currentLang] || LOCALIZED_SHELL.en;
+  const f = shell.footer;
+  const t = shell.theme;
+  const enTitleAttr = f.enLinkTitle ? ` title="${escAttr(f.enLinkTitle)}"` : '';
+  const footerLangNoteHtml = f.footerLangNote
+    ? `\n          <p class="footer-lang-note" style="margin: 10px 0 0; font-size: 12px; color: var(--subtle-text); line-height: 1.45;">${esc(f.footerLangNote)}</p>`
+    : '';
   return `<footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-grid">
@@ -195,63 +364,63 @@ function renderSiteFooter(prefix, footerCampaign, includeForTeams = true, curren
             <span class="footer-brand-name">Markdown Viewer, Editor &amp; Converter</span>
           </a>
           <p class="footer-brand-desc">
-            Local Markdown studio and AI chat formatter for Chrome and the web. Your text stays in your browser and is never uploaded.
+            ${esc(f.brandDesc)}
           </p>
           <div class="footer-chrome-wrap">
-            ${renderFooterChromeCta(footerCampaign)}
-          </div>
+            ${renderFooterChromeCta(footerCampaign, f)}
+          </div>${footerLangNoteHtml}
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title">Converters</p>
+          <p class="footer-col-title">${esc(f.colConverters)}</p>
           <ul>
-            <li><a href="${prefix}markdown-to-google-docs/">Markdown to Google Docs</a></li>
-            <li><a href="${prefix}markdown-to-word/">Markdown to Word (.docx)</a></li>
-            <li><a href="${prefix}markdown-to-pdf/">Markdown to PDF</a></li>
-            <li><a href="${prefix}markdown-to-rich-text/">Markdown to Rich Text</a></li>
-            <li><a href="${prefix}markdown-to-html/">Markdown to Clean HTML</a></li>
+            <li><a href="${prefix}markdown-to-google-docs/"${enTitleAttr}>${esc(f.mdToDocs)}</a></li>
+            <li><a href="${prefix}markdown-to-word/"${enTitleAttr}>${esc(f.mdToWord)}</a></li>
+            <li><a href="${prefix}markdown-to-pdf/"${enTitleAttr}>${esc(f.mdToPdf)}</a></li>
+            <li><a href="${prefix}markdown-to-rich-text/"${enTitleAttr}>${esc(f.mdToRich)}</a></li>
+            <li><a href="${prefix}markdown-to-html/"${enTitleAttr}>${esc(f.mdToHtml)}</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title">Diagrams &amp; Tables</p>
+          <p class="footer-col-title">${esc(f.colDiagrams)}</p>
           <ul>
-            <li><a href="${prefix}mermaid-to-png/">Mermaid to 2x PNG</a></li>
-            <li><a href="${prefix}mermaid-to-svg/">Mermaid to Vector SVG</a></li>
-            <li><a href="${prefix}markdown-tables-to-excel/">Tables to Excel &amp; Sheets</a></li>
-            <li><a href="/#live-studio">Batch Merge .md Files</a></li>
+            <li><a href="${prefix}mermaid-to-png/"${enTitleAttr}>${esc(f.mmdPng)}</a></li>
+            <li><a href="${prefix}mermaid-to-svg/"${enTitleAttr}>${esc(f.mmdSvg)}</a></li>
+            <li><a href="${prefix}markdown-tables-to-excel/"${enTitleAttr}>${esc(f.tablesExcel)}</a></li>
+            <li><a href="/#live-studio"${enTitleAttr}>${esc(f.batchMerge)}</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title">Product &amp; Guides</p>
+          <p class="footer-col-title">${esc(f.colProduct)}</p>
           <ul>
-            <li><a href="/#live-studio">Live Studio</a></li>
-            <li><a href="/#how-it-works">How It Works</a></li>
-            <li><a href="/#local-setup">Local .md Auto-Open Setup</a></li>
-            ${includeForTeams ? `<li><a href="${prefix}for-teams/">For Teams</a></li>\n            ` : ''}<li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
+            <li><a href="/#live-studio"${enTitleAttr}>${esc(f.liveStudio)}</a></li>
+            <li><a href="/#how-it-works"${enTitleAttr}>${esc(f.howItWorks)}</a></li>
+            <li><a href="/#local-setup"${enTitleAttr}>${esc(f.localSetup)}</a></li>
+            ${includeForTeams ? `<li><a href="${prefix}for-teams/"${enTitleAttr}>${esc(f.forTeams)}</a></li>\n            ` : ''}<li><a href="${prefix}support.html"${enTitleAttr}>${esc(f.supportFaq)}</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title">Support &amp; Legal</p>
+          <p class="footer-col-title">${esc(f.colSupport)}</p>
           <ul>
-            <li><a href="${prefix}support.html">Support Center</a></li>
-            <li><a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer">Send Feedback</a></li>
-            <li><a href="${prefix}privacy.html">Privacy Policy</a></li>
+            <li><a href="${prefix}support.html"${enTitleAttr}>${esc(f.supportCenter)}</a></li>
+            <li><a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener noreferrer"${enTitleAttr}>${esc(f.sendFeedback)}</a></li>
+            <li><a href="${prefix}privacy.html"${enTitleAttr}>${esc(f.privacyPolicy)}</a></li>
             <li><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></li>
-            <li><span>Published by PageRow</span></li>
+            <li><span>${esc(f.publisher)}</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
+        <span>${esc(f.bottomNote)}</span>
         <div class="footer-controls">
-          ${renderLangSwitcher(currentLang)}
-          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+          ${renderLangSwitcher(currentLang, 'footer')}
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${t.titlePrefix}${t.system}${t.titleSuffix}`)}">
             <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
-            <span data-theme-label="true">System</span>
+            <span data-theme-label="true">${esc(t.system)}</span>
           </button>
         </div>
       </div>
@@ -2021,8 +2190,9 @@ const LOCALIZED_HUB_PAGES = [
     seoTitle: 'Markdown в Google Docs, Word и PDF | markdowntodocs.com',
     desc: 'Перенесите ответы ChatGPT, DeepSeek и файлы .md в Google Docs, редактируемый Word (.docx) и чистый PDF локально в браузере без загрузок и регистрации.',
     h1: 'Markdown и ответы ИИ в Google Docs, Word и PDF — локально в браузере',
-    answer: 'Вставьте ответ ChatGPT, DeepSeek, Claude, Gemini или локальный файл .md в Live Studio и нажмите кнопку нужного формата: таблицы, списки и формулы аккуратно перенесутся в Google Docs, редактируемый Word (.docx) и чистый PDF на A4 без обрезки и лишних URL в углах. Вся обработка идёт строго локально в вашем браузере — без регистрации, cookies и загрузки текста на сервер.',
-    ctaLabel: 'Открыть Live Studio →',
+    answer: 'Вставьте ответ ChatGPT, DeepSeek, Claude, Gemini или локальный файл .md в бесплатную браузерную студию Live Studio и нажмите кнопку нужного формата: таблицы, списки и формулы аккуратно перенесутся в Google Docs, редактируемый Word (.docx) и чистый PDF на A4 без обрезки и лишних URL в углах. Вся обработка идёт строго локально в вашем браузере — без регистрации, cookies и загрузки текста на сервер.',
+    ctaLabel: 'Открыть Live Studio бесплатно →',
+    heroNote: 'Интерфейс Live Studio на английском языке, но ввод, таблицы и экспорт на русском полностью поддерживаются.',
     chromeLabel: 'Установить в Chrome',
     navLabels: { studio: 'Live Studio', how: 'Как работает', guides: 'Гайды', support: 'Поддержка', privacy: 'Приватность' },
     scenariosTitle: 'Пошаговые сценарии',
@@ -2059,7 +2229,7 @@ const LOCALIZED_HUB_PAGES = [
     limitsHeading: 'Честные ограничения и приватность',
     limitsHead: ['Что важно знать', 'Как работает на практике', 'Рекомендация'],
     limitsRows: [
-      ['Сложные формулы в Word (.docx)', 'Матрицы (pmatrix), системы (cases) и многострочный align остаются исходным текстом с предупреждением', 'Для визуального вида матриц используйте PDF или Google Docs'],
+      ['Сложные формулы в Word (.docx)', 'Матрицы (pmatrix, bmatrix, cases) уже конвертируются в редактируемые формулы OMML; многострочный align* / gather и редкие макросы остаются исходным текстом с предупреждением', 'Для align* и сложных LaTeX-пакетов используйте PDF или Google Docs'],
       ['Локальные файлы file:// в Chrome', 'Автооткрытие .md отключено браузером по умолчанию (opt-in)', 'Включите «Разрешить доступ к URL файлов» в chrome://extensions вручную'],
       ['Ведущие нули (007) в Excel / Sheets', 'Таблицы могут автоматически превратить 007 в 7 при прямой вставке', 'Заранее задайте столбцу формат «Обычный текст» (Plain text)'],
       ['Счётчики и хранение данных', '0 трекеров, 0 cookies на сайте, текст никуда не отправляется', 'Только разрешение storage для локальных настроек и черновика'],
@@ -2067,13 +2237,20 @@ const LOCALIZED_HUB_PAGES = [
     faqHeading: 'Частые вопросы (FAQ)',
     faq: [
       ['Как перенести ответ ChatGPT или DeepSeek в Google Docs без звёздочек и мусора?', 'Вставьте ответ в Live Studio, нажмите Paste AI для удаления меток цитирований и неработающих ссылок, затем нажмите Copy for Google Docs и вставьте в документ через Ctrl+V / Cmd+V.'],
-      ['Станут ли формулы редактируемыми в Microsoft Word (.docx)?', 'Поддерживаемые формулы (дроби, корни, суммы, интегралы, верхние и нижние индексы) конвертируются в редактируемые формулы Word. Сложные матрицы, cases и align остаются исходным текстом с предупреждением.'],
+      ['Станут ли формулы редактируемыми в Microsoft Word (.docx)?', 'Поддерживаемые формулы (дроби, корни, суммы, интегралы, верхние и нижние индексы, а также матрицы pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix, matrix и cases) конвертируются в редактируемые формулы Word (OMML). Многострочные align* / gather и нестандартные макросы остаются исходным текстом с предупреждением.'],
       ['Как сохранить длинный чат ИИ в PDF на A4 без обрезки таблиц?', 'Откройте меню Page ▾, выберите A4 (или Landscape для широких таблиц) и режим Single-Page Continuous или Multi-Page, затем нажмите PDF. В окне печати отключите колонтитулы и включите фоновую графику.'],
       ['Уходит ли мой текст на сторонний сервер?', 'Нет. И веб-версия markdowntodocs.com, и расширение для Chrome обрабатывают весь текст локально в памяти браузера. Регистрация и вход в Google Drive не требуются.'],
       ['Почему расширение не открывает локальные .md-файлы сразу после установки?', 'Chrome запрещает расширениям доступ к file:// по умолчанию. Откройте chrome://extensions → «Сведения» → включите «Разрешить доступ к URL файлов» вручную.'],
       ['Сколько стоит инструмент?', 'Базовый просмотрщик, Paste AI, вставка в Google Docs, многостраничный PDF, Mermaid PNG 2x и векторный SVG, а также копирование таблиц в Excel/Sheets и CSV бесплатны навсегда. Функции PRO (Word .docx, объединение файлов, Single-Page PDF, 3x PNG) открыты бесплатно на время Early Access.'],
     ],
-    guidesHeading: 'Подробные руководства (EN)',
+    guidesHeading: 'Подробные руководства',
+    guidesLangNote: 'Подробные инструкции сейчас открываются на английском языке.',
+    guidesCards: [
+      { href: '../markdown-to-google-docs/', title: 'Markdown в Google Docs', sub: 'Чистые таблицы, списки и чёткие формулы' },
+      { href: '../markdown-to-word/', title: 'Markdown в Word (.docx)', sub: 'Редактируемые формулы и таблицы по ширине страницы' },
+      { href: '../markdown-to-pdf/', title: 'Markdown в PDF', sub: 'A4/Letter PDF без обрезки и URL в углах' },
+      { href: '../chatgpt-to-google-docs.html', title: 'ChatGPT в Google Docs', sub: 'Очистка цитирований для 14+ ИИ-платформ' },
+    ],
     footerNote: '© 2026 PageRow · markdowntodocs.com · Локальная обработка в браузере',
   },
   {
@@ -2083,11 +2260,12 @@ const LOCALIZED_HUB_PAGES = [
     path: 'de/',
     seoTitle: 'Markdown-Dateien in Chrome, Word & PDF | markdowntodocs.com',
     desc: 'Lokale .md-Dateien in Chrome öffnen und KI-Antworten DSGVO-freundlich ohne Cloud-Upload in Google Docs, Word (.docx) und saubere A4-PDFs umwandeln.',
-    h1: 'Markdown in Chrome öffnen, Word (.docx) und sauberes A4-PDF — 100 % lokal',
-    answer: 'Öffnen Sie lokale .md-Dateien direkt in Chrome oder fügen Sie Antworten von ChatGPT, Claude, DeepSeek, Mistral oder Gemini in Live Studio ein. Mit einem Klick exportieren Sie saubere Google Docs, bearbeitbare Word-Dateien (.docx) und druckfertige A4-PDFs ohne URL-Fußzeilen — vollständig lokal im Browser ohne Cloud-Upload.',
-    ctaLabel: 'Live Studio öffnen →',
+    h1: 'Markdown & KI-Antworten lokal im Browser in Word (.docx), Google Docs & A4-PDF',
+    answer: 'Nutzen Sie das kostenlose Live Studio direkt im Browser (oder öffnen Sie lokale .md-Dateien mit der optionalen Chrome-Erweiterung): Fügen Sie Antworten von ChatGPT, Claude, DeepSeek, Mistral oder Gemini ein und exportieren Sie saubere Google Docs, bearbeitbare Word-Dateien (.docx) und druckfertige A4-PDFs ohne URL-Fußzeilen — vollständig lokal ohne Cloud-Upload.',
+    ctaLabel: 'Live Studio kostenlos öffnen →',
+    heroNote: 'Die Oberfläche von Live Studio ist auf Englisch; deutsche Eingaben, Umlaute und Exporte werden vollständig unterstützt.',
     chromeLabel: 'Zu Chrome hinzufügen',
-    navLabels: { studio: 'Live Studio', how: 'So funktioniert’s', guides: 'Anleitungen', support: 'Support', privacy: 'Datenschutz' },
+    navLabels: { studio: 'Live Studio', how: 'So funktioniert’s', guides: 'Anleitungen', support: 'Hilfe', privacy: 'Datenschutz' },
     scenariosTitle: 'Schritt-für-Schritt-Szenarien',
     scenarios: [
       {
@@ -2122,7 +2300,7 @@ const LOCALIZED_HUB_PAGES = [
     limitsHeading: 'Ehrliche Grenzen & Datenschutz',
     limitsHead: ['Punkt', 'Verhalten in der Praxis', 'Empfehlung'],
     limitsRows: [
-      ['Komplexe Formeln in Word', 'Matrizen (pmatrix), Fallunterscheidungen (cases) und align bleiben mit Hinweis als Quelltext erhalten', 'Für visuelle Darstellung PDF oder Google Docs nutzen'],
+      ['Komplexe Formeln in Word', 'Matrizen (pmatrix, bmatrix, cases) werden als bearbeitbare OMML-Formeln exportiert; mehrzeiliges align* / gather und Sondermakros bleiben mit Hinweis als Quelltext erhalten', 'Für align* oder spezielle Pakete PDF oder Google Docs nutzen'],
       ['Lokaler file://-Zugriff', 'Standardmäßig deaktiviert (reines Opt-in im Browser)', 'Manuell in chrome://extensions unter Details aktivieren'],
       ['Führende Nullen in Excel', 'Tabellenkalkulationen kürzen 007 häufig zu 7', 'Spalte vor dem Einfügen auf „Nur Text“ formatieren'],
       ['DSGVO & Telemetrie', '0 Tracker, 0 Cookies auf der Website, kein Cloud-Upload', 'Verarbeitung ausschließlich im lokalen Arbeitsspeicher'],
@@ -2131,11 +2309,18 @@ const LOCALIZED_HUB_PAGES = [
     faq: [
       ['Werden meine Dokumente in eine Cloud hochgeladen?', 'Nein. Die gesamte Umwandlung — inklusive Markdown, Formeln, Mermaid-Diagrammen, PDF und Word (.docx) — läuft vollständig lokal im Browser ohne Server-Upload.'],
       ['Wie öffne ich lokale .md-Dateien direkt in Chrome?', 'Aktivieren Sie nach der Installation einmalig in chrome://extensions unter Details den Schalter „Zugriff auf Datei-URLs zulassen“. Andere Websites werden nicht ausgelesen.'],
-      ['Sind Formeln in der Word-Datei (.docx) wirklich bearbeitbar?', 'Unterstützte Formeln wie Brüche, Wurzeln, Summen, Integrale sowie Hoch-/Tiefstellungen werden zu echten Word-Formeln. Komplexe Matrizen oder cases bleiben mit Warnhinweis als Quelltext stehen.'],
+      ['Sind Formeln in der Word-Datei (.docx) wirklich bearbeitbar?', 'Unterstützte Formeln wie Brüche, Wurzeln, Summen, Integrale, Hoch-/Tiefstellungen sowie Matrizen (pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix, matrix, cases) werden zu echten Word-Formeln (OMML). Mehrzeilige Umgebungen wie align* / gather oder Sondermakros bleiben mit Warnhinweis als Quelltext stehen.'],
       ['Wie vermeide ich abgeschnittene Tabellen im A4-PDF?', 'Schalten Sie unter Page ▾ für breite Tabellen auf Querformat (Landscape) oder auf den fortlaufenden Modus Single-Page Continuous um und deaktivieren Sie im Druckdialog die Kopf- und Fußzeilen.'],
       ['Welche KI-Assistenten werden bereinigt?', 'Über 14 Plattformen, darunter ChatGPT, Claude, Gemini, DeepSeek, Mistral Le Chat, DeepL Write, Perplexity, Qwen, Kimi und Copilot.'],
     ],
-    guidesHeading: 'Ausführliche Guides (EN)',
+    guidesHeading: 'Ausführliche Guides',
+    guidesLangNote: 'Ausführliche Anleitungen sind derzeit auf Englisch.',
+    guidesCards: [
+      { href: '../markdown-to-google-docs/', title: 'Markdown zu Google Docs', sub: 'Saubere Tabellen, Fettdruck & scharfe Formeln' },
+      { href: '../markdown-to-word/', title: 'Markdown zu Word (.docx)', sub: 'Bearbeitbare Formeln & passende Tabellenbreiten' },
+      { href: '../markdown-to-pdf/', title: 'Markdown zu PDF', sub: 'A4/Letter-PDF ohne URLs in den Ecken' },
+      { href: '../chatgpt-to-google-docs.html', title: 'ChatGPT zu Google Docs', sub: 'Zitations-Bereinigung für 14+ KI-Plattformen' },
+    ],
     footerNote: '© 2026 PageRow · markdowntodocs.com · Lokal im Browser verarbeitet',
   },
   {
@@ -2146,8 +2331,9 @@ const LOCALIZED_HUB_PAGES = [
     seoTitle: 'MarkdownをA4 PDF・Word・Google Docsへ変換 | markdowntodocs.com',
     desc: 'ChatGPTやDeepSeekの回答、ローカルの.mdファイルをアップロードなしでA4 PDF（表の切れなし）・編集可能なWord（.docx）・Google Docsへ変換します。',
     h1: 'Markdown・AI回答をA4 PDF・Word・Google Docsへ（ローカル処理）',
-    answer: 'ChatGPT・Claude・Gemini・DeepSeekなどの回答やローカルの.mdファイルをLive Studioに貼り付けるだけで、表が切れないきれいなA4 PDF、編集可能な数式付きWord（.docx）、整形済みGoogle Docsへ変換できます。処理はすべてブラウザ内で完結し、サーバーへのアップロードや会員登録は不要です。',
-    ctaLabel: 'Live Studioを開く →',
+    answer: 'ChatGPT・Claude・Gemini・DeepSeekなどの回答やローカルの.mdファイルを無料のブラウザ版Live Studioに貼り付けるだけで、表が切れないきれいなA4 PDF、編集可能な数式付きWord（.docx）、整形済みGoogle Docsへ変換できます。処理はすべてブラウザ内で完結し、サーバーへのアップロードや会員登録は不要です。',
+    ctaLabel: 'Live Studioを無料で開く →',
+    heroNote: 'Live Studioの画面UIは英語ですが、日本語の入力・表・Word/PDF書き出しに対応しています。',
     chromeLabel: 'Chromeに追加',
     navLabels: { studio: 'Live Studio', how: '使い方', guides: 'ガイド', support: 'サポート', privacy: 'プライバシー' },
     scenariosTitle: '主な使い方（ステップ別）',
@@ -2183,7 +2369,7 @@ const LOCALIZED_HUB_PAGES = [
     limitsHeading: '制限事項とプライバシー（正直なご案内）',
     limitsHead: ['項目', '実際の動作', 'おすすめの対処'],
     limitsRows: [
-      ['Wordの複雑な数式', '行列（pmatrix）・cases・align等は警告付きで元のテキストのまま保持されます', '見た目重視の場合はPDFまたはGoogle Docs出力を利用してください'],
+      ['Wordの複雑な数式', '行列（pmatrix・bmatrix・cases）は編集可能なOMML数式として出力され、複数行align*やgather・特殊マクロは警告付きで元のテキストのまま保持されます', 'align*や特殊なLaTeXはPDFまたはGoogle Docs出力を利用してください'],
       ['Chromeのローカルfile://閲覧', 'ブラウザ仕様により既定ではオフ（任意有効化）です', 'chrome://extensions の詳細画面で手動オンにしてください'],
       ['Excel / Sheetsの先頭ゼロ', '007が7に変換されることがあります', '貼り付け前に対象列を「書式なしテキスト」に設定してください'],
       ['データ送信・トラッキング', 'サーバーアップロードなし、トラッカー0・Cookie 0', '保存されるのはブラウザ内の設定と下書きのみです'],
@@ -2191,12 +2377,19 @@ const LOCALIZED_HUB_PAGES = [
     faqHeading: 'よくある質問（FAQ）',
     faq: [
       ['長いChatGPTの会話を表が切れないA4 PDFに保存できますか？', 'はい。Paste AIで貼り付けた後、Page ▾ でA4（横長の表ならLandscape）または Single-Page Continuous を選び、ヘッダーとフッターをオフにしてPDFに保存してください。'],
-      ['Word（.docx）の数式は編集できますか？', '分数・ルート・総和・積分・上付き／下付き文字などの対応数式はWord上で編集可能な数式として書き出されます。行列やcases等の複雑な数式は警告付きでソーステキストのまま残ります。'],
+      ['Word（.docx）の数式は編集できますか？', '分数・ルート・総和・積分・上付き／下付き文字、さらに基本的な行列（pmatrix・bmatrix・Bmatrix・vmatrix・Vmatrix・matrix・cases）はWord上で編集可能なOMML数式として書き出されます。複数行align*やgather・特殊マクロは警告付きでソーステキストのまま残ります。'],
       ['テキストやファイルが外部サーバーに送信されますか？', 'いいえ。マークダウン解析・数式描画・Mermaid変換・Word/PDF生成はすべてブラウザ内のメモリでローカル処理されます。'],
       ['拡張機能でローカルの.mdファイルを自動で開くには？', 'chrome://extensions で拡張機能の「詳細」を開き、「ファイルのURLへのアクセスを許可する」を手動でオンにしてください。'],
       ['利用料金はかかりますか？', 'ビューア、Paste AI、Google Docsコピー、Multi-Page PDF、Mermaid PNG(2x)・SVG、Excel/CSV出力は永久無料です。PRO機能（Word .docx・ファイル結合・Single-Page PDF・3x PNG）はEarly Access期間中すべて無料で利用できます。'],
     ],
-    guidesHeading: '詳細ガイド（英語）',
+    guidesHeading: '詳細ガイド',
+    guidesLangNote: '詳細ガイドは現在英語で提供しています。',
+    guidesCards: [
+      { href: '../markdown-to-google-docs/', title: 'MarkdownをGoogle Docsへ', sub: '崩れない表・書式・鮮明な数式' },
+      { href: '../markdown-to-word/', title: 'MarkdownをWord (.docx)へ', sub: '編集可能な数式と用紙幅に合わせた表' },
+      { href: '../markdown-to-pdf/', title: 'MarkdownをPDFへ', sub: '角のURLなしのA4/Letter PDF' },
+      { href: '../chatgpt-to-google-docs.html', title: 'ChatGPTをGoogle Docsへ', sub: '14以上のAIサービスの引用タグを除去' },
+    ],
     footerNote: '© 2026 PageRow · markdowntodocs.com · ブラウザ内でローカル処理',
   },
 ];
@@ -2205,18 +2398,9 @@ function renderLocalizedHubPage(page) {
   const url = `${BASE}/${page.path}`;
   const headerCampaign = `hub_${page.lang}_header`;
   const footerCampaign = `hub_${page.lang}_footer`;
-  const langSwitcher = [
-    ['EN', '/', false],
-    ['RU', '/ru/', page.lang === 'ru'],
-    ['DE', '/de/', page.lang === 'de'],
-    ['JA', '/ja/', page.lang === 'ja'],
-  ]
-    .map(([code, href, active]) =>
-      active
-        ? `<span class="nav-text-link nav-text-link-strong" aria-current="page">${code}</span>`
-        : `<a class="nav-text-link" href="${href}">${code}</a>`
-    )
-    .join('\n        ');
+  const shell = LOCALIZED_SHELL[page.lang] || LOCALIZED_SHELL.en;
+  const themeCfg = shell.theme;
+  const enTitleAttr = shell.footer.enLinkTitle ? ` title="${escAttr(shell.footer.enLinkTitle)}"` : '';
 
   const hubLastmod = getPageLastmod(url, page.lastmod);
   const ld = {
@@ -2300,21 +2484,21 @@ function renderLocalizedHubPage(page) {
         </span>
         <div class="brand-title-wrap">
           <span class="brand-line-1">Markdown Viewer, Editor &amp; Converter</span>
-          <span class="brand-line-2">to Google Docs, Word &amp; PDF</span>
+          <span class="brand-line-2">${esc(shell.brandSub)}</span>
         </div>
       </a>
-      <nav class="nav header-nav" aria-label="Language and primary navigation">
+      <nav class="nav header-nav" aria-label="${escAttr(shell.navAria)}">
         <a class="nav-text-link nav-text-link-strong" href="/#live-studio"><span>←</span> ${MINI_STUDIO_BADGE_HTML}<span>${esc(page.navLabels.studio)}</span></a>
-        <a class="nav-text-link" href="../support.html">${esc(page.navLabels.support)}</a>
-        <a class="nav-text-link" href="../privacy.html">${esc(page.navLabels.privacy)}</a>
-        ${langSwitcher}
+        <a class="nav-text-link" href="../support.html"${enTitleAttr}>${esc(page.navLabels.support)}</a>
+        <a class="nav-text-link" href="../privacy.html"${enTitleAttr}>${esc(page.navLabels.privacy)}</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+        <a class="btn btn-sm btn-chrome cws-desktop-only" data-cws-cta="true" href="${escAttr(buildCwsUrl(headerCampaign))}" target="_blank" rel="noopener noreferrer" title="${escAttr(shell.footer.chromeTitle)}">${CHROME_ICON_SVG}<span class="chrome-cta-full">${esc(page.chromeLabel)}</span><span class="chrome-cta-short" aria-hidden="true">${esc(page.chromeLabel)}</span></a>
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${themeCfg.titlePrefix}${themeCfg.system}${themeCfg.titleSuffix}`)}">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
-          <span data-theme-label="true">System</span>
+          <span data-theme-label="true">${esc(themeCfg.system)}</span>
         </button>
-        <a class="btn btn-sm btn-chrome cws-desktop-only" data-cws-cta="true" href="${escAttr(buildCwsUrl(headerCampaign))}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">${esc(page.chromeLabel)}</span><span class="chrome-cta-short" aria-hidden="true">${esc(page.chromeLabel)}</span></a>
+        ${renderLangSwitcher(page.lang, 'header')}
       </div>
     </header>
   </div>
@@ -2323,9 +2507,10 @@ function renderLocalizedHubPage(page) {
     <section class="page-hero">
       <h1>${esc(page.h1)}</h1>
       <p style="margin-bottom: 16px;">${esc(page.answer)}</p>
-      <div class="nav">
+      <div class="nav" style="align-items: center; gap: 12px; flex-wrap: wrap;">
         <a class="btn btn-primary" href="/#live-studio">${MINI_STUDIO_BADGE_HTML}<span>${esc(page.ctaLabel)}</span></a>
       </div>
+      <p style="margin: 10px 0 0; font-size: 13px; color: var(--subtle-text);">${esc(page.heroNote)}</p>
     </section>
 
     <section class="section-block">
@@ -2376,26 +2561,22 @@ function renderLocalizedHubPage(page) {
 
     <section class="section-block">
       <h2>${esc(page.guidesHeading)}</h2>
+      <p style="margin: -4px 0 14px; font-size: 13px; color: var(--subtle-text);">${esc(page.guidesLangNote)}</p>
       <div class="tools-grid">
-        <a class="tool-card" href="../markdown-to-google-docs/">
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Clean tables, bold text &amp; sharp formulas</span></div>
-        </a>
-        <a class="tool-card" href="../markdown-to-word/">
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Editable equations &amp; clean tables</span></div>
-        </a>
-        <a class="tool-card" href="../markdown-to-pdf/">
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>A4/Letter PDF without corner URLs</span></div>
-        </a>
-        <a class="tool-card" href="../chatgpt-to-google-docs.html">
-          <div class="tool-card-body"><div class="tool-card-top"><strong>ChatGPT to Google Docs</strong><span class="tool-arrow">→</span></div><span>AI citation cleanup for 14+ platforms</span></div>
-        </a>
+        ${page.guidesCards
+          .map(
+            (c) => `<a class="tool-card" href="${c.href}"${enTitleAttr}>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>${esc(c.title)}</strong><span class="tool-arrow">→</span></div><span>${esc(c.sub)}</span></div>
+        </a>`
+          )
+          .join('\n        ')}
       </div>
     </section>
   </main>
 
-  ${renderSiteFooter('../', footerCampaign, false, page.lang)}
+  ${renderSiteFooter('../', footerCampaign, true, page.lang)}
   <script>
-    ${THREE_STATE_THEME_SCRIPT}
+    ${renderThemeScript(themeCfg)}
   </script>
   <script src="../assets/cws-utm.js?v=${CWS_UTM_JS_VER}" defer></script>
 </body>

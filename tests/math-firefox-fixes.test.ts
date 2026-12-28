@@ -68,10 +68,13 @@ describe('Cross-browser math, currency, OMML vector, and Google Docs fixes', () 
     expect(docXml).toContain('&#x20D7;');
     expect(docXml).not.toContain('Avecv');
     expect(docXml).not.toContain('beginpmatrix');
+    expect(docXml).not.toContain('\\qquad');
     expect(docXml).not.toContain('$6$');
     expect(docXml).not.toContain('$5$');
-    // Matrix remains as honest source text fallback in Word (.docx)
-    expect(docXml).toContain('\\begin{pmatrix}');
+    // Matrices now emit native editable ECMA-376 OMML (<m:d><m:dPr>...<m:m>...)
+    expect(docXml).toContain('<m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/><m:grow m:val="1"/></m:dPr><m:e><m:m>');
+    expect(docXml).toContain('<m:mcPr><m:count m:val="2"/><m:mcJc m:val="center"/></m:mcPr>');
+    expect(docXml).not.toContain('\\begin{pmatrix}');
   });
 
   it('handles A\\vec{v}, pmatrix, numeric math, and inline vertical-align in Google Docs HTML', () => {

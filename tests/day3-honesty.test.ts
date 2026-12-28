@@ -167,16 +167,18 @@ describe('Day 3 release v1.0.1: Free/PRO parity, honesty & P1 fixes', () => {
     expect(failedRes.mode).toBe('failed');
   });
 
-  it('detects unsupported Word equations accurately without flagging simple math, currency, or code blocks', () => {
-    expect(isUnsupportedWordEquation('\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}')).toBe(true);
-    expect(isUnsupportedWordEquation('\\begin{cases} x & x>0 \\\\ 0 & x\\le 0 \\end{cases}')).toBe(true);
+  it('detects unsupported Word equations accurately without flagging simple math, supported matrices, currency, or code blocks', () => {
+    expect(isUnsupportedWordEquation('\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}')).toBe(false);
+    expect(isUnsupportedWordEquation('\\begin{cases} x & x>0 \\\\ 0 & x\\le 0 \\end{cases}')).toBe(false);
     expect(isUnsupportedWordEquation('\\begin{align} a &= b \\\\ c &= d \\end{align}')).toBe(true);
+    expect(isUnsupportedWordEquation('\\begin{align*} a &= b \\end{align*}')).toBe(true);
+    expect(isUnsupportedWordEquation('\\begin{gather} a = b \\\\ c = d \\end{gather}')).toBe(true);
     expect(isUnsupportedWordEquation('\\frac{a}{b} + \\sqrt{x}')).toBe(false);
 
     const unsupportedMd = [
-      '$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$',
-      '\\[\\begin{cases} x & x > 0 \\\\ -x & x \\le 0 \\end{cases}\\]',
       '$$\\begin{align} a &= b \\\\ c &= d \\end{align}$$',
+      '\\[\\begin{align*} x &= 1 \\\\ y &= 2 \\end{align*}\\]',
+      '$$\\binom{n}{k}$$',
     ].join('\n\n');
     const report = detectUnsupportedWordEquations(unsupportedMd);
     expect(report.count).toBe(3);
@@ -185,7 +187,8 @@ describe('Day 3 release v1.0.1: Free/PRO parity, honesty & P1 fixes', () => {
     const supportedAndIgnoredMd = [
       'Price is $100 and €50.',
       'Inline $\\frac{a}{b}$ and $\\sqrt{x}$ and $\\sum_{i=1}^n i$ and $\\int_0^1 x\\,dx$.',
-      '```tex\n$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$\n```',
+      '$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$',
+      '```tex\n$$\\begin{align} a &= b \\end{align}$$\n```',
     ].join('\n\n');
     expect(detectUnsupportedWordEquations(supportedAndIgnoredMd).count).toBe(0);
   });

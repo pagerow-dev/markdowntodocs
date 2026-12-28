@@ -310,13 +310,25 @@ html[data-theme='dark'],
     display: contents;
   }
 
-  .site-top-header .btn-theme-pill {
+  .site-top-header .btn-theme-pill:not(.lang-switcher-btn) {
     order: 2;
     flex-shrink: 0;
     width: 36px;
     height: 36px;
     padding: 0;
     justify-content: center;
+  }
+
+  .site-top-header .lang-switcher--header {
+    order: 2;
+    flex-shrink: 0;
+  }
+
+  .site-top-header .lang-switcher--header > summary.lang-switcher-btn {
+    height: 36px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12.5px;
   }
 
   .site-top-header #theme-cycle-label {
@@ -2356,7 +2368,23 @@ details.lang-switcher[open] .lang-switcher-caret {
   color: #F3F4F6;
 }
 
+details.lang-switcher.lang-switcher--header .lang-switcher-menu {
+  top: calc(100% + 6px);
+  bottom: auto;
+  right: 0;
+  left: auto;
+  z-index: 90;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
 @media (max-width: 640px) {
+  details.lang-switcher.lang-switcher--header .lang-switcher-menu {
+    left: auto;
+    right: 0;
+    max-width: calc(100vw - 24px);
+  }
+
   .footer-bottom-bar .lang-switcher-menu {
     left: 0;
     right: auto;
