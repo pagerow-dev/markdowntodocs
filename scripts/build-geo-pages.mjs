@@ -118,7 +118,7 @@ function renderFooterChromeCta(utmCampaign) {
   return `<a class="btn btn-sm btn-chrome-soon cws-desktop-only" data-cws-cta="true" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" title="Install from Chrome Web Store">${CHROME_ICON_SVG}<span class="chrome-cta-full">Get Chrome Extension</span></a>`;
 }
 
-function renderSiteFooter(prefix, footerCampaign) {
+function renderSiteFooter(prefix, footerCampaign, includeForTeams = true) {
   return `<footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-grid">
@@ -166,7 +166,7 @@ function renderSiteFooter(prefix, footerCampaign) {
             <li><a href="/#live-studio">Live Studio</a></li>
             <li><a href="/#how-it-works">How It Works</a></li>
             <li><a href="/#local-setup">Local .md Auto-Open Setup</a></li>
-            <li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
+            ${includeForTeams ? `<li><a href="${prefix}for-teams/">For Teams</a></li>\n            ` : ''}<li><a href="${prefix}support.html">Support &amp; FAQ</a></li>
           </ul>
         </div>
 
@@ -193,11 +193,113 @@ function renderSiteFooter(prefix, footerCampaign) {
   </footer>`;
 }
 
+const WEB_PAGES_POLISH_CSS = `
+/* Responsive polish for wide comparison tables, mobile header nav & footer email */
+@media (max-width: 640px) {
+  table.cmp.cmp-mobile-cards {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  table.cmp.cmp-mobile-cards thead {
+    display: none;
+  }
+  table.cmp.cmp-mobile-cards tbody,
+  table.cmp.cmp-mobile-cards tr,
+  table.cmp.cmp-mobile-cards td {
+    display: block;
+    width: 100%;
+  }
+  table.cmp.cmp-mobile-cards tr {
+    background-color: var(--toolbar);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+  }
+  table.cmp.cmp-mobile-cards tr:last-child {
+    margin-bottom: 0;
+  }
+  table.cmp.cmp-mobile-cards td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  table.cmp.cmp-mobile-cards td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--subtle-text);
+    margin-bottom: 2px;
+  }
+  table.cmp.cmp-mobile-cards td:first-child {
+    color: var(--text);
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  table.cmp.cmp-mobile-cards td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 440px) {
+  .site-header .header-nav {
+    flex-wrap: nowrap;
+    gap: 6px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .site-header .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-header .nav-text-link {
+    font-size: 11.5px;
+    padding: 3px 0;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .site-header .m-studio-badge,
+  .site-header .m-studio-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer-col a[href^="mailto:"] {
+    white-space: nowrap;
+    font-size: 11.5px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
+`;
+
+const LANDING_MAILTO_POLISH_CSS = `
+@media (max-width: 639px) {
+  .footer-col a[href^="mailto:"] {
+    white-space: nowrap;
+    font-size: 11.5px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
+`;
+
 fs.mkdirSync(DOCS_ASSETS, { recursive: true });
 fs.mkdirSync(DOCS_IMG, { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), path.join(DOCS_ASSETS, 'web-pages.css'));
+const webPagesCssSource = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'web-pages.css'), 'utf8');
+fs.writeFileSync(path.join(DOCS_ASSETS, 'web-pages.css'), `${webPagesCssSource}\n${WEB_PAGES_POLISH_CSS}`, 'utf8');
 const landingCssSource = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'landing.css'), 'utf8');
-const landingCssMin = await esbuildTransform(landingCssSource, { loader: 'css', minify: true });
+const landingCssMin = await esbuildTransform(`${landingCssSource}\n${LANDING_MAILTO_POLISH_CSS}`, { loader: 'css', minify: true });
 fs.writeFileSync(path.join(DOCS_ASSETS, 'landing.css'), landingCssMin.code, 'utf8');
 const cwsUtmSource = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'cws-utm.js'), 'utf8');
 const cwsUtmMin = await esbuildTransform(cwsUtmSource, { loader: 'js', minify: true });
@@ -371,7 +473,7 @@ function renderVisualPreview(previewType) {
 
 const DEFAULT_TESTED_NOTES = [
   ['Google Docs paste (tested):', 'Tables land as editable cells, leading zeros (007) and umlauts (München) stay intact, and math equations paste as sharp images ready for printing or zooming.'],
-  ['Need editable math?', 'Download Word (.docx) instead — formulas become real clickable equations inside Microsoft Word.'],
+  ['Need editable math?', 'Download Word (.docx) instead — supported equations (fractions, roots, sums, integrals, sub/superscripts) become editable Word equations, while complex matrices and cases stay as source text with a warning.'],
   ['Sheets & Excel tip:', 'Format ID or ZIP columns as Plain text before pasting codes like 007 so spreadsheets do not drop the leading zeros.'],
   ['vs. Google Docs Paste from Markdown:', 'Built-in Paste from Markdown handles basic headings, bold/italic, and links well, while Live Studio adds cleaned AI tables, sharp formulas, and Mermaid diagrams.'],
 ];
@@ -379,6 +481,7 @@ const DEFAULT_TESTED_NOTES = [
 const ROOT_PAGES = [
   {
     slug: 'chatgpt-to-google-docs.html',
+    lastmod: '2026-12-28',
     name: 'ChatGPT & AI Chats to Google Docs',
     demoKey: 'google-docs',
     previewType: 'gdocs',
@@ -471,6 +574,22 @@ const ROOT_PAGES = [
             ['Google Drive / account access', 'Not requested — works with local clipboard only', 'Paste with Ctrl+V / Cmd+V in any open doc'],
           ],
         },
+      },
+      {
+        heading: 'Handling Claude Artifacts and Gemini tables cleanly',
+        paragraphs: [
+          'Teams rarely rely on a single AI assistant. Claude replies and Claude Artifacts frequently include inline citation chips, structured Markdown headings, fenced code blocks, and dense specification tables. Gemini often places tab-separated rows or footnote markers onto the clipboard when you copy a comparison table.',
+          'Clicking Paste AI in Live Studio handles both workflows locally inside your browser tab before you paste into Google Docs — without sending text to any remote server:',
+        ],
+        bullets: [
+          ['Claude & Claude Artifacts:', 'Inline citation chips and dark-mode styling are stripped cleanly while headings, task checklists, shaded code blocks, and Artifact tables convert into light-background Google Docs styles you can edit directly.'],
+          ['Gemini tables & citations:', 'Consecutive tab-separated rows copied from Gemini are detected and normalized into structured editable tables sized to the page, while trailing footnote numbers and dead reference markers are removed.'],
+          ['Formulas across all three:', 'Whether a derivation comes from ChatGPT, Claude, or Gemini ($...$, $$...$$, \\(...\\), \\[...\\]), Google Docs receives a sharp formula image (Standard 2x free, High-res 3x in Early Access). Need editable equations in Microsoft Word (.docx) instead? Open our ChatGPT to Word editable math guide below.'],
+        ],
+        links: [
+          { label: 'ChatGPT, Claude & Gemini to Word (.docx) →', href: './chatgpt-to-word-editable-equations/' },
+          { label: 'Public AI export benchmarks (GitHub)', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
+        ],
       },
       {
         heading: 'Zero-upload privacy for workplace and academic drafts',
@@ -933,7 +1052,7 @@ const LANDING_PAGES = [
     testedNotes: [
       ['Google Docs verified (T01):', 'Cells stay editable, leading zeros (007) and accents (München) stay intact, and math appears as sharp images.'],
       ['Email-safe formatting:', 'Builds fresh light-document styles so recipients never see black or gray chat-bubble boxes behind your message.'],
-      ['Editable Word option:', 'When you need clickable math formulas, export Word (.docx) from the top bar.'],
+      ['Editable Word option:', 'When you need editable formulas, export Word (.docx) — supported equations become editable Word equations, while complex matrices and cases stay as source text with a warning.'],
     ],
     table: {
       head: ['Target app', 'What arrives on paste', 'Cleanup done'],
@@ -1029,6 +1148,304 @@ const LANDING_PAGES = [
       ['How do I keep leading zeros like 007 in Excel or Google Sheets?', 'Select the target column and set its format to Plain text before pasting. That stops spreadsheets from turning 007 into 7.'],
       ['Why do downloaded CSV files open cleanly with Cyrillic and accents in Excel?', 'The CSV file includes a standard encoding marker that tells Microsoft Excel on Windows and macOS to read UTF-8 letters (Cyrillic, German umlauts, French accents) automatically.'],
       ['Can I paste a table from Gemini or Excel back into Markdown?', 'Yes. Clicking Paste AI detects consecutive tab-separated rows and turns them into a neat Markdown table automatically.'],
+    ],
+  },
+  {
+    slug: 'chatgpt-to-word-editable-equations/index.html',
+    path: 'chatgpt-to-word-editable-equations/',
+    lastmod: '2026-12-28',
+    name: 'ChatGPT to Word (.docx) Editable Math',
+    demoKey: 'word',
+    previewType: 'word',
+    seoTitle: 'ChatGPT to Word (.docx) Editable Math | markdowntodocs.com',
+    title: 'ChatGPT, Claude & Gemini to Word (.docx) with Editable Equations',
+    desc: 'Export ChatGPT, Claude, and Gemini answers to Microsoft Word (.docx) with editable supported LaTeX equations and clean tables locally in your browser.',
+    h1: 'ChatGPT, Claude &amp; Gemini to Word (.docx) with editable equations',
+    answer: 'Paste an AI answer containing LaTeX math and comparison tables into Live Studio, click Paste AI to strip citations and broken links, and download a genuine Microsoft Word (.docx) file built locally in your browser. Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations; complex structures such as matrices (pmatrix), cases, or multi-line align environments stay as editable source text with a clear warning.',
+    images: [
+      ['guide-markdown-to-word.png', 'Before and after: ChatGPT and AI LaTeX math exported to editable Microsoft Word equations', 'Supported equations become editable inside desktop Word'],
+    ],
+    beforeTitle: 'Raw AI Math & Table (ChatGPT / Claude / Gemini)',
+    beforeCode: '| City | Code | Sales |\n|:---|---:|---:|\n| London | 007 | €500K |\n| Berlin | 019 | €630K |\n| München | 042 | €890K |\n**Total:** €2,020K\n\n$$G = \\frac{Q4 - Q3}{Q3}$$',
+    steps: [
+      ['Copy from ChatGPT, Claude, or Gemini', 'Copy the full AI answer including tables, bullet points, and LaTeX math ($...$, $$...$$, \\(...\\), or \\[...\\]).'],
+      ['Clean clutter with Paste AI', 'Open Live Studio and click Paste AI to strip citation chips, dead sandbox links, and dark-mode backgrounds locally.'],
+      ['Set page layout & font', 'Pick from 10 office fonts (including Cambria, Arial, Calibri, Georgia), 10–24 pt (10 sizes), and A4/Letter/Legal/A3/A5 in Portrait or Landscape.'],
+      ['Download Word (.docx)', 'Click Word (.docx). Your file builds inside browser memory with editable supported equations and page-fitted tables — zero uploads.'],
+    ],
+    testedNotes: [
+      ['Built for analysts, consultants & STEM/PhD drafts:', 'Eliminates manual retyping when moving formulas and multi-column tables from AI assistants into Word deliverables and journal drafts.'],
+      ['Honest equation support:', 'Fractions, roots, sums, integrals, subscripts, and superscripts convert to native Word equations. Complex matrices (pmatrix), cases, and multi-line align blocks remain as readable source text with a warning instead of breaking silently.'],
+      ['Leading zeros & UTF-8 verified:', 'Values like 007, 019, 042 and umlauts like München survive cleanly in Word tables without mid-word wrapping.'],
+      ['Verify yourself:', 'Run the neutral benchmark fixture in our public GitHub repository to check every supported formula and the pmatrix fallback before using it on live reports.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Neutral benchmark example: table + supported math + matrix fallback',
+        paragraphs: [
+          'Consulting briefs and STEM notes typically combine structured KPI tables with inline or display derivations. The reproducible example below mirrors our public benchmark fixture using London, Berlin, and München (total €2,020K), growth rate G, standard deviation σ, and an intentional pmatrix block so you can inspect the warning behavior directly.',
+        ],
+        codeBlock: {
+          label: 'Sample AI output ready for Word (.docx) export',
+          code: '## Q4 Performance Summary\n\n| City | Code | Sales |\n|:---|---:|---:|\n| London | 007 | €500K |\n| Berlin | 019 | €630K |\n| München | 042 | €890K |\n\n**Total:** €2,020K\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n$$\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}$$\n\n$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$',
+        },
+        bullets: [
+          ['Editable Word equations:', 'Both G = (Q4 − Q3) / Q3 and σ export as native Word equation objects you can click, edit, and restyle inside desktop Word or Microsoft 365.'],
+          ['Page-fitted KPI table:', 'London (007, €500K), Berlin (019, €630K), and München (042, €890K) render as an editable Word table sized to the printable width with Total: €2,020K intact.'],
+          ['Transparent matrix warning:', 'When the exporter encounters the pmatrix block, it displays a clear notice and preserves the LaTeX text cleanly so you never ship a silently corrupted equation.'],
+        ],
+        links: [
+          { label: 'Inspect public benchmark fixtures (GitHub)', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
+          { label: 'Try in Live Studio (Word demo) →', href: '/?demo=word#live-studio' },
+        ],
+      },
+      {
+        heading: 'What becomes an editable Word equation vs. source text',
+        paragraphs: [
+          'Instead of promising flawless conversion of every conceivable LaTeX package, Live Studio explicitly separates supported equation structures from complex environments that stay as editable source text:',
+        ],
+        table: {
+          mobileCards: true,
+          head: ['Formula type', 'Word (.docx) export result', 'Recommended action'],
+          rows: [
+            ['Fractions (\\frac{a}{b})', 'Editable Word equation', 'Click in desktop Word to adjust numerator/denominator'],
+            ['Roots (\\sqrt{x}, \\sqrt[n]{x})', 'Editable Word equation', 'Works cleanly inline or display'],
+            ['Sums & integrals (\\sum, \\int)', 'Editable Word equation with limits', 'Inspect bounds in Word after opening'],
+            ['Subscripts & superscripts (x_i^2)', 'Editable Word equation', 'Renders cleanly in Cambria Math'],
+            ['Matrices (pmatrix, bmatrix)', 'Editable source text + warning notice', 'Use PDF or Google Docs for visual image display, or Pandoc/TeX for complex matrices'],
+            ['Piecewise cases & multi-line align', 'Editable source text + warning notice', 'Format manually in Word Equation Editor or export PDF'],
+          ],
+        },
+      },
+      {
+        heading: 'Plans & privacy for research and consulting teams',
+        paragraphs: [
+          'All Word (.docx) generation runs strictly in local browser memory using bundled fflate and XML builders — your drafts are never sent to a remote server. Core tools (viewer, Paste AI, Google Docs paste, Multi-Page PDF, Mermaid 2x PNG & vector SVG, Excel/CSV) are Free Forever ($0). PRO features — including Word (.docx) export with editable supported equations and multi-file Merge — are unlocked free for everyone during Early Access with no card or sign-up required.',
+        ],
+        links: [
+          { label: 'Compare Free vs. PRO · Early Access →', href: '/#pro-comparison' },
+          { label: 'Security overview for teams →', href: '../for-teams/' },
+        ],
+      },
+    ],
+    extraTitle: 'Export comparison for math-heavy AI answers',
+    table: {
+      head: ['Target format', 'Equations', 'Tables & citations'],
+      rows: [
+        ['Word (.docx) via Live Studio', 'Supported math becomes editable; matrices/cases stay text with warning', 'Editable page-fitted tables; citations removed'],
+        ['Google Docs via Copy for Google Docs', 'Sharp 2x/3x formula images (not clickable text)', 'Editable table cells; citations removed'],
+        ['A4 / Letter PDF via Live Studio', 'Crisp typeset math including matrices & cases', 'Zero corner URLs; Multi-Page or Single-Page Continuous'],
+        ['Direct copy-paste from AI chat', 'Raw LaTeX source code left visible', 'Broken pipes, citation tags, and dark backgrounds'],
+      ],
+    },
+    faq: [
+      ['Can I convert ChatGPT, Claude, and Gemini math into editable Word equations?', 'Yes. Paste the answer into Live Studio, click Paste AI, and export Word (.docx). Supported equations (fractions, roots, sums, integrals, subscripts, and superscripts) convert into editable Word equations locally in your browser.'],
+      ['What happens to matrices (pmatrix), cases, or multi-line align blocks?', 'They stay as readable, editable source text with an explicit warning notice so nothing is silently broken or dropped. For visual rendering of complex matrices, export a clean PDF or copy into Google Docs.'],
+      ['Does this preserve dollar amounts like $100 and code blocks?', 'Yes. Currency values such as $100 or €500K and fenced code blocks are ignored by the math parser so normal text and code remain untouched.'],
+      ['Can I combine several AI answers or .md chapters into one .docx report?', 'Yes. Open Merge in Live Studio to order multiple .md or .txt files, add page breaks, dividers, and optional running headers/footers, then export a single .docx file.'],
+      ['Are my research notes or client tables uploaded to build the .docx file?', 'No. The .docx archive builds completely inside your browser memory using bundled libraries. Nothing is uploaded and no Microsoft or Google login is requested.'],
+      ['Where can I verify the benchmark examples used on this page?', 'You can inspect and download the neutral Markdown test fixture on GitHub at github.com/pagerow-dev/markdown-ai-export-benchmarks.'],
+    ],
+  },
+  {
+    slug: 'pandoc-alternative-no-install/index.html',
+    path: 'pandoc-alternative-no-install/',
+    lastmod: '2026-12-28',
+    name: 'Pandoc Alternative (No Install)',
+    demoKey: 'word',
+    previewType: 'pdf',
+    seoTitle: 'Pandoc Alternative (No Install) | markdowntodocs.com',
+    title: 'Browser-Based Pandoc Alternative — Zero Install, No Command Line',
+    desc: 'Browser-based Pandoc alternative with zero install or admin rights. Compare Markdown to Docs vs. Pandoc CLI for Word equations, A4 PDFs, and Google Docs.',
+    h1: 'Pandoc alternative in your browser — no install, no CLI',
+    answer: 'Pandoc is a remarkable command-line converter for books, academic bibliographies, and automated build pipelines. When you work on a locked-down corporate or university laptop without admin rights—or simply need to clean an AI chat into Google Docs, Word (.docx), or a clean A4 PDF in seconds—Markdown to Docs gives you an immediate visual workflow right inside your browser with zero installation.',
+    images: [
+      ['guide-markdown-to-pdf.png', 'Before and after: clean A4 PDF generated in the browser without installing Pandoc or TeX Live', 'Visual A4/Letter preview without installing TeX or CLI tools'],
+    ],
+    beforeTitle: 'Instead of installing Pandoc + TeX Live',
+    beforeCode: '# Typical CLI setup (requires admin / GBs):\npandoc report.md --pdf-engine=xelatex -o out.pdf\n\n# In Live Studio (0 installs, runs in browser):\nPaste AI / drop report.md -> Copy Docs, .docx or PDF',
+    steps: [
+      ['Open Live Studio in any browser', 'Visit markdowntodocs.com (or install the optional Chrome extension) — no installers, no admin passwords, no PATH setup.'],
+      ['Paste AI text or drop .md files', 'Works with raw .md/.txt files as well as messy clipboard output from ChatGPT, Claude, Gemini, DeepSeek, and 14+ AI platforms.'],
+      ['Preview A4/Letter & tweak fonts', 'Inspect tables, equations, and Mermaid diagrams live across 10 office fonts (10–24 pt, 10 sizes), margins, and Portrait or Landscape.'],
+      ['Export Docs, Word, or clean PDF', 'Copy directly into Google Docs, download Word (.docx) with editable supported equations, or save a clean PDF without corner URLs.'],
+    ],
+    testedNotes: [
+      ['Respects Pandoc where Pandoc shines:', 'For full dissertations, BibTeX/CSL citations, custom LaTeX templates, or GitHub Actions CI/CD builds, keep using Pandoc CLI — it is built for scripted publishing.'],
+      ['Zero IT tickets on locked laptops:', 'Because Live Studio runs strictly in browser memory with bundled libraries, analysts and students without admin rights can export Word and PDF immediately.'],
+      ['Honest Word math note:', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations; complex matrices (pmatrix), cases, and multi-line align stay as source text with a warning.'],
+      ['Public benchmark fixture:', 'Test identical inputs (London | 007, Berlin | 019, München | 042, €2,020K, G = (Q4 − Q3)/Q3, Mermaid, and pmatrix) in both tools using our open benchmark repo.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Reproducible test fixture: compare Markdown to Docs vs. Pandoc CLI',
+        paragraphs: [
+          'If you want an objective side-by-side comparison before choosing a tool for a project, run the same neutral fixture in both Pandoc CLI and Live Studio. It checks UTF-8 cities (London, Berlin, München), leading-zero codes (007, 019, 042), a growth formula, a Mermaid flowchart with parentheses in labels, and an intentional pmatrix fallback test.',
+        ],
+        codeBlock: {
+          label: 'Neutral comparison input (London / Berlin / München)',
+          code: '| City | Code | Sales |\n|:---|---:|---:|\n| London | 007 | €500K |\n| Berlin | 019 | €630K |\n| München | 042 | €890K |\n**Total:** €2,020K\n\n$$G = \\frac{Q4 - Q3}{Q3}$$\n\n```mermaid\nflowchart LR\n  A[Raw AI (v1)] --> B[Clean Doc]\n```',
+        },
+        bullets: [
+          ['Zero plugins for Mermaid:', 'Live Studio renders and repairs common AI Mermaid syntax mistakes automatically to 2x/3x PNG or vector SVG, whereas CLI pipelines typically require separate Mermaid filters or headless Chrome.'],
+          ['Direct Google Docs pasting:', 'Pandoc targets files on disk; Live Studio also generates clean light-background rich HTML for one-click Ctrl+V / Cmd+V into Google Docs, Gmail, Notion, and Slack.'],
+          ['Local privacy in both workflows:', 'Like running Pandoc locally on your machine, Live Studio processes document text exclusively in browser memory with zero file uploads.'],
+        ],
+        links: [
+          { label: 'View markdown-ai-export-benchmarks on GitHub', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
+          { label: 'Open Live Studio →', href: '/?demo=word#live-studio' },
+        ],
+      },
+      {
+        heading: 'When to use Pandoc CLI vs. Markdown to Docs',
+        paragraphs: [
+          'Many engineers and researchers use both tools depending on the task. Use this practical checklist to pick the right workflow without unnecessary friction:',
+        ],
+        table: {
+          mobileCards: true,
+          head: ['Task / requirement', 'Pandoc CLI', 'Markdown to Docs (Browser)'],
+          rows: [
+            ['Dissertations & full books', 'Recommended (mature LaTeX/EPUB pipeline)', 'Better for shorter briefs, memos & chapters'],
+            ['BibTeX / CSL bibliography formatting', 'Recommended (built-in citeproc)', 'Not included'],
+            ['Custom LaTeX or Word reference templates', 'Recommended (--reference-doc / custom .tex)', '10 built-in office fonts, sizes, margins & accents'],
+            ['CI/CD & automated batch scripting', 'Recommended (runs headless in shell/CI)', 'Interactive visual studio (multi-file Merge UI)'],
+            ['Complex matrices in Word (.docx)', 'Full LaTeX / OMML coverage in many cases', 'Kept as source text with a clear warning notice'],
+            ['Corporate / university laptop (no admin)', 'Requires binary install + TeX Live for PDF', 'Zero install — runs directly in the browser'],
+            ['Cleaning AI chat citations & dead links', 'Manual preprocessing required', 'Built-in Paste AI for 14+ AI platforms'],
+            ['Live editable Google Docs tables', 'No direct Google Docs clipboard bridge', '1-click Copy for Google Docs with editable cells'],
+            ['Visual A4/Letter PDF without corner URLs', 'Requires editing .tex / CSS & re-running CLI', 'Instant live preview + Portrait/Landscape + Single-Page'],
+            ['Mermaid diagrams (PNG / SVG)', 'Requires external filter (mermaid-filter/mmdc)', 'Built-in rendering, auto-repair & 2x/3x PNG + SVG'],
+          ],
+        },
+      },
+    ],
+    extraTitle: 'Quick decision guide by role',
+    table: {
+      mobileCards: true,
+      head: ['Role', 'Typical hurdle with CLI tools', 'How Live Studio helps'],
+      rows: [
+        ['Corporate analyst / consultant', 'Locked laptop blocks installers & Homebrew/winget', 'Open markdowntodocs.com, clean AI output, export Word or A4 PDF'],
+        ['University student / researcher', 'TeX Live install takes gigabytes before a deadline', 'Draft math notes visually; use Pandoc later for thesis BibTeX'],
+        ['Product manager / designer', 'Needs quick Google Docs & Mermaid slides, not flags', '1-click Copy for Google Docs + Mermaid PNG/SVG'],
+        ['Engineer / devops', 'Already uses Pandoc in CI for automated docs', 'Handy visual helper for ad-hoc AI replies and spreadsheet CSV'],
+      ],
+    },
+    faq: [
+      ['Is Markdown to Docs a full replacement for Pandoc?', 'No. Pandoc remains the right tool for books, BibTeX/CSL bibliographies, custom LaTeX templates, and CI/CD automation. Markdown to Docs is designed for fast, zero-install browser workflows: cleaning AI answers, pasting live tables to Google Docs, building Word (.docx) files with supported editable equations, rendering Mermaid diagrams, and saving clean A4/Letter PDFs.'],
+      ['Do I need administrator rights or command-line tools?', 'No. Live Studio opens directly in any modern browser with nothing to install, no terminal commands, and no account required.'],
+      ['Does using the browser version upload my files like an online Pandoc wrapper?', 'No. Unlike server-side conversion APIs, parsing, math rendering, Mermaid diagramming, and Word/PDF generation happen locally inside browser memory with zero document uploads.'],
+      ['How does Word (.docx) equation export compare?', 'Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations. Complex structures such as matrices (pmatrix), cases, or multi-line align remain as editable source text with a warning. If your document relies heavily on complex editable Word matrices, Pandoc or LaTeX may be a better fit.'],
+      ['Can I render Mermaid diagrams without installing Node.js or mermaid-cli?', 'Yes. Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie diagrams render directly inside the browser and export as Standard (2x) PNG (free), vector SVG with Pan & Zoom (free), or High-res (3x) PNG (Early Access).'],
+      ['Where can I test the comparison fixture myself?', 'Open github.com/pagerow-dev/markdown-ai-export-benchmarks to inspect the neutral Markdown file with London/Berlin/München tables, formulas, Mermaid, and matrix fallback tests.'],
+    ],
+  },
+  {
+    slug: 'for-teams/index.html',
+    path: 'for-teams/',
+    lastmod: '2026-12-28',
+    name: 'For Teams & Security',
+    demoKey: 'pdf',
+    previewType: 'offline-pdf',
+    seoTitle: 'Markdown to Docs for Teams & Security | markdowntodocs.com',
+    title: 'Markdown to Docs for Teams, NDA Workloads & IT Security Review',
+    desc: 'Local browser architecture for consulting, legal, finance, and R&D teams under NDA. Zero document uploads, bundled libraries, and minimal MV3 permissions.',
+    h1: 'Local-first Markdown &amp; AI formatting for NDA teams and IT review',
+    answer: 'Consulting, legal, finance, analytics, and R&D teams often need to format sensitive memos and local .md notes without pasting drafts into cloud converters. Both the web studio and the companion Chrome extension process document text strictly inside local browser memory with zero file uploads, bundled open-source libraries, and a minimal Manifest V3 permission set you can inspect in minutes.',
+    images: [
+      ['guide-offline-markdown-to-pdf.png', 'Local offline document workflow with zero cloud uploads for NDA teams', 'Local in-browser processing — verify with DevTools Network tab'],
+    ],
+    beforeTitle: 'Verify in DevTools (0 KB document upload)',
+    beforeCode: 'manifest.json permissions: ["storage"]\nBundled libs: marked, DOMPurify, KaTeX, Mermaid, fflate\nExternal CDNs: none\nDocument upload endpoint: none',
+    steps: [
+      ['Inspect network & permissions', 'Review the manifest scope below or open Chrome DevTools → Network while converting a sample file to verify zero document payloads leave the tab.'],
+      ['Use the web studio or Chrome extension', 'Teams can start directly at markdowntodocs.com with no sign-up, or install the Chrome Manifest V3 extension for local .md auto-open.'],
+      ['Keep file:// access strictly opt-in', 'Local file viewing is disabled by default; users only turn on Allow access to file URLs in chrome://extensions if they want double-click .md rendering.'],
+      ['Contact us for team rollout needs', 'Reach out to support@markdowntodocs.com for academic/team licensing questions, offline activation keys, or organizational invoicing.'],
+    ],
+    testedNotesIntro: 'Key verification notes for IT and security reviewers:',
+    testedNotes: [
+      ['Zero invented compliance badges:', 'We do not claim SOC 2, ISO 27001, or "GDPR certified" badges. Instead, we document the exact local architecture and minimal permissions so IT and security reviewers can verify behavior directly.'],
+      ['Honest separation of extension vs. website:', 'Both the extension and the static website process documents locally with zero document uploads, zero cookies, and zero Google Analytics scripts. See the full audit breakdown table below.'],
+      ['Sanitized HTML rendering:', 'Output passes through bundled DOMPurify with strict CSP rules (connect-src \'self\') to prevent unsafe scripts or unintended remote calls.'],
+      ['Word equation transparency:', 'Supported LaTeX equations become editable Word equations; complex matrices (pmatrix), cases, and multi-line align stay as editable source text with a warning.'],
+    ],
+    deepSections: [
+      {
+        heading: 'Extension security & architecture summary',
+        paragraphs: [
+          'The table below summarizes the verifiable technical facts IT, procurement, and security reviewers typically request before approving a browser productivity tool for NDA environments:',
+        ],
+        table: {
+          mobileCards: true,
+          head: ['Security review area', 'Verified architecture', 'How reviewers can confirm'],
+          rows: [
+            ['Document processing location', '100% local in browser memory (parsing, math, Mermaid, DOCX/CSV build)', 'Open DevTools → Network while converting sample text — 0 upload requests'],
+            ['Document upload / cloud backend', 'None — no document storage servers or user accounts', 'No login prompt, no OAuth flow, no remote API calls'],
+            ['Bundled runtime libraries', 'marked, DOMPurify, KaTeX, Mermaid, fflate bundled locally', 'Zero external CDNs or remote script execution'],
+            ['Manifest V3 permissions', 'Single permission: ["storage"]', 'Inspect manifest.json; no broad all-website host permissions'],
+            ['Local file:// auto-open', 'Opt-in only for .md, .markdown, .mdown, .mkd', 'Off by default until user enables Allow access to file URLs in chrome://extensions'],
+            ['Remote host match pattern', 'Limited strictly to https://raw.githubusercontent.com/*', 'Only renders raw Markdown extensions (.md, .markdown, .mdown, .mkd)'],
+            ['HTML & SVG safety', 'DOMPurify sanitization + Mermaid strict security level', 'Unsafe script tags and inline event handlers are stripped before render/copy'],
+            ['Google Drive / external OAuth', 'Not requested', 'Uses local browser clipboard only (Ctrl+V / Cmd+V)'],
+          ],
+        },
+      },
+      {
+        heading: 'Website & storefront transparency (verified audit)',
+        paragraphs: [
+          'To keep security reviews completely accurate, it is important to distinguish between the extension runtime, the documentation website itself, and third-party storefront statistics:',
+        ],
+        table: {
+          mobileCards: true,
+          head: ['Surface', 'Analytics / cookies', 'Local storage / external links'],
+          rows: [
+            ['Chrome extension (v1.0.2)', 'Zero analytics, zero telemetry, zero cookies', 'chrome.storage.local stores UI theme, font, zoom, draft, and optional offline key'],
+            ['markdowntodocs.com (static site)', 'Zero Google Analytics (GA4), zero tracking scripts, zero cookies (CSP connect-src \'self\')', 'localStorage holds theme/draft; cws-utm.js stores incoming UTM only in tab-scoped sessionStorage (no network calls)'],
+            ['Homepage walkthrough video', 'Zero third-party cookies until Play is clicked', 'Uses youtube-nocookie.com facade loaded only on explicit user click'],
+            ['Optional feedback forms', 'External Google Forms linked only when user clicks', 'Never attaches document text, filenames, or paths automatically'],
+            ['Chrome Web Store listing', 'Aggregated views/installs collected by Google on the store side', 'Subject to Google\'s platform privacy policy — never accessed by the app'],
+          ],
+        },
+        links: [
+          { label: 'Read full Privacy Policy →', href: '../privacy.html' },
+          { label: 'Inspect neutral benchmark fixtures (GitHub)', href: 'https://github.com/pagerow-dev/markdown-ai-export-benchmarks', external: true },
+        ],
+      },
+      {
+        heading: 'Team & academic inquiries',
+        paragraphs: [
+          'Today, all core workflows (viewer, Paste AI, Google Docs paste, Multi-Page PDF, Mermaid 2x PNG & vector SVG, Excel/Sheets copy & CSV) are Free Forever ($0). PRO features (Word .docx with editable supported equations, Batch Merge, Single-Page Continuous PDF, headers/footers, Quick Styles, Document Accent, and High-res 3x PNG) are unlocked free for everyone during Early Access — no card, no sign-up, and pricing will be announced at least 14 days ahead.',
+          'We do not publish enterprise price sheets or fabricated tier packages here. If your consulting firm, R&D group, or university department needs guidance on browser rollout, offline activation keys, or organizational invoicing, email us directly:',
+        ],
+        bullets: [
+          ['Direct contact:', 'support@markdowntodocs.com (published by PageRow)'],
+          ['Helpful details to include:', 'Approximate team size, browser environment, and whether you need offline key distribution or an organization invoice.'],
+          ['What we will never ask for:', 'Do not send confidential client documents or NDA drafts — use the neutral London/Berlin/München fixture on GitHub if you want to reproduce a formatting question.'],
+        ],
+        links: [
+          { label: 'Email support@markdowntodocs.com →', href: 'mailto:support@markdowntodocs.com?subject=Team%20%26%20Academic%20Inquiry%20%E2%80%94%20Markdown%20to%20Docs' },
+          { label: 'View Free vs. PRO · Early Access →', href: '/#pro-comparison' },
+        ],
+      },
+    ],
+    extraTitle: 'Quick check: local studio vs. cloud document converters',
+    table: {
+      head: ['Criterion', 'Markdown to Docs (Local)', 'Typical cloud converter'],
+      rows: [
+        ['Where client text is parsed', 'Inside local browser memory', 'Uploaded to vendor servers'],
+        ['Mandatory account / SSO', 'None required', 'Often required for Word/PDF export'],
+        ['External runtime CDNs', 'None — all libraries bundled', 'Often loads remote scripts or fonts'],
+        ['Browser permission footprint', 'Single "storage" permission', 'May request broad site or Drive access'],
+        ['Offline airplane-mode use', 'Supported after load / extension install', 'Fails without internet connection'],
+      ],
+    },
+    faq: [
+      ['What data is stored locally by the extension or website?', 'Only your UI preferences (Light/Dark/System theme, selected font and size, zoom level), your current editor draft, dismissed helper banners, and an optional locally stored PRO activation key. No document history is sent to any server.'],
+      ['Is there any cloud backend that receives document text?', 'No. All Markdown parsing, HTML sanitization, KaTeX math rendering, Mermaid diagram generation, DOCX packaging, and CSV export execute strictly in browser memory with zero upload endpoints.'],
+      ['Does it work offline after loading or installing the extension?', 'Yes. Because marked, DOMPurify, KaTeX, Mermaid, and fflate are bundled directly inside the app with zero external CDNs, local formatting and exports work without an internet connection.'],
+      ['Can IT teams verify network traffic and permissions before rollout?', 'Yes. Open DevTools → Network while testing a sample file to confirm zero outbound document requests, and review manifest.json to confirm only the "storage" permission is declared.'],
+      ['Do you claim SOC 2, ISO 27001, or GDPR certification?', 'No. We do not hold or claim third-party security certifications. Our security posture relies on minimizing risk architecturally: keeping documents strictly local inside the user\'s browser with zero server uploads.'],
+      ['How do teams handle local .md files or inquire about offline licensing?', 'Local file:// viewing is opt-in per browser via chrome://extensions → Details → Allow access to file URLs. For team rollout questions, offline activation keys, or organizational invoicing, email support@markdowntodocs.com.'],
     ],
   },
 ];
@@ -1201,7 +1618,7 @@ function renderPage(p, isNestedDir) {
     <section class="section-block">
       <h2>What to expect in real apps</h2>
       <div class="surface-card">
-        <p style="margin-top: 0;">Every note below reflects hands-on testing in Google Docs, desktop Microsoft Word, Chrome Print, and spreadsheets:</p>
+        <p style="margin-top: 0;">${esc(p.testedNotesIntro || 'Every note below reflects hands-on testing in Google Docs, desktop Microsoft Word, Chrome Print, and spreadsheets:')}</p>
         <ul class="tested-notes-list">
           ${notes.map(([lead, body]) => `<li><strong>${esc(lead)}</strong> ${esc(body)}</li>`).join('\n          ')}
         </ul>
@@ -1216,15 +1633,16 @@ function renderPage(p, isNestedDir) {
         ${(sec.paragraphs || []).map((para, idx) => `<p${idx === 0 ? ' style="margin-top: 0;"' : ''}>${esc(para)}</p>`).join('\n        ')}
         ${sec.codeBlock ? `<div class="seo-demo-src" style="margin: 14px 0;"><span class="seo-demo-label">${esc(sec.codeBlock.label)}</span><pre>${esc(sec.codeBlock.code)}</pre></div>` : ''}
         ${sec.bullets ? `<ul class="tested-notes-list">\n          ${sec.bullets.map(([lead, body]) => `<li><strong>${esc(lead)}</strong> ${esc(body)}</li>`).join('\n          ')}\n        </ul>` : ''}
-        ${sec.table ? `<div style="overflow-x: auto; margin-top: 12px;"><table class="cmp"><thead><tr>${sec.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>\n          ${sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}\n        </tbody></table></div>` : ''}
+        ${sec.table ? `<div style="overflow-x: auto; margin-top: 12px;"><table class="cmp${sec.table.mobileCards ? ' cmp-mobile-cards' : ''}"><thead><tr>${sec.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>\n          ${sec.table.rows.map((r) => `<tr>${r.map((c, idx) => `<td${sec.table.mobileCards ? ` data-label="${escAttr(sec.table.head[idx] || '')}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}\n        </tbody></table></div>` : ''}
+        ${sec.links?.length ? `<div class="nav" style="margin-top: 14px; margin-left: 0; flex-wrap: wrap;">${sec.links.map((lk) => `<a class="btn btn-sm btn-key-action" href="${escAttr(lk.href)}"${lk.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(lk.label)}</a>`).join(' ')}</div>` : ''}
       </div>
     </section>`
       )
       .join('\n\n    ') + '\n\n    ' : ''}<section class="section-block">
       <h2>${esc(p.extraTitle || 'Comparison')}</h2>
       <div class="surface-card" style="padding: 8px 18px; overflow-x: auto;">
-        <table class="cmp"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
-          ${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}
+        <table class="cmp${t.mobileCards ? ' cmp-mobile-cards' : ''}"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+          ${t.rows.map((r) => `<tr>${r.map((c, idx) => `<td${t.mobileCards ? ` data-label="${escAttr(t.head[idx] || '')}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('\n          ')}
         </tbody></table>
       </div>
     </section>
@@ -1244,38 +1662,40 @@ function renderPage(p, isNestedDir) {
     <section class="section-block">
       <h2>Guides &amp; converters</h2>
       <div class="tools-grid">
-        <a class="tool-card" href="${prefix}markdown-to-google-docs/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Google Docs</strong><span class="tool-arrow">→</span></div><span>Clean tables, bold text &amp; sharp formulas</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}markdown-to-word/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Word (.docx)</strong><span class="tool-arrow">→</span></div><span>Editable equations &amp; clean tables</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}markdown-to-pdf/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to PDF</strong><span class="tool-arrow">→</span></div><span>Clean PDFs without website URLs in corners</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}mermaid-to-png/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to PNG (2x)</strong><span class="tool-arrow">→</span></div><span>White or transparent slide images</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}mermaid-to-svg/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Mermaid to SVG</strong><span class="tool-arrow">→</span></div><span>Scalable vector SVG + Pan &amp; Zoom</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}markdown-to-rich-text/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Rich Text</strong><span class="tool-arrow">→</span></div><span>Paste into Gmail, Notion, Slack &amp; Docs</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}markdown-to-html/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Markdown to Clean HTML</strong><span class="tool-arrow">→</span></div><span>Safe clean HTML for blogs &amp; docs</span></div>
-        </a>
-        <a class="tool-card" href="${prefix}markdown-tables-to-excel/">
-          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
-          <div class="tool-card-body"><div class="tool-card-top"><strong>Tables to Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div><span>Keeps Cyrillic, accents &amp; clean columns</span></div>
-        </a>
+        ${(() => {
+          const cards = [
+            { path: 'markdown-to-google-docs/', title: 'Markdown to Google Docs', sub: 'Clean tables, bold text & sharp formulas', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+            { path: 'markdown-to-word/', title: 'Markdown to Word (.docx)', sub: 'Editable equations & clean tables', icon: '<path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-4 2 4 2-6"/>' },
+            { path: 'markdown-to-pdf/', title: 'Markdown to PDF', sub: 'Clean PDFs without website URLs in corners', icon: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>' },
+            { path: 'mermaid-to-png/', title: 'Mermaid to PNG (2x)', sub: 'White or transparent slide images', icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' },
+            { path: 'mermaid-to-svg/', title: 'Mermaid to SVG', sub: 'Scalable vector SVG + Pan & Zoom', icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>' },
+            { path: 'markdown-to-rich-text/', title: 'Markdown to Rich Text', sub: 'Paste into Gmail, Notion, Slack & Docs', icon: '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>' },
+            { path: 'markdown-to-html/', title: 'Markdown to Clean HTML', sub: 'Safe clean HTML for blogs & docs', icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+            { path: 'markdown-tables-to-excel/', title: 'Tables to Excel & Sheets', sub: 'Keeps Cyrillic, accents & clean columns', icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>' },
+            { path: 'chatgpt-to-word-editable-equations/', title: 'ChatGPT to Word Math', sub: 'AI LaTeX to editable .docx equations', icon: '<path d="M18 4H6l6 8-6 8h12"/>' },
+            { path: 'pandoc-alternative-no-install/', title: 'Pandoc Alternative', sub: 'Zero-install browser vs. Pandoc CLI', icon: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
+            { path: 'for-teams/', title: 'For Teams & Security', sub: 'Local architecture for NDA & IT review', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+          ];
+          const isNewB2b =
+            canonicalPath === 'chatgpt-to-word-editable-equations/' ||
+            canonicalPath === 'pandoc-alternative-no-install/' ||
+            canonicalPath === 'for-teams/';
+          if (isNewB2b) {
+            cards.push(
+              { path: 'chatgpt-to-google-docs.html', title: 'ChatGPT to Google Docs', sub: 'Remove citation tags, stars & raw hashes', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+              { path: 'offline-markdown-to-pdf.html', title: 'Private Offline PDF', sub: 'Convert local .md files with no internet', icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' }
+            );
+          }
+          return cards
+            .filter((c) => c.path !== canonicalPath)
+            .map(
+              (c) => `<a class="tool-card" href="${prefix}${c.path}">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>${esc(c.title)}</strong><span class="tool-arrow">→</span></div><span>${esc(c.sub)}</span></div>
+        </a>`
+            )
+            .join('\n        ');
+        })()}
       </div>
     </section>
 
@@ -1765,7 +2185,7 @@ function renderLocalizedHubPage(page) {
     </section>
   </div>
 
-  ${renderSiteFooter('../', footerCampaign)}
+  ${renderSiteFooter('../', footerCampaign, false)}
   <script>
     ${THREE_STATE_THEME_SCRIPT}
   </script>
@@ -1795,12 +2215,12 @@ fs.writeFileSync(path.join(DOCS, 'CNAME'), 'markdowntodocs.com\n', 'utf8');
 
 // --- machine-readable files (Sitemap, Robots, llms.txt & llms-full.txt) ---
 const sitemapUrls = [
-  { loc: `${BASE}/`, prio: '1.0' },
-  ...LANDING_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.9' })),
-  ...ROOT_PAGES.map((p) => ({ loc: `${BASE}/${p.slug}`, prio: '0.9' })),
-  ...LOCALIZED_HUB_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.8' })),
-  { loc: `${BASE}/support.html`, prio: '0.6' },
-  { loc: `${BASE}/privacy.html`, prio: '0.5' },
+  { loc: `${BASE}/`, prio: '1.0', lastmod: TODAY },
+  ...LANDING_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.9', lastmod: p.lastmod || TODAY })),
+  ...ROOT_PAGES.map((p) => ({ loc: `${BASE}/${p.slug}`, prio: '0.9', lastmod: p.lastmod || TODAY })),
+  ...LOCALIZED_HUB_PAGES.map((p) => ({ loc: `${BASE}/${p.path}`, prio: '0.8', lastmod: p.lastmod || TODAY })),
+  { loc: `${BASE}/support.html`, prio: '0.6', lastmod: TODAY },
+  { loc: `${BASE}/privacy.html`, prio: '0.5', lastmod: TODAY },
 ];
 
 fs.writeFileSync(
@@ -1808,7 +2228,7 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls
-  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>${u.prio}</priority>\n  </url>`)
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.prio}</priority>\n  </url>`)
   .join('\n')}
 </urlset>
 `,

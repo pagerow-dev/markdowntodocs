@@ -159,6 +159,7 @@ flowchart LR
           <li><strong>Repaired Mermaid flowchart:</strong> Unquoted parentheses in AI-generated diagram labels are wrapped safely so the flowchart renders instead of crashing with a syntax error, and can be exported as 2x PNG or vector SVG.</li>
         </ul>
         
+        
       </div>
     </section>
 
@@ -174,6 +175,7 @@ flowchart LR
           <li><strong>Tab-separated table repair:</strong> Copied spreadsheet rows from Gemini, Excel, or Google Sheets are automatically converted into structured Markdown tables so you can format and re-export them seamlessly.</li>
           <li><strong>Safe local sanitization:</strong> All rendered HTML is cleaned locally inside your browser before touching the clipboard, stripping unsafe script tags and stray attributes.</li>
         </ul>
+        
         
       </div>
     </section>
@@ -192,6 +194,23 @@ flowchart LR
           <tr><td>Local file:// .md auto-open</td><td>Requires manual opt-in in Chrome extension settings</td><td>Enable Allow access to file URLs in chrome://extensions</td></tr>
           <tr><td>Google Drive / account access</td><td>Not requested — works with local clipboard only</td><td>Paste with Ctrl+V / Cmd+V in any open doc</td></tr>
         </tbody></table></div>
+        
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>Handling Claude Artifacts and Gemini tables cleanly</h2>
+      <div class="surface-card">
+        <p style="margin-top: 0;">Teams rarely rely on a single AI assistant. Claude replies and Claude Artifacts frequently include inline citation chips, structured Markdown headings, fenced code blocks, and dense specification tables. Gemini often places tab-separated rows or footnote markers onto the clipboard when you copy a comparison table.</p>
+        <p>Clicking Paste AI in Live Studio handles both workflows locally inside your browser tab before you paste into Google Docs — without sending text to any remote server:</p>
+        
+        <ul class="tested-notes-list">
+          <li><strong>Claude &amp; Claude Artifacts:</strong> Inline citation chips and dark-mode styling are stripped cleanly while headings, task checklists, shaded code blocks, and Artifact tables convert into light-background Google Docs styles you can edit directly.</li>
+          <li><strong>Gemini tables &amp; citations:</strong> Consecutive tab-separated rows copied from Gemini are detected and normalized into structured editable tables sized to the page, while trailing footnote numbers and dead reference markers are removed.</li>
+          <li><strong>Formulas across all three:</strong> Whether a derivation comes from ChatGPT, Claude, or Gemini ($...$, $$...$$, \(...\), \[...\]), Google Docs receives a sharp formula image (Standard 2x free, High-res 3x in Early Access). Need editable equations in Microsoft Word (.docx) instead? Open our ChatGPT to Word editable math guide below.</li>
+        </ul>
+        
+        <div class="nav" style="margin-top: 14px; margin-left: 0; flex-wrap: wrap;"><a class="btn btn-sm btn-key-action" href="./chatgpt-to-word-editable-equations/">ChatGPT, Claude &amp; Gemini to Word (.docx) →</a> <a class="btn btn-sm btn-key-action" href="https://github.com/pagerow-dev/markdown-ai-export-benchmarks" target="_blank" rel="noopener noreferrer">Public AI export benchmarks (GitHub)</a></div>
       </div>
     </section>
 
@@ -200,6 +219,7 @@ flowchart LR
       <div class="surface-card">
         <p style="margin-top: 0;">Internal product specs, legal summaries, financial forecasts, and university papers often cannot be pasted into third-party online converters that store text on remote servers. Both markdowntodocs.com and the companion Chrome extension bundle their Markdown, math, diagram, and safety libraries directly inside the app — zero external CDNs, zero analytics scripts, zero cookies, and zero document uploads.</p>
         <p>In the Chrome extension, manifest permissions are limited strictly to storage (to save your local theme, font, zoom level, and draft) plus opt-in viewing of local file:///*.{md,markdown,mdown,mkd} files and raw Markdown on https://raw.githubusercontent.com/*. That makes it practical for teams that need clean Google Docs formatting without broadening browser permissions across every website they visit.</p>
+        
         
         
         
@@ -267,6 +287,18 @@ flowchart LR
           <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
           <div class="tool-card-body"><div class="tool-card-top"><strong>Tables to Excel &amp; Sheets</strong><span class="tool-arrow">→</span></div><span>Keeps Cyrillic, accents &amp; clean columns</span></div>
         </a>
+        <a class="tool-card" href="./chatgpt-to-word-editable-equations/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>ChatGPT to Word Math</strong><span class="tool-arrow">→</span></div><span>AI LaTeX to editable .docx equations</span></div>
+        </a>
+        <a class="tool-card" href="./pandoc-alternative-no-install/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>Pandoc Alternative</strong><span class="tool-arrow">→</span></div><span>Zero-install browser vs. Pandoc CLI</span></div>
+        </a>
+        <a class="tool-card" href="./for-teams/">
+          <span class="tool-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <div class="tool-card-body"><div class="tool-card-top"><strong>For Teams &amp; Security</strong><span class="tool-arrow">→</span></div><span>Local architecture for NDA &amp; IT review</span></div>
+        </a>
       </div>
     </section>
 
@@ -324,6 +356,7 @@ flowchart LR
             <li><a href="/#live-studio">Live Studio</a></li>
             <li><a href="/#how-it-works">How It Works</a></li>
             <li><a href="/#local-setup">Local .md Auto-Open Setup</a></li>
+            <li><a href="./for-teams/">For Teams</a></li>
             <li><a href="./support.html">Support &amp; FAQ</a></li>
           </ul>
         </div>

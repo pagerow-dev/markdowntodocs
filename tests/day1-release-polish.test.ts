@@ -182,7 +182,7 @@ describe('Day 1 release polish: audit, privacy, smart UTM, IndexNow & Edge check
 
     const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
     const urls = extractSitemapUrls(sitemapXml);
-    expect(urls.length).toBe(17);
+    expect(urls.length).toBe(20);
 
     // Maps changed pages and filters out non-sitemap files
     const mapped = mapChangedFilesToUrls(

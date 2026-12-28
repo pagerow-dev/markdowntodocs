@@ -165,7 +165,7 @@ describe('Step 3B: Dark color-scheme, OG cover, Before-After visuals, 404, SEO/G
     }
 
     const sitemap = fs.readFileSync(path.join(DOCS, 'sitemap.xml'), 'utf8');
-    expect(sitemap.match(/<url>/g)?.length).toBe(17);
+    expect(sitemap.match(/<url>/g)?.length).toBe(20);
     expect(sitemap).toContain('https://markdowntodocs.com/ru/');
     expect(sitemap).toContain('https://markdowntodocs.com/de/');
     expect(sitemap).toContain('https://markdowntodocs.com/ja/');

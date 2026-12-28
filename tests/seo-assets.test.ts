@@ -521,7 +521,7 @@ describe('SEO Locales, Flat 24-bit RGB PNG Assets & GitHub Pages Kit', () => {
     expect(sitemap).toContain('https://markdowntodocs.com/ja/');
     expect(sitemap).not.toContain('uninstall.html');
     expect(sitemap).not.toContain('/index.html');
-    expect(sitemap.match(/<url>/g)?.length).toBe(17);
+    expect(sitemap.match(/<url>/g)?.length).toBe(20);
 
     // Uninstall noindex + security headers & SEO/heading checks across all 14 indexable HTML pages
     expect(uninstallHtml).toContain('<meta name="robots" content="noindex, follow" />');

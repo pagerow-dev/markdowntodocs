@@ -1890,3 +1890,92 @@ table.cmp tr:last-child td {
     display: none !important;
   }
 }
+
+
+/* Responsive polish for wide comparison tables, mobile header nav & footer email */
+@media (max-width: 640px) {
+  table.cmp.cmp-mobile-cards {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  table.cmp.cmp-mobile-cards thead {
+    display: none;
+  }
+  table.cmp.cmp-mobile-cards tbody,
+  table.cmp.cmp-mobile-cards tr,
+  table.cmp.cmp-mobile-cards td {
+    display: block;
+    width: 100%;
+  }
+  table.cmp.cmp-mobile-cards tr {
+    background-color: var(--toolbar);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+  }
+  table.cmp.cmp-mobile-cards tr:last-child {
+    margin-bottom: 0;
+  }
+  table.cmp.cmp-mobile-cards td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  table.cmp.cmp-mobile-cards td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--subtle-text);
+    margin-bottom: 2px;
+  }
+  table.cmp.cmp-mobile-cards td:first-child {
+    color: var(--text);
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  table.cmp.cmp-mobile-cards td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 440px) {
+  .site-header .header-nav {
+    flex-wrap: nowrap;
+    gap: 6px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .site-header .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-header .nav-text-link {
+    font-size: 11.5px;
+    padding: 3px 0;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .site-header .m-studio-badge,
+  .site-header .m-studio-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer-col a[href^="mailto:"] {
+    white-space: nowrap;
+    font-size: 11.5px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}

@@ -219,6 +219,93 @@ A: The CSV file includes a standard encoding marker that tells Microsoft Excel o
 Q: Can I paste a table from Gemini or Excel back into Markdown?
 A: Yes. Clicking Paste AI detects consecutive tab-separated rows and turns them into a neat Markdown table automatically.
 
+## ChatGPT, Claude & Gemini to Word (.docx) with Editable Equations
+URL: https://markdowntodocs.com/chatgpt-to-word-editable-equations/
+Summary: Paste an AI answer containing LaTeX math and comparison tables into Live Studio, click Paste AI to strip citations and broken links, and download a genuine Microsoft Word (.docx) file built locally in your browser. Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations; complex structures such as matrices (pmatrix), cases, or multi-line align environments stay as editable source text with a clear warning.
+
+Steps:
+1. Copy from ChatGPT, Claude, or Gemini: Copy the full AI answer including tables, bullet points, and LaTeX math ($...$, $$...$$, \(...\), or \[...\]).
+2. Clean clutter with Paste AI: Open Live Studio and click Paste AI to strip citation chips, dead sandbox links, and dark-mode backgrounds locally.
+3. Set page layout & font: Pick from 10 office fonts (including Cambria, Arial, Calibri, Georgia), 10–24 pt (10 sizes), and A4/Letter/Legal/A3/A5 in Portrait or Landscape.
+4. Download Word (.docx): Click Word (.docx). Your file builds inside browser memory with editable supported equations and page-fitted tables — zero uploads.
+
+FAQ:
+Q: Can I convert ChatGPT, Claude, and Gemini math into editable Word equations?
+A: Yes. Paste the answer into Live Studio, click Paste AI, and export Word (.docx). Supported equations (fractions, roots, sums, integrals, subscripts, and superscripts) convert into editable Word equations locally in your browser.
+
+Q: What happens to matrices (pmatrix), cases, or multi-line align blocks?
+A: They stay as readable, editable source text with an explicit warning notice so nothing is silently broken or dropped. For visual rendering of complex matrices, export a clean PDF or copy into Google Docs.
+
+Q: Does this preserve dollar amounts like $100 and code blocks?
+A: Yes. Currency values such as $100 or €500K and fenced code blocks are ignored by the math parser so normal text and code remain untouched.
+
+Q: Can I combine several AI answers or .md chapters into one .docx report?
+A: Yes. Open Merge in Live Studio to order multiple .md or .txt files, add page breaks, dividers, and optional running headers/footers, then export a single .docx file.
+
+Q: Are my research notes or client tables uploaded to build the .docx file?
+A: No. The .docx archive builds completely inside your browser memory using bundled libraries. Nothing is uploaded and no Microsoft or Google login is requested.
+
+Q: Where can I verify the benchmark examples used on this page?
+A: You can inspect and download the neutral Markdown test fixture on GitHub at github.com/pagerow-dev/markdown-ai-export-benchmarks.
+
+## Browser-Based Pandoc Alternative — Zero Install, No Command Line
+URL: https://markdowntodocs.com/pandoc-alternative-no-install/
+Summary: Pandoc is a remarkable command-line converter for books, academic bibliographies, and automated build pipelines. When you work on a locked-down corporate or university laptop without admin rights—or simply need to clean an AI chat into Google Docs, Word (.docx), or a clean A4 PDF in seconds—Markdown to Docs gives you an immediate visual workflow right inside your browser with zero installation.
+
+Steps:
+1. Open Live Studio in any browser: Visit markdowntodocs.com (or install the optional Chrome extension) — no installers, no admin passwords, no PATH setup.
+2. Paste AI text or drop .md files: Works with raw .md/.txt files as well as messy clipboard output from ChatGPT, Claude, Gemini, DeepSeek, and 14+ AI platforms.
+3. Preview A4/Letter & tweak fonts: Inspect tables, equations, and Mermaid diagrams live across 10 office fonts (10–24 pt, 10 sizes), margins, and Portrait or Landscape.
+4. Export Docs, Word, or clean PDF: Copy directly into Google Docs, download Word (.docx) with editable supported equations, or save a clean PDF without corner URLs.
+
+FAQ:
+Q: Is Markdown to Docs a full replacement for Pandoc?
+A: No. Pandoc remains the right tool for books, BibTeX/CSL bibliographies, custom LaTeX templates, and CI/CD automation. Markdown to Docs is designed for fast, zero-install browser workflows: cleaning AI answers, pasting live tables to Google Docs, building Word (.docx) files with supported editable equations, rendering Mermaid diagrams, and saving clean A4/Letter PDFs.
+
+Q: Do I need administrator rights or command-line tools?
+A: No. Live Studio opens directly in any modern browser with nothing to install, no terminal commands, and no account required.
+
+Q: Does using the browser version upload my files like an online Pandoc wrapper?
+A: No. Unlike server-side conversion APIs, parsing, math rendering, Mermaid diagramming, and Word/PDF generation happen locally inside browser memory with zero document uploads.
+
+Q: How does Word (.docx) equation export compare?
+A: Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations. Complex structures such as matrices (pmatrix), cases, or multi-line align remain as editable source text with a warning. If your document relies heavily on complex editable Word matrices, Pandoc or LaTeX may be a better fit.
+
+Q: Can I render Mermaid diagrams without installing Node.js or mermaid-cli?
+A: Yes. Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie diagrams render directly inside the browser and export as Standard (2x) PNG (free), vector SVG with Pan & Zoom (free), or High-res (3x) PNG (Early Access).
+
+Q: Where can I test the comparison fixture myself?
+A: Open github.com/pagerow-dev/markdown-ai-export-benchmarks to inspect the neutral Markdown file with London/Berlin/München tables, formulas, Mermaid, and matrix fallback tests.
+
+## Markdown to Docs for Teams, NDA Workloads & IT Security Review
+URL: https://markdowntodocs.com/for-teams/
+Summary: Consulting, legal, finance, analytics, and R&D teams often need to format sensitive memos and local .md notes without pasting drafts into cloud converters. Both the web studio and the companion Chrome extension process document text strictly inside local browser memory with zero file uploads, bundled open-source libraries, and a minimal Manifest V3 permission set you can inspect in minutes.
+
+Steps:
+1. Inspect network & permissions: Review the manifest scope below or open Chrome DevTools → Network while converting a sample file to verify zero document payloads leave the tab.
+2. Use the web studio or Chrome extension: Teams can start directly at markdowntodocs.com with no sign-up, or install the Chrome Manifest V3 extension for local .md auto-open.
+3. Keep file:// access strictly opt-in: Local file viewing is disabled by default; users only turn on Allow access to file URLs in chrome://extensions if they want double-click .md rendering.
+4. Contact us for team rollout needs: Reach out to support@markdowntodocs.com for academic/team licensing questions, offline activation keys, or organizational invoicing.
+
+FAQ:
+Q: What data is stored locally by the extension or website?
+A: Only your UI preferences (Light/Dark/System theme, selected font and size, zoom level), your current editor draft, dismissed helper banners, and an optional locally stored PRO activation key. No document history is sent to any server.
+
+Q: Is there any cloud backend that receives document text?
+A: No. All Markdown parsing, HTML sanitization, KaTeX math rendering, Mermaid diagram generation, DOCX packaging, and CSV export execute strictly in browser memory with zero upload endpoints.
+
+Q: Does it work offline after loading or installing the extension?
+A: Yes. Because marked, DOMPurify, KaTeX, Mermaid, and fflate are bundled directly inside the app with zero external CDNs, local formatting and exports work without an internet connection.
+
+Q: Can IT teams verify network traffic and permissions before rollout?
+A: Yes. Open DevTools → Network while testing a sample file to confirm zero outbound document requests, and review manifest.json to confirm only the "storage" permission is declared.
+
+Q: Do you claim SOC 2, ISO 27001, or GDPR certification?
+A: No. We do not hold or claim third-party security certifications. Our security posture relies on minimizing risk architecturally: keeping documents strictly local inside the user's browser with zero server uploads.
+
+Q: How do teams handle local .md files or inquire about offline licensing?
+A: Local file:// viewing is opt-in per browser via chrome://extensions → Details → Allow access to file URLs. For team rollout questions, offline activation keys, or organizational invoicing, email support@markdowntodocs.com.
+
 ## ChatGPT, Claude, Gemini, Mistral & Perplexity to Google Docs with Formulas
 URL: https://markdowntodocs.com/chatgpt-to-google-docs.html
 Summary: Paste any AI answer into Live Studio, click Paste AI to remove citation tags and dead file links, then click Copy for Google Docs. Headings, checklists, tables that fit the page, and math formulas paste cleanly with Ctrl+V or Cmd+V — processed locally in your browser without Google Drive login.
@@ -328,6 +415,9 @@ Open chrome://extensions, click Details on Markdown Viewer, Editor & Converter t
 - Markdown to Rich Text: https://markdowntodocs.com/markdown-to-rich-text/
 - Markdown to Clean HTML: https://markdowntodocs.com/markdown-to-html/
 - Markdown Tables to Excel & Sheets: https://markdowntodocs.com/markdown-tables-to-excel/
+- ChatGPT to Word (.docx) Editable Math: https://markdowntodocs.com/chatgpt-to-word-editable-equations/
+- Pandoc Alternative (No Install): https://markdowntodocs.com/pandoc-alternative-no-install/
+- For Teams & Security: https://markdowntodocs.com/for-teams/
 - ChatGPT & AI Chats to Google Docs: https://markdowntodocs.com/chatgpt-to-google-docs.html
 - DeepSeek, Kimi & Qwen to Word: https://markdowntodocs.com/deepseek-kimi-to-word.html
 - Offline Markdown to PDF: https://markdowntodocs.com/offline-markdown-to-pdf.html
