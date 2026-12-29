@@ -24,7 +24,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../assets/web-pages.css?v=373d154e" />
+  <link rel="stylesheet" href="../assets/web-pages.css?v=274a48ae" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Pandoc Alternative (No Install) | markdowntodocs.com","url":"https://markdowntodocs.com/pandoc-alternative-no-install/","description":"Browser-based Pandoc alternative with zero install or admin rights. Compare Markdown to Docs vs. Pandoc CLI for Word equations, A4 PDFs, and Google Docs.","dateModified":"2026-12-28","publisher":{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}},{"@type":"SoftwareApplication","name":"Markdown Viewer, Editor & Converter to Google Docs, Word & PDF","url":"https://markdowntodocs.com/","operatingSystem":"Web, Chrome, Windows, macOS, Linux, ChromeOS","applicationCategory":"ProductivityApplication","softwareVersion":"1.0.2","description":"Browser-based Pandoc alternative with zero install or admin rights. Compare Markdown to Docs vs. Pandoc CLI for Word equations, A4 PDFs, and Google Docs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Markdown to Docs a full replacement for Pandoc?","acceptedAnswer":{"@type":"Answer","text":"No. Pandoc remains the right tool for books, BibTeX/CSL bibliographies, custom LaTeX templates, and CI/CD automation. Markdown to Docs is designed for fast, zero-install browser workflows: cleaning AI answers, pasting live tables to Google Docs, building Word (.docx) files with supported editable equations, rendering Mermaid diagrams, and saving clean A4/Letter PDFs."}},{"@type":"Question","name":"Do I need administrator rights or command-line tools?","acceptedAnswer":{"@type":"Answer","text":"No. Live Studio opens directly in any modern browser with nothing to install, no terminal commands, and no account required."}},{"@type":"Question","name":"Does using the browser version upload my files like an online Pandoc wrapper?","acceptedAnswer":{"@type":"Answer","text":"No. Unlike server-side conversion APIs, parsing, math rendering, Mermaid diagramming, and Word/PDF generation happen locally inside browser memory with zero document uploads."}},{"@type":"Question","name":"How does Word (.docx) equation export compare?","acceptedAnswer":{"@type":"Answer","text":"Supported equations (fractions, roots, sums, integrals, sub/superscripts) export as editable Word equations. Complex structures such as matrices (pmatrix), cases, or multi-line align remain as editable source text with a warning. If your document relies heavily on complex editable Word matrices, Pandoc or LaTeX may be a better fit."}},{"@type":"Question","name":"Can I render Mermaid diagrams without installing Node.js or mermaid-cli?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mermaid flowcharts, sequence, class, state, ER, Gantt, and pie diagrams render directly inside the browser and export as Standard (2x) PNG (free), vector SVG with Pan & Zoom (free), or High-res (3x) PNG (Early Access)."}},{"@type":"Question","name":"Where can I test the comparison fixture myself?","acceptedAnswer":{"@type":"Answer","text":"Open github.com/pagerow-dev/markdown-ai-export-benchmarks to inspect the neutral Markdown file with London/Berlin/München tables, formulas, Mermaid, and matrix fallback tests."}}]},{"@type":"HowTo","name":"Browser-Based Pandoc Alternative — Zero Install, No Command Line","step":[{"@type":"HowToStep","position":1,"name":"Open Live Studio in any browser","text":"Visit markdowntodocs.com (or install the optional Chrome extension) — no installers, no admin passwords, no PATH setup."},{"@type":"HowToStep","position":2,"name":"Paste AI text or drop .md files","text":"Works with raw .md/.txt files as well as messy clipboard output from ChatGPT, Claude, Gemini, DeepSeek, and 14+ AI platforms."},{"@type":"HowToStep","position":3,"name":"Preview A4/Letter & tweak fonts","text":"Inspect tables, equations, and Mermaid diagrams live across 10 office fonts (10–24 pt, 10 sizes), margins, and Portrait or Landscape."},{"@type":"HowToStep","position":4,"name":"Export Docs, Word, or clean PDF","text":"Copy directly into Google Docs, download Word (.docx) with editable supported equations, or save a clean PDF without corner URLs."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live Studio","item":"https://markdowntodocs.com/"},{"@type":"ListItem","position":2,"name":"Guides & Converters","item":"https://markdowntodocs.com/#guides-converters"},{"@type":"ListItem","position":3,"name":"Pandoc Alternative (No Install)","item":"https://markdowntodocs.com/pandoc-alternative-no-install/"}]},{"@type":"Organization","name":"PageRow","url":"https://markdowntodocs.com/","email":"support@markdowntodocs.com"}]}</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
         <a class="nav-text-link" href="../privacy.html">Privacy</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)" aria-label="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
           <span data-theme-label="true">System</span>
         </button>
@@ -334,6 +334,10 @@ flowchart LR
       <div class="footer-bottom-bar">
         <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
         <div class="footer-controls">
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -&gt; Light -&gt; Dark)" aria-label="Theme: System (click to cycle System -&gt; Light -&gt; Dark)">
+            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+            <span data-theme-label="true">System</span>
+          </button>
           <details class="lang-switcher">
             <summary class="btn-theme-pill lang-switcher-btn" aria-label="Choose language">
               <span class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
@@ -347,10 +351,6 @@ flowchart LR
               <a class="lang-switcher-item" href="/ja/" lang="ja" hreflang="ja"><span>日本語 (JA)</span></a>
             </nav>
           </details>
-          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -&gt; Light -&gt; Dark)">
-            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-            <span data-theme-label="true">System</span>
-          </button>
         </div>
       </div>
     </div>
@@ -387,6 +387,7 @@ flowchart LR
           if(ic)ic.innerHTML=icons[p];
           if(lb)lb.textContent=labels[p];
           btn.setAttribute('title',tp+labels[p]+ts);
+          btn.setAttribute('aria-label',tp+labels[p]+ts);
         });
       }
       var cur=readPref();

@@ -446,7 +446,7 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
       {
         rel: 'ru/index.html',
         theme: 'Система',
-        forTeams: 'Для команд и ИБ',
+        forTeams: 'Для команд',
         forbidden: 'CONVERTERS',
         guidesLangNote: 'Подробные инструкции сейчас открываются на английском языке.',
         footerLangNote: 'Гайды, поддержка и правовые страницы — на английском.',
@@ -475,6 +475,9 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
       expect(html, `${h.rel} theme`).toContain(h.theme);
       expect(html, `${h.rel} for-teams`).toContain('for-teams/');
       expect(html, `${h.rel} for-teams label`).toContain(h.forTeams);
+      if (h.rel === 'ru/index.html') {
+        expect(html, 'ru/index.html no ИБ').not.toContain('ИБ');
+      }
       expect(html, `${h.rel} guides lang note`).toContain(h.guidesLangNote);
       expect(html, `${h.rel} footer lang note`).toContain(h.footerLangNote);
       expect(html, `${h.rel} no raw EN link strip`).not.toContain('aria-label="Language and primary navigation"');
@@ -502,6 +505,41 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
       expect(themeIdx, `${h.rel} theme btn present`).toBeGreaterThan(-1);
       expect(langIdx, `${h.rel} lang btn present`).toBeGreaterThan(-1);
       expect(chromeIdx < themeIdx && themeIdx < langIdx, `${h.rel} button order [Chrome][Theme][Lang]`).toBe(true);
+    }
+
+    // Unified footer control order [Theme] [Language] across all key pages
+    for (const rel of [
+      'index.html',
+      'ru/index.html',
+      'de/index.html',
+      'ja/index.html',
+      'privacy.html',
+      'support.html',
+      'uninstall.html',
+    ]) {
+      const fHtml = fs.readFileSync(path.join(ROOT, 'docs', rel), 'utf8');
+      const fc = fHtml.match(/<div class="footer-controls">[\s\S]*?<\/footer>/)?.[0] || '';
+      const fThemeIdx = fc.search(/id="(?:footer-theme-btn|btn-footer-theme-cycle)"/);
+      const fLangIdx = fc.indexOf('class="lang-switcher"');
+      expect(fThemeIdx, `${rel} footer theme btn`).toBeGreaterThan(-1);
+      expect(fLangIdx, `${rel} footer lang btn`).toBeGreaterThan(-1);
+      expect(fThemeIdx < fLangIdx, `${rel} footer order [Theme][Lang]`).toBe(true);
+    }
+
+    // Compact ⓘ Header/Footer compatibility tooltip in both studio.html and docs/index.html
+    const oldVerboseHint =
+      'Word (.docx): always includes headers &amp; footers. PDF: supported in Chrome/Edge';
+    const studioHtml = fs.readFileSync(path.join(ROOT, 'studio.html'), 'utf8');
+    for (const [label, html] of [
+      ['studio.html', studioHtml],
+      ['docs/index.html', homeHtml],
+    ] as const) {
+      expect(html, `${label} old 5-line hint removed`).not.toContain(oldVerboseHint);
+      expect(html, `${label} hf-info btn`).toContain('id="btn-hf-info"');
+      expect(html, `${label} hf-info aria-label`).toContain('aria-label="Header and footer compatibility"');
+      expect(html, `${label} hf-info word`).toContain('<strong>Word (.docx):</strong> always included');
+      expect(html, `${label} hf-info pdf`).toContain('<strong>PDF:</strong> Chrome &amp; Edge (not supported in Firefox)');
+      expect(html, `${label} hf-info docs`).toContain('<strong>Google Docs:</strong> open the .docx (paste skips them)');
     }
   });
 });

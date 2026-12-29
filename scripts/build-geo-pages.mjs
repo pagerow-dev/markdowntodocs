@@ -168,7 +168,7 @@ const LOCALIZED_SHELL = {
       liveStudio: 'Live Studio',
       howItWorks: 'Как это работает',
       localSetup: 'Автооткрытие локальных .md',
-      forTeams: 'Для команд и ИБ',
+      forTeams: 'Для команд',
       supportFaq: 'Поддержка и FAQ',
       supportCenter: 'Центр поддержки',
       sendFeedback: 'Оставить отзыв',
@@ -290,6 +290,7 @@ function renderThemeScript(themeCfg = LOCALIZED_SHELL.en.theme) {
           if(ic)ic.innerHTML=icons[p];
           if(lb)lb.textContent=labels[p];
           btn.setAttribute('title',tp+labels[p]+ts);
+          btn.setAttribute('aria-label',tp+labels[p]+ts);
         });
       }
       var cur=readPref();
@@ -417,11 +418,11 @@ function renderSiteFooter(prefix, footerCampaign, includeForTeams = true, curren
       <div class="footer-bottom-bar">
         <span>${esc(f.bottomNote)}</span>
         <div class="footer-controls">
-          ${renderLangSwitcher(currentLang, 'footer')}
-          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${t.titlePrefix}${t.system}${t.titleSuffix}`)}">
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${t.titlePrefix}${t.system}${t.titleSuffix}`)}" aria-label="${escAttr(`${t.titlePrefix}${t.system}${t.titleSuffix}`)}">
             <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
             <span data-theme-label="true">${esc(t.system)}</span>
           </button>
+          ${renderLangSwitcher(currentLang, 'footer')}
         </div>
       </div>
     </div>
@@ -1841,7 +1842,7 @@ function renderPage(p, isNestedDir) {
         <a class="nav-text-link" href="${prefix}privacy.html">Privacy</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)" aria-label="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">System</span>
         </button>
@@ -2122,7 +2123,7 @@ function render404Page() {
         <a class="nav-text-link" href="/privacy.html">Privacy</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)" aria-label="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">System</span>
         </button>
@@ -2494,7 +2495,7 @@ function renderLocalizedHubPage(page) {
       </nav>
       <div class="header-actions">
         <a class="btn btn-sm btn-chrome cws-desktop-only" data-cws-cta="true" href="${escAttr(buildCwsUrl(headerCampaign))}" target="_blank" rel="noopener noreferrer" title="${escAttr(shell.footer.chromeTitle)}">${CHROME_ICON_SVG}<span class="chrome-cta-full">${esc(page.chromeLabel)}</span><span class="chrome-cta-short" aria-hidden="true">${esc(page.chromeLabel)}</span></a>
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${themeCfg.titlePrefix}${themeCfg.system}${themeCfg.titleSuffix}`)}">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="${escAttr(`${themeCfg.titlePrefix}${themeCfg.system}${themeCfg.titleSuffix}`)}" aria-label="${escAttr(`${themeCfg.titlePrefix}${themeCfg.system}${themeCfg.titleSuffix}`)}">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true">${SYSTEM_ICON_SVG}</span>
           <span data-theme-label="true">${esc(themeCfg.system)}</span>
         </button>

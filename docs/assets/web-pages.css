@@ -1645,9 +1645,32 @@ details.lang-switcher.lang-switcher--header .lang-switcher-menu {
     max-width: calc(100vw - 24px);
   }
 
+  .footer-bottom-bar .footer-controls {
+    margin-left: auto;
+  }
+
+  .footer-bottom-bar .btn-theme-pill:not(.lang-switcher-btn) {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .footer-bottom-bar [data-theme-label],
+  .footer-bottom-bar #footer-theme-label {
+    display: none;
+  }
+
+  .footer-bottom-bar .lang-switcher > summary.lang-switcher-btn {
+    height: 36px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+
   .footer-bottom-bar .lang-switcher-menu {
-    left: 0;
-    right: auto;
+    left: auto;
+    right: 0;
     max-width: calc(100vw - 32px);
   }
 }

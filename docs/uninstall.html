@@ -25,7 +25,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/web-pages.css?v=373d154e" />
+  <link rel="stylesheet" href="./assets/web-pages.css?v=274a48ae" />
 </head>
 <body>
   <div class="web-header-wrap">
@@ -51,7 +51,7 @@
         <a class="nav-text-link" href="./privacy.html">Privacy</a>
       </nav>
       <div class="header-actions">
-        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
+        <button id="theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)" aria-label="Theme: System (click to cycle System -> Light -> Dark)">
           <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
           <span data-theme-label="true">System</span>
         </button>
@@ -178,6 +178,10 @@
       <div class="footer-bottom-bar">
         <span>© 2026 PageRow · markdowntodocs.com · Processed locally in your browser</span>
         <div class="footer-controls">
+          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)" aria-label="Theme: System (click to cycle System -> Light -> Dark)">
+            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+            <span data-theme-label="true">System</span>
+          </button>
           <details class="lang-switcher">
             <summary class="btn-theme-pill lang-switcher-btn" aria-label="Choose language">
               <span class="btn-svg-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
@@ -191,10 +195,6 @@
               <a class="lang-switcher-item" href="/ja/" lang="ja" hreflang="ja"><span>日本語 (JA)</span></a>
             </nav>
           </details>
-          <button id="footer-theme-btn" class="btn-theme-pill" type="button" data-theme-toggle="true" title="Theme: System (click to cycle System -> Light -> Dark)">
-            <span class="btn-svg-icon" data-theme-icon="true" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-            <span data-theme-label="true">System</span>
-          </button>
         </div>
       </div>
     </div>
@@ -229,6 +229,7 @@
           if(ic)ic.innerHTML=icons[p];
           if(lb)lb.textContent=labels[p];
           btn.setAttribute('title','Theme: '+labels[p]+' (click to cycle System -> Light -> Dark)');
+          btn.setAttribute('aria-label','Theme: '+labels[p]+' (click to cycle System -> Light -> Dark)');
         });
       }
       var cur=readPref();

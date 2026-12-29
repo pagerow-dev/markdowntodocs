@@ -192,6 +192,20 @@ const btnPageSetup = el<HTMLButtonElement>('btn-page-setup');
 const pageSetupPopover = el<HTMLDivElement>('page-setup-popover');
 const chkHeaderTitle = el<HTMLInputElement>('chk-header-title');
 const chkPageNumbers = el<HTMLInputElement>('chk-page-numbers');
+const btnHfInfo = optEl<HTMLButtonElement>('btn-hf-info');
+const hfInfoWrap = btnHfInfo?.closest<HTMLElement>('.hf-info-wrap') ?? null;
+
+function closeHfInfoTooltip(dismissWhileHovered = false): void {
+  if (!hfInfoWrap) return;
+  hfInfoWrap.classList.remove('is-open');
+  btnHfInfo?.setAttribute('aria-expanded', 'false');
+  if (dismissWhileHovered) {
+    hfInfoWrap.classList.add('is-dismissed');
+  }
+  if (document.activeElement === btnHfInfo) {
+    btnHfInfo?.blur();
+  }
+}
 
 const pageBreakGuides = el<HTMLDivElement>('page-break-guides');
 const findBar = el<HTMLDivElement>('find-bar');
@@ -643,13 +657,17 @@ function applyThemePreference(pref: ThemePreference): void {
   themeCycleIcon.innerHTML = THEME_ICONS[pref];
   themeCycleLabel.textContent = label;
   themeCycleBtn.setAttribute('title', titleText);
+  themeCycleBtn.setAttribute('aria-label', titleText);
 
   const footerThemeBtn = optEl<HTMLButtonElement>('btn-footer-theme-cycle');
   const footerThemeIcon = optEl<HTMLElement>('footer-theme-icon');
   const footerThemeLabel = optEl<HTMLElement>('footer-theme-label');
   if (footerThemeIcon) footerThemeIcon.innerHTML = THEME_ICONS[pref];
   if (footerThemeLabel) footerThemeLabel.textContent = label;
-  if (footerThemeBtn) footerThemeBtn.setAttribute('title', titleText);
+  if (footerThemeBtn) {
+    footerThemeBtn.setAttribute('title', titleText);
+    footerThemeBtn.setAttribute('aria-label', titleText);
+  }
 
   try {
     window.localStorage.setItem('markdowntodocs_web_theme_v1', pref);
@@ -3278,6 +3296,7 @@ function syncMobilePopoverBackdrop(): void {
 }
 
 function closeAllToolbarPopovers(returnFocus = false): void {
+  closeHfInfoTooltip(false);
   closeCustomSelectListbox(false);
   const triggerToFocus = returnFocus ? activePopoverTrigger : null;
   activePopoverEl = null;
@@ -3702,7 +3721,24 @@ function togglePageSetupPopover(e: Event): void {
 
 btnPageSetup.addEventListener('click', togglePageSetupPopover);
 docSettingsSummaryEl.addEventListener('click', togglePageSetupPopover);
-pageSetupPopover.addEventListener('click', (e) => e.stopPropagation());
+if (btnHfInfo && hfInfoWrap) {
+  btnHfInfo.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hfInfoWrap.classList.remove('is-dismissed');
+    const willOpen = !hfInfoWrap.classList.contains('is-open');
+    hfInfoWrap.classList.toggle('is-open', willOpen);
+    btnHfInfo.setAttribute('aria-expanded', String(willOpen));
+  });
+  hfInfoWrap.addEventListener('mouseleave', () => {
+    hfInfoWrap.classList.remove('is-dismissed');
+  });
+}
+pageSetupPopover.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (hfInfoWrap && e.target instanceof Node && !hfInfoWrap.contains(e.target)) {
+    closeHfInfoTooltip(false);
+  }
+});
 document.addEventListener('click', () => {
   closeAllToolbarPopovers();
 });
@@ -4495,6 +4531,15 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (customSelectListboxEl && !customSelectListboxEl.classList.contains('hidden')) {
       closeCustomSelectListbox(true);
+      return;
+    }
+    if (
+      hfInfoWrap &&
+      (hfInfoWrap.classList.contains('is-open') ||
+        (!hfInfoWrap.classList.contains('is-dismissed') &&
+          (hfInfoWrap.matches(':hover') || hfInfoWrap.matches(':focus-within'))))
+    ) {
+      closeHfInfoTooltip(true);
       return;
     }
     if (!mermaidZoomModal.classList.contains('hidden')) closeMermaidZoomModal();
