@@ -193,11 +193,10 @@ describe('Day 3 release v1.0.1: Free/PRO parity, honesty & P1 fixes', () => {
     expect(detectUnsupportedWordEquations(supportedAndIgnoredMd).count).toBe(0);
   });
 
-  it('guards rating trigger against PDF print, plain copy, and demo sessions; adapts shortcut label by OS', () => {
+  it('guards rating trigger against non-user/demo sessions and plain copy; adapts shortcut label by OS', () => {
     const studioTs = fs.readFileSync(path.join(ROOT, 'src', 'studio.ts'), 'utf8');
-    expect(studioTs).toContain('if (isEphemeralDemoActive || isDemoSessionActive) return;');
-    expect(studioTs).not.toMatch(/printCleanDocument\(\);\s*await trackExportSuccess\(\)/);
-    expect(studioTs).not.toMatch(/printCleanDocument\(\)\.then\(\(\) => trackExportSuccess\(\)\)/);
+    expect(studioTs).toContain('if (isWebHub || !ratingWidget) return;');
+    expect(studioTs).toContain('if (isEphemeralDemoActive || isDemoSessionActive || !isUserDocument || !textarea.value.trim())');
     expect(studioTs).toContain("Print dialog opened — choose 'Save as PDF' to save.");
     expect(studioTs).toContain("if (result.mode === 'plain')");
 

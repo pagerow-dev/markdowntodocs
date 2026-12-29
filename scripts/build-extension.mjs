@@ -85,8 +85,25 @@ function applyEdgeTransforms(distDir) {
   );
   studio = replaceOrThrow(
     studio,
-    '<a id="btn-rate-cws" class="btn btn-sm rating-action-link" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate on Chrome Web Store</a>',
-    '<a id="btn-rate-cws" class="btn btn-sm rating-action-link hidden" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate on Microsoft Edge Add-ons</a>',
+    /<aside id="rating-widget"[\s\S]*?<\/aside>/,
+    `<aside id="rating-widget" class="rating-widget rating-widget--feedback-only hidden" aria-label="Share feedback">
+    <div class="modal-header">
+      <div class="rating-widget-heading">
+        <span class="rating-widget-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <strong id="rating-widget-title">How is it working so far?</strong>
+      </div>
+      <button id="btn-dismiss-rating" class="btn btn-sm" type="button" aria-label="Dismiss">✕</button>
+    </div>
+    <p id="rating-widget-body" class="form-msg">Share a quick note or report an issue so we can keep improving it (100% optional).</p>
+    <div class="rating-actions">
+      <a id="btn-rate-cws" class="btn btn-sm rating-action-link hidden" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate this extension</a>
+      <a id="btn-rate-feedback" class="btn btn-sm rating-action-link" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback / Report Issue</a>
+    </div>
+  </aside>`,
     'studio.html'
   );
   fs.writeFileSync(studioPath, studio, 'utf8');
@@ -198,8 +215,25 @@ function applyFirefoxTransforms(distDir) {
   );
   studio = replaceOrThrow(
     studio,
-    '<a id="btn-rate-cws" class="btn btn-sm rating-action-link" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate on Chrome Web Store</a>',
-    '<a id="btn-rate-cws" class="btn btn-sm rating-action-link hidden" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate on Firefox Add-ons</a>',
+    /<aside id="rating-widget"[\s\S]*?<\/aside>/,
+    `<aside id="rating-widget" class="rating-widget rating-widget--feedback-only hidden" aria-label="Share feedback">
+    <div class="modal-header">
+      <div class="rating-widget-heading">
+        <span class="rating-widget-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <strong id="rating-widget-title">How is it working so far?</strong>
+      </div>
+      <button id="btn-dismiss-rating" class="btn btn-sm" type="button" aria-label="Dismiss">✕</button>
+    </div>
+    <p id="rating-widget-body" class="form-msg">Share a quick note or report an issue so we can keep improving it (100% optional).</p>
+    <div class="rating-actions">
+      <a id="btn-rate-cws" class="btn btn-sm rating-action-link hidden" href="https://markdowntodocs.com/" target="_blank" rel="noopener noreferrer">Rate this extension</a>
+      <a id="btn-rate-feedback" class="btn btn-sm rating-action-link" href="https://forms.gle/zqfSjAYLtBGDnu7j8" target="_blank" rel="noopener noreferrer">Send Feedback / Report Issue</a>
+    </div>
+  </aside>`,
     'studio.html'
   );
   fs.writeFileSync(studioPath, studio, 'utf8');
@@ -302,7 +336,7 @@ function validateTargetOutput(distDir) {
     if (ext === '.html' || (rel.startsWith('_locales/') && ext === '.json')) {
       const forbidden =
         TARGET === 'edge'
-          ? [/\bchrome\b/i, /chrome:\/\//i, /chromewebstore/i]
+          ? [/\bchrome\b/i, /chrome:\/\//i, /chromewebstore/i, /share a review/i]
           : TARGET === 'firefox'
             ? [
                 /\bchrome\b/i,
@@ -313,6 +347,7 @@ function validateTargetOutput(distDir) {
                 /allow access to file urls/i,
                 /clean a4\s*·\s*no url/i,
                 /firefox\s*153\+/i,
+                /share a review/i,
               ]
             : [];
       for (const rx of forbidden) {
@@ -354,7 +389,7 @@ function validateTargetOutput(distDir) {
   // Verify no Chrome Web Store / wrong-browser strings leaked into built JS
   const nonChromeJsForbidden =
     TARGET === 'edge'
-      ? [/chromewebstore\.google\.com/i, /chrome:\/\/extensions/i, /Copy Chrome Web Store/i, /Chrome Extension Details/i]
+      ? [/chromewebstore\.google\.com/i, /chrome:\/\/extensions/i, /Copy Chrome Web Store/i, /Chrome Extension Details/i, /Rate on Chrome Web Store/i, /Share a review/i]
       : TARGET === 'firefox'
         ? [
             /chromewebstore\.google\.com/i,
@@ -363,6 +398,8 @@ function validateTargetOutput(distDir) {
             /Copy Chrome Web Store/i,
             /Chrome Extension Details/i,
             /Edge Extension Details/i,
+            /Rate on Chrome Web Store/i,
+            /Share a review/i,
             /Allow access to file URLs/i,
             /Clean A4 \\u00b7 No URL/i,
             /Firefox 153\+/i,

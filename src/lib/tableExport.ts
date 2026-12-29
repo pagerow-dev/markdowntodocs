@@ -13,22 +13,30 @@ export function extractTableMatrix(table: HTMLTableElement): string[][] {
   return rows;
 }
 
-const SAFE_NEGATIVE_NUMBER_RE =
+const SAFE_SIGNED_NUMBER_RE = /^[+-]\d+(?:[.,]\d+)?%?$/;
+const SAFE_NEGATIVE_FORMATTED_NUMBER_RE =
   /^-(?:\d+(?:,\d{3})*(?:\.\d+)?%?|\$\d+(?:,\d{3})*(?:\.\d+)?|€\d+(?:,\d{3})*(?:\.\d+)?)$/;
 
 /**
  * Guards cells that spreadsheets (Excel / Google Sheets) might evaluate as formulas
- * (`=`, `+`, `@`, leading tab/CR, or non-numeric `-...`) by prefixing with `'`.
- * Preserves leading-zero identifiers (`007`) and normal negative numbers (`-5`, `-12.34`).
+ * (`=`, `@`, leading tab/CR, or non-numeric `+...`/`-...`) by prefixing with `'`.
+ * Preserves leading-zero identifiers (`007`) and safe signed numeric values/percentages
+ * (e.g. `+26.4%`, `+14.8`, `-5`, `-12.34`).
  */
 export function escapeSpreadsheetFormulaCell(value: string): string {
   if (!value) return value;
   const first = value[0];
-  if (first === '=' || first === '+' || first === '@' || first === '\t' || first === '\r') {
+  if (first === '=' || first === '@' || first === '\t' || first === '\r') {
     return `'${value}`;
   }
-  if (first === '-' && !SAFE_NEGATIVE_NUMBER_RE.test(value.trim())) {
-    return `'${value}`;
+  if (first === '+') {
+    return SAFE_SIGNED_NUMBER_RE.test(value) ? value : `'${value}`;
+  }
+  if (first === '-') {
+    return SAFE_SIGNED_NUMBER_RE.test(value) ||
+      SAFE_NEGATIVE_FORMATTED_NUMBER_RE.test(value.trim())
+      ? value
+      : `'${value}`;
   }
   return value;
 }

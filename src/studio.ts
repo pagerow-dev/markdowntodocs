@@ -61,9 +61,11 @@ import {
 import { buildShareLinks, getShareUrl } from './share';
 import {
   dismissRatingWidget,
-  getRatingLinks,
+  getRatingWidgetCopy,
+  RATING_SHOW_DELAY_MS,
   recordRatingLinkClick,
   recordSuccessfulAction,
+  type RatingActionGroup,
 } from './rating';
 import {
   createDraftBackup,
@@ -268,6 +270,9 @@ let currentStripSourceLinks = false;
 let draftIsMerged = false;
 let isEphemeralDemoActive = false;
 let isDemoSessionActive = false;
+let isUserDocument = false;
+let loadedTemplateSnapshot: string | null = null;
+let ratingShowTimer: number | undefined;
 let ephemeralSavedDraft: DraftSnapshot | null = null;
 let lastDraftBackup: DraftBackup | null = null;
 const draftSafetyBar = optEl<HTMLElement>('draft-safety-bar');
@@ -1142,6 +1147,7 @@ async function printCleanDocument(): Promise<void> {
 
     frameWin.focus();
     frameWin.print();
+    void trackExportSuccess('pdf');
     return;
   }
 
@@ -1155,6 +1161,7 @@ async function printCleanDocument(): Promise<void> {
 
   frameWin.focus();
   frameWin.print();
+  void trackExportSuccess('pdf');
 }
 
 function applyMermaidZoomTransform(): void {
@@ -1238,7 +1245,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
           await copyPngBytesToClipboard(png.pngBytes);
           const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
           showToast(`Copied ${scaleLabel} PNG diagram (${bgMode})`);
-          void trackExportSuccess();
+          void trackExportSuccess('mermaid');
         } catch {
           showToast('Image clipboard unavailable in this browser context');
         }
@@ -1258,7 +1265,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
         downloadDataUrl(png.dataUrl, `${baseSlug}-diagram-${idx + 1}.png`);
         const scaleLabel = currentExportScale === 3 ? 'High-res (3x)' : 'Standard (2x)';
         showToast(`Downloaded ${scaleLabel} PNG diagram (${bgMode})`);
-        void trackExportSuccess();
+        void trackExportSuccess('mermaid');
       });
 
       const svgBtn = document.createElement('button');
@@ -1269,7 +1276,7 @@ async function hydrateMermaidPreview(markdown: string): Promise<void> {
       svgBtn.addEventListener('click', () => {
         downloadSvgMarkup(svgMarkup, `${baseSlug}-diagram-${idx + 1}.svg`);
         showToast('Downloaded vector SVG diagram');
-        void trackExportSuccess();
+        void trackExportSuccess('mermaid');
       });
 
       const zoomBtn = document.createElement('button');
@@ -1350,10 +1357,12 @@ function attachTableExportToolbars(): void {
           await navigator.clipboard.writeText(tsv);
         }
         showToast('Copied table for Google Sheets / Excel');
+        void trackExportSuccess('table_copy');
       } catch {
         try {
           await navigator.clipboard.writeText(tsv);
           showToast('Copied TSV table for Sheets / Excel');
+          void trackExportSuccess('table_copy');
         } catch {
           showToast('Clipboard unavailable');
         }
@@ -1368,7 +1377,7 @@ function attachTableExportToolbars(): void {
     csvBtn.addEventListener('click', () => {
       downloadTableAsCsv(table, `${baseSlug}-table-${idx + 1}.csv`);
       showToast('Downloaded CSV table');
-      void trackExportSuccess();
+      void trackExportSuccess('csv');
     });
 
     toolbar.append(copyBtn, csvBtn);
@@ -1449,6 +1458,12 @@ function allBuiltInTemplates(): string[] {
   ];
 }
 
+function isBuiltInTemplateText(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  return allBuiltInTemplates().some((tpl) => tpl.trim() === trimmed);
+}
+
 function downloadCurrentMarkdownFallback(): void {
   downloadBlobText(
     textarea.value,
@@ -1457,11 +1472,20 @@ function downloadCurrentMarkdownFallback(): void {
   );
 }
 
+let activeDraftSafetyKind: 'clear' | 'backup' | 'demo' | 'error' | 'conflict' | null = null;
+
 function hideDraftSafetyBar(): void {
+  activeDraftSafetyKind = null;
   if (!draftSafetyBar) return;
   draftSafetyBar.classList.add('hidden');
   draftSafetyBar.classList.remove('is-error');
   draftSafetyBar.innerHTML = '';
+}
+
+function hideClearSafetyBar(): void {
+  if (activeDraftSafetyKind === 'clear') {
+    hideDraftSafetyBar();
+  }
 }
 
 function showDraftSafetyBar(
@@ -1469,9 +1493,11 @@ function showDraftSafetyBar(
   primaryLabel: string,
   onPrimary: () => void,
   isError = false,
-  secondary?: { label: string; onClick: () => void }
+  secondary?: { label: string; onClick: () => void },
+  kind: 'clear' | 'backup' | 'demo' | 'error' | 'conflict' | null = 'backup'
 ): void {
   if (!draftSafetyBar) return;
+  activeDraftSafetyKind = kind;
   draftSafetyBar.innerHTML = '';
   draftSafetyBar.classList.toggle('is-error', isError);
 
@@ -1523,14 +1549,24 @@ function showEphemeralDemoBar(savedDraft: DraftSnapshot): void {
     'Restore my draft',
     () => {
       restoreDraftSnapshot(savedDraft);
-    }
+    },
+    false,
+    undefined,
+    'demo'
   );
 }
 
 function showDraftBackedUpBar(backup: DraftBackup): void {
-  showDraftSafetyBar('Draft backed up.', 'Restore my draft', () => {
-    restoreDraftSnapshot(backup);
-  });
+  showDraftSafetyBar(
+    'Previous text saved locally.',
+    'Restore',
+    () => {
+      restoreDraftSnapshot(backup);
+    },
+    false,
+    undefined,
+    'backup'
+  );
 }
 
 function showStorageSaveErrorBar(): void {
@@ -1540,7 +1576,9 @@ function showStorageSaveErrorBar(): void {
     () => {
       downloadCurrentMarkdownFallback();
     },
-    true
+    true,
+    undefined,
+    'error'
   );
 }
 
@@ -1549,6 +1587,8 @@ function restoreDraftSnapshot(snapshot?: DraftSnapshot | null): void {
   if (!target) return;
   isEphemeralDemoActive = false;
   isDemoSessionActive = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = null;
   ephemeralSavedDraft = null;
   lastDraftBackup = null;
   textarea.value = target.markdown;
@@ -1619,6 +1659,8 @@ function promoteEphemeralDemoBeforeWrite(): void {
   const saved = ephemeralSavedDraft;
   isEphemeralDemoActive = false;
   isDemoSessionActive = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = null;
   ephemeralSavedDraft = null;
   if (saved) {
     void backupSnapshot(saved, 'demo-edit');
@@ -1662,6 +1704,8 @@ async function handleDeleteDraftAndBackup(): Promise<void> {
   }
   isEphemeralDemoActive = false;
   isDemoSessionActive = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = null;
   ephemeralSavedDraft = null;
   lastDraftBackup = null;
   const res = await deleteDraftAndBackup();
@@ -1733,11 +1777,24 @@ function scheduleSaveDraft(): void {
   }, 250);
 }
 
-async function trackExportSuccess(): Promise<void> {
-  if (isEphemeralDemoActive || isDemoSessionActive) return;
-  const { shouldShowWidget } = await recordSuccessfulAction();
-  if (shouldShowWidget && ratingWidget) {
-    ratingWidget.classList.remove('hidden');
+async function trackExportSuccess(actionGroup: RatingActionGroup): Promise<void> {
+  // Never track or write exportSuccessCount on the web hub (no #rating-widget)
+  if (isWebHub || !ratingWidget) return;
+  if (isEphemeralDemoActive || isDemoSessionActive || !isUserDocument || !textarea.value.trim()) {
+    return;
+  }
+  const { shouldShowWidget } = await recordSuccessfulAction({
+    actionGroup,
+    docText: textarea.value,
+  });
+  if (shouldShowWidget) {
+    if (ratingShowTimer !== undefined) {
+      window.clearTimeout(ratingShowTimer);
+    }
+    ratingShowTimer = window.setTimeout(() => {
+      ratingShowTimer = undefined;
+      ratingWidget.classList.remove('hidden');
+    }, RATING_SHOW_DELAY_MS);
   }
 }
 
@@ -1883,11 +1940,14 @@ async function handleIncomingFiles(files: FileList | File[], openMergeOnSingle =
 
   if (loaded.length === 1 && !openMergeOnSingle) {
     isDemoSessionActive = false;
+    hideClearSafetyBar();
     const backup = backupCurrentDraftBeforeReplace('open-file');
 
     currentFilename = loaded[0].name;
     draftIsMerged = false;
     textarea.value = loaded[0].content;
+    isUserDocument = Boolean(loaded[0].content.trim());
+    loadedTemplateSnapshot = null;
     syncActiveSamplePresetUi(null);
     renderPreview();
     resetDocumentScrollToTop();
@@ -2121,7 +2181,7 @@ async function performRichCopy(): Promise<void> {
     if (!isMobilePopoverViewport()) {
       showToast('Copied formatted text — paste into Google Docs, Word, or Notion', 5000);
     }
-    await trackExportSuccess();
+    await trackExportSuccess('gdocs');
   } catch (err) {
     showToast(`Copy failed: ${err instanceof Error ? err.message : 'Clipboard unavailable'}`, 7000, undefined, 'warning');
   }
@@ -2250,14 +2310,18 @@ async function init(): Promise<void> {
     if (demoBoot.mode === 'ephemeral') {
       isEphemeralDemoActive = true;
       isDemoSessionActive = true;
+      isUserDocument = false;
       ephemeralSavedDraft = demoBoot.savedDraft;
       loadWebDemoTemplate(demoKey, false, { ephemeral: true });
+      loadedTemplateSnapshot = textarea.value;
       showEphemeralDemoBar(demoBoot.savedDraft);
     } else {
       isEphemeralDemoActive = false;
       isDemoSessionActive = true;
+      isUserDocument = false;
       ephemeralSavedDraft = null;
       loadWebDemoTemplate(demoKey, false, { ephemeral: true });
+      loadedTemplateSnapshot = textarea.value;
     }
     window.setTimeout(() => {
       document.getElementById('live-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2268,6 +2332,8 @@ async function init(): Promise<void> {
       textarea.value = stripUtf8Bom(handoff.markdown);
       currentFilename = handoff.filename || 'document.md';
       draftIsMerged = false;
+      isUserDocument = Boolean(textarea.value.trim());
+      loadedTemplateSnapshot = null;
       if (handoff.isFileUrl && !stored.dismissedFileUrlHint) {
         fileUrlHint.classList.remove('hidden');
       }
@@ -2304,6 +2370,9 @@ async function init(): Promise<void> {
       textarea.value = restoredMarkdown;
       currentFilename = restoredFilename;
       draftIsMerged = resolved.isMerged;
+      const isTemplateDraft = isBuiltInTemplateText(restoredMarkdown);
+      isUserDocument = Boolean(restoredMarkdown.trim()) && !isTemplateDraft;
+      loadedTemplateSnapshot = isTemplateDraft ? restoredMarkdown : null;
       if (restoredMarkdown !== stored.draftMarkdown || restoredFilename !== stored.draftFilename) {
         const saveRes = await saveAtomicDraft({
           text: restoredMarkdown,
@@ -2321,6 +2390,8 @@ async function init(): Promise<void> {
       textarea.value = SAMPLE_AI_DOC;
       currentFilename = 'q4-business-report.md';
       draftIsMerged = false;
+      isUserDocument = false;
+      loadedTemplateSnapshot = SAMPLE_AI_DOC;
       const saveRes = await saveAtomicDraft({
         text: SAMPLE_AI_DOC,
         fileName: 'q4-business-report.md',
@@ -2632,6 +2703,8 @@ function loadWebDemoTemplate(
   textarea.value = tpl.markdown;
   currentFilename = tpl.filename;
   draftIsMerged = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = tpl.markdown;
   activeHeaderText = '';
   activeFooterText = '';
   activeDocTitle = '';
@@ -2700,6 +2773,16 @@ document.querySelectorAll<HTMLElement>('[data-load-demo]').forEach((btn) => {
 // Editor & Formatting bar listeners
 textarea.addEventListener('input', () => {
   promoteEphemeralDemoBeforeWrite();
+  if (textarea.value.trim().length > 0) {
+    hideClearSafetyBar();
+  }
+  if (
+    textarea.value.trim().length > 0 &&
+    (loadedTemplateSnapshot === null || textarea.value !== loadedTemplateSnapshot)
+  ) {
+    isUserDocument = true;
+    loadedTemplateSnapshot = null;
+  }
   syncActiveSamplePresetUi(null);
   scheduleRenderPreview(150);
   scheduleSaveDraft();
@@ -2726,6 +2809,11 @@ textarea.addEventListener('paste', (e) => {
     } else {
       textarea.value = textarea.value.slice(0, start) + cleaned + textarea.value.slice(end);
     }
+    if (cleaned.trim()) {
+      hideClearSafetyBar();
+      isUserDocument = true;
+      loadedTemplateSnapshot = null;
+    }
     renderPreview();
     scheduleSaveDraft();
     scheduleAutoRefreshClipboard();
@@ -2733,6 +2821,11 @@ textarea.addEventListener('paste', (e) => {
     return;
   }
   window.setTimeout(() => {
+    if (clipText.trim() && textarea.value.trim()) {
+      hideClearSafetyBar();
+      isUserDocument = true;
+      loadedTemplateSnapshot = null;
+    }
     setCleanupStatusSummary(formatStatusCleanupSummary('Formatted', clipText, clipText));
   }, 0);
 });
@@ -2803,10 +2896,13 @@ el<HTMLButtonElement>('btn-paste-ai').addEventListener('click', async () => {
       stripSourceLinks: currentStripSourceLinks,
     });
     isDemoSessionActive = false;
+    hideClearSafetyBar();
     backupCurrentDraftBeforeReplace('paste-ai');
     textarea.value = cleaned;
     currentFilename = 'ai-response.md';
     draftIsMerged = false;
+    isUserDocument = Boolean(cleaned.trim());
+    loadedTemplateSnapshot = null;
     activeHeaderText = '';
     activeFooterText = '';
     activeDocTitle = '';
@@ -2832,10 +2928,13 @@ function loadSamplePreset(
   }
 ): void {
   const preset = SAMPLE_PRESETS.find((p) => p.id === presetId) ?? SAMPLE_PRESETS[0];
+  hideClearSafetyBar();
   backupCurrentDraftBeforeReplace('sample');
   textarea.value = preset.markdown;
   currentFilename = preset.filename;
   draftIsMerged = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = preset.markdown;
   mergeFiles = [];
   activeHeaderText = '';
   activeFooterText = '';
@@ -2894,6 +2993,8 @@ function loadSamplePreset(
 el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   closeAllToolbarPopovers();
   isDemoSessionActive = false;
+  isUserDocument = false;
+  loadedTemplateSnapshot = null;
   const backup = backupCurrentDraftBeforeReplace('clear');
   textarea.value = '';
   currentFilename = 'untitled.md';
@@ -2907,20 +3008,21 @@ el<HTMLButtonElement>('btn-clear').addEventListener('click', () => {
   scheduleSaveDraft();
   if (backup) {
     showDraftSafetyBar(
-      'Editor cleared — a temporary local draftBackup is kept for Undo until you delete it.',
+      'Editor cleared — a temporary copy is saved locally for Undo.',
       'Undo',
       () => {
         restoreDraftSnapshot(backup);
       },
       false,
       {
-        label: 'Delete draft & backup',
+        label: 'Delete copy',
         onClick: () => {
           void handleDeleteDraftAndBackup();
         },
-      }
+      },
+      'clear'
     );
-    showToast('Cleared editor (temporary backup kept for Undo)', 7000, {
+    showToast('Cleared editor (temporary copy saved for Undo)', 7000, {
       label: 'Undo',
       onClick: () => {
         restoreDraftSnapshot(backup);
@@ -4033,7 +4135,7 @@ el<HTMLButtonElement>('btn-download-docx').addEventListener('click', async () =>
   } else {
     showToast('Downloaded Word (.docx) with editable supported equations', 6000);
   }
-  await trackExportSuccess();
+  await trackExportSuccess('docx');
 });
 
 el<HTMLButtonElement>('btn-merge-files').addEventListener('click', async () => {
@@ -4231,6 +4333,8 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
   textarea.value = result.markdown;
   currentFilename = `${(result.title || 'merged-document').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
   draftIsMerged = true;
+  isUserDocument = true;
+  loadedTemplateSnapshot = null;
   activeDocTitle = result.title;
   activeHeaderText = result.headerText;
   activeFooterText = result.footerText;
@@ -4243,26 +4347,45 @@ el<HTMLButtonElement>('btn-apply-merge').addEventListener('click', async () => {
   scheduleSaveDraft();
   closeMergeModal();
   showToast(`Merged ${result.fileCount} file(s)`);
-  await trackExportSuccess();
+  await trackExportSuccess('merge');
 });
 
 // Rating widget (neutral equal links — no review gating)
+function cancelPendingRatingShow(): void {
+  if (ratingShowTimer !== undefined) {
+    window.clearTimeout(ratingShowTimer);
+    ratingShowTimer = undefined;
+  }
+}
+
 optEl<HTMLButtonElement>('btn-dismiss-rating')?.addEventListener('click', async () => {
+  cancelPendingRatingShow();
   ratingWidget?.classList.add('hidden');
   await dismissRatingWidget();
 });
 
+const ratingWidgetTitle = optEl<HTMLElement>('rating-widget-title');
+const ratingWidgetBody = optEl<HTMLElement>('rating-widget-body');
 const rateCwsLink = optEl<HTMLAnchorElement>('btn-rate-cws');
 const rateFeedbackLink = optEl<HTMLAnchorElement>('btn-rate-feedback');
-const ratingLinks = getRatingLinks();
+const ratingCopy = getRatingWidgetCopy();
+
+if (ratingWidgetTitle) {
+  ratingWidgetTitle.textContent = ratingCopy.title;
+}
+if (ratingWidgetBody) {
+  ratingWidgetBody.textContent = ratingCopy.body;
+}
 
 if (rateCwsLink) {
-  if (ratingLinks.cwsUrl) {
-    rateCwsLink.href = ratingLinks.cwsUrl;
+  if (ratingCopy.reviewUrl) {
+    rateCwsLink.href = ratingCopy.reviewUrl;
+    rateCwsLink.textContent = ratingCopy.reviewLabel;
     rateCwsLink.target = '_blank';
     rateCwsLink.rel = 'noopener noreferrer';
     rateCwsLink.classList.remove('hidden');
     rateCwsLink.addEventListener('click', () => {
+      cancelPendingRatingShow();
       ratingWidget?.classList.add('hidden');
       void recordRatingLinkClick('cws');
     });
@@ -4272,10 +4395,12 @@ if (rateCwsLink) {
 }
 
 if (rateFeedbackLink) {
-  rateFeedbackLink.href = ratingLinks.feedbackUrl;
+  rateFeedbackLink.href = ratingCopy.feedbackUrl;
+  rateFeedbackLink.textContent = ratingCopy.feedbackLabel;
   rateFeedbackLink.target = '_blank';
   rateFeedbackLink.rel = 'noopener noreferrer';
   rateFeedbackLink.addEventListener('click', () => {
+    cancelPendingRatingShow();
     ratingWidget?.classList.add('hidden');
     void recordRatingLinkClick('feedback');
   });

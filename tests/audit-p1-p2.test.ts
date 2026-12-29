@@ -332,30 +332,47 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
     expect(after.fontSizePt).toBe(14);
   });
 
-  it('P2 #6: CSV/TSV guards formula-injection cells while preserving 007 and normal negative numbers', () => {
+  it('P2 #6: CSV/TSV guards formula-injection cells while preserving 007 and safe signed numbers/percentages', () => {
     expect(escapeSpreadsheetFormulaCell('=1+1')).toBe("'=1+1");
+    expect(escapeSpreadsheetFormulaCell('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
     expect(escapeSpreadsheetFormulaCell('+1+1')).toBe("'+1+1");
+    expect(escapeSpreadsheetFormulaCell('+SUM(A1:A2)')).toBe("'+SUM(A1:A2)");
+    expect(escapeSpreadsheetFormulaCell("+cmd|' /C calc'!A0")).toBe("'+cmd|' /C calc'!A0");
+    expect(escapeSpreadsheetFormulaCell('@SUM(A1)')).toBe("'@SUM(A1)");
     expect(escapeSpreadsheetFormulaCell('@SUM(1,2)')).toBe("'@SUM(1,2)");
     expect(escapeSpreadsheetFormulaCell('\t=1+1')).toBe("'\t=1+1");
     expect(escapeSpreadsheetFormulaCell('\r=1+1')).toBe("'\r=1+1");
     expect(escapeSpreadsheetFormulaCell('-1+1')).toBe("'-1+1");
     expect(escapeSpreadsheetFormulaCell('007')).toBe('007');
+    expect(escapeSpreadsheetFormulaCell('+26.4%')).toBe('+26.4%');
+    expect(escapeSpreadsheetFormulaCell('+19.2%')).toBe('+19.2%');
+    expect(escapeSpreadsheetFormulaCell('+28.9%')).toBe('+28.9%');
+    expect(escapeSpreadsheetFormulaCell('+14.8')).toBe('+14.8');
     expect(escapeSpreadsheetFormulaCell('-5')).toBe('-5');
     expect(escapeSpreadsheetFormulaCell('-12.34')).toBe('-12.34');
     expect(escapeSpreadsheetFormulaCell('-1,200.50')).toBe('-1,200.50');
 
     const matrix = [
-      ['Code', 'Formula', 'NegInt', 'NegDec', 'Plus', 'At'],
-      ['007', '=1+1', '-5', '-12.34', '+cmd', '@SUM(A1)'],
+      ['Code', 'Pct', 'PosNum', 'Formula', 'NegInt', 'NegDec', 'PlusFormula', 'Cmd', 'At'],
+      ['007', '+26.4%', '+14.8', '=1+1', '-5', '-12.34', '+1+1', "+cmd|' /C calc'!A0", '@SUM(A1)'],
     ];
     const safeCsv = matrixToCsv(matrix, { bom: false });
-    expect(safeCsv).toContain("007,'=1+1,-5,-12.34,'+cmd,'@SUM(A1)");
+    expect(safeCsv).toContain("007,+26.4%,+14.8,'=1+1,-5,-12.34,'+1+1,'+cmd|' /C calc'!A0,'@SUM(A1)");
 
     const rawCsv = matrixToCsv(matrix, { bom: false, escapeFormulas: false });
-    expect(rawCsv).toContain('007,=1+1,-5,-12.34,+cmd,@SUM(A1)');
+    expect(rawCsv).toContain("007,+26.4%,+14.8,=1+1,-5,-12.34,+1+1,+cmd|' /C calc'!A0,@SUM(A1)");
 
     const safeTsv = matrixToTsv(matrix);
-    expect(safeTsv).toContain("007\t'=1+1\t-5\t-12.34\t'+cmd\t'@SUM(A1)");
+    expect(safeTsv).toContain("007\t+26.4%\t+14.8\t'=1+1\t-5\t-12.34\t'+1+1\t'+cmd|' /C calc'!A0\t'@SUM(A1)");
+  });
+
+  it('v1.0.3 UX: Clear and backup safety banners use human-friendly copy and auto-hide Clear banner on load/edit', () => {
+    const studioSrc = fs.readFileSync(path.join(ROOT, 'src', 'studio.ts'), 'utf8');
+    expect(studioSrc).toContain('Editor cleared — a temporary copy is saved locally for Undo.');
+    expect(studioSrc).toContain("label: 'Delete copy'");
+    expect(studioSrc).toContain('Previous text saved locally.');
+    expect(studioSrc).toContain('hideClearSafetyBar');
+    expect(studioSrc).not.toContain('draftBackup is kept');
   });
 
   it('P2 #7: sanitizeMermaidSvg preserves foreignObject labels while stripping scripts/handlers, and manifest include_globs match Markdown URLs cleanly', () => {

@@ -371,6 +371,7 @@ export interface StorageSchema {
   dismissedFileUrlHint: boolean;
   quickGuideDismissed: boolean;
   exportSuccessCount: number;
+  ratingActionKeys: string[];
   ratingWidgetDismissed: boolean;
   ratingGiven: number | null;
   licenseState: LicenseState;
@@ -404,6 +405,7 @@ export const DEFAULT_STORAGE: StorageSchema = {
   dismissedFileUrlHint: false,
   quickGuideDismissed: false,
   exportSuccessCount: 0,
+  ratingActionKeys: [],
   ratingWidgetDismissed: false,
   ratingGiven: null,
   licenseState: { key: null, activatedAt: null },
