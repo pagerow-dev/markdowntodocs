@@ -1,6 +1,6 @@
 {
   "name": "markdown-docs-pdf-studio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Local .md viewer & editor. Convert Markdown & AI chats to Google Docs, Word, DOCX, PDF or clean Rich Text in 1 click.",
@@ -12,6 +12,10 @@
     "validate:locales": "node scripts/validate-locales.mjs",
     "build": "node scripts/build.mjs && node scripts/build-geo-pages.mjs",
     "build:web": "node scripts/build-geo-pages.mjs",
+    "build:chrome": "node scripts/build-extension.mjs --target=chrome",
+    "build:edge": "node scripts/build-extension.mjs --target=edge",
+    "build:firefox": "node scripts/build-extension.mjs --target=firefox",
+    "build:firefox:source": "node scripts/build-firefox-source.mjs",
     "package": "node scripts/package.mjs"
   },
   "dependencies": {

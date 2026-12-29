@@ -24,7 +24,11 @@ const SUPPORT_FORM_URL = 'https://forms.gle/zqfSjAYLtBGDnu7j8';
 const UNINSTALL_FORM_URL = 'https://forms.gle/gJb8syKJEdGC7fV6A';
 const PRODUCT_NAME = 'Markdown Viewer, Editor & Converter to Google Docs, Word & PDF';
 const extConfigSrc = fs.readFileSync(path.join(ROOT, 'src', 'config', 'extension.ts'), 'utf8');
-const CWS_URL = (extConfigSrc.match(/export const CWS_EXTENSION_URL\s*=\s*'([^']*)';/) || [])[1] ?? '';
+const CWS_URL =
+  (extConfigSrc.match(/https:\/\/chromewebstore\.google\.com\/detail\/[^'"]+/) || [])[0] ?? '';
+if (!CWS_URL) {
+  throw new Error('Could not parse live CWS_EXTENSION_URL from src/config/extension.ts!');
+}
 const SITE_UPDATED_DATE = '2026-12-28';
 
 function loadExistingSitemapLastmod(sitemapPath) {
@@ -557,6 +561,9 @@ await viteBuild({
   root: ROOT,
   base: './',
   publicDir: false,
+  define: {
+    __STORE_TARGET__: JSON.stringify('chrome'),
+  },
   resolve: {
     dedupe: ['marked'],
     alias: {

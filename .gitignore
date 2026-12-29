@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-chrome/
+dist-edge/
+dist-firefox/
 release/
 .DS_Store
 .env*

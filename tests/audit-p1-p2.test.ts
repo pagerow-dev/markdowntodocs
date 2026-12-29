@@ -537,7 +537,7 @@ describe('External audit 28.12.2026 — P1 & P2 regressions', () => {
       expect(html, `${label} old 5-line hint removed`).not.toContain(oldVerboseHint);
       expect(html, `${label} hf-info btn`).toContain('id="btn-hf-info"');
       expect(html, `${label} hf-info aria-label`).toContain('aria-label="Header and footer compatibility"');
-      expect(html, `${label} hf-info word`).toContain('<strong>Word (.docx):</strong> always included');
+      expect(html, `${label} hf-info word`).toContain('<strong>Word (.docx):</strong> included when checked');
       expect(html, `${label} hf-info pdf`).toContain('<strong>PDF:</strong> Chrome &amp; Edge (not supported in Firefox)');
       expect(html, `${label} hf-info docs`).toContain('<strong>Google Docs:</strong> open the .docx (paste skips them)');
     }

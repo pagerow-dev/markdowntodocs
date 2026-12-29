@@ -15,6 +15,9 @@ await build({
   root: ROOT,
   base: './',
   publicDir: 'public',
+  define: {
+    __STORE_TARGET__: JSON.stringify('chrome'),
+  },
   resolve: {
     dedupe: ['marked'],
     alias: {
@@ -50,6 +53,9 @@ console.log('Building self-contained content.js (IIFE)...');
 await build({
   root: ROOT,
   publicDir: false,
+  define: {
+    __STORE_TARGET__: JSON.stringify('chrome'),
+  },
   resolve: {
     dedupe: ['marked'],
     alias: {

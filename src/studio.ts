@@ -17,7 +17,7 @@ import {
   isExportedHtmlPayload,
   type CleanAiStats,
 } from './ai-cleaner';
-import { CWS_EXTENSION_URL } from './config/extension';
+import { CWS_EXTENSION_URL, STORE_TARGET } from './config/extension';
 import {
   formatPageSettingsLabel,
   formatPdfButtonCaption,
@@ -3402,7 +3402,7 @@ function initShareCopyButton(): void {
   const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
   if (!copyBtn) return;
   const hasCws = Boolean((CWS_EXTENSION_URL as string).trim());
-  const useCws = hasCws && !isWebHub;
+  const useCws = STORE_TARGET === 'chrome' && hasCws && !isWebHub;
   const label = useCws ? 'Copy Chrome Web Store Link' : 'Copy Website Link';
   copyBtn.dataset.defaultLabel = label;
   copyBtn.textContent = label;
@@ -3415,7 +3415,7 @@ optEl<HTMLButtonElement>('btn-copy-share-link')?.addEventListener('click', async
   const copyBtn = optEl<HTMLButtonElement>('btn-copy-share-link');
   if (!copyBtn) return;
   const hasCws = Boolean((CWS_EXTENSION_URL as string).trim());
-  const useCws = hasCws && !isWebHub;
+  const useCws = STORE_TARGET === 'chrome' && hasCws && !isWebHub;
   const shareUrl = useCws ? getShareUrl() : 'https://markdowntodocs.com/';
   const defaultLabel =
     copyBtn.dataset.defaultLabel ||
@@ -4102,11 +4102,29 @@ localSetupModal.addEventListener('click', (e) => {
 });
 
 el<HTMLButtonElement>('btn-copy-extensions-url').addEventListener('click', async () => {
+  const extUrl =
+    STORE_TARGET === 'firefox'
+      ? 'about:addons'
+      : STORE_TARGET === 'edge'
+        ? 'edge://extensions'
+        : 'chrome://extensions';
+  const copiedMsg =
+    STORE_TARGET === 'firefox'
+      ? 'Copied about:addons — open in a new tab to check extension Permissions'
+      : STORE_TARGET === 'edge'
+        ? 'Copied edge://extensions — open in a new tab & enable file URLs'
+        : 'Copied chrome://extensions — open in a new tab & enable file URLs';
+  const fallbackMsg =
+    STORE_TARGET === 'firefox'
+      ? 'Open about:addons in Firefox to manage extension Permissions'
+      : STORE_TARGET === 'edge'
+        ? 'Open edge://extensions in Edge and enable Allow access to file URLs'
+        : 'Open chrome://extensions in Chrome and enable Allow access to file URLs';
   try {
-    await navigator.clipboard.writeText('chrome://extensions');
-    showToast('Copied chrome://extensions — open in a new tab & enable file URLs', 6000);
+    await navigator.clipboard.writeText(extUrl);
+    showToast(copiedMsg, 6000);
   } catch {
-    showToast('Open chrome://extensions in Chrome and enable Allow access to file URLs', 6000);
+    showToast(fallbackMsg, 6000);
   }
 });
 

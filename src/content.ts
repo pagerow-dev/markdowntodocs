@@ -1,4 +1,5 @@
 import { copyRichTextToClipboard } from './clipboard-html';
+import { STORE_TARGET } from './config/extension';
 import { sanitizeDownloadFilename } from './lib/draftUtils';
 import { renderViewerMarkdown, stripViewerHelperUi } from './lib/viewerRender';
 import {
@@ -472,7 +473,11 @@ async function mountMarkdownViewer(): Promise<void> {
   fileBanner.className = isFileUrl && !stored.dismissedFileUrlHint ? 'file-banner' : 'file-banner hidden';
   const bannerText = document.createElement('span');
   bannerText.innerHTML =
-    'Local <strong>file://</strong> access enabled. Tip: You can toggle or manage <strong>"Allow access to file URLs"</strong> anytime in Chrome Extension Details.';
+    STORE_TARGET === 'firefox'
+      ? 'Local <strong>file://</strong> viewing active. Tip: Manage extension permissions anytime in <strong>about:addons</strong> (Permissions tab).'
+      : STORE_TARGET === 'edge'
+        ? 'Local <strong>file://</strong> access enabled. Tip: You can toggle or manage <strong>"Allow access to file URLs"</strong> anytime in Edge Extension Details.'
+        : 'Local <strong>file://</strong> access enabled. Tip: You can toggle or manage <strong>"Allow access to file URLs"</strong> anytime in Chrome Extension Details.';
   const btnDismissBanner = document.createElement('button');
   btnDismissBanner.type = 'button';
   btnDismissBanner.className = 'btn';

@@ -71,7 +71,11 @@ export function dataUrlToUint8Array(dataUrl: string): Uint8Array {
     }
     return out;
   }
-  return Uint8Array.from(Buffer.from(base64, 'base64'));
+  const nodeBuffer = (globalThis as { Buffer?: { from(s: string, enc: string): Uint8Array } }).Buffer;
+  if (nodeBuffer) {
+    return Uint8Array.from(nodeBuffer.from(base64, 'base64'));
+  }
+  return new Uint8Array(0);
 }
 
 export function computeDocxImageDimensions(

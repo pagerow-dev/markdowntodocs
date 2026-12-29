@@ -1,3 +1,4 @@
+import { STORE_TARGET } from '../config/extension';
 import {
   OFFICE_FONTS,
   PAGE_SIZES,
@@ -20,10 +21,16 @@ export function formatPageSettingsLabel(
 }
 
 /**
- * Formats the live PDF button micro-caption, e.g. "Clean A4 · No URL".
+ * Formats the live PDF button micro-caption.
  */
 export function formatPdfButtonCaption(pageSize: PageSizeOption): string {
   const paper = PAGE_SIZES[pageSize]?.shortLabel ?? pageSize.toUpperCase();
+  if (STORE_TARGET === 'firefox') {
+    if (pageSize === 'a4' || pageSize === 'letter') {
+      return 'A4 / Letter · Print PDF';
+    }
+    return `${paper} · Print PDF`;
+  }
   return `Clean ${paper} · No URL`;
 }
 

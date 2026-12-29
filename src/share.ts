@@ -1,11 +1,15 @@
+import { STORE_TARGET } from './config/extension';
+
 export interface StudioToolItem {
   name: string;
   description: string;
   url: string;
 }
 
-export const SHARE_TEXT =
-  'Convert ChatGPT, Claude, DeepSeek, Kimi & Gemini Markdown into Google Docs, Word (.docx) & PDF 100% locally in Chrome — zero uploads:';
+const SHARE_BROWSER_LABEL =
+  STORE_TARGET === 'firefox' ? 'Firefox' : STORE_TARGET === 'edge' ? 'Edge' : 'Chrome';
+
+export const SHARE_TEXT = `Convert ChatGPT, Claude, DeepSeek, Kimi & Gemini Markdown into Google Docs, Word (.docx) & PDF 100% locally in ${SHARE_BROWSER_LABEL} — zero uploads:`;
 
 export const STUDIO_TOOLS: StudioToolItem[] = [
   {
@@ -15,7 +19,7 @@ export const STUDIO_TOOLS: StudioToolItem[] = [
   },
   {
     name: 'Barcode Label Maker',
-    description: 'Generate print-ready Code 128, EAN-13 & QR labels locally in Chrome.',
+    description: `Generate print-ready Code 128, EAN-13 & QR labels locally in ${SHARE_BROWSER_LABEL}.`,
     url: 'https://markdowntodocs.com/markdown-to-pdf/?utm_source=extension_share&tool=barcode-label-maker',
   },
   {
@@ -26,7 +30,12 @@ export const STUDIO_TOOLS: StudioToolItem[] = [
 ];
 
 export function getShareUrl(): string {
-  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+  if (
+    STORE_TARGET === 'chrome' &&
+    typeof chrome !== 'undefined' &&
+    chrome.runtime &&
+    chrome.runtime.id
+  ) {
     return `https://chromewebstore.google.com/detail/${chrome.runtime.id}?utm_source=extension_share`;
   }
   return 'https://markdowntodocs.com/?utm_source=extension_share';
